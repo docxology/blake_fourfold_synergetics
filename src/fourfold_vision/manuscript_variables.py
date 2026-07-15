@@ -7,14 +7,44 @@ import json
 import re
 from typing import Mapping
 
-from .argument_graph import load_argument_graph
+from .argument_graph import ARGUMENT_GRAPH_OUTPUTS, load_argument_graph
 from .evidence import load_yaml
-from .geometry import build_fourfold_atlas, verify_geometry_invariants
+from .geometry import BASIS, FACE_VERTICES, build_fourfold_atlas, canonical_visibility_cases, verify_geometry_invariants
+from .models import EpistemicStatus
 from .upstream_analysis import build_upstream_analysis
-from .statistics import compute_visibility_statistics
+from .statistics import DEFAULT_VISIBILITY_SAMPLES, compute_visibility_statistics
 
 
 TOKEN_RE = re.compile(r"\{\{([A-Z][A-Z0-9_]*)\}\}")
+
+SYNCHRONOUS_OBLIGATIONS = (
+    "declared aspect set",
+    "typed relations",
+    "retained latent state",
+    "regenerable sequential traversal",
+    "source and rights boundaries",
+    "reproducible reconstruction",
+)
+
+WARRANT_CLASS_DESCRIPTIONS = {
+    "historical": "claims about Blake, Fuller, and their texts",
+    "formal": "claims proved or checked by the geometry implementation",
+    "interpretive": "analogies connecting the two domains",
+    "software": "claims about reproducibility, provenance, and visualization",
+    "rights-related": "claims about redistribution and metadata-only boundaries",
+}
+
+
+def _natural_list(values: tuple[str, ...], conjunction: str = "or") -> str:
+    """Format a small generated set for readable manuscript prose."""
+
+    if not values:
+        return ""
+    if len(values) == 1:
+        return values[0]
+    if len(values) == 2:
+        return f"{values[0]} {conjunction} {values[1]}"
+    return ", ".join(values[:-1]) + f", {conjunction} {values[-1]}"
 
 
 def generate_variables(project_root: str | Path) -> dict[str, str]:
@@ -23,7 +53,13 @@ def generate_variables(project_root: str | Path) -> dict[str, str]:
     report = verify_geometry_invariants(atlas=atlas)
     citations = load_yaml(root / "data/citation_ledger.yaml").get("citations", [])
     graph = load_argument_graph(root / "data/argument_graph.yaml")
-    visibility = compute_visibility_statistics(samples=720)
+    channels = load_yaml(root / "data/mappings/fourfold_channels.yaml").get("channels", [])
+    synergetics_university = load_yaml(root / "data/synergetics_university_ledger.yaml").get("records", [])
+    visibility = compute_visibility_statistics(samples=DEFAULT_VISIBILITY_SAMPLES)
+    canonical_cases = canonical_visibility_cases()
+    valid_cardinalities = tuple(str(frame.cardinality) for frame in canonical_cases.values())
+    warrant_classes = tuple(status.value for status in EpistemicStatus)
+    off_thread_nodes = tuple(node_id for node_id in graph.nodes if node_id not in graph.golden_thread)
     analysis_path = root / "output/data/upstream_analysis.json"
     if analysis_path.exists():
         try:
@@ -37,9 +73,30 @@ def generate_variables(project_root: str | Path) -> dict[str, str]:
         "ATLAS_FRAMES": str(len(atlas.frames)),
         "ATLAS_OBSERVED_FACES": str(len(atlas.observed_faces)),
         "MAX_VISIBLE_FACES": str(max(len(frame.visible_faces) for frame in atlas.frames)),
+        "FACE_COUNT": str(len(FACE_VERTICES)),
+        "FACE_MAX_INDEX": str(len(FACE_VERTICES) - 1),
+        "QUADRAY_BASIS_COUNT": str(len(BASIS)),
+        "CHANNEL_COUNT": str(len(channels)),
+        "VALID_FRAME_CARDINALITIES": _natural_list(valid_cardinalities, conjunction="or"),
+        "VALID_FRAME_CARDINALITIES_AND": _natural_list(valid_cardinalities, conjunction="and"),
+        "CANONICAL_CASE_COUNT": str(len(canonical_cases)),
         "GEOMETRY_INVARIANTS": "passed" if report.passed else "failed",
         "CITATION_COUNT": str(len(citations)),
+        "SYNERGETICS_UNIVERSITY_ARTICLES": str(len(synergetics_university)),
+        "WARRANT_CLASS_COUNT": str(len(warrant_classes)),
+        "WARRANT_CLASS_LIST": _natural_list(warrant_classes, conjunction="and"),
+        "WARRANT_CLASS_DETAILS": "\n".join(
+            f"{index}. {WARRANT_CLASS_DESCRIPTIONS[status]}"
+            for index, status in enumerate(warrant_classes, start=1)
+        ),
+        "SYNCHRONOUS_OBLIGATION_COUNT": str(len(SYNCHRONOUS_OBLIGATIONS)),
+        "GRAPH_NODE_COUNT": str(len(graph.nodes)),
+        "GRAPH_EDGE_COUNT": str(len(graph.edges)),
         "GOLDEN_THREAD_NODES": str(len(graph.golden_thread)),
+        "GOLDEN_THREAD_TRANSITIONS": str(max(0, len(graph.golden_thread) - 1)),
+        "GOLDEN_THREAD_PATH": " → ".join(graph.golden_thread),
+        "GRAPH_BRANCH_COUNT": str(len(off_thread_nodes)),
+        "GRAPH_OUTPUT_COUNT": str(len(ARGUMENT_GRAPH_OUTPUTS)),
         "UPSTREAM_SURFACES": str(summary["upstream_surfaces"]),
         "BLAKE_TARGETS": str(summary["blake_targets"]),
         "BLAKE_CATEGORIES": str(summary["blake_categories"]),
@@ -54,6 +111,7 @@ def generate_variables(project_root: str | Path) -> dict[str, str]:
         "PRIVATE_METADATA_MATCHES": str(summary["private_metadata_matches"]),
         "PRIVATE_METADATA_STATUS": str(summary["private_metadata_status"]),
         "VISIBILITY_SAMPLES": str(visibility.samples),
+        "VISIBILITY_NEGATIVE_CONTROL_BINS": " and ".join(str(value) for value in (0, len(FACE_VERTICES))),
         "MEAN_VISIBLE_FACES": f"{float(visibility.mean_visible_faces):.3f}",
         "MEAN_OBSERVABILITY": f"{float(visibility.mean_observability):.3f}",
         "VISIBLE_FACE_DISTRIBUTION": ", ".join(

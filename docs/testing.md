@@ -11,6 +11,7 @@ integration, publication, and release-boundary checks.
 | one/two/three-face exterior visibility | `geometry.py` + `models.py` + `statistics.py` | `test_geometry.py`, `test_models.py`, `test_statistics.py` |
 | deterministic figure registry | `figures.py` | `test_figures_and_viewer.py` |
 | source-backed golden thread | `argument_graph.py` | `test_argument_graph.py` |
+| golden-string traversal figure and graph/path distinction | `argument_graph.py`, `figures.py` | `test_argument_graph.py`, `test_figures_and_viewer.py` |
 | citations, DOI audit, and rights | `evidence.py` | `test_evidence.py`, `test_publication_contracts.py` |
 | Fuller Conjecture source authorship/date | `evidence.py` | `test_evidence.py`, `test_publication_contracts.py` |
 | article ledger and title map | `evidence.py` | `test_evidence.py`, `test_publication_contracts.py`, `test_manuscript.py` |
@@ -21,6 +22,13 @@ integration, publication, and release-boundary checks.
 | clean pinned upstream surfaces | `upstreams.py`, `upstream_analysis.py` | `test_upstreams.py` |
 | locators, anchor baseline, public allowlist | `evidence.py`, `release.py` | `test_evidence.py` |
 | Node/Python viewer parity | `viewer_model.py` | `test_figures_and_viewer.py` |
+
+The manuscript-source contract also checks that runtime-derived prose is
+hydrated before publication. In particular, the warrant taxonomy is generated
+from `EpistemicStatus`, the graph path and transition count come from
+`argument_graph.yaml`, and visibility sample/cardinality values come from the
+formal model and statistics module. This prevents a changed five-item list or
+camera diagnostic from silently leaving stale prose behind.
 
 The camera-space statistic is tested for deterministic direction generation,
 unit-vector quality, complete count accounting, and a zero-four-face negative

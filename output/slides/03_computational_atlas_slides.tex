@@ -144,14 +144,15 @@ Thread}\label{sec:computational_atlas}
 \begin{frame}[fragile,allowframebreaks]{Pinned Surfaces and Local
 Adapters}
 \protect\phantomsection\label{pinned-surfaces-and-local-adapters}
-The project has four layers. \texttt{geometry.py} contains pure
-exact/rational geometry and float projection. \texttt{models.py} defines
-the public data contracts. \texttt{evidence.py} validates citations,
-rights, and upstream pins. The figure and viewer modules are renderers
-over those contracts, not alternate sources of mathematical truth.
-\texttt{statistics.py} adds a deterministic camera-space diagnostic; it
-reports face-count frequencies while preserving the boundary between
-formal classifier behavior and claims about human perception.
+The project has a layered architecture. \texttt{geometry.py} contains
+pure exact/rational geometry and float projection. \texttt{models.py}
+defines the public data contracts. \texttt{evidence.py} validates
+citations, rights, and upstream pins. The figure and viewer modules are
+renderers over those contracts, not alternate sources of mathematical
+truth. \texttt{statistics.py} adds a deterministic camera-space
+diagnostic; it reports face-count frequencies while preserving the
+boundary between formal classifier behavior and claims about human
+perception.
 
 The public upstreams are pinned rather than vendored.
 \texttt{docxology/blake} offers the corpus contract and rights-aware
@@ -170,8 +171,8 @@ records in 12 categories. The QuadMath adapter imports the real
 symbols in the analysis report \breakseq{[@quadmath2025]}. The Symergetics
 adapter instantiates its unit tetrahedron, octahedron, and cuboctahedron
 and records the executed ratio 1:4:20 \breakseq{[@symergetics2025]}. Finally, a
-Node subprocess runs QuadCraft's eight-check geometric identity suite;
-the selected surface reports 8 checks before the browser viewer uses the
+Node subprocess runs QuadCraft's 8-check geometric identity suite; the
+selected surface reports 8 checks before the browser viewer uses the
 related projection module \breakseq{[@quadcraft2026]}. The analysis records 11
 selected-file checksums and reports 0 missing selected symbols, so a
 passing geometry figure cannot conceal a changed adapter surface.
@@ -181,10 +182,10 @@ passing geometry figure cannot conceal a changed adapter surface.
 Interpretation}
 \protect\phantomsection\label{a-verification-gate-before-interpretation}
 The generated invariant figure reports the checks that must pass before
-the interpretive figures are trusted: four vertices, four faces,
-positive volume, exactly one, two, or three faces exposed in every
-accepted orthographic camera frame, and four faces covered by the atlas.
-The results are shown in \breakseq{[@fig:quadray\_invariants]}.
+the interpretive figures are trusted: 4 basis vertices, 4 faces,
+positive volume, exactly 1, 2, or 3 faces exposed in every accepted
+orthographic camera frame, and 4 faces covered by the atlas. The results
+are shown in \breakseq{[@fig:quadray\_invariants]}.
 
 \begin{figure}
 \centering
@@ -201,14 +202,14 @@ camera azimuth and elevation, highlights visible faces, labels latent
 faces, and provides face-on/edge-oriented/vertex-oriented presets for
 cardinalities 1, 2, and 3. It is an interface for inspecting the model,
 not a replacement for the reproducible static figures. The viewer uses
-the same four basis vertices and face ordering as the Python
+the same 4 basis vertices and face ordering as the Python
 implementation.
 
 The static atlas and the viewer have complementary epistemic roles. The
 static figures are versioned publication artifacts with captions and
 registry metadata; the viewer is a navigable instrument for exploring
 camera state. Neither surface is allowed to imply that rotating a model
-produces simultaneous optical access to four faces. The generated JSON
+produces simultaneous optical access to 4 faces. The generated JSON
 statistic makes the same restriction machine-readable for downstream
 audits.
 \end{frame}

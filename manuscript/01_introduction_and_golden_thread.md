@@ -2,9 +2,10 @@
 
 ## The Presentational Problem: How a Whole Becomes a Sequence
 
-The Fuller Conjecture, formulated by Synergetics University, begins from a
-presentational difficulty: whether “there exists a line of reasoning that
-presents Fuller’s synergetic vision as a philosophical system” [@fullerconjecture2026].
+The Fuller Conjecture begins from a presentational difficulty [@fullerconjecture2026].
+Synergetics University formulates it as the question whether “there exists a
+line of reasoning that presents Fuller’s synergetic vision as a philosophical
+system” [@fullerconjecture2026].
 Fuller’s *Synergetics* radiates, recurs, and acquires meaning through relations
 among centres rather than through a straight line of exposition. A sequential
 paper can therefore make a relational system look like a list of independent
@@ -32,7 +33,7 @@ be collapsed. Blake scholarship supplies the historical problem of vision as a
 plural, embodied, and materially mediated practice. Calè’s account of the
 “practical antiquary” is especially important because it locates fourfold vision
 in the work of changing viewpoints and reconstructing appearances, rather than
-in an abstract four-part doctrine [@cale2022fourfold]. Groves’ study of Blake,
+in an abstract multi-part doctrine [@cale2022fourfold]. Groves’ study of Blake,
 Thomas Boston, and fourfold vision supplies a more specific historical vocabulary
 for treating “fourfold” as an interpretive term with its own theological and
 intellectual history [@groves1986fourfold]. These sources are stronger warrants
@@ -133,26 +134,23 @@ supplies a process-philosophical bridge to Active Inference
 
 The present paper synthesizes those threads but adds a stricter boundary. The
 four-fold mapping below is a project model, not a claim that Blake named the
-four channels in the same terms as Fuller or Quadray. The mapping is useful only
+{{CHANNEL_COUNT}} channels in the same terms as Fuller or Quadray. The mapping is useful only
 if each interpretive link remains inspectable and if formal computation is not
 mistaken for historical proof.
 
-## Four Kinds of Warrant
+## Five Kinds of Warrant
 
-Four statement types are kept separate:
+The project keeps {{WARRANT_CLASS_COUNT}} statement types separate:
+{{WARRANT_CLASS_LIST}}.
 
-1. historical claims about Blake, Fuller, and their texts;
-2. formal claims proved or checked by the geometry implementation;
-3. interpretive analogies connecting the two domains;
-4. software claims about reproducibility, provenance, and visualization;
-5. rights-related claims about what can be redistributed and what must remain
-   metadata-only.
+{{WARRANT_CLASS_DETAILS}}
 
 This is the paper’s first defense against single vision: a diagram does not
 become historical evidence through symmetry, and resonance does not become a
 theorem through coordinates.
 
-The graph preserves three branches alongside its golden thread: historical
-tension, value-fracture, and the rights gate for private Fuller records. The
-selected path is a navigational interface to a larger system, not a claim that
-every relation is sequential.
+The graph preserves {{GRAPH_BRANCH_COUNT}} off-thread branches alongside its
+golden thread: historical tension, value-fracture, camera-space qualification,
+and the rights gate for private Fuller records. The selected path is a
+navigational interface to a larger system, not a claim that every relation is
+sequential.

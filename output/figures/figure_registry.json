@@ -1,7 +1,7 @@
 {
   "fig:blake_evidence_matrix": {
     "caption": "[HISTORICAL] Substantive roles of the prior Blake portfolio, showing how comparison, perception, closure, value, and provenance enter the present argument.",
-    "figure_id": "figure_009",
+    "figure_id": "figure_010",
     "filename": "blake_evidence_matrix.png",
     "generated_by": "scripts/build_figures.py",
     "label": "fig:blake_evidence_matrix",
@@ -115,7 +115,7 @@
   },
   "fig:fuller_section_aggregate": {
     "caption": "[RIGHTS] Rights-safe aggregate of private Fuller section metadata; byte-size traces identify records but disclose no private text.",
-    "figure_id": "figure_010",
+    "figure_id": "figure_011",
     "filename": "fuller_section_aggregate.png",
     "generated_by": "scripts/build_figures.py",
     "label": "fig:fuller_section_aggregate",
@@ -150,8 +150,8 @@
     "metadata": {
       "accessibility_note": "[INTERPRETIVE] Selected golden-thread path through a larger source-backed graph of claims, tensions, formalizations, and release limits.",
       "alt_text": "[INTERPRETIVE] Selected golden-thread path through a larger source-backed graph of claims, tensions, formalizations, and release limits.",
-      "artifact_bytes": 172933,
-      "artifact_sha256": "8fe880e75eb376eefc8758a8843f10fe5f09fddfd65810ab08fc30c58b87cf6e",
+      "artifact_bytes": 182391,
+      "artifact_sha256": "2446f93dcefd4ade4ac82921dfc13f6a3c2a9860ae5127d7f05d6cd30ae682b1",
       "claim_ids": [
         "fuller_conjecture_multiple_routes",
         "synchronous_omnirational_form"
@@ -165,6 +165,42 @@
       ],
       "rights_status": "public_safe",
       "source_scope": "source_backed_graph"
+    },
+    "placement": "h",
+    "section": "Visual Atlas",
+    "width": "0.88\\textwidth"
+  },
+  "fig:golden_thread_tetrahedron": {
+    "caption": "[INTERPRETIVE] Blake\u2019s golden-string image is used as a qualified traversal metaphor: a continuous thread winds around a tetrahedral model while a source-backed path remains distinct from the whole graph.",
+    "figure_id": "figure_009",
+    "filename": "golden_thread_tetrahedron.png",
+    "generated_by": "scripts/build_figures.py",
+    "label": "fig:golden_thread_tetrahedron",
+    "metadata": {
+      "accessibility_note": "[INTERPRETIVE] Blake\u2019s golden-string image is used as a qualified traversal metaphor: a continuous thread winds around a tetrahedral model while a source-backed path remains distinct from the whole graph.",
+      "alt_text": "[INTERPRETIVE] Blake\u2019s golden-string image is used as a qualified traversal metaphor: a continuous thread winds around a tetrahedral model while a source-backed path remains distinct from the whole graph.",
+      "artifact_bytes": 550534,
+      "artifact_sha256": "68a3a9562f6373beaab7d9e3079bec0485cd9f7c4d96cec5b1c354dfa4d3045e",
+      "camera_domain": "illustrative_model_not_observation",
+      "cardinality": [
+        1,
+        2,
+        3
+      ],
+      "claim_ids": [
+        "golden_string_traversal",
+        "fuller_conjecture_multiple_routes",
+        "synchronous_omnirational_form"
+      ],
+      "deterministic": true,
+      "epistemic_status": "interpretive",
+      "palette": "Wong-2011",
+      "pixel_dimensions": [
+        3439,
+        1724
+      ],
+      "rights_status": "public_safe",
+      "source_scope": "Blake_primary_plus_source_backed_graph_plus_generated_geometry"
     },
     "placement": "h",
     "section": "Visual Atlas",
@@ -236,7 +272,7 @@
   },
   "fig:synergetics_university_matrix": {
     "caption": "[HISTORICAL] Article-role matrix for the Synergetics University reception cluster; these sources are citation-only related scholarship, not private Fuller text.",
-    "figure_id": "figure_011",
+    "figure_id": "figure_012",
     "filename": "synergetics_university_matrix.png",
     "generated_by": "scripts/build_figures.py",
     "label": "fig:synergetics_university_matrix",

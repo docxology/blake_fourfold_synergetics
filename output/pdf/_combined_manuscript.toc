@@ -7,62 +7,62 @@
 \contentsline {subsection}{\numberline {3.3}Lineages of the Problem: Blake, Fuller, Urner, and Reproducibility}{5}{subsection.3.3}%
 \contentsline {subsection}{\numberline {3.4}What Is Being Compared---and What Is Not}{6}{subsection.3.4}%
 \contentsline {subsection}{\numberline {3.5}Blake's Anti-Closure Vocabulary}{6}{subsection.3.5}%
-\contentsline {subsection}{\numberline {3.6}Four Kinds of Warrant}{6}{subsection.3.6}%
+\contentsline {subsection}{\numberline {3.6}Five Kinds of Warrant}{6}{subsection.3.6}%
 \contentsline {section}{\numberline {4}The Fuller Conjecture: From Radiating Centres to a Philosophical System}{8}{section.4}%
 \contentsline {subsection}{\numberline {4.1}Radiating Centres, Sequential Pages}{8}{subsection.4.1}%
 \contentsline {subsection}{\numberline {4.2}What the Conjecture Actually Claims}{8}{subsection.4.2}%
 \contentsline {subsection}{\numberline {4.3}Three Routes Through a Synergetic System}{9}{subsection.4.3}%
 \contentsline {subsection}{\numberline {4.4}Why ``Philosophical System'' Remains a Question}{9}{subsection.4.4}%
 \contentsline {subsection}{\numberline {4.5}The Substack Conversation as Reception History}{9}{subsection.4.5}%
-\contentsline {subsection}{\numberline {4.6}The Golden Thread Is an Interface}{11}{subsection.4.6}%
-\contentsline {section}{\numberline {5}Blake's Fourfold Vision: Against Newton's Sleep}{12}{section.5}%
-\contentsline {subsection}{\numberline {5.1}Newton's Sleep and the Problem of Closure}{12}{subsection.5.1}%
-\contentsline {subsection}{\numberline {5.2}The Butts Letter: A Primary Anchor}{12}{subsection.5.2}%
-\contentsline {subsection}{\numberline {5.3}Changing Viewpoints, Reconstructing Appearances}{12}{subsection.5.3}%
-\contentsline {subsection}{\numberline {5.4}Poems, Images, and Plural Seeing}{12}{subsection.5.4}%
-\contentsline {section}{\numberline {6}The Tetrahedral Atlas: Quadray, Partiality, and Fourfold Form}{14}{section.6}%
-\contentsline {subsection}{\numberline {6.1}Four Faces, Four Aspects, One Qualified Analogy}{14}{subsection.6.1}%
-\contentsline {subsection}{\numberline {6.2}Four Rays, One Cartesian Space}{14}{subsection.6.2}%
-\contentsline {subsection}{\numberline {6.3}Units First: Why \(8/3\) Is Not \(1\)}{14}{subsection.6.3}%
-\contentsline {subsection}{\numberline {6.4}The Cardinality of a View: One, Two, or Three}{15}{subsection.6.4}%
-\contentsline {subsection}{\numberline {6.5}The Cardinality Proposition: A Proof by Face-Plane Dependence}{16}{subsection.6.5}%
-\contentsline {subsection}{\numberline {6.6}Sampling the Exterior: A Diagnostic, Not a Psychology}{20}{subsection.6.6}%
-\contentsline {section}{\numberline {7}Symergetics as Discipline: Exact Arithmetic and Invariant Form}{22}{section.7}%
-\contentsline {subsection}{\numberline {7.1}Exactness as a Constraint on Metaphor}{22}{subsection.7.1}%
-\contentsline {subsection}{\numberline {7.2}What the Invariants Do---and Do Not---Warrant}{22}{subsection.7.2}%
-\contentsline {section}{\numberline {8}Kirby Urner's Quadray Lineage: Computation as Synergetic Pedagogy}{23}{section.8}%
-\contentsline {subsection}{\numberline {8.1}From Four Rays to a Computable Language}{23}{subsection.8.1}%
-\contentsline {subsection}{\numberline {8.2}Coordinate Systems Are Choices, Not Revelations}{23}{subsection.8.2}%
-\contentsline {subsection}{\numberline {8.3}Shapes as Relations, Not Inventories}{23}{subsection.8.3}%
-\contentsline {subsection}{\numberline {8.4}Three Lineages, No Historical Shortcut}{24}{subsection.8.4}%
-\contentsline {subsection}{\numberline {8.5}What This Project Adds}{24}{subsection.8.5}%
-\contentsline {section}{\numberline {9}The Executable Atlas: Geometry, Evidence, and the Golden Thread}{25}{section.9}%
-\contentsline {subsection}{\numberline {9.1}Pinned Surfaces and Local Adapters}{25}{subsection.9.1}%
-\contentsline {subsection}{\numberline {9.2}A Verification Gate Before Interpretation}{25}{subsection.9.2}%
-\contentsline {subsection}{\numberline {9.3}A Readable Path Through a Radiating Graph}{25}{subsection.9.3}%
-\contentsline {section}{\numberline {10}Fonds, Sources, and Warrants: A Rights-Aware Blake--Fuller Corpus}{28}{section.10}%
-\contentsline {subsection}{\numberline {10.1}Seven Blake Studies, Seven Jobs in the Argument}{28}{subsection.10.1}%
-\contentsline {subsection}{\numberline {10.2}Warrants That Do Not Transfer}{28}{subsection.10.2}%
-\contentsline {subsection}{\numberline {10.3}The Fuller Corpus: Primary Text, Private Metadata, Public Limits}{29}{subsection.10.3}%
-\contentsline {subsection}{\numberline {10.4}DOI Drift as Scholarly Evidence}{30}{subsection.10.4}%
-\contentsline {subsection}{\numberline {10.5}Rights Are Part of the Argument}{31}{subsection.10.5}%
-\contentsline {section}{\numberline {11}The Fuller Fonds as Graph: Metadata, Tensions, and Traversal}{32}{section.11}%
-\contentsline {subsection}{\numberline {11.1}Metadata Without Leakage}{32}{subsection.11.1}%
-\contentsline {subsection}{\numberline {11.2}The Graph Behind the Golden Thread}{32}{subsection.11.2}%
-\contentsline {section}{\numberline {12}Discussion: Synchronous Form, Historical Limits, and Consequences}{33}{section.12}%
-\contentsline {subsection}{\numberline {12.1}Synchronous Form Without Omniscience}{33}{subsection.12.1}%
-\contentsline {subsection}{\numberline {12.2}Perception, Prediction, and Ecological Constraint}{33}{subsection.12.2}%
-\contentsline {subsection}{\numberline {12.3}Objections That Strengthen the Model}{33}{subsection.12.3}%
-\contentsline {subsection}{\numberline {12.4}The Strongest Alternative: Do We Need the Tetrahedron?}{34}{subsection.12.4}%
-\contentsline {subsection}{\numberline {12.5}Necessity Versus Usefulness: Why This Simplex}{34}{subsection.12.5}%
-\contentsline {subsection}{\numberline {12.6}The Negative Knowledge of the Analogy}{35}{subsection.12.6}%
-\contentsline {subsection}{\numberline {12.7}Returning to the Conjecture}{35}{subsection.12.7}%
-\contentsline {section}{\numberline {13}Reproducibility: From Pinned Surfaces to a Public Artifact}{36}{section.13}%
-\contentsline {section}{\numberline {14}Release and Method: Adapters, Interfaces, and the Ethics of Access}{37}{section.14}%
-\contentsline {subsection}{\numberline {14.1}Adapters Instead of Vendored Engines}{37}{subsection.14.1}%
-\contentsline {subsection}{\numberline {14.2}The Visual Interface as a Research Instrument}{37}{subsection.14.2}%
-\contentsline {subsection}{\numberline {14.3}What Public Means Here}{37}{subsection.14.3}%
-\contentsline {section}{\numberline {15}Conclusion: Seeing One, Two, or Three---and Keeping Four in View}{38}{section.15}%
-\contentsline {section}{\numberline {16}Appendix: Evidence Obligations, Claim Types, and Release States}{39}{section.16}%
-\contentsline {subsection}{\numberline {16.1}Formal Proof and Ablation Obligations}{39}{subsection.16.1}%
-\contentsline {section}{\numberline {17}References: The Sources Behind the Golden Thread}{40}{section.17}%
+\contentsline {subsection}{\numberline {4.6}The Golden String: A Traversal Through Centres}{11}{subsection.4.6}%
+\contentsline {section}{\numberline {5}Blake's Fourfold Vision: Against Newton's Sleep}{13}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Newton's Sleep and the Problem of Closure}{13}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}The Butts Letter: A Primary Anchor}{13}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Changing Viewpoints, Reconstructing Appearances}{13}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Poems, Images, and Plural Seeing}{13}{subsection.5.4}%
+\contentsline {section}{\numberline {6}The Tetrahedral Atlas: Quadray, Partiality, and Fourfold Form}{15}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Four Faces, Four Aspects, One Qualified Analogy}{15}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Four Rays, One Cartesian Space}{15}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Units First: Why \(8/3\) Is Not \(1\)}{15}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}The Cardinality of a View: One, Two, or Three}{16}{subsection.6.4}%
+\contentsline {subsection}{\numberline {6.5}The Cardinality Proposition: A Proof by Face-Plane Dependence}{17}{subsection.6.5}%
+\contentsline {subsection}{\numberline {6.6}Sampling the Exterior: A Diagnostic, Not a Psychology}{21}{subsection.6.6}%
+\contentsline {section}{\numberline {7}Symergetics as Discipline: Exact Arithmetic and Invariant Form}{23}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Exactness as a Constraint on Metaphor}{23}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}What the Invariants Do---and Do Not---Warrant}{23}{subsection.7.2}%
+\contentsline {section}{\numberline {8}Kirby Urner's Quadray Lineage: Computation as Synergetic Pedagogy}{24}{section.8}%
+\contentsline {subsection}{\numberline {8.1}From Four Rays to a Computable Language}{24}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Coordinate Systems Are Choices, Not Revelations}{24}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}Shapes as Relations, Not Inventories}{24}{subsection.8.3}%
+\contentsline {subsection}{\numberline {8.4}Three Lineages, No Historical Shortcut}{25}{subsection.8.4}%
+\contentsline {subsection}{\numberline {8.5}What This Project Adds}{25}{subsection.8.5}%
+\contentsline {section}{\numberline {9}The Executable Atlas: Geometry, Evidence, and the Golden Thread}{26}{section.9}%
+\contentsline {subsection}{\numberline {9.1}Pinned Surfaces and Local Adapters}{26}{subsection.9.1}%
+\contentsline {subsection}{\numberline {9.2}A Verification Gate Before Interpretation}{26}{subsection.9.2}%
+\contentsline {subsection}{\numberline {9.3}A Readable Path Through a Radiating Graph}{26}{subsection.9.3}%
+\contentsline {section}{\numberline {10}Fonds, Sources, and Warrants: A Rights-Aware Blake--Fuller Corpus}{29}{section.10}%
+\contentsline {subsection}{\numberline {10.1}Seven Blake Studies, Seven Jobs in the Argument}{29}{subsection.10.1}%
+\contentsline {subsection}{\numberline {10.2}Warrants That Do Not Transfer}{29}{subsection.10.2}%
+\contentsline {subsection}{\numberline {10.3}The Fuller Corpus: Primary Text, Private Metadata, Public Limits}{30}{subsection.10.3}%
+\contentsline {subsection}{\numberline {10.4}DOI Drift as Scholarly Evidence}{31}{subsection.10.4}%
+\contentsline {subsection}{\numberline {10.5}Rights Are Part of the Argument}{32}{subsection.10.5}%
+\contentsline {section}{\numberline {11}The Fuller Fonds as Graph: Metadata, Tensions, and Traversal}{33}{section.11}%
+\contentsline {subsection}{\numberline {11.1}Metadata Without Leakage}{33}{subsection.11.1}%
+\contentsline {subsection}{\numberline {11.2}The Graph Behind the Golden Thread}{33}{subsection.11.2}%
+\contentsline {section}{\numberline {12}Discussion: Synchronous Form, Historical Limits, and Consequences}{34}{section.12}%
+\contentsline {subsection}{\numberline {12.1}Synchronous Form Without Omniscience}{34}{subsection.12.1}%
+\contentsline {subsection}{\numberline {12.2}Perception, Prediction, and Ecological Constraint}{34}{subsection.12.2}%
+\contentsline {subsection}{\numberline {12.3}Objections That Strengthen the Model}{34}{subsection.12.3}%
+\contentsline {subsection}{\numberline {12.4}The Strongest Alternative: Do We Need the Tetrahedron?}{35}{subsection.12.4}%
+\contentsline {subsection}{\numberline {12.5}Necessity Versus Usefulness: Why This Simplex}{35}{subsection.12.5}%
+\contentsline {subsection}{\numberline {12.6}The Negative Knowledge of the Analogy}{36}{subsection.12.6}%
+\contentsline {subsection}{\numberline {12.7}Returning to the Conjecture}{36}{subsection.12.7}%
+\contentsline {section}{\numberline {13}Reproducibility: From Pinned Surfaces to a Public Artifact}{37}{section.13}%
+\contentsline {section}{\numberline {14}Release and Method: Adapters, Interfaces, and the Ethics of Access}{38}{section.14}%
+\contentsline {subsection}{\numberline {14.1}Adapters Instead of Vendored Engines}{38}{subsection.14.1}%
+\contentsline {subsection}{\numberline {14.2}The Visual Interface as a Research Instrument}{38}{subsection.14.2}%
+\contentsline {subsection}{\numberline {14.3}What Public Means Here}{38}{subsection.14.3}%
+\contentsline {section}{\numberline {15}Conclusion: Seeing One, Two, or Three---and Keeping Four in View}{39}{section.15}%
+\contentsline {section}{\numberline {16}Appendix: Evidence Obligations, Claim Types, and Release States}{40}{section.16}%
+\contentsline {subsection}{\numberline {16.1}Formal Proof and Ablation Obligations}{40}{subsection.16.1}%
+\contentsline {section}{\numberline {17}References: The Sources Behind the Golden Thread}{41}{section.17}%

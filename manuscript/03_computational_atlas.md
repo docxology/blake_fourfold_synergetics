@@ -2,7 +2,7 @@
 
 ## Pinned Surfaces and Local Adapters
 
-The project has four layers. `geometry.py` contains pure exact/rational
+The project has a layered architecture. `geometry.py` contains pure exact/rational
 geometry and float projection. `models.py` defines the public data contracts.
 `evidence.py` validates citations, rights, and upstream pins. The figure and
 viewer modules are renderers over those contracts, not alternate sources of
@@ -26,7 +26,7 @@ real `Quadray`, determinant-volume, Cartesian round-trip, and
 selected symbols in the analysis report [@quadmath2025]. The Symergetics
 adapter instantiates its unit tetrahedron, octahedron, and cuboctahedron and
 records the executed ratio {{SYNERGETICS_VOLUME_RATIO}} [@symergetics2025].
-Finally, a Node subprocess runs QuadCraft’s eight-check geometric identity
+Finally, a Node subprocess runs QuadCraft’s {{QUADCRAFT_CHECKS}}-check geometric identity
 suite; the selected surface reports {{QUADCRAFT_CHECKS}} checks before the
 browser viewer uses the related projection module [@quadcraft2026]. The
 analysis records {{SURFACE_CHECKSUMS}} selected-file checksums and reports
@@ -36,25 +36,26 @@ figure cannot conceal a changed adapter surface.
 ## A Verification Gate Before Interpretation
 
 The generated invariant figure reports the checks that must pass before the
-interpretive figures are trusted: four vertices, four faces, positive volume,
-exactly one, two, or three faces exposed in every accepted orthographic camera
-frame, and four faces covered by the atlas. The results are shown in
+interpretive figures are trusted: {{QUADRAY_BASIS_COUNT}} basis vertices,
+{{FACE_COUNT}} faces, positive volume, exactly {{VALID_FRAME_CARDINALITIES}}
+faces exposed in every accepted orthographic camera frame, and {{ATLAS_OBSERVED_FACES}}
+faces covered by the atlas. The results are shown in
 [@fig:quadray_invariants].
 
 ![FORMAL — Computational gate for the formal bridge: tetrahedral structure, exact volume, Quadray/Cartesian round-trip normalization, atlas coverage, and the partial-view negative control. These checks certify the implementation, not a Blakean ontology.](../output/figures/quadray_invariants.png){#fig:quadray_invariants width=88%}
 
 The browser viewer makes the same distinction interactively. It exposes camera
 azimuth and elevation, highlights visible faces, labels latent faces, and
-provides face-on/edge-oriented/vertex-oriented presets for cardinalities 1, 2,
-and 3. It is an interface for inspecting the model, not a replacement for the
-reproducible static figures. The viewer uses the same four basis vertices and
+provides face-on/edge-oriented/vertex-oriented presets for cardinalities
+{{VALID_FRAME_CARDINALITIES_AND}}. It is an interface for inspecting the model, not a replacement for the
+reproducible static figures. The viewer uses the same {{QUADRAY_BASIS_COUNT}} basis vertices and
 face ordering as the Python implementation.
 
 The static atlas and the viewer have complementary epistemic roles. The static
 figures are versioned publication artifacts with captions and registry metadata;
 the viewer is a navigable instrument for exploring camera state. Neither surface
 is allowed to imply that rotating a model produces simultaneous optical access
-to four faces. The generated JSON statistic makes the same restriction
+to {{FACE_COUNT}} faces. The generated JSON statistic makes the same restriction
 machine-readable for downstream audits.
 
 ## A Readable Path Through a Radiating Graph

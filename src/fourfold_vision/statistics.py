@@ -21,6 +21,12 @@ from typing import Any
 from .geometry import TetrahedronModel, Vector3
 
 
+# Publication figures and manuscript variables use one declared sampling
+# contract.  Keeping the count here prevents prose, figures, and JSON from
+# silently drifting to different diagnostics.
+DEFAULT_VISIBILITY_SAMPLES = 720
+
+
 @dataclass(frozen=True)
 class VisibilityStatistics:
     """Summary of how many faces are classified visible across camera samples."""
@@ -79,7 +85,7 @@ class VisibilityStatistics:
         return self.mean_visible_faces / 4
 
 
-def fibonacci_camera_directions(samples: int = 720) -> tuple[Vector3, ...]:
+def fibonacci_camera_directions(samples: int = DEFAULT_VISIBILITY_SAMPLES) -> tuple[Vector3, ...]:
     """Return deterministic, approximately uniform unit directions on a sphere."""
 
     if isinstance(samples, bool) or not isinstance(samples, int) or samples <= 0:
@@ -95,7 +101,7 @@ def fibonacci_camera_directions(samples: int = 720) -> tuple[Vector3, ...]:
 
 
 def compute_visibility_statistics(
-    model: TetrahedronModel | None = None, samples: int = 720
+    model: TetrahedronModel | None = None, samples: int = DEFAULT_VISIBILITY_SAMPLES
 ) -> VisibilityStatistics:
     """Compute a reproducible distribution of visible-face counts."""
 
@@ -152,7 +158,9 @@ def _with_fingerprint(statistics: VisibilityStatistics, model: TetrahedronModel)
 
 
 def write_visibility_statistics(
-    output_path: str | Path, samples: int = 720, model: TetrahedronModel | None = None
+    output_path: str | Path,
+    samples: int = DEFAULT_VISIBILITY_SAMPLES,
+    model: TetrahedronModel | None = None,
 ) -> Path:
     """Write the machine-readable diagnostic used by figures and manuscript QA."""
 

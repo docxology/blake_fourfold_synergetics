@@ -18,10 +18,10 @@ imagination, and progress rather than as an invitation to discard science
 closure mechanism, not as a synonym for empirical method.
 
 The present paper formalizes only the relation among partiality, latent
-structure, and reconstruction. Its `FourfoldState` keeps four labeled
+structure, and reconstruction. Its `FourfoldState` keeps {{CHANNEL_COUNT}} labeled
 channels—Vision, Imagination, Relation, and Totality—alongside their source
 keys and epistemic status. The labels are a project construct. They do not
-assert that Blake’s poems, images, or *Four Zoas* are reducible to four
+assert that Blake’s poems, images, or *Four Zoas* are reducible to {{CHANNEL_COUNT}}
 numerical components.
 
 ## The Butts Letter: A Primary Anchor
@@ -81,7 +81,14 @@ mathematical anticipation. The *Four Zoas* is especially important as an
 unfinished, revision-rich manuscript surface; its fourfold mythic structure
 must not be converted into a clean four-variable schema by editorial fiat.
 *Before Pragmatism Had a Name* contributes a further account of anticipation
-and fourfold hierarchy [@beforepragmatism2026].
+and fourfold hierarchy [@beforepragmatism2026]. Blake’s *Jerusalem* supplies a
+different but complementary image: “I give you the end of a golden string”
+and ask the reader to wind it into a ball before following it to the gate
+(plate 77; Erdman 231) [@blake1794jerusalem; @erdman1988completeblake]. The
+image is not a hidden geometry of four variables. It is a model of guided
+continuity through a difficult poetic and prophetic structure; this paper
+borrows that function for the argument graph while keeping the historical
+source, formal model, and interpretive bridge distinct.
 
 The missed eighth portfolio work, *Synthesis of Agent and Niche*, matters
 because it changes the unit of analysis. Seeing is not only an observer’s

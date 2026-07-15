@@ -22,6 +22,8 @@ def test_all_prior_blake_works_are_required_citation_contracts() -> None:
 def test_fuller_conjecture_and_surrounding_reception_cluster_are_citation_contracts() -> None:
     required = (
         "fullerconjecture2026",
+        "fuller1979synergetics2",
+        "blake1794jerusalem",
         "synu_openletter2026",
         "synu_spelling1_2026",
         "synu_spelling2_2026",

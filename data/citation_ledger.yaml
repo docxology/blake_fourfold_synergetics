@@ -70,6 +70,12 @@ citations:
     kind: primary_book
     author: "R. Buckminster Fuller"
     year: 1975
+  - key: fuller1979synergetics2
+    title: "Synergetics 2: Further Explorations in the Geometry of Thinking"
+    kind: primary_book
+    author: "R. Buckminster Fuller, in collaboration with E. J. Applewhite"
+    year: 1979
+    url: https://www.bfi.org/resource/synergetics-2-further-explorations-in-the-geometry-of-thinking/
   - key: blake1794jerusalem
     title: "Jerusalem: The Emanation of the Giant Albion"
     kind: primary_poem

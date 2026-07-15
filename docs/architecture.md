@@ -28,6 +28,10 @@ The Fuller Conjecture is its anchor and its URL is a publication contract.
 `data/title_map.yaml` is the source of truth for manuscript H1/H2 titles while
 preserving explicit anchors. `manuscript/config.yaml` is the renderer-facing
 source for the cover path, ORCID, and empty forthcoming DOI state.
+`manuscript_variables.py` derives project counts, cardinalities, graph paths,
+warrant labels, and negative-control bins from those contracts; the manuscript
+does not manually repeat runtime statistics such as the sample size, graph
+output count, or five-type warrant taxonomy.
 
 `TetrahedronModel.is_exterior_camera` rejects interior and hull-boundary
 locations. The canonical fixtures are face-on (1), edge-oriented (2), and
@@ -40,6 +44,16 @@ about one frame; `compute_atlas_coverage` is the only four-face operation.
 Statistics persist the model vertices, centroid, safe remote radius, signature,
 and generation fingerprint so a plausible-looking but forged distribution
 cannot pass structural validation.
+
+The argument graph has two deliberately different outputs. The extraction
+surface returns the declared golden-thread path: a sequential interface for
+reading the Fuller Conjecture, Blake comparison, formal bridge, atlas, fonds,
+and limits. The validation surface checks that every path transition is an
+actual declared edge, that every node is source-backed, and that the path has
+not acquired a duplicate or unknown node. Blake’s golden string in
+*Jerusalem*, plate 77, supplies the qualified traversal metaphor; the graph
+and its registry provide the software boundary. A path is therefore readable
+without becoming the graph’s exhaustive ontology.
 
 The verifier surfaces are deliberately layered. Typed model constructors reject
 malformed state; pure functions establish geometric and statistical invariants;

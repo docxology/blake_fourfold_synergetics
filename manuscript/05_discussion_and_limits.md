@@ -14,7 +14,7 @@ the atlas preserves identity, relations, and coverage. The argument graph is
 its conceptual counterpart: the golden-thread path is generated from, but not
 identical to, the graph.
 
-Let $C$ denote the four recorded channels, $\mathcal{R}$ their typed relations,
+Let $C$ denote the {{CHANNEL_COUNT}} recorded channels, $\mathcal{R}$ their typed relations,
 $\mathcal{A}$ the atlas of partial frames, and $T$ the selected golden-thread
 traversal. The operational form is therefore:
 
@@ -25,7 +25,7 @@ $$ {#eq:synchronous_form}
 “Synchronous” means co-present aspects and relations remain inspectable; it does
 not mean simultaneous optical visibility or escape from model bounds.
 
-For this paper the term has six measurable obligations: (i) an explicitly
+For this paper the term has {{SYNCHRONOUS_OBLIGATION_COUNT}} measurable obligations: (i) an explicitly
 declared aspect set; (ii) typed relations among aspects; (iii) retained latent
 state rather than silently discarded views; (iv) a sequential traversal that
 can be regenerated; (v) source and rights boundaries attached to claims; and
@@ -51,7 +51,7 @@ vocabulary to validate its geometry; it uses it to discuss why a local view can
 be adequate yet globally incomplete, and why imagination can construct what a
 view does not expose.
 
-Three adjacent fonds sharpen the bridge: *Agent and Niche* makes observer and
+Adjacent fonds sharpen the bridge: *Agent and Niche* makes observer and
 environment reciprocal [@agentandniche2025]; *TemporalDepth* supports
 integration across temporal scales [@temporaldepth2025]; and *SystemsProcesses*
 places it within process philosophy [@systemsprocesses2025]. These are
@@ -81,14 +81,14 @@ ablation below makes that distinction explicit:
 
 | Model | What survives | What disappears | Decision |
 | --- | --- | --- | --- |
-| Tetrahedral atlas | Four aspects, three-dimensional depth, one/two/three-face partiality, Quadray rays, exact volume, and a finite atlas union | Blake’s historical meanings remain external to the model | Retain as the paper’s executable laboratory |
-| Abstract four-channel state | Four labeled aspects and synchronous retention | No camera geometry, face-cardinality proposition, or Quadray lineage | Retain as the semantic control |
-| Four-sided planar model | Four-sided indexing and atlas-level union | No tetrahedral depth, minimal simplex structure, or 3D face-plane dependence | Retain as a contrast, not as the main model |
+| Tetrahedral atlas | {{CHANNEL_COUNT}} aspects, three-dimensional depth, one/two/three-face partiality, Quadray rays, exact volume, and a finite atlas union | Blake’s historical meanings remain external to the model | Retain as the paper’s executable laboratory |
+| Abstract four-channel state | {{CHANNEL_COUNT}} labeled aspects and synchronous retention | No camera geometry, face-cardinality proposition, or Quadray lineage | Retain as the semantic control |
+| Four-sided planar model | {{FACE_COUNT}}-sided indexing and atlas-level union | No tetrahedral depth, minimal simplex structure, or 3D face-plane dependence | Retain as a contrast, not as the main model |
 
-The tetrahedron therefore contributes a minimal three-dimensional four-face
+The tetrahedron therefore contributes a minimal three-dimensional {{FACE_COUNT}}-face
 simplex, a direct Quadray lineage, and a computable relation between partial
 views and atlas coverage. The ablation removes each contribution while
-retaining four-channel language; the analogy becomes weaker but does not
+retaining {{CHANNEL_COUNT}}-channel language; the analogy becomes weaker but does not
 collapse. This is why the model is selected for usefulness, not presented as a
 historical necessity or as a deduction from Blake.
 
@@ -98,7 +98,7 @@ objection is partly right. The literary-historical account is richer than the
 software model and should remain the primary interpretation of Blake. The
 tetrahedron earns its place only as a deliberately impoverished laboratory:
 it makes one relation—coverage across partial views—computable, repeatable,
-and falsifiable by a four-visible-faces negative control. It is not a rival
+and falsifiable by a {{FACE_COUNT}}-visible-faces negative control. It is not a rival
 explanation of Blake’s craft.
 
 The converse objection is equally important. A formal atlas can appear more

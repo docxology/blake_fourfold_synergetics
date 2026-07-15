@@ -1,4 +1,4 @@
-\begin{thebibliography}{48}
+\begin{thebibliography}{50}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -39,6 +39,13 @@ William Blake.
 William Blake.
 \newblock \emph{Jerusalem: The Emanation of the Giant Albion}.
 \newblock The Author, 1820.
+
+\bibitem[Blake(1968)]{blake1802butts}
+William Blake.
+\newblock Letter to thomas butts, 22 november 1802.
+\newblock In Geoffrey Keynes, editor, \emph{The Letters of William Blake},
+  pages 59--63. Cambridge University Press, 1968.
+\newblock URL \url{https://bq.blakearchive.org/19.4.groves}.
 
 \bibitem[{Buckminster Fuller Institute}(2022)]{bfi2022synergetics}
 {Buckminster Fuller Institute}.
@@ -226,6 +233,16 @@ Karl Friston.
 R.~Buckminster Fuller.
 \newblock \emph{Synergetics: Explorations in the Geometry of Thinking}.
 \newblock Macmillan, 1975.
+\newblock In collaboration with E. J. Applewhite; preface by Arthur L. Loeb.
+
+\bibitem[Fuller(1979)]{fuller1979synergetics2}
+R.~Buckminster Fuller.
+\newblock \emph{Synergetics 2: Further Explorations in the Geometry of
+  Thinking}.
+\newblock Macmillan, 1979.
+\newblock URL
+  \url{https://www.bfi.org/resource/synergetics-2-further-explorations-in-the-geometry-of-thinking/}.
+\newblock In collaboration with E. J. Applewhite.
 
 \bibitem[Groves(1986)]{groves1986fourfold}
 David Groves.

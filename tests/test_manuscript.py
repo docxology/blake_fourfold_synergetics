@@ -15,10 +15,14 @@ def test_all_manuscript_tokens_are_generated() -> None:
     tokens = set(re.findall(r"\{\{([A-Z0-9_]+)\}\}", source))
     assert tokens <= set(variables)
     assert variables["GEOMETRY_INVARIANTS"] == "passed"
+    assert variables["WARRANT_CLASS_COUNT"] == "5"
+    assert variables["GRAPH_OUTPUT_COUNT"] == "2"
+    assert variables["VALID_FRAME_CARDINALITIES"] == "1, 2, or 3"
 
 
 def test_abstract_is_one_citation_free_source_attributed_paragraph() -> None:
-    abstract = (ROOT / "manuscript/00_abstract.md").read_text(encoding="utf-8")
+    abstract_path = ROOT / "output/manuscript/00_abstract.md"
+    abstract = (abstract_path if abstract_path.exists() else ROOT / "manuscript/00_abstract.md").read_text(encoding="utf-8")
     body = abstract.split("\n", 1)[1].strip()
     paragraphs = [paragraph.strip() for paragraph in re.split(r"\n\s*\n", body) if paragraph.strip()]
     assert len(paragraphs) == 1
@@ -26,6 +30,18 @@ def test_abstract_is_one_citation_free_source_attributed_paragraph() -> None:
     assert "{{" not in body
     assert "Synergetics University" in body
     assert "there exists a line of reasoning that presents Fuller’s synergetic vision as a philosophical system" in body
+
+
+def test_runtime_counts_are_not_frozen_in_the_manuscript_source() -> None:
+    source = "\n".join(
+        path.read_text(encoding="utf-8")
+        for path in (ROOT / "manuscript").glob("*.md")
+        if path.name not in {"AGENTS.md", "README.md", "SYNTAX.md"}
+    )
+    assert "Four statement types are kept separate" not in source
+    assert "The graph has two outputs" not in source
+    assert "samples 720" not in source
+    assert "eight-check geometric identity" not in source
 
 
 def test_token_map_is_string_valued_and_round_trips(tmp_path: Path) -> None:

@@ -11,7 +11,7 @@ rhetorical architecture can make relations inspectable without replacing
 *Synergetics*. The article is contemporary reception scholarship and the
 golden-thread prompt; Fuller’s 1975 book remains the primary Fullerian warrant,
 and the private Synergetics fonds are used only through rights-cleared metadata
-[@fuller1975synergetics].
+[@fuller1975synergetics; @fuller1979synergetics2].
 
 Fuller’s geometry repeatedly asks the reader to reason from relations,
 transformations, and scale rather than isolated objects
@@ -22,7 +22,7 @@ graph while preserving it as a separate object.
 The Blake comparison becomes more than juxtaposition because it shares this
 problem of comprehensivity: how can thought remain open to relation without
 becoming an unchecked totalizing metaphor [@blakefuller2023]? The project
-answers with three constraints: relations have sources or rules, views disclose
+answers with explicit constraints: relations have sources or rules, views disclose
 latent structure, and releases disclose what cannot be redistributed. A source
 warrants history; a test warrants software; neither silently warrants the
 other.
@@ -85,13 +85,13 @@ shared a doctrine.
 
 ## Three Routes Through a Synergetic System
 
-The Fuller Conjecture’s three proposed routes—naturalism, structural realism,
+The Fuller Conjecture’s proposed routes—naturalism, structural realism,
 and psychohistoricism—should be read as candidate paths, not settled labels.
 Naturalism emphasizes Fuller’s attempt to derive generalizations from nature;
 structural realism emphasizes the persistence of relations across changing
 descriptions; psychohistoricism joins mathematical form to the historical and
 psychological conditions of discovery [@fullerconjecture2026]. The present paper
-leans toward structural realism while borrowing from the other two. Its
+leans toward structural realism while borrowing from the other routes. Its
 tetrahedron is a formal structure, its Blake comparison is historically
 situated, and its visual atlas is a psychological/epistemic model of what a
 frame can and cannot disclose. None of these routes is allowed to stand in for
@@ -101,9 +101,9 @@ the others.
 
 The institutional Fuller literature gives the Conjecture a useful external
 check. The Buckminster Fuller Institute describes *Synergetics* as the name
-Fuller gave to lifelong philosophical explorations, published in two volumes
-with E. J. Applewhite, while also noting that the work’s genre is difficult to
-classify [@bfi2022synergetics]. Edmondson’s *A Fuller Explanation* is a useful
+Fuller gave to lifelong philosophical explorations, published as *Synergetics*
+and *Synergetics 2* with E. J. Applewhite, while also noting that the work’s
+genre is difficult to classify [@bfi2022synergetics; @fuller1979synergetics2]. Edmondson’s *A Fuller Explanation* is a useful
 secondary control because it translates Synergetic geometry into conventional
 mathematics while preserving the design-science ambition of a non-linear image
 language [@edmondson1987fuller]. Neither source proves that Fuller’s system is
@@ -170,13 +170,89 @@ what the current frame does not expose. The figure is therefore a prompt to
 inspect hidden relations, not evidence that the historical authors shared one
 semiotic vocabulary.
 
-## The Golden Thread Is an Interface
+## The Golden String: A Traversal Through Centres
 
-The graph has two outputs. `extract_golden_thread` returns the ordered path;
-`validate_argument_graph` checks source-backed transitions and declared edges.
-The graph retains historical tension, reductive valuation, and rights branches,
-so a sequential paper can expose a relational system without treating reading
-order as its final shape.
+Blake gives this paper its most exact image of a path through a difficult whole:
+“I give you the end of a golden string; / Only wind it into a ball, / It will
+lead you in at Heaven’s gate, / Built in Jerusalem’s wall” (*Jerusalem*, plate
+77; Erdman 231) [@blake1794jerusalem; @erdman1988completeblake]. The passage is
+not a technical description of a graph, and it does not authorize a claim that
+Blake anticipated Fuller or Quadray. It supplies a historically situated
+metaphor of guided traversal: a reader receives an end, winds continuity into a
+portable form, and follows it without mistaking the thread for the wall or the
+city it helps disclose.
+
+This project adopts Blake’s golden string as the qualified name for its
+selected path, and uses “golden thread” as the visual shorthand for that
+string. The Fuller Conjecture poses precisely the presentational problem the
+image helps articulate: Fuller’s centres radiate rather than arrange
+themselves as a single linear proof, while a paper still needs a route that a
+reader can inspect, challenge, and rewind. The string is therefore an
+interface between a non-linear argument graph and a sequential manuscript. It
+is Blakean in image, Fullerian in problem-space, and computational in its
+audit surface; the registers are connected by analogy, not collapsed into one
+historical doctrine.
+
+The graph has {{GRAPH_OUTPUT_COUNT}} complementary outputs. `extract_golden_thread`
+returns the declared ordered path of {{GOLDEN_THREAD_NODES}} nodes and
+{{GOLDEN_THREAD_TRANSITIONS}} transitions; `validate_argument_graph` checks
+source provenance, node identity, edge existence, edge typing, and the path’s
+declared transitions. The current hydrated path is
+`{{GOLDEN_THREAD_PATH}}`. The validator does not prove that this is the only or
+best interpretation of *Synergetics*. It proves something smaller and useful:
+the route printed by the manuscript is actually present in the source-backed
+graph, and a reader can compare it with the branches that the route leaves
+latent.
+
+The path is not a disguised chronology of Fuller’s life or a claim that the
+sources naturally form a straight line. It is a reading instrument whose
+stages answer different evidentiary questions:
+
+| String segment | Work done in the presentation | Representative warrant |
+| --- | --- | --- |
+| `problem → fourfold` | Moves from the Synergetics University question to Blake’s historically situated critique of perceptual closure | Fuller Conjecture; Butts letter; Groves; Calè [@fullerconjecture2026; @blake1802butts; @groves1986fourfold; @cale2022fourfold] |
+| `fourfold → methods → tetrahedron` | Converts plural seeing into a bounded formal comparison without turning Blake into a mathematician | Ault; Davies; Urner; QuadMath; Symergetics [@ault1974visionaryphysics; @davies2024singlevision; @urner1997intro; @quadmath2025; @symergetics2025] |
+| `tetrahedron → atlas → fonds` | Tests partiality, then attaches the result to source and rights infrastructure | QuadCraft; Blake corpus; Mapping William Blake [@quadcraft2026; @blakecorpus2026; @mappingblake2026] |
+| `fonds → golden_string → system` | Names the selected route with Blake’s image while asking whether Fuller’s relations can be presented as a philosophical system | *Jerusalem*, plate 77; Fuller’s *Synergetics*; *Great Circles in Synergetics* [@blake1794jerusalem; @fuller1975synergetics; @synu_greatcircles2026] |
+| `system → release → limits` | Makes reproducibility and non-identity part of the conclusion rather than a disclaimer appended after it | release manifest; rights matrix; historical-gap node [@reproducibleresearch2026; @mappingblake2026; @blakefuller2023] |
+
+This is why the golden string is not merely an attractive label for a graph
+edge. It is a discipline of selection. It carries a reader from question to
+formal test to qualified system claim, but it also makes the untraversed
+branches visible. The string gives sequence to Synergetics without pretending
+that sequence is Synergetics’ ontology; it gives Blake’s image a technical
+afterlife without claiming that Blake supplied the software model.
+
+Formally, let $G=(N,E,\sigma,\rho)$ be the source-backed graph, where $N$ is
+the node set, $E$ the typed edge set, $\sigma$ the epistemic status attached to
+each node, and $\rho$ its source-and-rights record. The string is a declared
+path $P=(n_0,\ldots,n_k)$ such that every adjacent pair is an edge in $E$.
+Its selection rule is deliberately modest: the path must begin with the
+presentational problem, pass through the formal and evidentiary bridges, and
+end with a qualified system claim and its limits; it may not manufacture an
+edge, erase a branch, or upgrade a status. `extract_golden_thread` exposes
+that path. `validate_argument_graph` audits the conditions that make it a
+legitimate traversal. Neither function establishes philosophical truth; they
+make the paper’s chosen route inspectable and revisable.
+
+That distinction is the point of the visual system. The graph figure shows the
+string as a luminous traversal while retaining alternate edges; the companion
+golden-string/tetrahedron figure places the same path beside a bounded formal
+object. The string does not pass through an empty abstract space: it touches
+claims about Blake, Fuller, Quadray, the atlas, the fonds, and release limits.
+But neither does the thread absorb those claims into a single substance. Each
+node keeps its source keys, epistemic status, and warrant type. A historical
+node remains historical; a formal node remains formal; a rights gate remains a
+condition on access rather than evidence for a philosophical conclusion.
+
+The graph retains {{GRAPH_BRANCH_COUNT}} off-thread branches, including
+historical tension, reductive valuation, camera-space qualification, and the
+private boundary. These branches are not failures of exposition. They are the
+unwound remainder that prevents a readable path from masquerading as a total
+system. In Blake’s terms, the string guides entry; in the project’s terms, the
+graph preserves what the string does not traverse.
+
+![INTERPRETIVE — Blake’s golden-string image is adapted as a qualified traversal metaphor. The golden line winds around a bounded tetrahedral model while the adjacent path remains a selected route through, not an exhaustive replacement for, the source-backed graph.](../output/figures/golden_thread_tetrahedron.png){#fig:golden_thread_tetrahedron width=98%}
 
 The graph/path distinction is compatible with the process orientation of
 *SystemsProcesses*, which treats systems as organized transformations rather

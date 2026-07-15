@@ -14,6 +14,7 @@ def test_argument_graph_loads_and_extracts_golden_thread() -> None:
     assert validate_argument_graph(graph) == ()
     thread = extract_golden_thread(graph)
     assert thread[0].node_id == "problem"
+    assert any(node.node_id == "golden_string" for node in thread)
     assert thread[-1].node_id == "limits"
 
 

@@ -4,7 +4,7 @@
 
 The private `docxology/synergetics` repository is used as a corpus of section
 identifiers and provenance metadata, not as an unbounded text source. The
-project records fourteen section manifests at the pinned revision, each with
+project records {{FULLER_PRIVATE_SECTIONS}} section manifests at the pinned revision, each with
 a path, Git blob SHA, and byte size. The resulting aggregate is plotted in
 [@fig:fuller_section_aggregate]. No private section text is read into the
 public manuscript, and no raw scraped JSON or provider-supplied PDF is copied
@@ -37,7 +37,20 @@ and the Lunar Flux* and the cognitive closure analyzed in BlakeJiang
 [@bimetalism2026; @blakejiang2026]. The private-boundary branch ensures that
 comprehensivity includes what cannot ethically be exposed.
 
-The golden thread traverses problem, fourfold vision, method bridge,
-tetrahedron, atlas, fonds, system, release, and limits. This is a readable
-sequence, not a claim that the Fuller corpus itself is sequential. It is a
-small executable answer to the Conjecture’s presentation problem.
+The golden thread traverses the problem, fourfold vision, method bridge,
+tetrahedron, atlas, fonds, Blake’s golden-string interface, system, release,
+and limits. In its hydrated form the path is
+`{{GOLDEN_THREAD_PATH}}`, with {{GOLDEN_THREAD_TRANSITIONS}} declared
+transitions. This is a readable sequence, not a claim that the Fuller corpus
+itself is sequential. It is a small executable answer to the Conjecture’s
+presentation problem: the path can be read in order, while the graph retains
+the radiating alternatives and the validator can reject a path whose edges or
+sources have been silently altered.
+
+The phrase “golden string” is not ornamental here. It names the relation
+between a source-level image and a software-level operation. Blake’s string is
+a continuity that must be wound; the project’s path is a continuity that must
+be selected, typed, and checked. In both cases, the value lies in guidance
+through complexity rather than in possession of the whole at a glance. The
+analogy stops at that functional relation. The code does not interpret
+*Jerusalem*, and the Blake quotation does not validate a graph algorithm.

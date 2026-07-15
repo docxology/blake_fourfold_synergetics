@@ -1,5 +1,5 @@
 \frametitle{Reproducibility: From Pinned Surfaces to a Public Artifact}
-The project contains 50 ledger entries and a golden thread of 9 nodes.
+The project contains 51 ledger entries and a golden thread of 10 nodes.
 Its fonds register contains 19 available local records, while the
 private Fuller manifest contributes 14 metadata-only section records.
 The current build reports 0 upstream pin mismatches and 0 private
@@ -52,9 +52,9 @@ private payloads. Public release packaging must pass the rights gate
 before it can include any data artifact beyond code, metadata, aggregate
 diagnostics, or generated geometry.
 
-Tests enforce the key negative control: an atlas may cover four faces,
-but no camera frame may expose all four. They also require generated
-token values and reject unresolved placeholders. The architecture
-follows the \texttt{template/} precedent \breakseq{[@reproducibleresearch2026]}
-and treats manuscript generation as a stateful decision surface
+Tests enforce the key negative control: an atlas may cover 4 faces, but
+no camera frame may expose all 4. They also require generated token
+values and reject unresolved placeholders. The architecture follows the
+\texttt{template/} precedent \breakseq{[@reproducibleresearch2026]} and treats
+manuscript generation as a stateful decision surface
 \breakseq{[@markdowndecisionprocess2025]}.

@@ -15,8 +15,8 @@ or Fuller’s thought.
 | Rights/provenance | Visibility, payload status, decision, and release boundary | Rights gate, private-manifest, and checksum validation | Public-safe aggregate or private-only metadata |
 
 Two negative controls follow from this schema. First, a row of the visibility
-matrix may never contain four visible faces, even though the atlas-level union
-may contain all four. Second, a generated cover may never be cited as evidence
+matrix may never contain {{FACE_COUNT}} visible faces, even though the atlas-level union
+may contain all {{FACE_COUNT}}. Second, a generated cover may never be cited as evidence
 for Blake, Fuller, or Quadray. These controls preserve the paper’s distinction
 between seeing a relation clearly and claiming that the relation is historical
 fact.
@@ -30,14 +30,14 @@ it.
 ## Formal Proof and Ablation Obligations
 
 The formal proof in the geometry chapter is the general warrant for the
-one/two/three-face result. The generated tests are narrower: they instantiate
+{{VALID_FRAME_CARDINALITIES}}-face result. The generated tests are narrower: they instantiate
 translated, scaled, reflected, skew, and rational tetrahedra, compare
 orthographic and pinhole projections, reject interior and hull cameras, and
-verify that the atlas union—not a frame—can equal four. The tests are therefore
+verify that the atlas union—not a frame—can equal {{FACE_COUNT}}. The tests are therefore
 executions of a proved proposition, not a replacement for the proof.
 
 The ablation table in the discussion chapter is the corresponding interpretive
 control. It prevents the paper from smuggling historical necessity into a
-successful software demonstration: the abstract four-channel state preserves
+successful software demonstration: the abstract {{CHANNEL_COUNT}}-channel state preserves
 the semantic idea without any tetrahedral geometry, while the planar model
-preserves four-way indexing without the three-dimensional face-plane identity.
+preserves {{CHANNEL_COUNT}}-way indexing without the three-dimensional face-plane identity.

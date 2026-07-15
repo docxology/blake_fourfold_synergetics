@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import hashlib
 import shutil
+from math import cos, pi, sin
 from pathlib import Path
 from typing import Iterable
 
@@ -18,7 +19,7 @@ from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 from .argument_graph import load_argument_graph
 from .evidence import load_yaml
 from .geometry import FACE_VERTICES, TetrahedronModel, build_fourfold_atlas, canonical_visibility_cases
-from .statistics import compute_visibility_statistics
+from .statistics import DEFAULT_VISIBILITY_SAMPLES, compute_visibility_statistics
 
 PALETTE = {
     "ink": "#1f2933",
@@ -41,6 +42,7 @@ FIGURE_SPECS = (
     ("fig:coordinate_conventions", "coordinate_conventions.png", "[FORMAL] Declared coordinate and volume conventions: the local rational model, Symergetics IVM units, and the QuadCraft browser reference are related but not silently equated."),
     ("fig:fourfold_channels", "fourfold_channels.png", "[INTERPRETIVE] Project-level channels—Vision, Imagination, Relation, and Totality—kept distinct from formal face indices."),
     ("fig:golden_thread", "golden_thread_graph.png", "[INTERPRETIVE] Selected golden-thread path through a larger source-backed graph of claims, tensions, formalizations, and release limits."),
+    ("fig:golden_thread_tetrahedron", "golden_thread_tetrahedron.png", "[INTERPRETIVE] Blake’s golden-string image is used as a qualified traversal metaphor: a continuous thread winds around a tetrahedral model while a source-backed path remains distinct from the whole graph."),
     ("fig:blake_evidence_matrix", "blake_evidence_matrix.png", "[HISTORICAL] Substantive roles of the prior Blake portfolio, showing how comparison, perception, closure, value, and provenance enter the present argument."),
     ("fig:fuller_section_aggregate", "fuller_section_aggregate.png", "[RIGHTS] Rights-safe aggregate of private Fuller section metadata; byte-size traces identify records but disclose no private text."),
     ("fig:synergetics_university_matrix", "synergetics_university_matrix.png", "[HISTORICAL] Article-role matrix for the Synergetics University reception cluster; these sources are citation-only related scholarship, not private Fuller text."),
@@ -56,6 +58,7 @@ FIGURE_METADATA = {
     "fig:coordinate_conventions": {"epistemic_status": "formal", "claim_ids": ["urner_quadray_provenance", "upstream_reproducibility"], "source_scope": "public_upstream_adapters", "rights_status": "public_safe"},
     "fig:fourfold_channels": {"epistemic_status": "interpretive", "claim_ids": ["qualified_structural_analogy"], "source_scope": "project_construct", "rights_status": "public_safe"},
     "fig:golden_thread": {"epistemic_status": "interpretive", "claim_ids": ["fuller_conjecture_multiple_routes", "synchronous_omnirational_form"], "source_scope": "source_backed_graph", "rights_status": "public_safe"},
+    "fig:golden_thread_tetrahedron": {"epistemic_status": "interpretive", "claim_ids": ["golden_string_traversal", "fuller_conjecture_multiple_routes", "synchronous_omnirational_form"], "source_scope": "Blake_primary_plus_source_backed_graph_plus_generated_geometry", "rights_status": "public_safe", "camera_domain": "illustrative_model_not_observation", "cardinality": [1, 2, 3]},
     "fig:blake_evidence_matrix": {"epistemic_status": "historical", "claim_ids": ["qualified_structural_analogy", "corpus_rights_boundary"], "source_scope": "public_prior_work", "rights_status": "public_safe"},
     "fig:fuller_section_aggregate": {"epistemic_status": "rights-related", "claim_ids": ["corpus_rights_boundary"], "source_scope": "private_metadata_only", "rights_status": "metadata_only_private"},
     "fig:synergetics_university_matrix": {"epistemic_status": "historical", "claim_ids": ["media_figure_ground_bridge", "fuller_conjecture_multiple_routes"], "source_scope": "public_citation_only", "rights_status": "public_safe"},
@@ -330,14 +333,14 @@ def generate_visibility_matrix_figure(output_dir: Path) -> Path:
 def generate_visibility_statistics_figure(output_dir: Path) -> Path:
     """Plot a finite, deterministic camera-direction diagnostic."""
 
-    statistics = compute_visibility_statistics(samples=720)
+    statistics = compute_visibility_statistics(samples=DEFAULT_VISIBILITY_SAMPLES)
     distribution = statistics.distribution
     labels = ["0", "1", "2", "3", "4"]
     colors = [PALETTE["latent"], PALETTE["blue"], PALETTE["orange"], PALETTE["green"], PALETTE["red"]]
     fig, axis = plt.subplots(figsize=(7.4, 4.2))
     bars = axis.bar(labels, [distribution[index] for index in range(5)], color=colors, edgecolor=PALETTE["ink"])
     axis.set_xlabel("number of indexed faces classified visible")
-    axis.set_ylabel("camera directions (n=720)")
+    axis.set_ylabel(f"camera directions (n={statistics.samples})")
     axis.set_title("Camera-space diagnostic: no sampled frame exposes four faces")
     axis.set_ylim(0, max(distribution.values()) * 1.2)
     for bar, face_count in zip(bars, range(5)):
@@ -399,30 +402,134 @@ def generate_argument_graph_figure(output_dir: Path, graph_path: Path) -> Path:
     display_labels.update(
         {
             "tetrahedron": "tetra",
+            "golden_string": "golden\nstring",
             "historical_gap": "historical\ngap",
             "value_fracture": "value\nfracture",
             "private_boundary": "private\nboundary",
+            "camera_statistic": "camera\nstatistic",
         }
     )
     positions = {node_id: (index, 0.0) for index, node_id in enumerate(graph.golden_thread)}
     branches = [node_id for node_id in graph.nodes if node_id not in positions]
+    branch_span = max(0.0, len(graph.golden_thread) - 1.6)
     for index, node_id in enumerate(branches):
-        positions[node_id] = (index + 0.5, -1.35)
+        fraction = index / max(1, len(branches) - 1)
+        positions[node_id] = (0.8 + fraction * branch_span, -1.35)
     for edge in graph.edges:
         if edge.source not in positions or edge.target not in positions:
             continue
-        color = PALETTE["red"] if edge.source in graph.golden_thread and edge.target in graph.golden_thread else PALETTE["latent"]
+        color = "#C69214" if edge.source in graph.golden_thread and edge.target in graph.golden_thread else PALETTE["latent"]
         axis.annotate("", xy=positions[edge.target], xytext=positions[edge.source], arrowprops={"arrowstyle": "->", "lw": 1.6, "color": color, "alpha": 0.9})
     for node_id, node in graph.nodes.items():
         x, y = positions[node_id]
         axis.scatter([x], [y], s=900, color=PALETTE["blue"] if node_id in graph.golden_thread else PALETTE["latent"], edgecolor=PALETTE["ink"], zorder=3)
         axis.text(x, y, display_labels[node_id], ha="center", va="center", fontsize=7.5, color="white" if node_id in graph.golden_thread else PALETTE["ink"])
-    axis.set_xlim(-0.7, max(len(graph.golden_thread), len(branches)) - 0.3)
+    axis.set_xlim(-0.9, max(len(graph.golden_thread), len(branches)) - 0.3)
     axis.set_ylim(-1.85, 0.6)
     axis.axis("off")
     axis.set_title("Golden thread: a readable path through a radiating argument graph")
-    axis.text(0.5, -0.14, "Blue nodes and orange edges = selected golden thread; pale nodes and edges = retained branches, tensions, and release limits.", transform=axis.transAxes, ha="center", va="top", fontsize=9, color=PALETTE["ink"])
+    axis.text(0.5, -0.14, "Blue nodes and gold edges = selected golden thread; pale nodes and edges = retained branches, tensions, and release limits.", transform=axis.transAxes, ha="center", va="top", fontsize=9, color=PALETTE["ink"])
     return _save(fig, output_dir, "golden_thread_graph.png")
+
+
+def generate_golden_thread_tetrahedron_figure(output_dir: Path, graph_path: Path) -> Path:
+    """Pair Blake's golden-string metaphor with the executable graph boundary.
+
+    The left panel is intentionally illustrative rather than a camera frame:
+    a gold line winds around the tetrahedral object.  The right panel makes the
+    scholarly qualification visible by showing the selected path inside the
+    larger source-backed graph.  The figure therefore connects metaphor,
+    formal object, and traversal without presenting the metaphor as historical
+    evidence or the path as an exhaustive system.
+    """
+
+    model = TetrahedronModel()
+    vertices = [tuple(float(value) for value in vertex) for vertex in model.vertices]
+    center = tuple(float(value) for value in model.centroid)
+    faces = [[vertices[index] for index in face] for face in FACE_VERTICES]
+    face_colors = [PALETTE["blue"], PALETTE["orange"], PALETTE["green"], PALETTE["purple"]]
+
+    fig = plt.figure(figsize=(12.4, 5.9))
+    axis_3d = fig.add_subplot(1, 2, 1, projection="3d")
+    axis_graph = fig.add_subplot(1, 2, 2)
+
+    axis_3d.add_collection3d(
+        Poly3DCollection(
+            faces,
+            alpha=0.24,
+            facecolors=face_colors,
+            edgecolors=PALETTE["ink"],
+            linewidths=1.0,
+        )
+    )
+    for start, end in ((vertices[i], vertices[j]) for i in range(4) for j in range(i + 1, 4)):
+        axis_3d.plot(
+            [start[0], end[0]],
+            [start[1], end[1]],
+            [start[2], end[2]],
+            color=PALETTE["ink"],
+            linewidth=0.8,
+            alpha=0.55,
+        )
+
+    thread_x: list[float] = []
+    thread_y: list[float] = []
+    thread_z: list[float] = []
+    turns = 3.0
+    for index in range(361):
+        theta = turns * 2.0 * pi * index / 360.0
+        radius = 1.46 + 0.16 * sin(3.0 * theta)
+        thread_x.append(center[0] + radius * cos(theta))
+        thread_y.append(center[1] + 0.92 * radius * sin(theta))
+        thread_z.append(center[2] + 0.62 * radius * sin(2.0 * theta))
+    axis_3d.plot(thread_x, thread_y, thread_z, color="#6B4E00", linewidth=4.0, alpha=0.35)
+    axis_3d.plot(thread_x, thread_y, thread_z, color="#C69214", linewidth=2.1, alpha=0.98)
+    axis_3d.scatter([center[0]], [center[1]], [center[2]], s=36, color="#C69214", edgecolor="white", linewidth=0.8, zorder=5)
+    axis_3d.set_title("A golden string around a bounded whole", fontsize=13, pad=14)
+    axis_3d.set_xlabel("x")
+    axis_3d.set_ylabel("y")
+    axis_3d.set_zlabel("z")
+    axis_3d.view_init(elev=22, azim=34)
+    axis_3d.set_box_aspect((1.0, 1.0, 1.0))
+    axis_3d.text2D(0.02, 0.96, "[INTERPRETIVE] illustrative thread; not a literal viewpoint", transform=axis_3d.transAxes, fontsize=8.0, color=PALETTE["red"], va="top")
+
+    graph = load_argument_graph(graph_path)
+    positions = {node_id: (index, 0.0) for index, node_id in enumerate(graph.golden_thread)}
+    branches = [node_id for node_id in graph.nodes if node_id not in positions]
+    branch_span = max(0.0, len(graph.golden_thread) - 1.6)
+    for index, node_id in enumerate(branches):
+        fraction = index / max(1, len(branches) - 1)
+        positions[node_id] = (0.8 + fraction * branch_span, -1.15)
+    for edge in graph.edges:
+        if edge.source not in positions or edge.target not in positions:
+            continue
+        selected = edge.source in graph.golden_thread and edge.target in graph.golden_thread
+        axis_graph.annotate(
+            "",
+            xy=positions[edge.target],
+            xytext=positions[edge.source],
+            arrowprops={
+                "arrowstyle": "->",
+                "lw": 2.8 if selected else 1.0,
+                "color": "#C69214" if selected else PALETTE["latent"],
+                "alpha": 0.95 if selected else 0.8,
+                "connectionstyle": "arc3,rad=0.04" if selected else "arc3,rad=-0.08",
+            },
+        )
+    display_labels = {node_id: node_id.replace("_", " ") for node_id in graph.nodes}
+    display_labels.update({"golden_string": "golden\nstring", "tetrahedron": "tetra", "camera_statistic": "camera\nstatistic"})
+    for node_id, (x, y) in positions.items():
+        selected = node_id in graph.golden_thread
+        axis_graph.scatter([x], [y], s=780 if selected else 480, color="#C69214" if selected else PALETTE["latent"], edgecolor=PALETTE["ink"], zorder=3)
+        axis_graph.text(x, y, display_labels[node_id], ha="center", va="center", fontsize=7.4, color="white" if selected else PALETTE["ink"])
+    axis_graph.set_xlim(-0.9, max(len(graph.golden_thread), len(branches)) - 0.3)
+    axis_graph.set_ylim(-1.65, 0.55)
+    axis_graph.axis("off")
+    axis_graph.set_title("The path is a thread through, not the whole of, the graph", fontsize=13, pad=14)
+    axis_graph.text(0.5, -0.08, "Blake supplies the image of wayfaring; the graph supplies typed sources, relations, branches, and limits.", transform=axis_graph.transAxes, ha="center", va="top", fontsize=8.5, color=PALETTE["ink"])
+    fig.suptitle("Golden string / golden thread: continuity without closure", fontsize=15, y=0.995)
+    fig.tight_layout(rect=(0, 0.02, 1, 0.95))
+    return _save(fig, output_dir, "golden_thread_tetrahedron.png")
 
 
 def generate_evidence_matrix_figure(output_dir: Path) -> Path:
@@ -522,6 +629,7 @@ def generate_all_figures(output_dir: str | Path, graph_path: str | Path) -> tupl
         generate_coordinate_conventions_figure(output_dir),
         generate_channel_mapping_figure(output_dir, graph_path.parent / "mappings/fourfold_channels.yaml"),
         generate_argument_graph_figure(output_dir, graph_path),
+        generate_golden_thread_tetrahedron_figure(output_dir, graph_path),
         generate_evidence_matrix_figure(output_dir),
         generate_private_aggregate_figure(output_dir, graph_path.parent / "fuller_section_manifest.yaml"),
         generate_synergetics_university_matrix_figure(output_dir, graph_path.parent / "synergetics_university_ledger.yaml"),

@@ -5,7 +5,7 @@
 An analogy becomes intellectually useful when it has a failure condition. In
 this project, exact arithmetic supplies that condition. The local geometry
 core uses rational coordinates and determinant checks; the QuadMath adapter
-executes two independent integer tetra-volume routes, while Symergetics
+executes independent integer tetra-volume routes, while Symergetics
 instantiates standard polyhedra and their IVM volumes
 [@quadmath2025; @symergetics2025].
 
@@ -23,10 +23,10 @@ is a reproducibility check on the formal bridge.
 
 ## What the Invariants Do—and Do Not—Warrant
 
-The invariant report tests positive tetrahedral volume, four faces, exact
+The invariant report tests positive tetrahedral volume, {{FACE_COUNT}} faces, exact
 coordinate normalization, Cartesian round trips, and the observability
 negative control. The negative control is essential: if a camera were labeled
-as exposing all four faces, the visual metaphor would have silently changed
+as exposing all {{FACE_COUNT}} faces, the visual metaphor would have silently changed
 from “atlas-level totality” to “a single projection sees everything.”
 
 QuadMath’s information-geometry module also makes the bridge operationally

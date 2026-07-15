@@ -183,15 +183,15 @@
 Evidence, and the Golden Thread</h1>
 <h2 id="pinned-surfaces-and-local-adapters">Pinned Surfaces and Local
 Adapters</h2>
-<p>The project has four layers. <code>geometry.py</code> contains pure
-exact/rational geometry and float projection. <code>models.py</code>
-defines the public data contracts. <code>evidence.py</code> validates
-citations, rights, and upstream pins. The figure and viewer modules are
-renderers over those contracts, not alternate sources of mathematical
-truth. <code>statistics.py</code> adds a deterministic camera-space
-diagnostic; it reports face-count frequencies while preserving the
-boundary between formal classifier behavior and claims about human
-perception.</p>
+<p>The project has a layered architecture. <code>geometry.py</code>
+contains pure exact/rational geometry and float projection.
+<code>models.py</code> defines the public data contracts.
+<code>evidence.py</code> validates citations, rights, and upstream pins.
+The figure and viewer modules are renderers over those contracts, not
+alternate sources of mathematical truth. <code>statistics.py</code> adds
+a deterministic camera-space diagnostic; it reports face-count
+frequencies while preserving the boundary between formal classifier
+behavior and claims about human perception.</p>
 <p>The public upstreams are pinned rather than vendored.
 <code>docxology/blake</code> offers the corpus contract and rights-aware
 release surfaces [blakecorpus2026]. The viewer is an independent small
@@ -208,7 +208,7 @@ records in 12 categories. The QuadMath adapter imports the real
 symbols in the analysis report [quadmath2025]. The Symergetics adapter
 instantiates its unit tetrahedron, octahedron, and cuboctahedron and
 records the executed ratio 1:4:20 [symergetics2025]. Finally, a Node
-subprocess runs QuadCraft’s eight-check geometric identity suite; the
+subprocess runs QuadCraft’s 8-check geometric identity suite; the
 selected surface reports 8 checks before the browser viewer uses the
 related projection module [quadcraft2026]. The analysis records 11
 selected-file checksums and reports 0 missing selected symbols, so a
@@ -216,10 +216,10 @@ passing geometry figure cannot conceal a changed adapter surface.</p>
 <h2 id="a-verification-gate-before-interpretation">A Verification Gate
 Before Interpretation</h2>
 <p>The generated invariant figure reports the checks that must pass
-before the interpretive figures are trusted: four vertices, four faces,
-positive volume, exactly one, two, or three faces exposed in every
-accepted orthographic camera frame, and four faces covered by the atlas.
-The results are shown in [fig:quadray_invariants].</p>
+before the interpretive figures are trusted: 4 basis vertices, 4 faces,
+positive volume, exactly 1, 2, or 3 faces exposed in every accepted
+orthographic camera frame, and 4 faces covered by the atlas. The results
+are shown in [fig:quadray_invariants].</p>
 <figure id="fig:quadray_invariants">
 <img src="../figures/quadray_invariants.png" style="width:88.0%"
 alt="FORMAL — Computational gate for the formal bridge: tetrahedral structure, exact volume, Quadray/Cartesian round-trip normalization, atlas coverage, and the partial-view negative control." />
@@ -234,13 +234,13 @@ exposes camera azimuth and elevation, highlights visible faces, labels
 latent faces, and provides face-on/edge-oriented/vertex-oriented presets
 for cardinalities 1, 2, and 3. It is an interface for inspecting the
 model, not a replacement for the reproducible static figures. The viewer
-uses the same four basis vertices and face ordering as the Python
+uses the same 4 basis vertices and face ordering as the Python
 implementation.</p>
 <p>The static atlas and the viewer have complementary epistemic roles.
 The static figures are versioned publication artifacts with captions and
 registry metadata; the viewer is a navigable instrument for exploring
 camera state. Neither surface is allowed to imply that rotating a model
-produces simultaneous optical access to four faces. The generated JSON
+produces simultaneous optical access to 4 faces. The generated JSON
 statistic makes the same restriction machine-readable for downstream
 audits.</p>
 <h2 id="a-readable-path-through-a-radiating-graph">A Readable Path

@@ -58,7 +58,7 @@ def test_project_ledgers_pass_private_build_validation() -> None:
     assert validate_locator_ledger(ROOT / "data/locator_ledger.yaml", citation_keys, claim_ids) == ()
     assert validate_anchor_baseline(ROOT / "data/anchor_baseline.yaml", ROOT / "manuscript") == ()
     assert validate_publication_config(ROOT / "manuscript/config.yaml") == ()
-    assert len(load_evidence_claims(ROOT / "data/claim_ledger.yaml")) == 14
+    assert len(load_evidence_claims(ROOT / "data/claim_ledger.yaml")) == 15
 
 
 def test_public_rights_gate_rejects_private_payloads() -> None:
@@ -154,7 +154,7 @@ def test_provenance_manifest_is_deterministic(tmp_path: Path) -> None:
     first = write_provenance_manifest(ROOT / "data/upstream_manifest.yaml", ROOT / "data/citation_ledger.yaml", tmp_path / "one.json")
     second = write_provenance_manifest(ROOT / "data/upstream_manifest.yaml", ROOT / "data/citation_ledger.yaml", tmp_path / "two.json")
     assert json.loads(first.read_text()) == json.loads(second.read_text())
-    assert json.loads(first.read_text())["citation_count"] == 50
+    assert json.loads(first.read_text())["citation_count"] == 51
 
 
 def test_provenance_manifest_can_include_project_ledgers(tmp_path: Path) -> None:

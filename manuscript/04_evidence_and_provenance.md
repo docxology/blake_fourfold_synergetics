@@ -54,7 +54,7 @@ without granting permission to redistribute provider materials.
 
 ## The Fuller Corpus: Primary Text, Private Metadata, Public Limits
 
-The private Synergetics repository contributes fourteen section identifiers,
+The private Synergetics repository contributes {{FULLER_PRIVATE_SECTIONS}} section identifiers,
 blob hashes, byte sizes, figure provenance, and derived metadata aggregates.
 It does not become a second publication channel for the private PDF or scraped
 records. The visual shown in [@fig:fuller_section_aggregate] plots the
@@ -67,9 +67,9 @@ private manifest’s explicit `metadata_only` release posture.
 
 ## DOI Drift as Scholarly Evidence
 
-The upstream audit found two families of identifiers in the QuadMath and
+The upstream audit found multiple families of identifiers in the QuadMath and
 Symergetics surfaces. Each family contains a paper-level record and a
-companion software-release record; in two cases the paper-level record also
+companion software-release record; in the remaining cases the paper-level record also
 has a preceding version. Treating these as interchangeable would make the
 paper appear more stable than its provenance actually is. The resolved policy
 is therefore explicit:

@@ -42,7 +42,7 @@ release packaging must pass the rights gate before it can include any data
 artifact beyond code, metadata, aggregate diagnostics, or generated geometry.
 
 Tests enforce the key negative control: an atlas may cover
-four faces, but no camera frame may expose all four. They also require generated
+{{FACE_COUNT}} faces, but no camera frame may expose all {{FACE_COUNT}}. They also require generated
 token values and reject unresolved placeholders. The architecture follows the
 `template/` precedent [@reproducibleresearch2026] and treats manuscript
 generation as a stateful decision surface [@markdowndecisionprocess2025].

@@ -1,13 +1,14 @@
 \frametitle{Pinned Surfaces and Local Adapters}
 \protect\phantomsection\label{pinned-surfaces-and-local-adapters}
-The project has four layers. \texttt{geometry.py} contains pure
-exact/rational geometry and float projection. \texttt{models.py} defines
-the public data contracts. \texttt{evidence.py} validates citations,
-rights, and upstream pins. The figure and viewer modules are renderers
-over those contracts, not alternate sources of mathematical truth.
-\texttt{statistics.py} adds a deterministic camera-space diagnostic; it
-reports face-count frequencies while preserving the boundary between
-formal classifier behavior and claims about human perception.
+The project has a layered architecture. \texttt{geometry.py} contains
+pure exact/rational geometry and float projection. \texttt{models.py}
+defines the public data contracts. \texttt{evidence.py} validates
+citations, rights, and upstream pins. The figure and viewer modules are
+renderers over those contracts, not alternate sources of mathematical
+truth. \texttt{statistics.py} adds a deterministic camera-space
+diagnostic; it reports face-count frequencies while preserving the
+boundary between formal classifier behavior and claims about human
+perception.
 
 The public upstreams are pinned rather than vendored.
 \texttt{docxology/blake} offers the corpus contract and rights-aware
@@ -26,8 +27,8 @@ records in 12 categories. The QuadMath adapter imports the real
 symbols in the analysis report \breakseq{[@quadmath2025]}. The Symergetics
 adapter instantiates its unit tetrahedron, octahedron, and cuboctahedron
 and records the executed ratio 1:4:20 \breakseq{[@symergetics2025]}. Finally, a
-Node subprocess runs QuadCraft's eight-check geometric identity suite;
-the selected surface reports 8 checks before the browser viewer uses the
+Node subprocess runs QuadCraft's 8-check geometric identity suite; the
+selected surface reports 8 checks before the browser viewer uses the
 related projection module \breakseq{[@quadcraft2026]}. The analysis records 11
 selected-file checksums and reports 0 missing selected symbols, so a
 passing geometry figure cannot conceal a changed adapter surface.

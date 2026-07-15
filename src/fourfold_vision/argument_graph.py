@@ -8,6 +8,15 @@ from .evidence import load_yaml
 from .models import ArgumentEdge, ArgumentGraph, ArgumentNode, EpistemicStatus
 
 
+# The graph deliberately exposes a path and an audit surface.  Keeping these
+# names in code gives manuscript hydration and tests one source of truth for
+# the interface described in the paper.
+ARGUMENT_GRAPH_OUTPUTS = (
+    "ordered golden-thread path",
+    "validated source-backed graph",
+)
+
+
 def build_argument_graph(
     nodes: list[ArgumentNode] | tuple[ArgumentNode, ...],
     edges: list[ArgumentEdge] | tuple[ArgumentEdge, ...],

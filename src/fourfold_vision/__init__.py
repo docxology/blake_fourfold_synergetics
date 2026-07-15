@@ -1,6 +1,6 @@
 """Public API for Fourfold Vision."""
 
-from .argument_graph import build_argument_graph, extract_golden_thread, load_argument_graph, validate_argument_graph
+from .argument_graph import ARGUMENT_GRAPH_OUTPUTS, build_argument_graph, extract_golden_thread, load_argument_graph, validate_argument_graph
 from .evidence import (
     load_evidence_claims,
     validate_bibliography,
@@ -53,6 +53,7 @@ from .upstreams import load_upstream_catalog, verify_local_checkout
 from .upstream_analysis import build_upstream_analysis, verify_private_fuller_sections, write_upstream_analysis
 from .release import validate_public_release
 from .statistics import (
+    DEFAULT_VISIBILITY_SAMPLES,
     VisibilityStatistics,
     compute_visibility_statistics,
     fibonacci_camera_directions,
@@ -64,6 +65,7 @@ __all__ = [
     "ArgumentEdge",
     "ArgumentGraph",
     "ArgumentNode",
+    "ARGUMENT_GRAPH_OUTPUTS",
     "BASIS",
     "FACE_VERTICES",
     "EpistemicStatus",
@@ -76,6 +78,7 @@ __all__ = [
     "TetrahedronModel",
     "UpstreamPin",
     "VisibilityStatistics",
+    "DEFAULT_VISIBILITY_SAMPLES",
     "build_fourfold_atlas",
     "canonical_visibility_cases",
     "build_upstream_analysis",

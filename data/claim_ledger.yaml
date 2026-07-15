@@ -80,6 +80,14 @@ claims:
     warrant_type: institutional_and_secondary_context
     locators: [bfi_genre_context, fuller_system, edmondson_explanatory_translation]
     source_role: Fuller_context
+  - id: golden_string_traversal
+    statement: Blake's golden-string image in Jerusalem, plate 77, supplies a historically situated metaphor of guided traversal; this paper adapts it as a qualified name for a source-backed path through a non-linear Synergetic argument graph, not as evidence that Blake anticipated Fuller or Quadray.
+    source_keys: [blake1794jerusalem, erdman1988completeblake, fullerconjecture2026, synu_greatcircles2026]
+    status: interpretive
+    rights_status: source_citation_only
+    warrant_type: primary_text_with_comparative_interpretation
+    locators: [golden_string_jerusalem_77, economical_paths, atlas_analogy]
+    source_role: Blake_primary_and_project_interpretation
   - id: urner_quadray_provenance
     statement: Kirby Urner's technical essays document a formative Quadray practice of tetrahedral rays, explicit scale and orientation conventions, relational shape tables, and volume calculation; the present adapters extend that lineage without claiming exclusive authorship.
     source_keys: [urner1997intro, urner1997xyz, urner1997shapes, urner1997volume, urner2000pascal]

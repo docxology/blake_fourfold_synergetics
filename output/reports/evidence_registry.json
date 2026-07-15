@@ -1,16 +1,16 @@
 {
   "claim_boundary": "Compact evidence summary for manuscript validation; full fact dumps are opt-in debug output.",
-  "fact_count": 890,
+  "fact_count": 895,
   "freshness_warnings": [],
   "kind_counts": {
     "artifact": 205,
-    "citation": 50,
+    "citation": 51,
     "equation": 7,
-    "figure": 26,
-    "number": 585,
+    "figure": 28,
+    "number": 587,
     "section": 17
   },
-  "omitted_fact_count": 690,
+  "omitted_fact_count": 695,
   "sample_facts": [
     {
       "active": true,
@@ -562,7 +562,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -574,7 +574,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -586,7 +586,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -598,7 +598,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -610,7 +610,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -622,7 +622,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -634,7 +634,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -646,7 +646,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -658,7 +658,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -670,7 +670,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -682,7 +682,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -694,7 +694,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -706,7 +706,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -718,7 +718,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -730,7 +730,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -742,7 +742,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -754,7 +754,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -766,7 +766,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -778,7 +778,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -790,7 +790,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -802,7 +802,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -814,7 +814,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -826,7 +826,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -838,7 +838,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -850,7 +850,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -862,7 +862,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -874,7 +874,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -886,7 +886,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -898,7 +898,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -910,7 +910,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -922,7 +922,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -934,7 +934,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -946,7 +946,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -958,7 +958,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -970,7 +970,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -982,7 +982,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -994,7 +994,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -1006,7 +1006,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -1018,7 +1018,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -1030,7 +1030,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -1042,7 +1042,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -1054,7 +1054,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -1066,7 +1066,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -1078,7 +1078,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -1090,7 +1090,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -1102,7 +1102,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1114,7 +1114,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1126,7 +1126,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1138,7 +1138,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1150,7 +1150,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1162,7 +1162,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1174,7 +1174,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1186,7 +1186,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1198,7 +1198,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1210,7 +1210,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1222,7 +1222,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1234,7 +1234,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1246,7 +1246,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1258,7 +1258,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1270,7 +1270,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1282,7 +1282,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1294,7 +1294,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1306,7 +1306,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1318,7 +1318,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1330,7 +1330,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1342,7 +1342,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1354,7 +1354,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1366,7 +1366,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1378,7 +1378,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1390,7 +1390,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1402,7 +1402,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1414,7 +1414,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1426,7 +1426,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1438,7 +1438,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1450,7 +1450,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1462,7 +1462,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1474,7 +1474,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1486,7 +1486,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1498,7 +1498,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1510,7 +1510,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1522,7 +1522,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1534,7 +1534,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1546,7 +1546,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1558,7 +1558,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1570,7 +1570,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1582,7 +1582,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1594,7 +1594,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1606,7 +1606,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1618,7 +1618,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1630,7 +1630,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1638,18 +1638,6 @@
       "kind": "number",
       "source": "data/citation_ledger.yaml:$.citations[0].year",
       "source_field": "$.citations[0].year",
-      "source_path": "data/citation_ledger.yaml",
-      "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "2026"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-15T17:30:15+00:00",
-      "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[42].year",
-      "source_field": "$.citations[42].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
@@ -1694,10 +1682,10 @@
     },
     {
       "active": true,
-      "checked_at": "2026-07-15T17:30:15+00:00",
+      "checked_at": "2026-07-15T20:09:33+00:00",
       "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[47].year",
-      "source_field": "$.citations[47].year",
+      "source": "data/citation_ledger.yaml:$.citations[46].year",
+      "source_field": "$.citations[46].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
@@ -1722,6 +1710,18 @@
       "kind": "number",
       "source": "data/citation_ledger.yaml:$.citations[49].year",
       "source_field": "$.citations[49].year",
+      "source_path": "data/citation_ledger.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "2026"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T20:09:33+00:00",
+      "kind": "number",
+      "source": "data/citation_ledger.yaml:$.citations[50].year",
+      "source_field": "$.citations[50].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
@@ -1838,18 +1838,6 @@
     },
     {
       "active": true,
-      "checked_at": "2026-07-15T17:30:15+00:00",
-      "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[42].year (numeric variant)",
-      "source_field": "$.citations[42].year",
-      "source_path": "data/citation_ledger.yaml",
-      "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "20.26"
-    },
-    {
-      "active": true,
       "checked_at": "2026-07-15T01:00:59+00:00",
       "kind": "number",
       "source": "data/citation_ledger.yaml:$.citations[43].year (numeric variant)",
@@ -1886,10 +1874,10 @@
     },
     {
       "active": true,
-      "checked_at": "2026-07-15T17:30:15+00:00",
+      "checked_at": "2026-07-15T20:09:33+00:00",
       "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[47].year (numeric variant)",
-      "source_field": "$.citations[47].year",
+      "source": "data/citation_ledger.yaml:$.citations[46].year (numeric variant)",
+      "source_field": "$.citations[46].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
@@ -1914,6 +1902,18 @@
       "kind": "number",
       "source": "data/citation_ledger.yaml:$.citations[49].year (numeric variant)",
       "source_field": "$.citations[49].year",
+      "source_path": "data/citation_ledger.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "20.26"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T20:09:33+00:00",
+      "kind": "number",
+      "source": "data/citation_ledger.yaml:$.citations[50].year (numeric variant)",
+      "source_field": "$.citations[50].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
@@ -2042,10 +2042,34 @@
     },
     {
       "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
+      "checked_at": "2026-07-15T20:09:33+00:00",
       "kind": "number",
       "source": "data/citation_ledger.yaml:$.citations[14].year",
       "source_field": "$.citations[14].year",
+      "source_path": "data/citation_ledger.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "1979"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T20:09:33+00:00",
+      "kind": "number",
+      "source": "data/citation_ledger.yaml:$.citations[14].year (numeric variant)",
+      "source_field": "$.citations[14].year",
+      "source_path": "data/citation_ledger.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "19.79"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T20:09:33+00:00",
+      "kind": "number",
+      "source": "data/citation_ledger.yaml:$.citations[15].year",
+      "source_field": "$.citations[15].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
@@ -2054,27 +2078,15 @@
     },
     {
       "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
+      "checked_at": "2026-07-15T20:09:33+00:00",
       "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[14].year (numeric variant)",
-      "source_field": "$.citations[14].year",
-      "source_path": "data/citation_ledger.yaml",
-      "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "18.2"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T21:33:33+00:00",
-      "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[15].year",
+      "source": "data/citation_ledger.yaml:$.citations[15].year (numeric variant)",
       "source_field": "$.citations[15].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "1810"
+      "value": "18.2"
     },
     {
       "active": true,
@@ -2090,15 +2102,15 @@
     },
     {
       "active": true,
-      "checked_at": "2026-07-14T21:33:33+00:00",
+      "checked_at": "2026-07-15T20:09:33+00:00",
       "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[15].year (numeric variant)",
-      "source_field": "$.citations[15].year",
+      "source": "data/citation_ledger.yaml:$.citations[17].year",
+      "source_field": "$.citations[17].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "18.1"
+      "value": "1810"
     },
     {
       "active": true,
@@ -2114,10 +2126,22 @@
     },
     {
       "active": true,
-      "checked_at": "2026-07-14T22:52:27+00:00",
+      "checked_at": "2026-07-15T20:09:33+00:00",
       "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[17].year",
+      "source": "data/citation_ledger.yaml:$.citations[17].year (numeric variant)",
       "source_field": "$.citations[17].year",
+      "source_path": "data/citation_ledger.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "18.1"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T20:09:33+00:00",
+      "kind": "number",
+      "source": "data/citation_ledger.yaml:$.citations[18].year",
+      "source_field": "$.citations[18].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
@@ -2126,10 +2150,10 @@
     },
     {
       "active": true,
-      "checked_at": "2026-07-14T22:52:27+00:00",
+      "checked_at": "2026-07-15T20:09:33+00:00",
       "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[17].year (numeric variant)",
-      "source_field": "$.citations[17].year",
+      "source": "data/citation_ledger.yaml:$.citations[18].year (numeric variant)",
+      "source_field": "$.citations[18].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
@@ -2138,10 +2162,10 @@
     },
     {
       "active": true,
-      "checked_at": "2026-07-14T22:52:27+00:00",
+      "checked_at": "2026-07-15T20:09:33+00:00",
       "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[18].year",
-      "source_field": "$.citations[18].year",
+      "source": "data/citation_ledger.yaml:$.citations[19].year",
+      "source_field": "$.citations[19].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
@@ -2150,10 +2174,10 @@
     },
     {
       "active": true,
-      "checked_at": "2026-07-14T22:52:27+00:00",
+      "checked_at": "2026-07-15T20:09:33+00:00",
       "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[18].year (numeric variant)",
-      "source_field": "$.citations[18].year",
+      "source": "data/citation_ledger.yaml:$.citations[19].year (numeric variant)",
+      "source_field": "$.citations[19].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
@@ -2162,10 +2186,10 @@
     },
     {
       "active": true,
-      "checked_at": "2026-07-14T22:52:27+00:00",
+      "checked_at": "2026-07-15T20:09:33+00:00",
       "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[19].year",
-      "source_field": "$.citations[19].year",
+      "source": "data/citation_ledger.yaml:$.citations[20].year",
+      "source_field": "$.citations[20].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
@@ -2174,10 +2198,10 @@
     },
     {
       "active": true,
-      "checked_at": "2026-07-14T22:52:27+00:00",
+      "checked_at": "2026-07-15T20:09:33+00:00",
       "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[19].year (numeric variant)",
-      "source_field": "$.citations[19].year",
+      "source": "data/citation_ledger.yaml:$.citations[20].year (numeric variant)",
+      "source_field": "$.citations[20].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
@@ -2186,10 +2210,10 @@
     },
     {
       "active": true,
-      "checked_at": "2026-07-14T22:52:27+00:00",
+      "checked_at": "2026-07-15T20:09:33+00:00",
       "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[20].year",
-      "source_field": "$.citations[20].year",
+      "source": "data/citation_ledger.yaml:$.citations[21].year",
+      "source_field": "$.citations[21].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
@@ -2198,10 +2222,10 @@
     },
     {
       "active": true,
-      "checked_at": "2026-07-14T22:52:27+00:00",
+      "checked_at": "2026-07-15T20:09:33+00:00",
       "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[20].year (numeric variant)",
-      "source_field": "$.citations[20].year",
+      "source": "data/citation_ledger.yaml:$.citations[21].year (numeric variant)",
+      "source_field": "$.citations[21].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
@@ -2210,58 +2234,58 @@
     },
     {
       "active": true,
-      "checked_at": "2026-07-15T02:53:29+00:00",
-      "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[21].year",
-      "source_field": "$.citations[21].year",
-      "source_path": "data/citation_ledger.yaml",
-      "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "2022"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-15T17:30:15+00:00",
-      "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[26].year",
-      "source_field": "$.citations[26].year",
-      "source_path": "data/citation_ledger.yaml",
-      "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "2022"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-15T02:53:29+00:00",
-      "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[21].year (numeric variant)",
-      "source_field": "$.citations[21].year",
-      "source_path": "data/citation_ledger.yaml",
-      "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "20.22"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-15T17:30:15+00:00",
-      "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[26].year (numeric variant)",
-      "source_field": "$.citations[26].year",
-      "source_path": "data/citation_ledger.yaml",
-      "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "20.22"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-15T17:30:15+00:00",
+      "checked_at": "2026-07-15T20:09:33+00:00",
       "kind": "number",
       "source": "data/citation_ledger.yaml:$.citations[22].year",
       "source_field": "$.citations[22].year",
+      "source_path": "data/citation_ledger.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "2022"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T20:09:33+00:00",
+      "kind": "number",
+      "source": "data/citation_ledger.yaml:$.citations[27].year",
+      "source_field": "$.citations[27].year",
+      "source_path": "data/citation_ledger.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "2022"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T20:09:33+00:00",
+      "kind": "number",
+      "source": "data/citation_ledger.yaml:$.citations[22].year (numeric variant)",
+      "source_field": "$.citations[22].year",
+      "source_path": "data/citation_ledger.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "20.22"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T20:09:33+00:00",
+      "kind": "number",
+      "source": "data/citation_ledger.yaml:$.citations[27].year (numeric variant)",
+      "source_field": "$.citations[27].year",
+      "source_path": "data/citation_ledger.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "20.22"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T20:09:33+00:00",
+      "kind": "number",
+      "source": "data/citation_ledger.yaml:$.citations[23].year",
+      "source_field": "$.citations[23].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
@@ -2270,10 +2294,10 @@
     },
     {
       "active": true,
-      "checked_at": "2026-07-15T17:30:15+00:00",
+      "checked_at": "2026-07-15T20:09:33+00:00",
       "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[22].year (numeric variant)",
-      "source_field": "$.citations[22].year",
+      "source": "data/citation_ledger.yaml:$.citations[23].year (numeric variant)",
+      "source_field": "$.citations[23].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
@@ -2282,10 +2306,10 @@
     },
     {
       "active": true,
-      "checked_at": "2026-07-15T17:30:15+00:00",
+      "checked_at": "2026-07-15T20:09:33+00:00",
       "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[23].year",
-      "source_field": "$.citations[23].year",
+      "source": "data/citation_ledger.yaml:$.citations[24].year",
+      "source_field": "$.citations[24].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
@@ -2294,10 +2318,10 @@
     },
     {
       "active": true,
-      "checked_at": "2026-07-15T17:30:15+00:00",
+      "checked_at": "2026-07-15T20:09:33+00:00",
       "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[23].year (numeric variant)",
-      "source_field": "$.citations[23].year",
+      "source": "data/citation_ledger.yaml:$.citations[24].year (numeric variant)",
+      "source_field": "$.citations[24].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
@@ -2306,10 +2330,10 @@
     },
     {
       "active": true,
-      "checked_at": "2026-07-15T17:30:15+00:00",
+      "checked_at": "2026-07-15T20:09:33+00:00",
       "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[24].year",
-      "source_field": "$.citations[24].year",
+      "source": "data/citation_ledger.yaml:$.citations[25].year",
+      "source_field": "$.citations[25].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
@@ -2318,10 +2342,10 @@
     },
     {
       "active": true,
-      "checked_at": "2026-07-15T17:30:15+00:00",
+      "checked_at": "2026-07-15T20:09:33+00:00",
       "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[24].year (numeric variant)",
-      "source_field": "$.citations[24].year",
+      "source": "data/citation_ledger.yaml:$.citations[25].year (numeric variant)",
+      "source_field": "$.citations[25].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
@@ -2330,10 +2354,10 @@
     },
     {
       "active": true,
-      "checked_at": "2026-07-15T17:30:15+00:00",
+      "checked_at": "2026-07-15T20:09:33+00:00",
       "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[25].year",
-      "source_field": "$.citations[25].year",
+      "source": "data/citation_ledger.yaml:$.citations[26].year",
+      "source_field": "$.citations[26].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
@@ -2342,27 +2366,15 @@
     },
     {
       "active": true,
-      "checked_at": "2026-07-15T17:30:15+00:00",
+      "checked_at": "2026-07-15T20:09:33+00:00",
       "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[25].year (numeric variant)",
-      "source_field": "$.citations[25].year",
+      "source": "data/citation_ledger.yaml:$.citations[26].year (numeric variant)",
+      "source_field": "$.citations[26].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
       "value": "19.88"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-15T17:30:15+00:00",
-      "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[36].year",
-      "source_field": "$.citations[36].year",
-      "source_path": "data/citation_ledger.yaml",
-      "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "1997"
     },
     {
       "active": true,
@@ -2399,25 +2411,13 @@
       "stale": false,
       "tolerance": 0.0,
       "value": "1997"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-15T17:30:15+00:00",
-      "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[36].year (numeric variant)",
-      "source_field": "$.citations[36].year",
-      "source_path": "data/citation_ledger.yaml",
-      "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "19.97"
     }
   ],
   "schema": "template-evidence-registry-report-v1",
   "source_tiers": {
-    "artifact": 255,
-    "bibliography": 50,
-    "configuration": 344,
+    "artifact": 257,
+    "bibliography": 51,
+    "configuration": 346,
     "generated_metric": 241
   }
 }

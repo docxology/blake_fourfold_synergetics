@@ -30,6 +30,19 @@ context, great-circle, tension/integrity, and material-afterlife discussions.
 All are citation-only public sources, distinct from the private Fuller corpus
 and from the paper’s new interpretive claims.
 
+The Fuller chapter now makes Blake’s “golden string” a carefully bounded
+interface metaphor for the golden-thread traversal. The graph exposes two
+complementary surfaces: an ordered, source-backed path for readable exposition
+and a validated graph retaining branches, tensions, formal tests, and release
+limits. The generated `golden_thread_tetrahedron.png` figure places that path
+beside a tetrahedral model; the gold line is illustrative, not a literal camera
+trajectory or historical Blake evidence.
+
+Runtime prose is hydrated from `src/fourfold_vision/manuscript_variables.py`:
+the five warrant classes, face/cardinality bounds, atlas size, visibility
+sample, graph path, transition count, and negative-control bins are derived
+from the ledgers and executable model before rendering.
+
 ## Quick start
 
 ```bash
@@ -47,7 +60,7 @@ uv run pytest tests/ --cov=src/fourfold_vision --cov-fail-under=90
 
 The manuscript is under `manuscript/`, generated figures are under
 `output/figures/`, and the browser viewer is written to `output/web/`.
-The build currently generates twelve deterministic registry figures plus a
+The build currently generates thirteen deterministic registry figures plus a
 versioned comprehensive cover image, a one/two/three-face cardinality sequence,
 a Synergetics University role matrix, a machine-readable visibility diagnostic,
 and the interactive viewer, with

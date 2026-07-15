@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-07-15T19:17:28Z",
+  "timestamp": "2026-07-15T20:09:34Z",
   "checks": {
     "PDF validation": true,
     "Transmission bookends": true,
@@ -12,6 +12,12 @@
   },
   "figure_issues": [],
   "output_statistics": {
+    "evidence_issues": [
+      "01a_fuller_conjecture.md:178: unsupported number 77",
+      "01a_fuller_conjecture.md:178: unsupported number 231",
+      "01b_blake_perception.md:87: unsupported number 77",
+      "01b_blake_perception.md:87: unsupported number 231"
+    ],
     "detailed_validation": {
       "structure": {
         "valid": true,
@@ -22,34 +28,34 @@
         "directory_structure": {
           "combined_pdf": {
             "exists": true,
-            "size_mb": 4.6,
+            "size_mb": 5.12,
             "readable": true
           },
           "pdf": {
             "exists": true,
             "files": 10,
-            "size_mb": 4.91,
+            "size_mb": 5.46,
             "readable": true,
             "optional": false
           },
           "web": {
             "exists": true,
-            "files": 22,
-            "size_mb": 0.4,
+            "files": 21,
+            "size_mb": 0.42,
             "readable": true,
             "optional": false
           },
           "slides": {
             "exists": true,
             "files": 130,
-            "size_mb": 6.13,
+            "size_mb": 6.69,
             "readable": true,
             "optional": false
           },
           "figures": {
             "exists": true,
-            "files": 14,
-            "size_mb": 4.73,
+            "files": 15,
+            "size_mb": 5.26,
             "readable": true,
             "optional": false
           },
@@ -91,25 +97,25 @@
         "pdf": {
           "exists": true,
           "file_count": 10,
-          "size_mb": "4.91",
+          "size_mb": "5.46",
           "largest_file": "blake_fourfold_synergetics_combined.pdf"
         },
         "web": {
           "exists": true,
-          "file_count": 22,
-          "size_mb": "0.40",
+          "file_count": 21,
+          "size_mb": "0.42",
           "largest_file": "index.html"
         },
         "slides": {
           "exists": true,
           "file_count": 130,
-          "size_mb": "6.13",
+          "size_mb": "6.69",
           "largest_file": "00_cover_slides.pdf"
         },
         "figures": {
           "exists": true,
-          "file_count": 14,
-          "size_mb": "4.73",
+          "file_count": 15,
+          "size_mb": "5.26",
           "largest_file": "fourfold_vision_cover.png"
         },
         "data": {
@@ -142,13 +148,13 @@
       },
       "file_counts": {
         "pdf": 10,
-        "web": 22,
+        "web": 21,
         "slides": 130,
-        "figures": 14,
+        "figures": 15,
         "data": 4,
         "reports": 5
       },
-      "total_size_mb": 16.362009048461914,
+      "total_size_mb": 18.0229549407959,
       "issues_by_severity": {
         "critical": [],
         "warning": [
@@ -162,15 +168,15 @@
     },
     "pdf": {
       "files": 10,
-      "size_mb": 4.910768508911133
+      "size_mb": 5.458547592163086
     },
     "figures": {
-      "files": 14,
-      "size_mb": 4.7262773513793945
+      "files": 15,
+      "size_mb": 5.261962890625
     },
     "data": {
       "files": 4,
-      "size_mb": 0.027608871459960938
+      "size_mb": 0.028720855712890625
     }
   },
   "summary": {

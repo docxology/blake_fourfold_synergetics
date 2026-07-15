@@ -1,5 +1,5 @@
 schema_version: 1
-golden_thread: [problem, fourfold, methods, tetrahedron, atlas, fonds, system, release, limits]
+golden_thread: [problem, fourfold, methods, tetrahedron, atlas, fonds, golden_string, system, release, limits]
 nodes:
   - id: problem
     title: Fuller’s vision is technically difficult to present linearly
@@ -34,7 +34,12 @@ nodes:
   - id: system
     title: A readable path can traverse a non-linear synergetic graph
     kind: philosophical_system
-    source_keys: [fullerconjecture2026, fuller1975synergetics, bfi2022synergetics, blakefuller2023, synu_history2025, synu_greatcircles2026, synu_tension2026]
+    source_keys: [fullerconjecture2026, fuller1975synergetics, fuller1979synergetics2, bfi2022synergetics, blakefuller2023, synu_history2025, synu_greatcircles2026, synu_tension2026]
+    status: interpretive
+  - id: golden_string
+    title: Blake’s golden string becomes a qualified path through the argument
+    kind: traversal_interface
+    source_keys: [blake1794jerusalem, erdman1988completeblake, fullerconjecture2026, synu_greatcircles2026]
     status: interpretive
   - id: release
     title: Reproducible publication makes the system’s boundaries inspectable
@@ -82,6 +87,12 @@ edges:
   - source: atlas
     target: fonds
     relation: evidence_integration
+  - source: fonds
+    target: golden_string
+    relation: traversal_interface
+  - source: golden_string
+    target: system
+    relation: qualified_presentation
   - source: fonds
     target: system
     relation: provenance
