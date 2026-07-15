@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import shutil
 from pathlib import Path
 from typing import Iterable
@@ -56,7 +57,7 @@ FIGURE_METADATA = {
     "fig:fourfold_channels": {"epistemic_status": "interpretive", "claim_ids": ["qualified_structural_analogy"], "source_scope": "project_construct", "rights_status": "public_safe"},
     "fig:golden_thread": {"epistemic_status": "interpretive", "claim_ids": ["fuller_conjecture_multiple_routes", "synchronous_omnirational_form"], "source_scope": "source_backed_graph", "rights_status": "public_safe"},
     "fig:blake_evidence_matrix": {"epistemic_status": "historical", "claim_ids": ["qualified_structural_analogy", "corpus_rights_boundary"], "source_scope": "public_prior_work", "rights_status": "public_safe"},
-    "fig:fuller_section_aggregate": {"epistemic_status": "rights", "claim_ids": ["corpus_rights_boundary"], "source_scope": "private_metadata_only", "rights_status": "metadata_only_private"},
+    "fig:fuller_section_aggregate": {"epistemic_status": "rights-related", "claim_ids": ["corpus_rights_boundary"], "source_scope": "private_metadata_only", "rights_status": "metadata_only_private"},
     "fig:synergetics_university_matrix": {"epistemic_status": "historical", "claim_ids": ["media_figure_ground_bridge", "fuller_conjecture_multiple_routes"], "source_scope": "public_citation_only", "rights_status": "public_safe"},
 }
 
@@ -107,12 +108,44 @@ def write_figure_registry(output_dir: str | Path) -> Path:
         }
         for index, (label, filename, caption) in enumerate(FIGURE_SPECS)
     }
+    for record in registry.values():
+        artifact = output_dir / record["filename"]
+        if artifact.is_file():
+            width, height = _png_dimensions(artifact)
+            record["metadata"].update(
+                {
+                    "artifact_sha256": _file_sha256(artifact),
+                    "artifact_bytes": artifact.stat().st_size,
+                    "pixel_dimensions": [width, height],
+                }
+            )
     path = output_dir / "figure_registry.json"
     path.write_text(json.dumps(registry, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return path
 
 
-def validate_figure_registry(registry_path: str | Path, output_dir: str | Path) -> tuple[str, ...]:
+def _file_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _png_dimensions(path: Path) -> tuple[int, int]:
+    payload = path.read_bytes()
+    if payload[:8] != b"\x89PNG\r\n\x1a\n" or payload[12:16] != b"IHDR" or len(payload) < 24:
+        raise ValueError("PNG signature or IHDR is invalid")
+    width = int.from_bytes(payload[16:20], "big")
+    height = int.from_bytes(payload[20:24], "big")
+    if width <= 0 or height <= 0:
+        raise ValueError("PNG dimensions must be positive")
+    return width, height
+
+
+def validate_figure_registry(
+    registry_path: str | Path, output_dir: str | Path, manuscript_dir: str | Path | None = None
+) -> tuple[str, ...]:
     """Fail closed when a registry points at missing or non-deterministic figures."""
 
     registry_path = Path(registry_path)
@@ -146,7 +179,7 @@ def validate_figure_registry(registry_path: str | Path, output_dir: str | Path) 
         if record.get("metadata", {}).get("deterministic") is not True:
             errors.append(f"figure is not marked deterministic: {label}")
         metadata = record.get("metadata", {})
-        if not metadata.get("epistemic_status"):
+        if metadata.get("epistemic_status") not in {"historical", "formal", "interpretive", "software", "rights-related"}:
             errors.append(f"figure has no epistemic status: {label}")
         if not metadata.get("claim_ids"):
             errors.append(f"figure has no claim ids: {label}")
@@ -155,8 +188,31 @@ def validate_figure_registry(registry_path: str | Path, output_dir: str | Path) 
         if not metadata.get("rights_status"):
             errors.append(f"figure has no rights status: {label}")
         figure_path = output_dir / filename
-        if not figure_path.is_file() or figure_path.stat().st_size <= 1000:
+        if not figure_path.is_file():
             errors.append(f"figure artifact missing or too small: {filename}")
+            continue
+        try:
+            dimensions = _png_dimensions(figure_path)
+        except (OSError, ValueError) as error:
+            errors.append(f"figure artifact is not a valid PNG: {filename} ({error})")
+            continue
+        if figure_path.stat().st_size <= 1000:
+            errors.append(f"figure artifact missing or too small: {filename}")
+        if metadata.get("artifact_sha256") != _file_sha256(figure_path):
+            errors.append(f"figure checksum mismatch: {filename}")
+        if metadata.get("artifact_bytes") != figure_path.stat().st_size:
+            errors.append(f"figure byte count mismatch: {filename}")
+        if metadata.get("pixel_dimensions") != list(dimensions):
+            errors.append(f"figure dimensions mismatch: {filename}")
+    if manuscript_dir is not None:
+        manuscript = "\n".join(
+            path.read_text(encoding="utf-8")
+            for path in Path(manuscript_dir).glob("*.md")
+            if path.name not in {"AGENTS.md", "README.md", "SYNTAX.md"}
+        )
+        for label, (filename, _) in expected.items():
+            if filename not in manuscript:
+                errors.append(f"figure is not referenced by manuscript: {label}")
     return tuple(errors)
 
 
@@ -171,7 +227,7 @@ def generate_tetrahedron_figure(output_dir: Path) -> Path:
     for index, vertex in enumerate(vertices):
         axis.scatter(*vertex, color=PALETTE["ink"], s=36)
         axis.text(vertex[0], vertex[1], vertex[2], f"  q{index + 1}", color=PALETTE["ink"])
-    axis.set_title("Formal tetrahedral basis\n(one perspective remains partial)")
+    axis.set_title("Formal tetrahedral basis\n(one frame remains partial)")
     axis.set_xlabel("x")
     axis.set_ylabel("y")
     axis.set_zlabel("z")
@@ -196,7 +252,7 @@ def generate_observation_atlas_figure(output_dir: Path) -> Path:
         axis.set_title(f"Frame {frame_index + 1}: visible {tuple(face + 1 for face in frame.visible_faces)}")
         axis.set_xticks([])
         axis.set_yticks([])
-    fig.suptitle("Partial perspective views and the complete four-face atlas", fontsize=14)
+    fig.suptitle("Partial orthographic projections and the complete four-face atlas", fontsize=14)
     fig.text(0.5, 0.025, "Pale faces are latent in the selected frame; the atlas-level union covers all four.", ha="center", fontsize=9, color=PALETTE["ink"])
     fig.tight_layout(rect=(0, 0.065, 1, 0.93))
     return _save(fig, output_dir, "observation_atlas.png")

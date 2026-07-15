@@ -16,6 +16,8 @@ SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 DOI_RE = re.compile(r"^10\.\d{4,9}/\S+$")
 URL_RE = re.compile(r"^https?://\S+$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+LOCATOR_STATUS = {"verified", "reachable", "citation_only", "metadata_only"}
+SOURCE_ROLES = {"primary", "secondary", "reception", "technical", "software", "institutional", "method", "rights", "formal", "generated"}
 
 
 def load_yaml(path: str | Path) -> dict[str, Any]:
@@ -264,12 +266,14 @@ def validate_cover_manifest(path: str | Path) -> tuple[str, ...]:
 
 
 def validate_synergetics_university_ledger(
-    path: str | Path, citation_keys: Iterable[str] = ()
+    path: str | Path, citation_keys: Iterable[str] = (), claim_ids: Iterable[str] = (), manuscript_sections: Iterable[str] = ()
 ) -> tuple[str, ...]:
     """Validate article-level roles and citation-only boundaries."""
 
     document = load_yaml(path)
     known = set(citation_keys)
+    known_claims = set(claim_ids)
+    known_sections = set(manuscript_sections)
     errors: list[str] = []
     if document.get("schema_version") != 1:
         errors.append("Synergetics University ledger must use schema_version 1")
@@ -299,8 +303,108 @@ def validate_synergetics_university_ledger(
             errors.append(f"{key} has invalid URL")
         if not DATE_RE.fullmatch(str(record.get("accessed", ""))):
             errors.append(f"{key} has invalid accessed date")
+        for claim_id in record.get("claim_ids", []):
+            if known_claims and claim_id not in known_claims:
+                errors.append(f"{key} cites unknown claim: {claim_id}")
+        for section in record.get("manuscript_sections", []):
+            if known_sections and section not in known_sections:
+                errors.append(f"{key} names unknown manuscript section: {section}")
     if document.get("anchor_key") != "fullerconjecture2026":
         errors.append("Synergetics University ledger anchor must be fullerconjecture2026")
+    return tuple(errors)
+
+
+def validate_locator_ledger(
+    path: str | Path,
+    citation_keys: Iterable[str] = (),
+    claim_ids: Iterable[str] = (),
+    manuscript_sections: Iterable[str] = (),
+) -> tuple[str, ...]:
+    """Validate source-level locators and distinguish reachability from verification."""
+
+    document = load_yaml(path)
+    known_citations = set(citation_keys)
+    known_claims = set(claim_ids)
+    known_sections = set(manuscript_sections)
+    errors: list[str] = []
+    if document.get("schema_version") != 1:
+        errors.append("locator ledger must use schema_version 1")
+    if not DATE_RE.fullmatch(str(document.get("audit_date", ""))):
+        errors.append("locator ledger has no valid audit_date")
+    records = document.get("locators", [])
+    if not isinstance(records, list) or not records:
+        required = set(document.get("required_citation_keys", []))
+        errors.append("locator ledger has no records")
+        errors.extend(f"missing required source locator: {key}" for key in sorted(required))
+        return tuple(errors)
+    seen: set[str] = set()
+    for index, record in enumerate(records):
+        if not isinstance(record, dict):
+            errors.append(f"locator {index} is not a mapping")
+            continue
+        key = str(record.get("citation_key", ""))
+        if not key:
+            errors.append(f"locator {index} has no citation_key")
+            continue
+        if key in seen:
+            errors.append(f"duplicate locator citation key: {key}")
+        seen.add(key)
+        if known_citations and key not in known_citations and not key.startswith("project_"):
+            errors.append(f"locator names unknown citation: {key}")
+        for field in ("source_role", "source_status", "canonical", "stable_locator", "quote_locator", "rights_status", "claim_ids", "manuscript_sections"):
+            if not record.get(field):
+                errors.append(f"{key} missing {field}")
+        if record.get("source_role") not in SOURCE_ROLES:
+            errors.append(f"{key} has invalid source_role")
+        if record.get("source_status") not in LOCATOR_STATUS:
+            errors.append(f"{key} has invalid source_status")
+        canonical = str(record.get("canonical", ""))
+        if not (URL_RE.fullmatch(canonical) or len(canonical) >= 8):
+            errors.append(f"{key} canonical source is not a URL or edition reference")
+        if record.get("source_status") == "verified" and not record.get("retrieval_sha256"):
+            errors.append(f"{key} verified web/source record has no retrieval checksum")
+        if record.get("retrieval_sha256") and not re.fullmatch(r"[0-9a-f]{64}", str(record["retrieval_sha256"])):
+            errors.append(f"{key} has invalid retrieval checksum")
+        if record.get("rights_status") not in {"citation_only", "public_domain", "public_code", "metadata_only_private", "generated_project_asset"}:
+            errors.append(f"{key} has invalid rights_status")
+        for claim_id in record.get("claim_ids", []):
+            if known_claims and claim_id not in known_claims:
+                errors.append(f"{key} locator names unknown claim: {claim_id}")
+        for section in record.get("manuscript_sections", []):
+            if known_sections and section not in known_sections:
+                errors.append(f"{key} locator names unknown manuscript section: {section}")
+    required = set(document.get("required_citation_keys", []))
+    errors.extend(f"missing required source locator: {key}" for key in sorted(required - seen))
+    located_claims = {claim_id for record in records if isinstance(record, dict) for claim_id in record.get("claim_ids", [])}
+    required_claims = set(document.get("required_claim_ids", []))
+    errors.extend(f"missing required claim locator: {claim_id}" for claim_id in sorted(required_claims - located_claims))
+    return tuple(errors)
+
+
+def validate_anchor_baseline(path: str | Path, manuscript_dir: str | Path) -> tuple[str, ...]:
+    """Ensure explicit anchors remain unique and preserve the release baseline."""
+
+    document = load_yaml(path)
+    errors: list[str] = []
+    if document.get("schema_version") != 1:
+        errors.append("anchor baseline must use schema_version 1")
+    baseline = tuple(document.get("anchors", []))
+    if not baseline or len(set(baseline)) != len(baseline):
+        errors.append("anchor baseline must contain unique anchors")
+    actual: list[str] = []
+    for file_path in sorted(Path(manuscript_dir).glob("*.md")):
+        if file_path.name in {"AGENTS.md", "README.md", "SYNTAX.md"}:
+            continue
+        for line in file_path.read_text(encoding="utf-8").splitlines():
+            match = re.match(r"^#\s+.+?\s+\{#([^}]+)\}$", line)
+            if match:
+                actual.append(match.group(1))
+    if len(set(actual)) != len(actual):
+        errors.append("manuscript anchors are not unique")
+    if set(baseline) - set(actual):
+        errors.append("a baseline manuscript anchor was deleted")
+    if tuple(document.get("current_anchors", actual)) != tuple(actual):
+        errors.append("anchor baseline current_anchors do not match manuscript")
     return tuple(errors)
 
 
@@ -311,6 +415,7 @@ def validate_title_map(path: str | Path, manuscript_dir: str | Path) -> tuple[st
     errors: list[str] = []
     entries = document.get("titles", [])
     expected: list[tuple[str, int, str, str | None]] = []
+    seen_anchors: set[str] = set()
     for index, entry in enumerate(entries):
         if not isinstance(entry, dict):
             errors.append(f"title map entry {index} is not a mapping")
@@ -324,6 +429,10 @@ def validate_title_map(path: str | Path, manuscript_dir: str | Path) -> tuple[st
             continue
         if level == 1 and not anchor:
             errors.append(f"title map H1 entry {index} has no preserved anchor")
+        if anchor and anchor in seen_anchors:
+            errors.append(f"title map repeats anchor: {anchor}")
+        if anchor:
+            seen_anchors.add(str(anchor))
         file_path = Path(manuscript_dir) / file_name
         if not file_path.is_file():
             errors.append(f"title map file missing: {file_name}")
@@ -501,14 +610,19 @@ def validate_upstream_metadata_audit(
     return tuple(errors)
 
 
-def validate_rights_gate(path: str | Path, public_release: bool = True) -> tuple[str, ...]:
+def validate_rights_gate(
+    path: str | Path, public_release: bool = True, excluded_ids: Iterable[str] = ()
+) -> tuple[str, ...]:
     document = load_yaml(path)
     errors: list[str] = []
+    excluded = set(excluded_ids)
     for index, record in enumerate(document.get("rights", [])):
         if not isinstance(record, dict):
             errors.append(f"rights record {index} is not a mapping")
             continue
         identifier = record.get("id", "<unnamed>")
+        if identifier in excluded:
+            continue
         visibility = record.get("visibility")
         raw_payload = bool(record.get("raw_payload", False))
         if visibility not in {"public_safe", "restricted", "private"}:
@@ -551,10 +665,27 @@ def write_provenance_manifest(
             "data/claim_ledger.yaml",
             "data/cover_manifest.yaml",
             "data/upstream_metadata_audit.yaml",
+            "data/synergetics_university_ledger.yaml",
+            "data/locator_ledger.yaml",
+            "data/title_map.yaml",
+            "data/anchor_baseline.yaml",
+            "data/mappings/analogy_ablation.yaml",
+            "data/public_release_allowlist.yaml",
+            "output/figures/figure_registry.json",
         )
         manifest["ledger_checksums"] = {
             name: sha256_file(root / name) for name in ledger_names if (root / name).exists()
         }
+        release_manifest = root / "output/reports/public_release_manifest.json"
+        if release_manifest.exists():
+            release = json.loads(release_manifest.read_text(encoding="utf-8"))
+            manifest["public_release_manifest"] = {
+                "path": "output/reports/public_release_manifest.json",
+                "status": release.get("status"),
+                "audit_date": release.get("audit_date"),
+                "allowed_file_count": len(release.get("allowed_files", [])),
+                "hash_policy": "kept outside ledger_checksums to avoid self-referential manifests",
+            }
         metadata_path = root / "data/upstream_metadata_audit.yaml"
         if metadata_path.exists():
             metadata = load_yaml(metadata_path)

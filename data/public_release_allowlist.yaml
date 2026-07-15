@@ -1,0 +1,51 @@
+schema_version: 1
+release_name: public_safe_artifact
+audit_date: 2026-07-15
+include:
+  - .github/workflows/ci.yml
+  - CITATION.cff
+  - CONTRIBUTING.md
+  - AGENTS.md
+  - .gitignore
+  - LICENSE
+  - README.md
+  - pyproject.toml
+  - uv.lock
+  - assets/fourfold_vision_cover.png
+  - src/**
+  - scripts/**
+  - tests/**
+  - docs/**
+  - manuscript/**
+  - data/*.yaml
+  - data/mappings/*.yaml
+  - output/figures/*.png
+  - output/figures/figure_registry.json
+  - output/data/visibility_statistics.json
+  - output/data/provenance_manifest.json
+  - output/data/manuscript_variables.json
+  - output/manuscript/**
+  - output/pdf/blake_fourfold_synergetics_combined.pdf
+  - output/pdf/references.bib
+  - output/pdf/**
+  - output/web/**
+  - output/reports/**
+  - output/slides/**
+exclude:
+  - data/fuller_section_manifest.yaml
+  - data/public_release_allowlist.yaml
+  - output/data/upstream_analysis.json
+  - .cache/**
+  - data/private/**
+  - data/raw/**
+  - output/private/**
+  - output/raw/**
+  - output/scraped/**
+excluded_rights_ids:
+  - provider_supplied_blake_materials
+  - private_synergetics_pdf_and_scraped_records
+  - fuller_section_metadata_manifest
+rights_policy: >-
+  Only files selected by this allowlist may enter a public artifact. Private
+  and restricted source material remains available to the private research
+  build and is named explicitly in the exclusions manifest.

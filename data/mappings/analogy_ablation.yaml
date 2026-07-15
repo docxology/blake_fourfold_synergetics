@@ -1,0 +1,36 @@
+schema_version: 1
+title: "Ablation of the tetrahedral analogy"
+purpose: >-
+  Contrast the minimum formal commitments of the tetrahedral model with two
+  less geometrically committed alternatives. This table is an argument
+  diagnostic, not evidence that Blake's fourfold language requires a tetrahedron.
+models:
+  - id: tetrahedral_atlas
+    aspect_count: 4
+    ambient_dimension: 3
+    partial_view_cardinality: "1, 2, or 3"
+    atlas_coverage: 4
+    contributes: "minimal three-dimensional four-face simplex; Quadray basis; computable view/atlas relation"
+    historical_status: "interpretive analogy; no Blakean anticipation claimed"
+  - id: abstract_four_channel_state
+    aspect_count: 4
+    ambient_dimension: null
+    partial_view_cardinality: "not defined"
+    atlas_coverage: 4
+    contributes: "four labeled aspects and synchronous retention without camera geometry"
+    historical_status: "formal abstraction"
+  - id: four_sided_planar_model
+    aspect_count: 4
+    ambient_dimension: 2
+    partial_view_cardinality: "boundary-dependent"
+    atlas_coverage: 4
+    contributes: "four-sided indexing but no tetrahedral depth or Quadray simplex"
+    historical_status: "contrast model"
+conclusion:
+  necessary_for_blake: false
+  useful_for_paper: true
+  reason: >-
+    The tetrahedron earns its place by making four-aspect retention,
+    three-dimensional partiality, Quadray coordinates, and exact invariant
+    checks cohere in one executable object; it does not become a historical
+    necessity by doing so.

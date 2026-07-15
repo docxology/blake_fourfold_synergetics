@@ -20,6 +20,9 @@ changing project files.
 - Use real deterministic fixtures and no mocks in tests.
 - Preserve the distinction between historical evidence, mathematical results,
   interpretive analogy, and software output.
+- Treat `The Fuller Conjecture` as the golden-thread reception source, not as
+  Fuller primary evidence. Use `data/locator_ledger.yaml` for stable locators
+  and retrieval status; a reachable URL alone does not verify a claim.
 - Treat rights-related claims as a fifth explicit warrant class: metadata and
   release policy do not become evidence for Blake or Fuller history.
 - Do not treat a passing validator as a historical warrant: every new claim
@@ -40,6 +43,10 @@ uv run python scripts/build_figures.py
 uv run python scripts/build_viewer.py
 uv run python scripts/validate_project.py
 uv run python scripts/verify_upstream_metadata.py
+uv run python scripts/validate_public_release.py
+
+# Private-only, never for public CI:
+uv run python scripts/verify_private_fuller_sections.py --checkout <authorized-checkout>
 ```
 
 Render through the sibling template checkout, not from this repository's root:
@@ -70,3 +77,8 @@ Use the project’s three-pass review order for substantive changes:
    drift, rights leakage, and historical overclaim tests.
 3. Reconstruct the smallest coherent implementation, then render and verify
    the full artifact through the sibling template checkout.
+
+`verify_local_checkout` and the upstream analysis fail closed on dirty tracked
+files, untracked files, nested submodules, and selected-surface content drift.
+`validate_public_release.py` is an additional allowlist and rights gate; the
+ordinary project validator intentionally remains a private-build validator.

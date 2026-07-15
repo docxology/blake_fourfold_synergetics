@@ -2,7 +2,7 @@
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{geometry}
-\geometry{paperwidth=8.5in,paperheight=9.2in,top=0.38in,bottom=0.38in,left=0.40in,right=0.40in,headsep=0.12in}
+\geometry{paperwidth=8.5in,paperheight=9.0in,top=0.30in,bottom=0.30in,left=0.32in,right=0.32in,headsep=0.08in}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{longtable}

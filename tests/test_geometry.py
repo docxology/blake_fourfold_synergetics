@@ -1,3 +1,4 @@
+from dataclasses import replace
 from fractions import Fraction
 
 import pytest
@@ -9,9 +10,12 @@ from fourfold_vision.geometry import (
     TetrahedronModel,
     build_fourfold_atlas,
     canonical_visibility_cases,
+    compute_atlas_coverage,
+    compute_frame_observability,
     compute_observability,
     project_tetrahedron,
     tetrahedron_edges,
+    validate_observation_frame,
     verify_geometry_invariants,
 )
 
@@ -88,6 +92,13 @@ def test_projection_and_complete_atlas() -> None:
     assert all(report.checks.values())
     assert atlas.reconstructed_atlas_state == (0, 1, 2, 3)
     assert atlas.observability == 1.0
+    assert compute_atlas_coverage(atlas) == 1.0
+    with pytest.raises(ValueError):
+        compute_frame_observability((0, 1, 2, 3))
+    with pytest.raises(ValueError):
+        compute_atlas_coverage((0, 1, 2, 3, 4))
+    with pytest.raises(ValueError):
+        build_fourfold_atlas(cameras=((3.0, 2.0, 4.0),), require_complete=True)
 
 
 def test_custom_atlas_can_fail_coverage_without_false_visibility() -> None:
@@ -99,3 +110,49 @@ def test_custom_atlas_can_fail_coverage_without_false_visibility() -> None:
     empty = build_fourfold_atlas(cameras=())
     assert empty.observed_faces == ()
     assert not empty.complete
+    with pytest.raises(ValueError):
+        build_fourfold_atlas(cameras=(), require_complete=True)
+
+
+def test_geometry_verifier_rejects_forged_interior_and_mismatched_frames() -> None:
+    from fourfold_vision.models import FourfoldAtlas, ObservationFrame
+
+    forged = ObservationFrame(
+        camera=(0.0, 0.0, 0.0),
+        projected_vertices=((0.0, 0.0),) * 4,
+        visible_faces=(0,),
+        latent_faces=(1, 2, 3),
+    )
+    report = verify_geometry_invariants(atlas=FourfoldAtlas((forged,), (0,)))
+    assert not report.passed
+    assert "frames_match_model_visibility" in report.errors
+    face_frame = canonical_visibility_cases()["face-on (1)"]
+    mismatched = replace(face_frame, visible_faces=(1,), latent_faces=(0, 2, 3))
+    report = verify_geometry_invariants(atlas=FourfoldAtlas((mismatched,), (1,)))
+    assert "frames_match_model_visibility" in report.errors
+    assert validate_observation_frame(TetrahedronModel(), mismatched)
+
+
+def test_hull_boundary_and_arbitrary_rational_models_are_not_observations() -> None:
+    model = TetrahedronModel(vertices=((0, 0, 0), (2, 0, 0), (0, 3, 0), (1, 1, 4)))
+    hull_camera = model.face_centroid(0)
+    assert not model.is_exterior_camera(tuple(float(value) for value in hull_camera))
+    with pytest.raises(ValueError):
+        model.visible_faces(tuple(float(value) for value in hull_camera))
+    cases = canonical_visibility_cases(model)
+    assert tuple(frame.cardinality for frame in cases.values()) == (1, 2, 3)
+    translated = TetrahedronModel(
+        vertices=tuple(tuple(3 * vertex[i] + (17, -9, 23)[i] for i in range(3)) for vertex in model.vertices)
+    )
+    assert tuple(frame.cardinality for frame in canonical_visibility_cases(translated).values()) == (1, 2, 3)
+
+
+def test_orthographic_and_perspective_classification_share_convex_visibility() -> None:
+    model = TetrahedronModel()
+    orthographic = project_tetrahedron(model, (30.0, 20.0, 40.0), projection_type="orthographic")
+    perspective = project_tetrahedron(model, (30.0, 20.0, 40.0), projection_type="perspective", focal_length=2.0)
+    assert orthographic.visible_faces == perspective.visible_faces
+    assert perspective.projection_type == "perspective"
+    assert perspective.model_signature == model.signature
+    with pytest.raises(ValueError):
+        project_tetrahedron(model, (30.0, 20.0, 40.0), projection_type="perspective", focal_length=0)

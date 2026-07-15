@@ -98,8 +98,8 @@ V(\mathbf{c})=\{f\in F:\mathbf{n}_f\cdot(\mathbf{c}-\mathbf{g}_f)>0\},\qquad
 L(\mathbf{c})=F\setminus V(\mathbf{c}).
 $$ {#eq:visibility_rule}
 
-For an exterior camera of a convex tetrahedron, the cardinality theorem used by
-the project is:
+For an exterior camera of a convex tetrahedron, the cardinality proposition used
+by the project is:
 
 $$
 1\leq |V(\mathbf{c})|\leq 3,\qquad \mathbf{c}\in\operatorname{Ext}(M).
@@ -108,10 +108,65 @@ $$ {#eq:visibility_cardinality}
 The three canonical fixtures make the bound constructive. A face-on camera
 placed along one face normal exposes exactly one face; a camera oriented toward
 an edge exposes exactly two; and a camera directed toward a vertex exposes
-exactly three. A fourth exposed face is not a perspective possibility in this
+exactly three. A fourth exposed face is not a frame-level possibility in this
 model. The sequence is shown in [@fig:visibility_cardinality]. It matters that
 the one-face case is included: looking straight at one face is not an error or
 an exception, but the minimal valid exterior observation.
+
+## The Cardinality Proposition: A Proof by Face-Plane Dependence
+
+The result does not depend on the regularity of the default model. Let $M$ be
+any non-degenerate tetrahedron, let $A_f>0$ be the area of face $f$, let
+$\mathbf{n}_f$ be its outward unit normal, and let
+$h_f=\mathbf{n}_f\cdot\mathbf{g}_f$ be the oriented face-plane constant. Define
+$d_f(\mathbf{c})=\mathbf{n}_f\cdot\mathbf{c}-h_f$. The convex half-space
+description gives the closed tetrahedron as $d_f(\mathbf{c})\leq 0$ for every
+$f$. Thus a strict exterior point has at least one positive $d_f$: if all four
+were non-positive, the point would lie in the closed hull. The implementation
+rejects the hull boundary itself, and treats a zero distance as tangent/latent
+rather than visible.
+
+The four outward face normals satisfy the area-weighted dependence
+
+$$
+\sum_{f=0}^{3} A_f\mathbf{n}_f=\mathbf{0}.
+$$
+
+This is the closed-surface flux identity for a constant vector field, and it
+is also the force-balance identity of a polyhedron. Applying the divergence
+theorem to the position field gives
+
+$$
+\sum_{f=0}^{3} A_fh_f
+=\sum_f A_f\mathbf{n}_f\cdot\mathbf{g}_f
+=3\operatorname{Vol}(M)>0.
+$$
+
+Consequently, for every camera position,
+
+$$
+\sum_f A_fd_f(\mathbf{c})
+=\mathbf{c}\cdot\sum_fA_f\mathbf{n}_f-\sum_fA_fh_f
+=-(3\operatorname{Vol}(M))<0.
+$$
+
+Because every $A_f$ is positive, all four distances cannot be positive. An
+exterior camera has at least one positive distance, while the weighted identity
+forbids four. Therefore
+
+$$
+1\leq |V(\mathbf{c})|\leq 3.
+$$
+
+This is the general proposition behind the classifier, not an empirical claim
+about the 720-direction sample. Translation leaves the distances invariant,
+uniform scaling multiplies them by a positive scalar, and reflection changes
+the orientation bookkeeping but not the cardinality. The tests exercise these
+families as well as the canonical model. A camera at the centroid or anywhere
+strictly inside has no positive distance and is rejected; a camera on the hull
+has all distances non-positive with at least one zero and is rejected; a remote
+camera is accepted; an exterior tangent to a non-hull face plane is accepted,
+but the zero-distance face remains latent under the strict visibility rule.
 
 For an atlas $A=\{\mathbf{c}_1,\ldots,\mathbf{c}_m\}$, completeness is a
 coverage condition, not a claim of four-face visibility in any one frame:
@@ -123,7 +178,7 @@ $$ {#eq:atlas_coverage}
 
 ![FORMAL — Formal tetrahedral model: four indexed faces, with color used as a computational identifier rather than a Blakean category. The model preserves the distinction between a four-part state and any single perspective on it.](../output/figures/fourfold_tetrahedron.png){#fig:fourfold_tetrahedron width=78%}
 
-![FORMAL — Four deterministic orthographic camera frames. Saturated faces are classified as visible and pale faces are latent in each selected frame; the coordinated union, rather than any one view, covers all four faces.](../output/figures/observation_atlas.png){#fig:observation_atlas width=92%}
+![FORMAL — Four deterministic orthographic projection frames. Saturated faces are classified as visible and pale faces are latent in each selected frame; the coordinated union, rather than any one view, covers all four faces.](../output/figures/observation_atlas.png){#fig:observation_atlas width=92%}
 
 ![FORMAL — Canonical visibility sequence for the formal exterior classifier: face-on = one visible face, edge-oriented = two, and vertex-oriented = three. Four-face coverage is reserved for the atlas-level union.](../output/figures/visibility_cardinality_sequence.png){#fig:visibility_cardinality width=98%}
 

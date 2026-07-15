@@ -30,6 +30,23 @@ This hierarchy prevents a common category error: a formal diagram can clarify a
 comparison without becoming evidence for the historical proposition that
 motivated it. `claim_ledger.yaml` and the argument graph encode that boundary.
 
+The Fuller argument is similarly stratified. The following table is the
+paper’s anti-conflation control:
+
+| Layer | Example | Warrant in this paper | Status |
+| --- | --- | --- | --- |
+| Fuller primary proposition | Fuller’s section-numbered claims about interaccommodation, tetrahedral coordination, and generalization in *Synergetics* | Historical reconstruction of Fuller’s vocabulary, checked against the cited edition | Primary, edition-limited |
+| Fuller Conjecture interpretation | “there exists a line of reasoning…”; Kenner’s elusiveness of linearity; facts/rules; naturalism, structural realism, psychohistoricism | Contemporary reception source that frames the presentational problem | Anchor reception scholarship |
+| Synergetics University reception | *Spelling Synergetics*, *Great Circles*, *Tension and Integrity*, C60, and the Open Letter | Article-level interpretive and material-afterlife context | Citation-only related scholarship |
+| This paper’s formal construction | Visibility rule, cardinality proposition, exact Quadray round trip, atlas union, statistics fingerprint | Reproducible mathematical/software result | Formal/software |
+| This paper’s analogy | Blakean fourfold language ↔ four indexed aspects preserved across partial views | Qualified structural interpretation, bounded by historical non-identity | Interpretive; no influence claim |
+
+The table makes a deliberate asymmetry visible: the Fuller Conjecture can
+motivate a presentation problem without becoming evidence for what Fuller
+historically meant, and a successful geometric test can constrain the analogy
+without proving it. The locator ledger records this distinction at source and
+claim level.
+
 ![HISTORICAL — Blake portfolio evidence matrix: each prior work has a substantive role in the present argument, while primary texts, interpretive scholarship, software diagnostics, and release status remain distinct evidence layers.](../output/figures/blake_evidence_matrix.png){#fig:blake_evidence_matrix width=88%}
 
 The public `blake` ledger and diagnostics support reproducible corpus claims

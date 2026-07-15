@@ -4,8 +4,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from fractions import Fraction
+import hashlib
 from itertools import combinations
-from math import sqrt
+from math import isfinite, sqrt
 from typing import Iterable, Mapping, Sequence
 
 from .models import FourfoldAtlas, InvariantReport, ObservationFrame
@@ -37,7 +38,7 @@ def _as_fraction(value: int | float | Fraction) -> Fraction:
 
 
 def _validate_vector3(point: Sequence[object], label: str) -> None:
-    if len(point) != 3:
+    if len(point) != 3 or any(not isinstance(value, (int, float)) or not isfinite(float(value)) for value in point):
         raise ValueError(f"{label} requires exactly three components")
 
 
@@ -161,6 +162,20 @@ class TetrahedronModel:
 
         return tuple(sum(vertex[axis] for vertex in self.vertices) / 4 for axis in range(3))  # type: ignore[return-value]
 
+    @property
+    def signature(self) -> str:
+        """Return a stable digest for the exact vertex model."""
+
+        payload = repr(self.vertices).encode("utf-8")
+        return hashlib.sha256(payload).hexdigest()
+
+    @property
+    def extent(self) -> float:
+        """Return the greatest vertex distance from the exact centroid."""
+
+        center = tuple(float(value) for value in self.centroid)
+        return max(_norm(_sub(tuple(float(value) for value in vertex), center)) for vertex in self.vertices)
+
     def volume(self) -> Fraction:
         a, b, c, d = self.vertices
         ab = tuple(b[i] - a[i] for i in range(3))
@@ -209,8 +224,6 @@ class TetrahedronModel:
         """
 
         _validate_vector3(camera, "camera")
-        if _norm(_sub(camera, tuple(float(value) for value in self.centroid))) == 0:
-            return False
         distances = self._signed_face_distances(camera)
         return any(distance > tolerance for distance in distances)
 
@@ -239,26 +252,59 @@ def _projection_basis(camera: Vector3, target: Vector3) -> tuple[Vector3, Vector
 
 
 def project_tetrahedron(
-    model: TetrahedronModel, camera: Vector3
+    model: TetrahedronModel,
+    camera: Vector3,
+    projection_type: str = "orthographic",
+    focal_length: float = 1.0,
 ) -> ObservationFrame:
-    """Project vertices orthographically and classify visible/latent faces."""
+    """Project vertices and classify visible/latent faces.
+
+    Orthographic projection is the publication default. Perspective projection
+    uses a pinhole camera aimed at the model centroid; both projection modes
+    share the same convex face classifier.
+    """
 
     _validate_vector3(camera, "camera")
+    if projection_type not in {"orthographic", "perspective"}:
+        raise ValueError("projection_type must be orthographic or perspective")
+    if projection_type == "perspective" and (focal_length <= 0 or not isfinite(float(focal_length))):
+        raise ValueError("perspective focal_length must be finite and positive")
     visible = model.visible_faces(camera)
     target = tuple(float(value) for value in model.centroid)
     right, screen_up = _projection_basis(camera, target)
-    projected = tuple(
-        (_dot(tuple(float(v) for v in vertex), right), _dot(tuple(float(v) for v in vertex), screen_up))
-        for vertex in model.vertices
-    )
+    view_direction = _unit(_sub(target, tuple(float(value) for value in camera)))
+    projected_points: list[tuple[float, float]] = []
+    for vertex in model.vertices:
+        point = tuple(float(v) for v in vertex)
+        if projection_type == "orthographic":
+            delta = _sub(point, target)
+            projected_points.append((_dot(delta, right), _dot(delta, screen_up)))
+        else:
+            delta = _sub(point, tuple(float(value) for value in camera))
+            depth = _dot(delta, view_direction)
+            if depth <= 1e-12:
+                raise ValueError("perspective camera must see every model vertex in front of the pinhole")
+            projected_points.append(
+                (_dot(delta, right) * float(focal_length) / depth,
+                 _dot(delta, screen_up) * float(focal_length) / depth)
+            )
+    projected = tuple(projected_points)
     latent = tuple(index for index in range(4) if index not in visible)
+    parameters = (
+        ("camera_x", float(camera[0])),
+        ("camera_y", float(camera[1])),
+        ("camera_z", float(camera[2])),
+        ("focal_length", float(focal_length)),
+    )
     return ObservationFrame(
         tuple(float(value) for value in camera),
         projected,
         visible,
         latent,
-        projection_type="orthographic",
-        projection_parameters=tuple((name, float(value)) for name, value in zip(("camera_x", "camera_y", "camera_z"), camera)),
+        projection_type=projection_type,
+        projection_parameters=parameters,
+        target=target,
+        model_signature=model.signature,
     )
 
 
@@ -291,20 +337,77 @@ def canonical_visibility_cases(
     return cases
 
 
-def compute_observability(frame_or_faces: ObservationFrame | Iterable[int]) -> float:
-    """Return the fraction of the four faces represented by an observation."""
+def validate_observation_frame(model: TetrahedronModel, frame: ObservationFrame) -> tuple[str, ...]:
+    """Validate that a frame is a faithful observation of ``model``."""
+
+    errors: list[str] = []
+    try:
+        expected = model.visible_faces(frame.camera)
+    except ValueError as error:
+        errors.append(f"camera is not a valid exterior observation: {error}")
+    else:
+        if frame.visible_faces != expected:
+            errors.append(f"frame visible faces {frame.visible_faces} do not match model {expected}")
+    expected_target = tuple(float(value) for value in model.centroid)
+    if tuple(float(value) for value in frame.target) != expected_target:
+        errors.append("frame target does not match model centroid")
+    if frame.model_signature and frame.model_signature != model.signature:
+        errors.append("frame model signature does not match model vertices")
+    parameter_map = dict(frame.projection_parameters)
+    expected_focal = float(parameter_map.get("focal_length", 1.0))
+    try:
+        expected_frame = project_tetrahedron(
+            model,
+            frame.camera,
+            projection_type=frame.projection_type,
+            focal_length=expected_focal,
+        )
+    except (ValueError, ZeroDivisionError) as error:
+        errors.append(f"frame projection cannot be recomputed: {error}")
+    else:
+        if any(
+            abs(actual[axis] - expected[axis]) > 1e-9
+            for actual, expected in zip(frame.projected_vertices, expected_frame.projected_vertices)
+            for axis in range(2)
+        ):
+            errors.append("frame projected vertices do not match the supplied model and projection")
+        if frame.projection_type != expected_frame.projection_type:
+            errors.append("frame projection type is not reproducible")
+    return tuple(errors)
+
+
+def compute_frame_observability(frame_or_faces: ObservationFrame | Iterable[int]) -> float:
+    """Return the fraction of four faces represented by one partial frame."""
 
     if isinstance(frame_or_faces, ObservationFrame):
         return frame_or_faces.observability
-    faces = tuple(set(frame_or_faces))
+    faces = tuple(sorted(set(frame_or_faces)))
+    for face in faces:
+        _validate_face_index(face)
+    if not 1 <= len(faces) <= 3:
+        raise ValueError("a frame must represent one, two, or three faces")
+    return len(faces) / 4.0
+
+
+def compute_atlas_coverage(atlas_or_faces: FourfoldAtlas | Iterable[int]) -> float:
+    """Return the fraction of four faces covered by an atlas union."""
+
+    faces = atlas_or_faces.observed_faces if isinstance(atlas_or_faces, FourfoldAtlas) else tuple(sorted(set(atlas_or_faces)))
     for face in faces:
         _validate_face_index(face)
     return len(faces) / 4.0
 
 
+def compute_observability(frame_or_faces: ObservationFrame | Iterable[int]) -> float:
+    """Compatibility wrapper for strict frame-level observability."""
+
+    return compute_frame_observability(frame_or_faces)
+
+
 def build_fourfold_atlas(
     model: TetrahedronModel | None = None,
     cameras: Sequence[Vector3] | None = None,
+    require_complete: bool = False,
 ) -> FourfoldAtlas:
     """Build a deterministic set of partial views whose union covers all faces."""
 
@@ -313,7 +416,10 @@ def build_fourfold_atlas(
         cameras = ((3.0, 2.0, 4.0), (-3.0, -2.0, 4.0), (3.0, -3.0, -4.0), (-3.0, 3.0, -4.0))
     frames = tuple(project_tetrahedron(model, camera) for camera in cameras)
     observed = tuple(sorted({face for frame in frames for face in frame.visible_faces}))
-    return FourfoldAtlas(frames=frames, observed_faces=observed)
+    atlas = FourfoldAtlas(frames=frames, observed_faces=observed)
+    if require_complete and not atlas.complete:
+        raise ValueError("requested complete atlas does not cover all four faces")
+    return atlas
 
 
 def verify_geometry_invariants(
@@ -328,8 +434,9 @@ def verify_geometry_invariants(
         "four_vertices": len(model.vertices) == 4,
         "four_faces": len(FACE_VERTICES) == 4,
         "positive_volume": model.volume() > 0,
-        "perspective_cardinality_is_1_2_or_3": all(1 <= len(frame.visible_faces) <= 3 for frame in atlas.frames),
-        "no_perspective_has_four_faces": all(len(frame.visible_faces) != 4 for frame in atlas.frames),
+        "frame_cardinality_is_1_2_or_3": all(1 <= len(frame.visible_faces) <= 3 for frame in atlas.frames),
+        "no_frame_has_four_faces": all(len(frame.visible_faces) != 4 for frame in atlas.frames),
+        "frames_match_model_visibility": all(not validate_observation_frame(model, frame) for frame in atlas.frames),
         "atlas_covers_all_faces": atlas.complete,
     }
     for name, passed in checks.items():

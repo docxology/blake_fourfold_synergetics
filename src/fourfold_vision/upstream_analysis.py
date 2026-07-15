@@ -36,14 +36,52 @@ def _git_head(path: Path) -> str | None:
     return result.stdout.strip() if result.returncode == 0 else None
 
 
-def _git_blob_sha(checkout: Path, relative_path: str) -> str | None:
+def _git_clean(path: Path) -> bool | None:
+    if not (path / ".git").exists():
+        return None
+    status = subprocess.run(
+        ["git", "-C", str(path), "status", "--porcelain", "--untracked-files=all"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    submodules = subprocess.run(
+        ["git", "-C", str(path), "ls-files", "-s"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return (
+        status.returncode == 0
+        and submodules.returncode == 0
+        and not status.stdout.strip()
+        and not any(line.startswith("160000 ") for line in submodules.stdout.splitlines())
+    )
+
+
+def _git_blob_sha(checkout: Path, relative_path: str, revision: str | None = None) -> str | None:
+    command = ["git", "-C", str(checkout), "rev-parse", f"{revision}:{relative_path}"] if revision else ["git", "-C", str(checkout), "hash-object", relative_path]
     result = subprocess.run(
-        ["git", "-C", str(checkout), "hash-object", relative_path],
+        command,
         capture_output=True,
         text=True,
         check=False,
     )
     return result.stdout.strip() if result.returncode == 0 else None
+
+
+def _git_content_sha256(checkout: Path, relative_path: str, revision: str | None = None) -> str | None:
+    if revision:
+        result = subprocess.run(
+            ["git", "-C", str(checkout), "show", f"{revision}:{relative_path}"],
+            capture_output=True,
+            check=False,
+        )
+        if result.returncode != 0:
+            return None
+        return hashlib.sha256(result.stdout).hexdigest()
+    path = checkout / relative_path
+    return _sha256(path) if path.is_file() else None
 
 
 def _python_inventory(path: Path, selected: Iterable[str]) -> dict[str, Any]:
@@ -102,6 +140,7 @@ print(json.dumps({
 """
     env = os.environ.copy()
     env["PYTHONPATH"] = str(source) + os.pathsep + env.get("PYTHONPATH", "")
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
     value = _run_json([sys.executable, "-c", script], env=env)
     return {"available": True, "executed": value is not None, **(value or {})}
 
@@ -124,6 +163,7 @@ print(json.dumps({
 """
     env = os.environ.copy()
     env["PYTHONPATH"] = str(checkout) + os.pathsep + env.get("PYTHONPATH", "")
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
     value = _run_json([sys.executable, "-c", script], env=env)
     return {"available": True, "executed": value is not None, **(value or {})}
 
@@ -156,7 +196,7 @@ console.log(JSON.stringify({
     return result
 
 
-def _surface_report(checkout: Path, surface: dict[str, Any]) -> dict[str, Any]:
+def _surface_report(checkout: Path, surface: dict[str, Any], revision: str | None = None) -> dict[str, Any]:
     paths = []
     checksums: dict[str, str] = {}
     for relative in surface.get("source_paths", []):
@@ -165,6 +205,8 @@ def _surface_report(checkout: Path, surface: dict[str, Any]) -> dict[str, Any]:
         if path.exists() and path.is_file():
             record["bytes"] = path.stat().st_size
             record["sha256"] = _sha256(path)
+            record["pinned_sha256"] = _git_content_sha256(checkout, relative, revision) if revision else record["sha256"]
+            record["content_matches_pin"] = record["sha256"] == record["pinned_sha256"]
             checksums[relative] = record["sha256"]
         paths.append(record)
     symbol_status = {}
@@ -181,6 +223,16 @@ def _surface_report(checkout: Path, surface: dict[str, Any]) -> dict[str, Any]:
         "symbol_status": symbol_status,
         "missing_symbols": sorted(symbol for symbol, present in symbol_status.items() if not present),
         "checksums": checksums,
+        "selected_tree_hashes": {
+            record["path"]: {
+                "working_sha256": record.get("sha256"),
+                "pinned_sha256": record.get("pinned_sha256"),
+                "matches": record.get("content_matches_pin", False),
+            }
+            for record in paths
+            if record.get("available")
+        },
+        "missing_paths": [record["path"] for record in paths if not record.get("available")],
     }
 
 
@@ -232,6 +284,7 @@ def _private_report(root: Path, checkout: Path, expected_commit: str | None) -> 
     checkout_available = checkout.exists() and (checkout / ".git").exists()
     hash_matches = 0
     metadata_checked = 0
+    selected_tree_hashes: dict[str, str | None] = {}
     if checkout_available:
         for section in sections:
             relative = str(section.get("path", ""))
@@ -239,6 +292,7 @@ def _private_report(root: Path, checkout: Path, expected_commit: str | None) -> 
             if not file_path.is_file():
                 continue
             metadata_checked += 1
+            selected_tree_hashes[str(section.get("id"))] = _git_blob_sha(checkout, relative, expected_commit)
             if file_path.stat().st_size == int(section.get("size_bytes", 0)) and _git_blob_sha(checkout, relative) == section.get("blob_sha"):
                 hash_matches += 1
     return {
@@ -247,6 +301,7 @@ def _private_report(root: Path, checkout: Path, expected_commit: str | None) -> 
         "source_commit": document.get("source_commit"),
         "checkout_available": checkout_available,
         "checkout_head": _git_head(checkout),
+        "checkout_clean": _git_clean(checkout),
         "expected_commit": expected_commit,
         "pin_matches": (_git_head(checkout) == expected_commit) if checkout_available and expected_commit else None,
         "metadata_checked": metadata_checked,
@@ -256,6 +311,7 @@ def _private_report(root: Path, checkout: Path, expected_commit: str | None) -> 
         "max_size_bytes": max(sizes, default=0),
         "section_ids": [section.get("id") for section in sections],
         "metadata_fields": ["id", "path", "blob_sha", "size_bytes"],
+        "selected_tree_hashes": selected_tree_hashes,
     }
 
 
@@ -272,13 +328,18 @@ def build_upstream_analysis(project_root: str | Path, cache_root: str | Path | N
         name: {
             "available": checkout.exists(),
             "head": _git_head(checkout),
+            "clean": _git_clean(checkout),
             "expected_commit": pins.get(name, {}).get("commit"),
             "pin_matches": (_git_head(checkout) == pins.get(name, {}).get("commit")) if checkout.exists() and pins.get(name, {}).get("commit") else None,
         }
         for name, checkout in checkouts.items()
     }
     surface_reports = {
-        surface["upstream"]: _surface_report(checkouts.get(surface["upstream"], cache / surface["upstream"]), surface)
+        surface["upstream"]: _surface_report(
+            checkouts.get(surface["upstream"], cache / surface["upstream"]),
+            surface,
+            pins.get(surface["upstream"], {}).get("commit"),
+        )
         for surface in surfaces
         if surface["upstream"] in checkouts
     }
@@ -291,10 +352,10 @@ def build_upstream_analysis(project_root: str | Path, cache_root: str | Path | N
         }.items()
     }
     report: dict[str, Any] = {
-        "schema_version": 1,
+        "schema_version": 2,
         "project": "blake_fourfold_synergetics",
         "public_checkouts": public,
-        "blake": _blake_report(checkouts["blake"]),
+        "blake": {**_blake_report(checkouts["blake"]), "surface": surface_reports.get("blake", {})},
         "quadmath": {"surface": surface_reports.get("quadmath", {}), "modules": quadmath_modules, "execution": _quadmath_execution(checkouts["quadmath"])},
         "symergetics": {"surface": surface_reports.get("symergetics", {}), "execution": _symergetics_execution(checkouts["symergetics"])},
         "quadcraft": {"surface": surface_reports.get("quadcraft", {}), "execution": _quadcraft_execution(checkouts["quadcraft"])},
@@ -334,12 +395,21 @@ def build_upstream_analysis(project_root: str | Path, cache_root: str | Path | N
         "local_fonds": int(report["fonds"]["available_count"]),
         "fuller_sections": int(report["fuller_private_metadata"]["section_count"]),
         "upstream_pin_mismatches": pin_mismatches,
+        "unclean_public_checkouts": sum(record.get("clean") is False for record in public.values()),
+        "selected_surface_mismatches": sum(
+            not item.get("matches", False)
+            for surface in surface_reports.values()
+            for item in surface.get("selected_tree_hashes", {}).values()
+        ),
+        "selected_surface_missing": sum(
+            len(surface.get("missing_paths", [])) for surface in surface_reports.values()
+        ),
         "surface_checksums": surface_checksums,
         "missing_surface_symbols": missing_symbols,
         "private_metadata_matches": int(private.get("metadata_matches", 0)),
         "private_metadata_status": (
             "verified"
-            if private.get("checkout_available") and private.get("metadata_checked") == private.get("metadata_matches") == private.get("section_count")
+            if private.get("checkout_available") and private.get("checkout_clean") is True and private.get("metadata_checked") == private.get("metadata_matches") == private.get("section_count")
             else "not_checked_private_checkout_absent"
             if not private.get("checkout_available")
             else "mismatch"
@@ -369,9 +439,15 @@ def validate_upstream_analysis(path: str | Path) -> tuple[str, ...]:
             errors.append(f"public upstream checkout unavailable: {name}")
         elif checkout.get("pin_matches") is not True:
             errors.append(f"public upstream checkout is not at its pinned revision: {name}")
-    for field in ("upstream_pin_mismatches", "missing_surface_symbols"):
+        elif checkout.get("clean") is not True:
+            errors.append(f"public upstream checkout is not clean: {name}")
+    for field in ("upstream_pin_mismatches", "unclean_public_checkouts", "selected_surface_mismatches", "selected_surface_missing", "missing_surface_symbols"):
         if int(summary.get(field, 0)):
             errors.append(f"analysis reports {summary[field]} {field.replace('_', ' ')}")
+    for name in ("blake", "quadmath", "symergetics", "quadcraft"):
+        surface = document.get(name, {}).get("surface", {})
+        if any(not item.get("matches", False) for item in surface.get("selected_tree_hashes", {}).values()):
+            errors.append(f"{name} selected surface does not match its pinned tree")
     for name in ("quadmath", "symergetics", "quadcraft"):
         execution = document.get(name, {}).get("execution", {})
         if execution.get("available") and not execution.get("executed"):
@@ -379,4 +455,35 @@ def validate_upstream_analysis(path: str | Path) -> tuple[str, ...]:
     private = document.get("fuller_private_metadata", {})
     if private.get("private") is not True or private.get("release") != "metadata_only":
         errors.append("private Fuller analysis is not metadata-only")
+    if private.get("checkout_available") and private.get("checkout_clean") is not True:
+        errors.append("private Fuller checkout is not clean")
+    return tuple(errors)
+
+
+def verify_private_fuller_sections(project_root: str | Path, checkout: str | Path) -> tuple[str, ...]:
+    """Verify the private 14-section manifest without exporting private text."""
+
+    root = Path(project_root)
+    checkout = Path(checkout)
+    manifest = load_yaml(root / "data/fuller_section_manifest.yaml")
+    errors: list[str] = []
+    if manifest.get("private") is not True or manifest.get("release") != "metadata_only":
+        errors.append("private Fuller manifest is not metadata-only")
+    if not checkout.exists() or not (checkout / ".git").exists():
+        return tuple(errors + ["private Fuller checkout is unavailable"])
+    expected_commit = str(manifest.get("source_commit", ""))
+    if _git_head(checkout) != expected_commit:
+        errors.append("private Fuller checkout is not at the manifest commit")
+    if _git_clean(checkout) is not True:
+        errors.append("private Fuller checkout is not clean")
+    for section in manifest.get("sections", []):
+        relative = str(section.get("path", ""))
+        path = checkout / relative
+        if not path.is_file():
+            errors.append(f"private Fuller section missing: {section.get('id')}")
+            continue
+        if path.stat().st_size != int(section.get("size_bytes", 0)):
+            errors.append(f"private Fuller section byte mismatch: {section.get('id')}")
+        if _git_blob_sha(checkout, relative) != section.get("blob_sha"):
+            errors.append(f"private Fuller section blob mismatch: {section.get('id')}")
     return tuple(errors)

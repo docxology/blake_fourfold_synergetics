@@ -13,8 +13,10 @@ import json
 from collections import Counter
 from dataclasses import dataclass
 from fractions import Fraction
-from math import pi, sin, cos, sqrt
+import hashlib
+from math import cos, isfinite, pi, sin, sqrt
 from pathlib import Path
+from typing import Any
 
 from .geometry import TetrahedronModel, Vector3
 
@@ -29,6 +31,10 @@ class VisibilityStatistics:
     method: str = "fibonacci_sphere_midpoints"
     allowed_cardinalities: tuple[int, ...] = (1, 2, 3)
     camera_domain: str = "strictly_exterior_remote_sphere"
+    camera_center: tuple[float, float, float] = (0.0, 0.0, 0.0)
+    camera_radius: float = 1000.0
+    model_signature: str = ""
+    generation_fingerprint: str = ""
 
     def __post_init__(self) -> None:
         if self.samples <= 0:
@@ -50,6 +56,14 @@ class VisibilityStatistics:
             raise ValueError("allowed cardinalities must be a non-empty subset of 1, 2, and 3")
         if not self.camera_domain.strip():
             raise ValueError("visibility statistics require a named camera domain")
+        if len(self.camera_center) != 3 or any(not isinstance(value, (int, float)) or not isfinite(float(value)) for value in self.camera_center):
+            raise ValueError("camera center requires three numeric components")
+        if not isinstance(self.camera_radius, (int, float)) or not isfinite(float(self.camera_radius)) or self.camera_radius <= 0:
+            raise ValueError("camera radius must be positive")
+        if self.model_signature and len(self.model_signature) != 64:
+            raise ValueError("model signature must be a SHA-256 digest")
+        if self.generation_fingerprint and len(self.generation_fingerprint) != 64:
+            raise ValueError("generation fingerprint must be a SHA-256 digest")
 
     @property
     def distribution(self) -> dict[int, int]:
@@ -86,29 +100,66 @@ def compute_visibility_statistics(
     """Compute a reproducible distribution of visible-face counts."""
 
     model = model or TetrahedronModel()
-    # The unit sphere intersects the default tetrahedron. Scale directions to
-    # a remote exterior camera sphere while retaining only direction as the
-    # sampled variable; this approximates the directional (infinite-camera)
-    # diagnostic without changing the classifier itself.
+    center = tuple(float(value) for value in model.centroid)
+    # A model-aware remote sphere keeps translated and scaled tetrahedra in the
+    # same declared exterior domain. The factor is deliberately large enough
+    # that the diagnostic approximates the infinite-camera classifier.
+    radius = max(model.extent * 1000.0, model.extent + 1.0)
     counter = Counter(
-        len(model.visible_faces(tuple(component * 1000.0 for component in direction)))
+        len(model.visible_faces(tuple(center[index] + component * radius for index, component in enumerate(direction))))
         for direction in fibonacci_camera_directions(samples)
     )
     counts = tuple((face_count, counter.get(face_count, 0)) for face_count in range(5))
     total_visible = sum(face_count * count for face_count, count in counts)
-    return VisibilityStatistics(
+    statistics = VisibilityStatistics(
         samples=samples,
         counts=counts,
         mean_visible_faces=Fraction(total_visible, samples),
+        camera_center=center,
+        camera_radius=radius,
+        model_signature=model.signature,
+    )
+    return _with_fingerprint(statistics, model)
+
+
+def _model_vertices_payload(model: TetrahedronModel) -> list[list[str]]:
+    return [[str(value) for value in vertex] for vertex in model.vertices]
+
+
+def _generation_payload(statistics: VisibilityStatistics, model: TetrahedronModel) -> dict[str, Any]:
+    return {
+        "method": statistics.method,
+        "samples": statistics.samples,
+        "camera_center": list(statistics.camera_center),
+        "camera_radius": statistics.camera_radius,
+        "model_vertices": _model_vertices_payload(model),
+        "counts": {str(key): value for key, value in statistics.counts},
+        "mean_visible_faces": str(statistics.mean_visible_faces),
+    }
+
+
+def _fingerprint(payload: dict[str, Any]) -> str:
+    return hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+def _with_fingerprint(statistics: VisibilityStatistics, model: TetrahedronModel) -> VisibilityStatistics:
+    return VisibilityStatistics(
+        **{
+            **statistics.__dict__,
+            "generation_fingerprint": _fingerprint(_generation_payload(statistics, model)),
+        }
     )
 
 
-def write_visibility_statistics(output_path: str | Path, samples: int = 720) -> Path:
+def write_visibility_statistics(
+    output_path: str | Path, samples: int = 720, model: TetrahedronModel | None = None
+) -> Path:
     """Write the machine-readable diagnostic used by figures and manuscript QA."""
 
-    statistics = compute_visibility_statistics(samples=samples)
+    model = model or TetrahedronModel()
+    statistics = compute_visibility_statistics(model=model, samples=samples)
     document = {
-        "schema_version": 1,
+        "schema_version": 2,
         "method": statistics.method,
         "samples": statistics.samples,
         "counts": {str(key): value for key, value in statistics.counts},
@@ -116,6 +167,11 @@ def write_visibility_statistics(output_path: str | Path, samples: int = 720) -> 
         "mean_observability": str(statistics.mean_observability),
         "allowed_cardinalities": list(statistics.allowed_cardinalities),
         "camera_domain": statistics.camera_domain,
+        "camera_center": list(statistics.camera_center),
+        "camera_radius": statistics.camera_radius,
+        "model_signature": statistics.model_signature,
+        "model_vertices": _model_vertices_payload(model),
+        "generation_fingerprint": statistics.generation_fingerprint,
         "interpretive_status": "formal_diagnostic_only",
     }
     output = Path(output_path)
@@ -125,17 +181,19 @@ def write_visibility_statistics(output_path: str | Path, samples: int = 720) -> 
 
 
 def validate_visibility_statistics(path: str | Path) -> tuple[str, ...]:
-    """Validate a generated statistics artifact without recomputing it."""
+    """Validate and deterministically recompute a generated statistics artifact."""
 
     try:
         document = json.loads(Path(path).read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as error:
         return (f"visibility statistics unreadable: {error}",)
     errors: list[str] = []
-    if document.get("schema_version") != 1:
-        errors.append("visibility statistics must use schema_version 1")
+    if document.get("schema_version") != 2:
+        errors.append("visibility statistics must use schema_version 2")
     try:
         counts = tuple(sorted((int(key), int(value)) for key, value in document["counts"].items()))
+        vertices = tuple(tuple(Fraction(value) for value in vertex) for vertex in document["model_vertices"])
+        model = TetrahedronModel(vertices=vertices)
         statistics = VisibilityStatistics(
             samples=int(document["samples"]),
             counts=counts,
@@ -143,6 +201,10 @@ def validate_visibility_statistics(path: str | Path) -> tuple[str, ...]:
             method=str(document["method"]),
             allowed_cardinalities=tuple(document.get("allowed_cardinalities", (1, 2, 3))),
             camera_domain=str(document.get("camera_domain", "strictly_exterior_remote_sphere")),
+            camera_center=tuple(float(value) for value in document["camera_center"]),
+            camera_radius=float(document["camera_radius"]),
+            model_signature=str(document["model_signature"]),
+            generation_fingerprint=str(document["generation_fingerprint"]),
         )
     except (KeyError, TypeError, ValueError, ZeroDivisionError) as error:
         errors.append(f"invalid visibility statistics: {error}")
@@ -157,4 +219,10 @@ def validate_visibility_statistics(path: str | Path) -> tuple[str, ...]:
         errors.append("visibility statistics must declare a strictly exterior camera domain")
     if statistics.distribution[0] or statistics.distribution[4]:
         errors.append("strictly exterior visibility statistics must contain zero 0-face and 4-face samples")
+    if statistics.model_signature != model.signature:
+        errors.append("visibility statistics model signature does not match model vertices")
+    expected = compute_visibility_statistics(model=model, samples=statistics.samples)
+    for field in ("counts", "mean_visible_faces", "camera_center", "camera_radius", "model_signature", "generation_fingerprint"):
+        if getattr(statistics, field) != getattr(expected, field):
+            errors.append(f"visibility statistics forged or stale field: {field}")
     return tuple(errors)

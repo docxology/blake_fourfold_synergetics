@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from .viewer_model import build_viewer_model
+
 
 VIEWER_TEMPLATE = r'''<!doctype html>
 <html lang="en">
@@ -54,9 +56,10 @@ VIEWER_TEMPLATE = r'''<!doctype html>
     <span id="status" aria-live="polite"></span>
   </div>
   <div class="layout">
-    <canvas id="canvas" width="900" height="620" aria-label="Interactive Quadray tetrahedron"></canvas>
+  <canvas id="canvas" width="900" height="620" aria-label="Interactive Quadray tetrahedron"></canvas>
     <aside>
       <h2>Observation state</h2>
+      <p>Projection: <strong>orthographic</strong> (publication default; visible faces are classified from the convex model).</p>
       <p><strong>Valid exterior cardinality: 1, 2, or 3.</strong> A fourth face is atlas-only coverage.</p>
       <ul id="face-state"></ul>
       <p id="atlas-summary"></p>
@@ -64,6 +67,7 @@ VIEWER_TEMPLATE = r'''<!doctype html>
       <pre id="coordinates"></pre>
     </aside>
   </div>
+  <noscript><p>JavaScript is disabled. The static figure sequence in the manuscript shows the one-, two-, and three-face cases and the atlas-level four-face union.</p></noscript>
   <div class="legend" aria-label="face color legend">
     <span><i class="swatch" style="background:#0072B2"></i>face 1</span>
     <span><i class="swatch" style="background:#E69F00"></i>face 2</span>
@@ -182,4 +186,5 @@ def build_viewer(output_path: str | Path) -> Path:
     output = Path(output_path)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(VIEWER_TEMPLATE, encoding="utf-8")
+    build_viewer_model(output.parent / "fourfold_viewer_model.js")
     return output

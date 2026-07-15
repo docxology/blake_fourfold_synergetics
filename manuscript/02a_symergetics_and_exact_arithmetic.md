@@ -27,7 +27,7 @@ The invariant report tests positive tetrahedral volume, four faces, exact
 coordinate normalization, Cartesian round trips, and the observability
 negative control. The negative control is essential: if a camera were labeled
 as exposing all four faces, the visual metaphor would have silently changed
-from “atlas-level totality” to “ordinary perspective sees everything.”
+from “atlas-level totality” to “a single projection sees everything.”
 
 QuadMath’s information-geometry module also makes the bridge operationally
 extendable. Its Fisher-information and Active-Inference functions are recorded

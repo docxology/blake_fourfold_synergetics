@@ -15,10 +15,20 @@ results, the QuadCraft identity-suite outcome, local HEAD/pin comparisons, and
 selected-symbol availability. This makes the adapter boundary inspectable
 without importing a complete upstream engine into the project.
 
+Version 0.3 also records checkout cleanliness and SHA-256 content hashes for
+the selected files as read from the pinned Git tree. A matching `HEAD` with a
+dirty worktree, untracked payload, submodule, or edited selected file fails the
+verification gate. The private Fuller section command is deliberately separate
+and requires an authorized checkout; public CI never acquires it.
+
 `data/synergetics_university_ledger.yaml` adds article-level reception roles,
 manuscript reach, claim IDs, and quote/argument locators; the Fuller Conjecture
 is the anchor and its canonical Substack URL is tested. `data/title_map.yaml`
 controls the revised manuscript headings without changing explicit anchors.
+`data/locator_ledger.yaml` records source role, stable locator, quote locator,
+retrieval checksum, rights status, claim IDs, and manuscript reach. Its
+`verified` state is stronger than HTTP reachability. `data/anchor_baseline.yaml`
+records the prior explicit anchors and fails if one disappears.
 
 DOI identity is a separate provenance layer. `data/upstream_metadata_audit.yaml`
 records the manuscript-facing paper DOI, the companion software-release DOI,
@@ -66,3 +76,8 @@ the full engine has been imported. The private repository is never copied into
 the public template checkout or a public release package. The Fuller section
 manifest retains only section IDs, blob hashes, and byte sizes; the analysis
 report never reads private section text.
+
+The public selection is separately defined by
+`data/public_release_allowlist.yaml`. Its manifest records allowed-file
+checksums and explicit exclusions. The private build remains the default local
+research mode; a public artifact is not inferred from a clean private build.

@@ -58,10 +58,14 @@ class ObservationFrame:
     latent_faces: tuple[int, ...]
     projection_type: str = "orthographic"
     projection_parameters: tuple[tuple[str, float], ...] = ()
+    target: tuple[float, float, float] = (0.0, 0.0, 0.0)
+    model_signature: str = ""
 
     def __post_init__(self) -> None:
         if len(self.camera) != 3 or any(not isfinite(float(value)) for value in self.camera):
             raise ValueError("camera requires exactly three finite components")
+        if len(self.target) != 3 or any(not isfinite(float(value)) for value in self.target):
+            raise ValueError("target requires exactly three finite components")
         if len(self.projected_vertices) != 4:
             raise ValueError("an observation frame requires four projected vertices")
         if any(
@@ -90,6 +94,8 @@ class ObservationFrame:
             raise ValueError("projection parameters must be finite")
         if len(set(parameter_names)) != len(parameter_names):
             raise ValueError("projection parameters must have unique names")
+        if self.model_signature and (len(self.model_signature) != 64 or any(char not in "0123456789abcdef" for char in self.model_signature)):
+            raise ValueError("model_signature must be a lowercase SHA-256 hex digest")
 
     @property
     def observability(self) -> float:

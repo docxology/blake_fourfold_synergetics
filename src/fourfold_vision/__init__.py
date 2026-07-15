@@ -7,12 +7,14 @@ from .evidence import (
     validate_citation_ledger,
     validate_claim_ledger,
     validate_cover_manifest,
+    validate_anchor_baseline,
     validate_fonds_manifest,
     validate_private_section_manifest,
     validate_publication_config,
     validate_rights_gate,
     validate_source_ledger,
     validate_synergetics_university_ledger,
+    validate_locator_ledger,
     validate_surface_manifest,
     validate_title_map,
     validate_upstream_metadata_audit,
@@ -26,8 +28,11 @@ from .geometry import (
     TetrahedronModel,
     build_fourfold_atlas,
     canonical_visibility_cases,
+    compute_atlas_coverage,
+    compute_frame_observability,
     compute_observability,
     project_tetrahedron,
+    validate_observation_frame,
     verify_geometry_invariants,
 )
 from .figures import validate_figure_registry
@@ -44,7 +49,8 @@ from .models import (
     UpstreamPin,
 )
 from .upstreams import load_upstream_catalog, verify_local_checkout
-from .upstream_analysis import build_upstream_analysis, write_upstream_analysis
+from .upstream_analysis import build_upstream_analysis, verify_private_fuller_sections, write_upstream_analysis
+from .release import validate_public_release
 from .statistics import (
     VisibilityStatistics,
     compute_visibility_statistics,
@@ -73,6 +79,8 @@ __all__ = [
     "canonical_visibility_cases",
     "build_upstream_analysis",
     "build_argument_graph",
+    "compute_atlas_coverage",
+    "compute_frame_observability",
     "compute_observability",
     "compute_visibility_statistics",
     "extract_golden_thread",
@@ -82,6 +90,7 @@ __all__ = [
     "load_evidence_claims",
     "project_tetrahedron",
     "validate_argument_graph",
+    "validate_anchor_baseline",
     "validate_citation_ledger",
     "validate_bibliography",
     "validate_claim_ledger",
@@ -89,6 +98,7 @@ __all__ = [
     "validate_fonds_manifest",
     "validate_figure_registry",
     "validate_private_section_manifest",
+    "validate_locator_ledger",
     "validate_publication_config",
     "validate_rights_gate",
     "validate_source_ledger",
@@ -98,6 +108,9 @@ __all__ = [
     "validate_upstream_metadata_audit",
     "validate_upstream_manifest",
     "validate_visibility_statistics",
+    "validate_observation_frame",
+    "validate_public_release",
+    "verify_private_fuller_sections",
     "verify_geometry_invariants",
     "verify_local_checkout",
     "write_provenance_manifest",

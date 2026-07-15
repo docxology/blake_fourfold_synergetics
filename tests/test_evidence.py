@@ -9,8 +9,10 @@ from fourfold_vision.evidence import (
     validate_citation_ledger,
     validate_claim_ledger,
     validate_cover_manifest,
+    validate_anchor_baseline,
     validate_fonds_manifest,
     validate_private_section_manifest,
+    validate_locator_ledger,
     validate_publication_config,
     validate_rights_gate,
     validate_source_ledger,
@@ -46,6 +48,9 @@ def test_project_ledgers_pass_private_build_validation() -> None:
     assert validate_bibliography(ROOT / "data/citation_ledger.yaml", ROOT / "manuscript/references.bib", ROOT / "manuscript") == ()
     assert validate_synergetics_university_ledger(ROOT / "data/synergetics_university_ledger.yaml", citation_keys) == ()
     assert validate_title_map(ROOT / "data/title_map.yaml", ROOT / "manuscript") == ()
+    claim_ids = {record["id"] for record in load_yaml(ROOT / "data/claim_ledger.yaml")["claims"]}
+    assert validate_locator_ledger(ROOT / "data/locator_ledger.yaml", citation_keys, claim_ids) == ()
+    assert validate_anchor_baseline(ROOT / "data/anchor_baseline.yaml", ROOT / "manuscript") == ()
     assert validate_publication_config(ROOT / "manuscript/config.yaml") == ()
     assert len(load_evidence_claims(ROOT / "data/claim_ledger.yaml")) == 14
 
@@ -54,6 +59,65 @@ def test_public_rights_gate_rejects_private_payloads() -> None:
     errors = validate_rights_gate(ROOT / "data/rights_matrix.yaml", public_release=True)
     assert any("private_synergetics" in error for error in errors)
     assert any("provider_supplied" in error for error in errors)
+
+
+def test_public_release_gate_passes_by_explicitly_excluding_private_inputs() -> None:
+    from fourfold_vision.release import validate_public_release
+
+    assert validate_public_release(ROOT, write_manifest=False) == ()
+
+
+def test_public_release_gate_rejects_symlinks_and_unallowlisted_files(tmp_path: Path) -> None:
+    from fourfold_vision.release import validate_public_release
+
+    project = tmp_path / "project"
+    (project / "data").mkdir(parents=True)
+    (project / "data/secret.txt").write_text("private", encoding="utf-8")
+    (project / "data/link.txt").symlink_to(project / "data/secret.txt")
+    allowlist = project / "data/allowlist.yaml"
+    allowlist.write_text(
+        "schema_version: 1\nrelease_name: test\naudit_date: 2026-07-15\n"
+        "include: [data/link.txt]\nexclude: []\nrights_policy: test\n",
+        encoding="utf-8",
+    )
+    errors = validate_public_release(project, allowlist, tmp_path / "manifest.json")
+    assert any("symlink" in error for error in errors)
+    assert any("outside public release allowlist" in error for error in errors)
+
+
+def test_public_release_manifest_is_written(tmp_path: Path) -> None:
+    from fourfold_vision.release import validate_public_release
+
+    manifest = tmp_path / "manifest.json"
+    assert validate_public_release(ROOT, manifest_path=manifest) == ()
+    assert manifest.exists()
+    assert json.loads(manifest.read_text())["status"] == "pass"
+
+
+def test_locator_and_anchor_validators_reject_drift(tmp_path: Path) -> None:
+    locator = tmp_path / "locator.yaml"
+    locator.write_text(
+        "schema_version: 1\naudit_date: 2026-07-15\nrequired_citation_keys: [missing]\nlocators: []\n",
+        encoding="utf-8",
+    )
+    assert any("missing required source locator" in error for error in validate_locator_ledger(locator))
+    baseline = tmp_path / "baseline.yaml"
+    baseline.write_text("schema_version: 1\nanchors: [sec:gone]\ncurrent_anchors: [sec:gone]\n", encoding="utf-8")
+    assert any("baseline manuscript anchor" in error for error in validate_anchor_baseline(baseline, ROOT / "manuscript"))
+
+
+def test_locator_validator_checks_status_roles_checksums_and_references(tmp_path: Path) -> None:
+    locator = tmp_path / "locator.yaml"
+    locator.write_text(
+        "schema_version: 0\naudit_date: bad\nrequired_citation_keys: [x]\nrequired_claim_ids: [c]\n"
+        "locators:\n  - citation_key: x\n    source_role: wrong\n    source_status: verified\n    canonical: nope\n    stable_locator: s\n    quote_locator: q\n    rights_status: bad\n    claim_ids: [unknown]\n    manuscript_sections: [unknown]\n    retrieval_sha256: bad\n",
+        encoding="utf-8",
+    )
+    errors = validate_locator_ledger(locator, {"known"}, {"known_claim"}, {"known_section"})
+    assert any("schema_version" in error for error in errors)
+    assert any("invalid source_role" in error for error in errors)
+    assert any("invalid retrieval checksum" in error for error in errors)
+    assert any("missing required claim locator" in error for error in errors)
 
 
 def test_provenance_manifest_is_deterministic(tmp_path: Path) -> None:

@@ -10,12 +10,14 @@ from .evidence import (
     validate_citation_ledger,
     validate_claim_ledger,
     validate_cover_manifest,
+    validate_anchor_baseline,
     validate_fonds_manifest,
     validate_private_section_manifest,
     validate_publication_config,
     validate_rights_gate,
     validate_source_ledger,
     validate_synergetics_university_ledger,
+    validate_locator_ledger,
     validate_surface_manifest,
     validate_title_map,
     validate_upstream_metadata_audit,
@@ -62,12 +64,29 @@ def validate_command() -> None:
     errors.extend(validate_private_section_manifest(root / "data/fuller_section_manifest.yaml"))
     errors.extend(validate_cover_manifest(root / "data/cover_manifest.yaml"))
     errors.extend(validate_publication_config(root / "manuscript/config.yaml"))
-    errors.extend(validate_synergetics_university_ledger(root / "data/synergetics_university_ledger.yaml", citation_keys))
+    claim_ids = {record["id"] for record in load_yaml(root / "data/claim_ledger.yaml").get("claims", [])}
+    syu = load_yaml(root / "data/synergetics_university_ledger.yaml")
+    section_ids = {
+        section
+        for record in syu.get("records", [])
+        for section in record.get("manuscript_sections", [])
+    }
+    section_ids.update(path.stem for path in (root / "manuscript").glob("*.md"))
+    section_ids.update(
+        line.split("{#", 1)[1].split("}", 1)[0]
+        for path in (root / "manuscript").glob("*.md")
+        for line in path.read_text(encoding="utf-8").splitlines()
+        if line.startswith("#") and "{#" in line
+    )
+    section_ids.update(section.removeprefix("sec:") for section in tuple(section_ids) if section.startswith("sec:"))
+    errors.extend(validate_synergetics_university_ledger(root / "data/synergetics_university_ledger.yaml", citation_keys, claim_ids, section_ids))
+    errors.extend(validate_locator_ledger(root / "data/locator_ledger.yaml", citation_keys, claim_ids, section_ids))
+    errors.extend(validate_anchor_baseline(root / "data/anchor_baseline.yaml", root / "manuscript"))
     errors.extend(validate_title_map(root / "data/title_map.yaml", root / "manuscript"))
     errors.extend(validate_claim_ledger(root / "data/claim_ledger.yaml", citation_keys))
     errors.extend(validate_bibliography(root / "data/citation_ledger.yaml", root / "manuscript/references.bib", root / "manuscript"))
     errors.extend(validate_argument_graph(load_argument_graph(root / "data/argument_graph.yaml"), citation_keys))
-    errors.extend(validate_figure_registry(root / "output/figures/figure_registry.json", root / "output/figures"))
+    errors.extend(validate_figure_registry(root / "output/figures/figure_registry.json", root / "output/figures", root / "manuscript"))
     statistics_path = root / "output/data/visibility_statistics.json"
     if statistics_path.exists():
         errors.extend(validate_visibility_statistics(statistics_path))

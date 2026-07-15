@@ -629,9 +629,14 @@ class="math inline">\(1\)</span></a></li>
 id="toc-the-cardinality-of-a-view-one-two-or-three"><span
 class="toc-section-number">6.4</span> The Cardinality of a View: One,
 Two, or Three</a></li>
+<li><a
+href="#the-cardinality-proposition-a-proof-by-face-plane-dependence"
+id="toc-the-cardinality-proposition-a-proof-by-face-plane-dependence"><span
+class="toc-section-number">6.5</span> The Cardinality Proposition: A
+Proof by Face-Plane Dependence</a></li>
 <li><a href="#sampling-the-exterior-a-diagnostic-not-a-psychology"
 id="toc-sampling-the-exterior-a-diagnostic-not-a-psychology"><span
-class="toc-section-number">6.5</span> Sampling the Exterior: A
+class="toc-section-number">6.6</span> Sampling the Exterior: A
 Diagnostic, Not a Psychology</a></li>
 </ul></li>
 <li><a href="#sec:symergetics" id="toc-sec:symergetics"><span
@@ -747,13 +752,17 @@ Model</a></li>
 id="toc-the-strongest-alternative-do-we-need-the-tetrahedron"><span
 class="toc-section-number">12.4</span> The Strongest Alternative: Do We
 Need the Tetrahedron?</a></li>
+<li><a href="#necessity-versus-usefulness-why-this-simplex"
+id="toc-necessity-versus-usefulness-why-this-simplex"><span
+class="toc-section-number">12.5</span> Necessity Versus Usefulness: Why
+This Simplex</a></li>
 <li><a href="#the-negative-knowledge-of-the-analogy"
 id="toc-the-negative-knowledge-of-the-analogy"><span
-class="toc-section-number">12.5</span> The Negative Knowledge of the
+class="toc-section-number">12.6</span> The Negative Knowledge of the
 Analogy</a></li>
 <li><a href="#returning-to-the-conjecture"
 id="toc-returning-to-the-conjecture"><span
-class="toc-section-number">12.6</span> Returning to the
+class="toc-section-number">12.7</span> Returning to the
 Conjecture</a></li>
 </ul></li>
 <li><a href="#sec:reproducibility" id="toc-sec:reproducibility"><span
@@ -780,7 +789,13 @@ class="toc-section-number">15</span> Conclusion: Seeing One, Two, or
 Three—and Keeping Four in View</a></li>
 <li><a href="#sec:appendix_schema" id="toc-sec:appendix_schema"><span
 class="toc-section-number">16</span> Appendix: Evidence Obligations,
-Claim Types, and Release States</a></li>
+Claim Types, and Release States</a>
+<ul>
+<li><a href="#formal-proof-and-ablation-obligations"
+id="toc-formal-proof-and-ablation-obligations"><span
+class="toc-section-number">16.1</span> Formal Proof and Ablation
+Obligations</a></li>
+</ul></li>
 <li><a href="#sec:references" id="toc-sec:references"><span
 class="toc-section-number">17</span> References: The Sources Behind the
 Golden Thread</a></li>
@@ -1649,7 +1664,7 @@ F:\mathbf{n}_f\cdot(\mathbf{c}-\mathbf{g}_f)&gt;0\},\qquad
 L(\mathbf{c})=F\setminus V(\mathbf{c}).
 \qquad{(3)}\]</span></span></p>
 <p>For an exterior camera of a convex tetrahedron, the cardinality
-theorem used by the project is:</p>
+proposition used by the project is:</p>
 <p><span id="eq:visibility_cardinality"><span class="math display">\[
 1\leq |V(\mathbf{c})|\leq 3,\qquad \mathbf{c}\in\operatorname{Ext}(M).
 \qquad{(4)}\]</span></span></p>
@@ -1657,10 +1672,67 @@ theorem used by the project is:</p>
 camera placed along one face normal exposes exactly one face; a camera
 oriented toward an edge exposes exactly two; and a camera directed
 toward a vertex exposes exactly three. A fourth exposed face is not a
-perspective possibility in this model. The sequence is shown in fig. <a
+frame-level possibility in this model. The sequence is shown in fig. <a
 href="#fig:visibility_cardinality">5</a>. It matters that the one-face
 case is included: looking straight at one face is not an error or an
 exception, but the minimal valid exterior observation.</p>
+<h2 data-number="6.5"
+id="the-cardinality-proposition-a-proof-by-face-plane-dependence"><span
+class="header-section-number">6.5</span> The Cardinality Proposition: A
+Proof by Face-Plane Dependence</h2>
+<p>The result does not depend on the regularity of the default model.
+Let <span class="math inline">\(M\)</span> be any non-degenerate
+tetrahedron, let <span class="math inline">\(A_f&gt;0\)</span> be the
+area of face <span class="math inline">\(f\)</span>, let <span
+class="math inline">\(\mathbf{n}_f\)</span> be its outward unit normal,
+and let <span
+class="math inline">\(h_f=\mathbf{n}_f\cdot\mathbf{g}_f\)</span> be the
+oriented face-plane constant. Define <span
+class="math inline">\(d_f(\mathbf{c})=\mathbf{n}_f\cdot\mathbf{c}-h_f\)</span>.
+The convex half-space description gives the closed tetrahedron as <span
+class="math inline">\(d_f(\mathbf{c})\leq 0\)</span> for every <span
+class="math inline">\(f\)</span>. Thus a strict exterior point has at
+least one positive <span class="math inline">\(d_f\)</span>: if all four
+were non-positive, the point would lie in the closed hull. The
+implementation rejects the hull boundary itself, and treats a zero
+distance as tangent/latent rather than visible.</p>
+<p>The four outward face normals satisfy the area-weighted
+dependence</p>
+<p><span class="math display">\[
+\sum_{f=0}^{3} A_f\mathbf{n}_f=\mathbf{0}.
+\]</span></p>
+<p>This is the closed-surface flux identity for a constant vector field,
+and it is also the force-balance identity of a polyhedron. Applying the
+divergence theorem to the position field gives</p>
+<p><span class="math display">\[
+\sum_{f=0}^{3} A_fh_f
+=\sum_f A_f\mathbf{n}_f\cdot\mathbf{g}_f
+=3\operatorname{Vol}(M)&gt;0.
+\]</span></p>
+<p>Consequently, for every camera position,</p>
+<p><span class="math display">\[
+\sum_f A_fd_f(\mathbf{c})
+=\mathbf{c}\cdot\sum_fA_f\mathbf{n}_f-\sum_fA_fh_f
+=-(3\operatorname{Vol}(M))&lt;0.
+\]</span></p>
+<p>Because every <span class="math inline">\(A_f\)</span> is positive,
+all four distances cannot be positive. An exterior camera has at least
+one positive distance, while the weighted identity forbids four.
+Therefore</p>
+<p><span class="math display">\[
+1\leq |V(\mathbf{c})|\leq 3.
+\]</span></p>
+<p>This is the general proposition behind the classifier, not an
+empirical claim about the 720-direction sample. Translation leaves the
+distances invariant, uniform scaling multiplies them by a positive
+scalar, and reflection changes the orientation bookkeeping but not the
+cardinality. The tests exercise these families as well as the canonical
+model. A camera at the centroid or anywhere strictly inside has no
+positive distance and is rejected; a camera on the hull has all
+distances non-positive with at least one zero and is rejected; a remote
+camera is accepted; an exterior tangent to a non-hull face plane is
+accepted, but the zero-distance face remains latent under the strict
+visibility rule.</p>
 <p>For an atlas <span
 class="math inline">\(A=\{\mathbf{c}_1,\ldots,\mathbf{c}_m\}\)</span>,
 completeness is a coverage condition, not a claim of four-face
@@ -1679,11 +1751,12 @@ between a four-part state and any single perspective on it.</figcaption>
 </figure>
 <figure id="fig:observation_atlas">
 <img src="../figures/observation_atlas.png" style="width:92.0%"
-alt="Figure 4: FORMAL — Four deterministic orthographic camera frames." />
+alt="Figure 4: FORMAL — Four deterministic orthographic projection frames." />
 <figcaption>Figure 4: FORMAL — Four deterministic
-orthographic camera frames. Saturated faces are classified as visible
-and pale faces are latent in each selected frame; the coordinated union,
-rather than any one view, covers all four faces.</figcaption>
+orthographic projection frames. Saturated faces are classified as
+visible and pale faces are latent in each selected frame; the
+coordinated union, rather than any one view, covers all four
+faces.</figcaption>
 </figure>
 <figure id="fig:visibility_cardinality">
 <img src="../figures/visibility_cardinality_sequence.png"
@@ -1716,9 +1789,9 @@ columns are indexed faces, and the column-wise union is the atlas
 coverage state. A row of four visible faces is intentionally absent as a
 negative control.</figcaption>
 </figure>
-<h2 data-number="6.5"
+<h2 data-number="6.6"
 id="sampling-the-exterior-a-diagnostic-not-a-psychology"><span
-class="header-section-number">6.5</span> Sampling the Exterior: A
+class="header-section-number">6.6</span> Sampling the Exterior: A
 Diagnostic, Not a Psychology</h2>
 <p>The atlas is a constructive existence result: these selected frames
 cover all four faces. It does not by itself describe the distribution of
@@ -1797,8 +1870,8 @@ Not—Warrant</h2>
 exact coordinate normalization, Cartesian round trips, and the
 observability negative control. The negative control is essential: if a
 camera were labeled as exposing all four faces, the visual metaphor
-would have silently changed from “atlas-level totality” to “ordinary
-perspective sees everything.”</p>
+would have silently changed from “atlas-level totality” to “a single
+projection sees everything.”</p>
 <p>QuadMath’s information-geometry module also makes the bridge
 operationally extendable. Its Fisher-information and Active-Inference
 functions are recorded as an analyzed surface, not smuggled into the
@@ -2134,6 +2207,71 @@ boundary</td>
 clarify a comparison without becoming evidence for the historical
 proposition that motivated it. <code>claim_ledger.yaml</code> and the
 argument graph encode that boundary.</p>
+<p>The Fuller argument is similarly stratified. The following table is
+the paper’s anti-conflation control:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Example</th>
+<th>Warrant in this paper</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fuller primary proposition</td>
+<td>Fuller’s section-numbered claims about interaccommodation,
+tetrahedral coordination, and generalization in
+<em>Synergetics</em></td>
+<td>Historical reconstruction of Fuller’s vocabulary, checked against
+the cited edition</td>
+<td>Primary, edition-limited</td>
+</tr>
+<tr>
+<td>Fuller Conjecture interpretation</td>
+<td>“there exists a line of reasoning…”; Kenner’s elusiveness of
+linearity; facts/rules; naturalism, structural realism,
+psychohistoricism</td>
+<td>Contemporary reception source that frames the presentational
+problem</td>
+<td>Anchor reception scholarship</td>
+</tr>
+<tr>
+<td>Synergetics University reception</td>
+<td><em>Spelling Synergetics</em>, <em>Great Circles</em>, <em>Tension
+and Integrity</em>, C60, and the Open Letter</td>
+<td>Article-level interpretive and material-afterlife context</td>
+<td>Citation-only related scholarship</td>
+</tr>
+<tr>
+<td>This paper’s formal construction</td>
+<td>Visibility rule, cardinality proposition, exact Quadray round trip,
+atlas union, statistics fingerprint</td>
+<td>Reproducible mathematical/software result</td>
+<td>Formal/software</td>
+</tr>
+<tr>
+<td>This paper’s analogy</td>
+<td>Blakean fourfold language ↔︎ four indexed aspects preserved across
+partial views</td>
+<td>Qualified structural interpretation, bounded by historical
+non-identity</td>
+<td>Interpretive; no influence claim</td>
+</tr>
+</tbody>
+</table>
+<p>The table makes a deliberate asymmetry visible: the Fuller Conjecture
+can motivate a presentation problem without becoming evidence for what
+Fuller historically meant, and a successful geometric test can constrain
+the analogy without proving it. The locator ledger records this
+distinction at source and claim level.</p>
 <figure id="fig:blake_evidence_matrix">
 <img src="../figures/blake_evidence_matrix.png" style="width:88.0%"
 alt="Figure 11: HISTORICAL — Blake portfolio evidence matrix: each prior work has a substantive role in the present argument, while primary texts, interpretive scholarship, software diagnostics, and release status remain distinct evidence…" />
@@ -2306,6 +2444,14 @@ golden-thread traversal. The operational form is therefore:</p>
 <p>“Synchronous” means co-present aspects and relations remain
 inspectable; it does not mean simultaneous optical visibility or escape
 from model bounds.</p>
+<p>For this paper the term has six measurable obligations: (i) an
+explicitly declared aspect set; (ii) typed relations among aspects;
+(iii) retained latent state rather than silently discarded views; (iv) a
+sequential traversal that can be regenerated; (v) source and rights
+boundaries attached to claims; and (vi) reproducible reconstruction from
+the pinned data and software surfaces. The tetrahedral atlas satisfies
+these criteria within its small formal domain; it does not thereby
+become a complete model of perception or of <em>Synergetics</em>.</p>
 <p>The adjective “omni-rational” is similarly operational rather than
 metaphysical. “Omni” refers to retaining a declared set of aspects and
 their relations across views; “rational” refers to explicit rules,
@@ -2403,6 +2549,58 @@ psychophysical scope.</td>
 id="the-strongest-alternative-do-we-need-the-tetrahedron"><span
 class="header-section-number">12.4</span> The Strongest Alternative: Do
 We Need the Tetrahedron?</h2>
+<h2 data-number="12.5"
+id="necessity-versus-usefulness-why-this-simplex"><span
+class="header-section-number">12.5</span> Necessity Versus Usefulness:
+Why This Simplex</h2>
+<p>The tetrahedron is useful here without being necessary to Blake’s
+language. The ablation below makes that distinction explicit:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Model</th>
+<th>What survives</th>
+<th>What disappears</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tetrahedral atlas</td>
+<td>Four aspects, three-dimensional depth, one/two/three-face
+partiality, Quadray rays, exact volume, and a finite atlas union</td>
+<td>Blake’s historical meanings remain external to the model</td>
+<td>Retain as the paper’s executable laboratory</td>
+</tr>
+<tr>
+<td>Abstract four-channel state</td>
+<td>Four labeled aspects and synchronous retention</td>
+<td>No camera geometry, face-cardinality proposition, or Quadray
+lineage</td>
+<td>Retain as the semantic control</td>
+</tr>
+<tr>
+<td>Four-sided planar model</td>
+<td>Four-sided indexing and atlas-level union</td>
+<td>No tetrahedral depth, minimal simplex structure, or 3D face-plane
+dependence</td>
+<td>Retain as a contrast, not as the main model</td>
+</tr>
+</tbody>
+</table>
+<p>The tetrahedron therefore contributes a minimal three-dimensional
+four-face simplex, a direct Quadray lineage, and a computable relation
+between partial views and atlas coverage. The ablation removes each
+contribution while retaining four-channel language; the analogy becomes
+weaker but does not collapse. This is why the model is selected for
+usefulness, not presented as a historical necessity or as a deduction
+from Blake.</p>
 <p>A skeptical reader might argue that Calè’s reconstructive account
 already supplies the relevant visual theory, making the tetrahedron
 unnecessary. That objection is partly right. The literary-historical
@@ -2423,8 +2621,8 @@ system should reveal where its precision comes from and where that
 precision stops.</p>
 <p>These replies are negative controls: they prevent a formal or visual
 result from silently expanding the claim’s scope.</p>
-<h2 data-number="12.5" id="the-negative-knowledge-of-the-analogy"><span
-class="header-section-number">12.5</span> The Negative Knowledge of the
+<h2 data-number="12.6" id="the-negative-knowledge-of-the-analogy"><span
+class="header-section-number">12.6</span> The Negative Knowledge of the
 Analogy</h2>
 <p>The project does not prove that Blake possessed a tetrahedral
 ontology, that Fuller derived his system from Blake, or that Quadray is
@@ -2438,8 +2636,8 @@ valuation or cognitive capture <span class="citation"
 data-cites="bimetalism2026 blakejiang2026">(<a
 href="#ref-bimetalism2026" role="doc-biblioref">Friedman 2026i</a>, <a
 href="#ref-blakejiang2026" role="doc-biblioref">2026f</a>)</span>.</p>
-<h2 data-number="12.6" id="returning-to-the-conjecture"><span
-class="header-section-number">12.6</span> Returning to the
+<h2 data-number="12.7" id="returning-to-the-conjecture"><span
+class="header-section-number">12.7</span> Returning to the
 Conjecture</h2>
 <p>The golden thread has a concrete form. Fuller’s vision can be
 presented as a philosophical system when presentation means a coupled
@@ -2668,6 +2866,22 @@ alongside the full graph. A reader needs a sequential route, but a
 scholarly claim needs to retain its alternate sources, objections,
 epistemic status, and release limits. The path is therefore an interface
 to the evidence state, not a substitute for it.</p>
+<h2 data-number="16.1" id="formal-proof-and-ablation-obligations"><span
+class="header-section-number">16.1</span> Formal Proof and Ablation
+Obligations</h2>
+<p>The formal proof in the geometry chapter is the general warrant for
+the one/two/three-face result. The generated tests are narrower: they
+instantiate translated, scaled, reflected, skew, and rational
+tetrahedra, compare orthographic and pinhole projections, reject
+interior and hull cameras, and verify that the atlas union—not a
+frame—can equal four. The tests are therefore executions of a proved
+proposition, not a replacement for the proof.</p>
+<p>The ablation table in the discussion chapter is the corresponding
+interpretive control. It prevents the paper from smuggling historical
+necessity into a successful software demonstration: the abstract
+four-channel state preserves the semantic idea without any tetrahedral
+geometry, while the planar model preserves four-way indexing without the
+three-dimensional face-plane identity.</p>
 <hr />
 <h1 data-number="17" id="sec:references"><span
 class="header-section-number">17</span> References: The Sources Behind

@@ -1,4 +1,7 @@
 from pathlib import Path
+import json
+import shutil
+import subprocess
 
 from fourfold_vision.figures import generate_all_figures, validate_figure_registry
 from fourfold_vision.viewer import build_viewer
@@ -27,3 +30,39 @@ def test_figures_and_viewer_are_generated(tmp_path: Path) -> None:
     assert "preset-face-on" in content
     assert "preset-edge" in content
     assert "preset-vertex" in content
+    assert (tmp_path / "web/fourfold_viewer_model.js").exists()
+    assert "aria-live=\"polite\"" in content
+    assert "<noscript>" in content
+
+
+def test_figure_validator_rejects_a_non_png_payload(tmp_path: Path) -> None:
+    figures = generate_all_figures(tmp_path / "figures", ROOT / "data/argument_graph.yaml")
+    junk = tmp_path / "figures/fourfold_tetrahedron.png"
+    junk.write_bytes(b"not-a-png" + b"x" * 5000)
+    errors = validate_figure_registry(tmp_path / "figures/figure_registry.json", tmp_path / "figures")
+    assert any("not a valid PNG" in error for error in errors)
+
+
+def test_node_viewer_semantics_match_python_fixtures(tmp_path: Path) -> None:
+    if shutil.which("node") is None:
+        return
+    viewer = build_viewer(tmp_path / "web/index.html")
+    script = (
+        "const m=require(process.argv[1]); "
+        "console.log(JSON.stringify({face:m.presetVisible('face-on').length, "
+        "edge:m.presetVisible('edge-oriented').length, "
+        "vertex:m.presetVisible('vertex-oriented').length, "
+        "atlas:m.atlasCoverage().length, contract:m.contract}));"
+    )
+    result = subprocess.run(
+        ["node", "-e", script, str(viewer.parent / "fourfold_viewer_model.js")],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    document = json.loads(result.stdout)
+    assert document["face"] == 1
+    assert document["edge"] == 2
+    assert document["vertex"] == 3
+    assert document["atlas"] == 4
+    assert document["contract"]["projection"] == "orthographic"

@@ -1,0 +1,42 @@
+schema_version: 1
+baseline_date: 2026-07-15
+note: >-
+  v0.3 baseline: these explicit H1 anchors were present in the publication
+  artifact before verifier hardening. Future revisions may add anchors but may
+  not delete or silently rename these identifiers.
+anchors:
+  - sec:abstract
+  - sec:cover
+  - sec:introduction
+  - sec:fuller_conjecture
+  - sec:blake_perception
+  - sec:geometry
+  - sec:symergetics
+  - sec:urner
+  - sec:computational_atlas
+  - sec:evidence
+  - sec:fuller_corpus
+  - sec:discussion
+  - sec:reproducibility
+  - sec:release
+  - sec:conclusion
+  - sec:appendix_schema
+  - sec:references
+current_anchors:
+  - sec:abstract
+  - sec:cover
+  - sec:introduction
+  - sec:fuller_conjecture
+  - sec:blake_perception
+  - sec:geometry
+  - sec:symergetics
+  - sec:urner
+  - sec:computational_atlas
+  - sec:evidence
+  - sec:fuller_corpus
+  - sec:discussion
+  - sec:reproducibility
+  - sec:release
+  - sec:conclusion
+  - sec:appendix_schema
+  - sec:references

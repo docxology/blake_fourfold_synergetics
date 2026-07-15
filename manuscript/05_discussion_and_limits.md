@@ -25,6 +25,14 @@ $$ {#eq:synchronous_form}
 “Synchronous” means co-present aspects and relations remain inspectable; it does
 not mean simultaneous optical visibility or escape from model bounds.
 
+For this paper the term has six measurable obligations: (i) an explicitly
+declared aspect set; (ii) typed relations among aspects; (iii) retained latent
+state rather than silently discarded views; (iv) a sequential traversal that
+can be regenerated; (v) source and rights boundaries attached to claims; and
+(vi) reproducible reconstruction from the pinned data and software surfaces.
+The tetrahedral atlas satisfies these criteria within its small formal domain;
+it does not thereby become a complete model of perception or of *Synergetics*.
+
 The adjective “omni-rational” is similarly operational rather than
 metaphysical. “Omni” refers to retaining a declared set of aspects and their
 relations across views; “rational” refers to explicit rules, exact-compatible
@@ -65,6 +73,24 @@ model:
 | A frequency plot may be read as a theory of seeing. | The statistic samples a formal classifier over remote directions; its caption, JSON status, and manuscript prose explicitly deny psychophysical scope. |
 
 ## The Strongest Alternative: Do We Need the Tetrahedron?
+
+## Necessity Versus Usefulness: Why This Simplex
+
+The tetrahedron is useful here without being necessary to Blake’s language. The
+ablation below makes that distinction explicit:
+
+| Model | What survives | What disappears | Decision |
+| --- | --- | --- | --- |
+| Tetrahedral atlas | Four aspects, three-dimensional depth, one/two/three-face partiality, Quadray rays, exact volume, and a finite atlas union | Blake’s historical meanings remain external to the model | Retain as the paper’s executable laboratory |
+| Abstract four-channel state | Four labeled aspects and synchronous retention | No camera geometry, face-cardinality proposition, or Quadray lineage | Retain as the semantic control |
+| Four-sided planar model | Four-sided indexing and atlas-level union | No tetrahedral depth, minimal simplex structure, or 3D face-plane dependence | Retain as a contrast, not as the main model |
+
+The tetrahedron therefore contributes a minimal three-dimensional four-face
+simplex, a direct Quadray lineage, and a computable relation between partial
+views and atlas coverage. The ablation removes each contribution while
+retaining four-channel language; the analogy becomes weaker but does not
+collapse. This is why the model is selected for usefulness, not presented as a
+historical necessity or as a deduction from Blake.
 
 A skeptical reader might argue that Calè’s reconstructive account already
 supplies the relevant visual theory, making the tetrahedron unnecessary. That

@@ -7,6 +7,7 @@ import subprocess
 from pathlib import Path
 
 from fourfold_vision.upstreams import load_upstream_catalog, verify_local_checkout
+from fourfold_vision.evidence import load_yaml
 
 
 def main() -> None:
@@ -17,6 +18,10 @@ def main() -> None:
     root = Path(__file__).resolve().parents[1]
     cache = root / ".cache/upstreams"
     pins = load_upstream_catalog(root / "data/upstream_manifest.yaml")
+    surfaces = {
+        record["upstream"]: tuple(record.get("source_paths", []))
+        for record in load_yaml(root / "data/upstream_surface_manifest.yaml").get("surfaces", [])
+    }
     for pin in pins:
         if pin.source_scope == "private" and not args.include_private:
             print(f"skip private upstream: {pin.name}")
@@ -30,7 +35,7 @@ def main() -> None:
             subprocess.run(["git", "clone", "--no-checkout", pin.repository, str(checkout)], check=True)
         subprocess.run(["git", "-C", str(checkout), "fetch", "--all", "--tags"], check=True)
         subprocess.run(["git", "-C", str(checkout), "checkout", "--detach", pin.commit], check=True)
-        if not verify_local_checkout(pin, checkout):
+        if not verify_local_checkout(pin, checkout, surfaces.get(pin.name, ())):
             raise SystemExit(f"checkout verification failed: {pin.name}")
         print(f"synced {pin.name} at {pin.commit}")
 

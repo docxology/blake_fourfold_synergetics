@@ -1,5 +1,7 @@
 from pathlib import Path
+import subprocess
 
+from fourfold_vision.models import UpstreamPin
 from fourfold_vision.upstreams import load_upstream_catalog, verify_local_checkout
 from fourfold_vision.upstream_analysis import build_upstream_analysis, validate_upstream_analysis, write_upstream_analysis
 
@@ -16,6 +18,27 @@ def test_upstream_catalog_has_public_and_private_pins() -> None:
 def test_unchecked_out_path_fails_closed() -> None:
     pin = load_upstream_catalog(ROOT / "data/upstream_manifest.yaml")[0]
     assert not verify_local_checkout(pin, ROOT / "does-not-exist")
+
+
+def test_local_checkout_verification_rejects_dirty_and_surface_drift(tmp_path: Path) -> None:
+    checkout = tmp_path / "checkout"
+    checkout.mkdir()
+    def run(*args: str) -> None:
+        subprocess.run(["git", *args], cwd=checkout, check=True, capture_output=True, text=True)
+    run("init", "-q")
+    run("config", "user.email", "test@example.com")
+    run("config", "user.name", "Test")
+    (checkout / "surface.txt").write_text("pinned\n", encoding="utf-8")
+    run("add", "surface.txt")
+    run("commit", "-qm", "initial")
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=checkout, capture_output=True, text=True, check=True).stdout.strip()
+    pin = UpstreamPin("test", "https://example.com/test", commit, "MIT", "public", "surface.txt")
+    assert verify_local_checkout(pin, checkout, ("surface.txt",))
+    (checkout / "surface.txt").write_text("changed\n", encoding="utf-8")
+    assert not verify_local_checkout(pin, checkout, ("surface.txt",))
+    run("restore", "surface.txt")
+    (checkout / "untracked.json").write_text("{}\n", encoding="utf-8")
+    assert not verify_local_checkout(pin, checkout, ("surface.txt",))
 
 
 def test_upstream_analysis_executes_real_public_surfaces(tmp_path: Path) -> None:
@@ -47,3 +70,10 @@ def test_upstream_analysis_is_graceful_without_cache(tmp_path: Path) -> None:
     assert report["symergetics"]["execution"]["executed"] is False
     assert report["quadcraft"]["execution"]["executed"] is False
     assert report["summary"]["fuller_sections"] == 14
+
+
+def test_private_section_verifier_fails_closed_without_authorized_checkout(tmp_path: Path) -> None:
+    from fourfold_vision.upstream_analysis import verify_private_fuller_sections
+
+    errors = verify_private_fuller_sections(ROOT, tmp_path / "private")
+    assert "private Fuller checkout is unavailable" in errors

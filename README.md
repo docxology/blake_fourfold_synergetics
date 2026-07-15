@@ -1,4 +1,4 @@
-# Fourfold Vision: William Blake, Buckminster Fuller, and the Geometry of Omnirational Seeing
+# Fourfold Vision v0.3: William Blake, Buckminster Fuller, and the Geometry of Omnirational Seeing
 
 This project develops a technical-philosophical paper around the Fuller
 Conjecture: a line of reasoning can present Buckminster Fuller’s Synergetics as
@@ -8,6 +8,12 @@ and the distinction between partial observation and synchronous integration.
 The exact formal guardrail is: for a non-degenerate convex tetrahedron and a
 strictly exterior camera, one frame exposes exactly 1, 2, or 3 faces—never 4.
 Four-face completeness is atlas-level coverage only.
+
+Version 0.3 makes that guardrail adversarially checkable. The implementation
+recomputes every frame from the supplied model, proves the bound with the
+area-weighted face-plane identity, records orthographic/perspective metadata,
+and fingerprints generated camera statistics against the exact model that
+produced them.
 
 The project is private-first. Public code dependencies are pinned by commit;
 the private `docxology/synergetics` corpus is represented only through
@@ -33,6 +39,7 @@ uv run python scripts/z_generate_manuscript_variables.py
 uv run python scripts/build_figures.py
 uv run python scripts/build_viewer.py
 uv run python scripts/validate_project.py
+uv run python scripts/validate_public_release.py
 uv run python scripts/sync_upstreams.py --dry-run
 uv run pytest tests/ --cov=src/fourfold_vision --cov-fail-under=90
 ```
@@ -46,6 +53,13 @@ and the interactive viewer, with
 `data/claim_ledger.yaml`, `data/cover_manifest.yaml`, and
 `data/upstream_metadata_audit.yaml`, and `output/data/provenance_manifest.json`
 providing the claim-to-source and ledger-checksum surfaces.
+
+`data/locator_ledger.yaml` distinguishes source reachability from verified
+article/edition locators; `data/anchor_baseline.yaml` prevents silent heading
+anchor deletion; and `data/public_release_allowlist.yaml` defines the explicit
+public selection. The public gate excludes the private Fuller section manifest,
+private/raw/provider payloads, the rights-restricted aggregate figure, and the
+private upstream analysis while preserving a reproducible private build.
 
 Publication metadata is renderer-safe: the author ORCID is propagated as the
 bare identifier `0000-0001-6232-9096`, while the DOI remains an empty field with
@@ -85,6 +99,21 @@ The new `output/data/visibility_statistics.json` is a finite diagnostic over
 negative-control bins but declares the valid exterior domain `{1, 2, 3}`. It is
 a formal classifier diagnostic—not a probability model of human vision—and the
 manuscript labels it accordingly.
+
+The browser surface is dependency-free and QuadCraft-informed, not a vendored
+QuadCraft engine. `output/web/fourfold_viewer_model.js` is a Node-compatible
+semantic contract: face-on, edge-oriented, and vertex-oriented presets must
+return 1, 2, and 3, while their atlas union returns 4. The HTML viewer adds
+keyboard-native controls, live status text, face labels independent of color,
+and a static no-JavaScript fallback.
+
+For private corpus verification only, run the explicit section-hash command
+with a locally authorized checkout:
+
+```bash
+uv run python scripts/verify_private_fuller_sections.py \
+  --checkout .cache/upstreams/fuller_synergetics_corpus
+```
 
 Render through the sibling template checkout after linking this project:
 

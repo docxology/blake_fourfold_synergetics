@@ -12,6 +12,7 @@ argument graph + channels ────┘
 manuscript + bib + variables ────────────────────> template renderer
 cover asset + cover manifest ─────────────────────> editorial front matter
 camera sampler ──────────────> visibility statistics ──> output/data/
+allowlist + rights matrix ───> public release manifest ─> output/reports/
 ```
 
 The geometry module contains no network or template-infrastructure imports.
@@ -32,6 +33,13 @@ source for the cover path, ORCID, and empty forthcoming DOI state.
 locations. The canonical fixtures are face-on (1), edge-oriented (2), and
 vertex-oriented (3). `ObservationFrame` rejects cardinality 0 and 4, while
 `FourfoldAtlas` may legitimately reconstruct cardinality 4 through a union.
+
+The frame verifier recomputes visibility and projection from the model rather
+than trusting serialized face labels. `compute_frame_observability` is strict
+about one frame; `compute_atlas_coverage` is the only four-face operation.
+Statistics persist the model vertices, centroid, safe remote radius, signature,
+and generation fingerprint so a plausible-looking but forged distribution
+cannot pass structural validation.
 
 The verifier surfaces are deliberately layered. Typed model constructors reject
 malformed state; pure functions establish geometric and statistical invariants;

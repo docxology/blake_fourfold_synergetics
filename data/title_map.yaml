@@ -87,6 +87,9 @@ titles:
     title: "The Cardinality of a View: One, Two, or Three"
   - file: 02_fourfold_geometry.md
     level: 2
+    title: "The Cardinality Proposition: A Proof by Face-Plane Dependence"
+  - file: 02_fourfold_geometry.md
+    level: 2
     title: "Sampling the Exterior: A Diagnostic, Not a Psychology"
   - file: 02a_symergetics_and_exact_arithmetic.md
     level: 1
@@ -177,6 +180,9 @@ titles:
     title: "The Strongest Alternative: Do We Need the Tetrahedron?"
   - file: 05_discussion_and_limits.md
     level: 2
+    title: "Necessity Versus Usefulness: Why This Simplex"
+  - file: 05_discussion_and_limits.md
+    level: 2
     title: The Negative Knowledge of the Analogy
   - file: 05_discussion_and_limits.md
     level: 2
@@ -206,6 +212,9 @@ titles:
     level: 1
     title: "Appendix: Evidence Obligations, Claim Types, and Release States"
     anchor: sec:appendix_schema
+  - file: 08_appendix_evidence_schema.md
+    level: 2
+    title: Formal Proof and Ablation Obligations
   - file: 99_references.md
     level: 1
     title: "References: The Sources Behind the Golden Thread"

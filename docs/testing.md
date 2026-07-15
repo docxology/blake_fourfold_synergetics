@@ -17,6 +17,9 @@ integration, publication, and release-boundary checks.
 | public upstream adapter execution | `upstream_analysis.py` | `test_upstreams.py` |
 | token and bibliography resolution | `manuscript_variables.py` | `test_manuscript.py` |
 | end-to-end project command | `cli.py` | `test_cli.py` |
+| clean pinned upstream surfaces | `upstreams.py`, `upstream_analysis.py` | `test_upstreams.py` |
+| locators, anchor baseline, public allowlist | `evidence.py`, `release.py` | `test_evidence.py` |
+| Node/Python viewer parity | `viewer_model.py` | `test_figures_and_viewer.py` |
 
 The camera-space statistic is tested for deterministic direction generation,
 unit-vector quality, complete count accounting, and a zero-four-face negative
@@ -42,3 +45,10 @@ uv run python scripts/build_figures.py
 uv run pytest tests/ --cov=src/fourfold_vision --cov-report=term-missing --cov-fail-under=90
 uv run python scripts/validate_project.py
 ```
+
+The formal proposition is tested against arbitrary translated, uniformly
+scaled, reflected/skew rational tetrahedra and both orthographic and pinhole
+projections. Negative controls include forged interior frames, hull cameras,
+four-face frame attempts, empty/incomplete atlases, stale statistics, invalid
+PNG payloads, dirty checkouts, modified selected upstream files, missing
+locators, deleted anchors, and private payloads in a public selection.
