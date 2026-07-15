@@ -35,8 +35,8 @@ uv run pytest tests/ --cov=src/fourfold_vision --cov-fail-under=90
 
 The manuscript is under `manuscript/`, generated figures are under
 `output/figures/`, and the browser viewer is written to `output/web/`.
-The build currently generates nine deterministic figures, a versioned
-comprehensive cover image, and the interactive viewer, with
+The build currently generates ten deterministic registry figures, a versioned
+comprehensive cover image, a machine-readable visibility diagnostic, and the interactive viewer, with
 `data/claim_ledger.yaml`, `data/cover_manifest.yaml`, and
 `data/upstream_metadata_audit.yaml`, and `output/data/provenance_manifest.json`
 providing the claim-to-source and ledger-checksum surfaces.
@@ -55,4 +55,19 @@ selected-surface checksums and real calculations from each public checkout.
 See `data/upstream_manifest.yaml`, `data/upstream_surface_manifest.yaml`,
 `data/upstream_metadata_audit.yaml`, and
 `docs/provenance.md` for the release boundary. The latest adversarial review
-and its concrete verifier repairs are recorded in `docs/reassessment.md`.
+and its concrete verifier repairs are recorded in `docs/reassessment.md` and
+`docs/first_principles_reassessment.md`.
+
+## Verification layers
+
+The project’s tests are intentionally modular: geometry/model contracts,
+camera-space statistics, evidence and rights ledgers, argument-graph validity,
+publication artifacts, and the CLI are tested separately. The GitHub Actions
+workflow runs the public-upstream acquisition and the same no-mock test gate;
+private corpus access is never required for CI.
+
+The new `output/data/visibility_statistics.json` is a finite diagnostic over
+720 deterministic Fibonacci-sphere directions. It reports the distribution of
+one, two, and three visible faces for remote camera directions. It is a formal
+classifier diagnostic—not a probability model of human vision—and the
+manuscript labels it accordingly.

@@ -1,16 +1,16 @@
 {
   "claim_boundary": "Compact evidence summary for manuscript validation; full fact dumps are opt-in debug output.",
-  "fact_count": 608,
+  "fact_count": 626,
   "freshness_warnings": [],
   "kind_counts": {
-    "artifact": 198,
+    "artifact": 200,
     "citation": 46,
-    "equation": 5,
-    "figure": 20,
-    "number": 322,
+    "equation": 6,
+    "figure": 22,
+    "number": 335,
     "section": 17
   },
-  "omitted_fact_count": 408,
+  "omitted_fact_count": 426,
   "sample_facts": [
     {
       "active": true,
@@ -158,6 +158,18 @@
     },
     {
       "active": true,
+      "checked_at": "2026-07-15T16:10:14+00:00",
+      "kind": "number",
+      "source": "output/data/visibility_statistics.json:$.schema_version",
+      "source_field": "$.schema_version",
+      "source_path": "output/data/visibility_statistics.json",
+      "source_tier": "generated_metric",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "1"
+    },
+    {
+      "active": true,
       "checked_at": "2026-07-14T22:05:42+00:00",
       "kind": "number",
       "source": "output/data/upstream_analysis.json:$.blake.category_counts.color_prints",
@@ -274,7 +286,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -286,7 +298,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -298,7 +310,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -310,7 +322,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -322,7 +334,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -334,7 +346,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -346,7 +358,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -358,7 +370,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -370,7 +382,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -382,7 +394,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -394,7 +406,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -406,7 +418,19 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T16:10:14+00:00",
+      "kind": "number",
+      "source": "output/data/visibility_statistics.json:$.schema_version (numeric variant)",
+      "source_field": "$.schema_version",
+      "source_path": "output/data/visibility_statistics.json",
+      "source_tier": "generated_metric",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100%"
     },
     {
       "active": true,
@@ -418,7 +442,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -430,7 +454,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -442,7 +466,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -454,7 +478,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -466,7 +490,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -478,7 +502,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -490,7 +514,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -502,7 +526,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -514,7 +538,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -526,7 +550,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -538,7 +562,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -550,7 +574,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -562,7 +586,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -574,7 +598,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -586,7 +610,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -598,7 +622,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -610,7 +634,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -622,7 +646,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -634,7 +658,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -646,7 +670,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -658,7 +682,19 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T16:10:14+00:00",
+      "kind": "number",
+      "source": "output/data/visibility_statistics.json:$.schema_version (numeric variant)",
+      "source_field": "$.schema_version",
+      "source_path": "output/data/visibility_statistics.json",
+      "source_tier": "generated_metric",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100"
     },
     {
       "active": true,
@@ -670,7 +706,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -682,7 +718,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -694,7 +730,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -706,7 +742,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -718,7 +754,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -730,7 +766,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -742,7 +778,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -754,7 +790,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -766,7 +802,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -1790,6 +1826,30 @@
     },
     {
       "active": true,
+      "checked_at": "2026-07-15T16:10:14+00:00",
+      "kind": "number",
+      "source": "output/data/visibility_statistics.json:$.counts.0",
+      "source_field": "$.counts.0",
+      "source_path": "output/data/visibility_statistics.json",
+      "source_tier": "generated_metric",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "0"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T16:10:14+00:00",
+      "kind": "number",
+      "source": "output/data/visibility_statistics.json:$.counts.4",
+      "source_field": "$.counts.4",
+      "source_path": "output/data/visibility_statistics.json",
+      "source_tier": "generated_metric",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "0"
+    },
+    {
+      "active": true,
       "checked_at": "2026-07-14T22:05:42+00:00",
       "kind": "number",
       "source": "output/data/upstream_analysis.json:$.fonds.records[19].readme_bytes",
@@ -2074,7 +2134,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "0.031"
+      "value": "3.1"
     },
     {
       "active": true,
@@ -2086,7 +2146,103 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "3.1"
+      "value": "0.031"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T16:10:14+00:00",
+      "kind": "number",
+      "source": "output/data/visibility_statistics.json:$.counts.1",
+      "source_field": "$.counts.1",
+      "source_path": "output/data/visibility_statistics.json",
+      "source_tier": "generated_metric",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "123"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T16:10:14+00:00",
+      "kind": "number",
+      "source": "output/data/visibility_statistics.json:$.counts.1 (numeric variant)",
+      "source_field": "$.counts.1",
+      "source_path": "output/data/visibility_statistics.json",
+      "source_tier": "generated_metric",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "1.23"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T16:10:14+00:00",
+      "kind": "number",
+      "source": "output/data/visibility_statistics.json:$.counts.2",
+      "source_field": "$.counts.2",
+      "source_path": "output/data/visibility_statistics.json",
+      "source_tier": "generated_metric",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "475"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T16:10:14+00:00",
+      "kind": "number",
+      "source": "output/data/visibility_statistics.json:$.counts.2 (numeric variant)",
+      "source_field": "$.counts.2",
+      "source_path": "output/data/visibility_statistics.json",
+      "source_tier": "generated_metric",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "4.75"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T16:10:14+00:00",
+      "kind": "number",
+      "source": "output/data/visibility_statistics.json:$.counts.3",
+      "source_field": "$.counts.3",
+      "source_path": "output/data/visibility_statistics.json",
+      "source_tier": "generated_metric",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "122"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T16:10:14+00:00",
+      "kind": "number",
+      "source": "output/data/visibility_statistics.json:$.counts.3 (numeric variant)",
+      "source_field": "$.counts.3",
+      "source_path": "output/data/visibility_statistics.json",
+      "source_tier": "generated_metric",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "1.22"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T16:10:14+00:00",
+      "kind": "number",
+      "source": "output/data/visibility_statistics.json:$.samples",
+      "source_field": "$.samples",
+      "source_path": "output/data/visibility_statistics.json",
+      "source_tier": "generated_metric",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "720"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T16:10:14+00:00",
+      "kind": "number",
+      "source": "output/data/visibility_statistics.json:$.samples (numeric variant)",
+      "source_field": "$.samples",
+      "source_path": "output/data/visibility_statistics.json",
+      "source_tier": "generated_metric",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "7.2"
     },
     {
       "active": true,
@@ -2255,169 +2411,13 @@
       "stale": false,
       "tolerance": 0.0,
       "value": "0.18"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.blake.category_counts.watercolors_drawings (numeric variant)",
-      "source_field": "$.blake.category_counts.watercolors_drawings",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "0.18"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.blake.work_type_counts.illustration (numeric variant)",
-      "source_field": "$.blake.work_type_counts.illustration",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "0.18"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.blake.category_counts.drawings",
-      "source_field": "$.blake.category_counts.drawings",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "5"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.quadmath.modules.src/discrete_variational.py.top_level_definitions",
-      "source_field": "$.quadmath.modules.src/discrete_variational.py.top_level_definitions",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "5"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.summary.upstream_surfaces",
-      "source_field": "$.summary.upstream_surfaces",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "5"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.blake.category_counts.drawings (numeric variant)",
-      "source_field": "$.blake.category_counts.drawings",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "0.05"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.quadmath.modules.src/discrete_variational.py.top_level_definitions (numeric variant)",
-      "source_field": "$.quadmath.modules.src/discrete_variational.py.top_level_definitions",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "0.05"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.summary.upstream_surfaces (numeric variant)",
-      "source_field": "$.summary.upstream_surfaces",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "0.05"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.blake.category_counts.engravings",
-      "source_field": "$.blake.category_counts.engravings",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "2"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.blake.category_counts.letters",
-      "source_field": "$.blake.category_counts.letters",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "2"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.blake.category_counts.poems",
-      "source_field": "$.blake.category_counts.poems",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "2"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.blake.work_type_counts.letter",
-      "source_field": "$.blake.work_type_counts.letter",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "2"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.blake.work_type_counts.poem",
-      "source_field": "$.blake.work_type_counts.poem",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "2"
     }
   ],
   "schema": "template-evidence-registry-report-v1",
   "source_tiers": {
-    "artifact": 240,
+    "artifact": 245,
     "bibliography": 46,
     "configuration": 119,
-    "generated_metric": 203
+    "generated_metric": 216
   }
 }

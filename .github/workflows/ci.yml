@@ -1,0 +1,31 @@
+name: Fourfold Vision verification
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Install locked dependencies
+        run: uv sync --locked
+      - name: Acquire public upstream pins
+        run: uv run python scripts/sync_upstreams.py
+      - name: Build executable upstream report
+        run: uv run python scripts/build_upstream_analysis.py
+      - name: Build deterministic publication surfaces
+        run: uv run python scripts/build_figures.py
+      - name: Run no-mock tests and coverage gate
+        run: uv run pytest tests/ --cov=src/fourfold_vision --cov-report=term-missing --cov-fail-under=90
+      - name: Validate project contract
+        run: uv run python scripts/validate_project.py

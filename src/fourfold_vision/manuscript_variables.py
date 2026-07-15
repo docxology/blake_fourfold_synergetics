@@ -11,6 +11,7 @@ from .argument_graph import load_argument_graph
 from .evidence import load_yaml
 from .geometry import build_fourfold_atlas, verify_geometry_invariants
 from .upstream_analysis import build_upstream_analysis
+from .statistics import compute_visibility_statistics
 
 
 TOKEN_RE = re.compile(r"\{\{([A-Z][A-Z0-9_]*)\}\}")
@@ -22,6 +23,7 @@ def generate_variables(project_root: str | Path) -> dict[str, str]:
     report = verify_geometry_invariants(atlas=atlas)
     citations = load_yaml(root / "data/citation_ledger.yaml").get("citations", [])
     graph = load_argument_graph(root / "data/argument_graph.yaml")
+    visibility = compute_visibility_statistics(samples=720)
     analysis_path = root / "output/data/upstream_analysis.json"
     if analysis_path.exists():
         try:
@@ -51,6 +53,12 @@ def generate_variables(project_root: str | Path) -> dict[str, str]:
         "MISSING_SURFACE_SYMBOLS": str(summary["missing_surface_symbols"]),
         "PRIVATE_METADATA_MATCHES": str(summary["private_metadata_matches"]),
         "PRIVATE_METADATA_STATUS": str(summary["private_metadata_status"]),
+        "VISIBILITY_SAMPLES": str(visibility.samples),
+        "MEAN_VISIBLE_FACES": f"{float(visibility.mean_visible_faces):.3f}",
+        "MEAN_OBSERVABILITY": f"{float(visibility.mean_observability):.3f}",
+        "VISIBLE_FACE_DISTRIBUTION": ", ".join(
+            f"{face_count}:{count}" for face_count, count in visibility.distribution.items()
+        ),
     }
 
 

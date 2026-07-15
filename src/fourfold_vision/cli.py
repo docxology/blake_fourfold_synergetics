@@ -20,8 +20,10 @@ from .evidence import (
     write_provenance_manifest,
 )
 from .figures import generate_all_figures
+from .figures import validate_figure_registry
 from .geometry import verify_geometry_invariants
 from .argument_graph import load_argument_graph, validate_argument_graph
+from .statistics import validate_visibility_statistics, write_visibility_statistics
 from .viewer import build_viewer
 from .upstream_analysis import validate_upstream_analysis
 
@@ -33,6 +35,7 @@ def _root() -> Path:
 def build_figures_command() -> None:
     root = _root()
     paths = generate_all_figures(root / "output/figures", root / "data/argument_graph.yaml")
+    write_visibility_statistics(root / "output/data/visibility_statistics.json")
     build_viewer(root / "output/web/fourfold_viewer.html")
     print(f"generated {len(paths)} figures and the browser viewer")
 
@@ -58,6 +61,12 @@ def validate_command() -> None:
     errors.extend(validate_claim_ledger(root / "data/claim_ledger.yaml", citation_keys))
     errors.extend(validate_bibliography(root / "data/citation_ledger.yaml", root / "manuscript/references.bib", root / "manuscript"))
     errors.extend(validate_argument_graph(load_argument_graph(root / "data/argument_graph.yaml"), citation_keys))
+    errors.extend(validate_figure_registry(root / "output/figures/figure_registry.json", root / "output/figures"))
+    statistics_path = root / "output/data/visibility_statistics.json"
+    if statistics_path.exists():
+        errors.extend(validate_visibility_statistics(statistics_path))
+    else:
+        errors.append("visibility statistics artifact is missing")
     report = verify_geometry_invariants()
     if not report.passed:
         errors.extend(report.errors)

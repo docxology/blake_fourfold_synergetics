@@ -300,6 +300,41 @@ union is the atlas coverage state. A row of four visible faces is
 intentionally absent as a negative
 control.}\label{fig:visibility_matrix}
 \end{figure}
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{A finite camera-space statistic}
+\protect\phantomsection\label{a-finite-camera-space-statistic}
+The atlas is a constructive existence result: these selected frames
+cover all four faces. It does not by itself describe the distribution of
+face counts over directions. To make that distinction measurable, the
+build samples 720 midpoints of a deterministic Fibonacci sphere and
+places the camera on a remote exterior sphere. If
+\(k_i=|V(mathbf{c}_i)|\), the diagnostic reports:
+
+\[
+\bar{k}=\frac{1}{N}\sum_{i=1}^{N}k_i,
+\qquad
+\bar{o}=\frac{\bar{k}}{4},
+\qquad N=720.
+\] \{\#eq:visibility\_statistic\}
+
+The current run reports a mean of 1.999 visible faces and a mean
+observability of 0.500; its complete count distribution is
+\breaktt{0:0,\ 1:123,\ 2:475,\ 3:122,\ 4:0} (key = visible-face count,
+value = sampled directions). This is a formal classifier diagnostic. It
+is not a model of human vision, a psychophysical estimate, or a claim
+that any face count has a natural probability in Blake's poetry. The
+remote-camera choice removes the otherwise confounding case in which a
+camera sphere intersects the tetrahedron itself.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.88\linewidth,height=0.46\textheight,keepaspectratio,alt={Deterministic camera-space diagnostic over 720 remote Fibonacci-sphere directions. One, two, and three visible faces occur; zero and four are absent. The finite sample describes the classifier, not human visual probability.}]{../figures/visibility_statistics.png}
+\caption{Deterministic camera-space diagnostic over 720 remote
+Fibonacci-sphere directions. One, two, and three visible faces occur;
+zero and four are absent. The finite sample describes the classifier,
+not human visual probability.}\label{fig:visibility_statistics}
+\end{figure}
 
 \begin{figure}
 \centering

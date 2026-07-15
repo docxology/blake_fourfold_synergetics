@@ -17,6 +17,7 @@ from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 from .argument_graph import load_argument_graph
 from .evidence import load_yaml
 from .geometry import FACE_VERTICES, TetrahedronModel, build_fourfold_atlas
+from .statistics import compute_visibility_statistics
 
 PALETTE = {
     "ink": "#1f2933",
@@ -33,6 +34,7 @@ FIGURE_SPECS = (
     ("fig:fourfold_tetrahedron", "fourfold_tetrahedron.png", "Formal tetrahedral model: four indexed faces, with color used as a computational identifier rather than a Blakean category."),
     ("fig:observation_atlas", "observation_atlas.png", "Four partial orthographic camera frames whose coordinated union covers the four indexed faces without making any one frame complete."),
     ("fig:visibility_matrix", "visibility_matrix.png", "Binary visibility matrix: each row is a partial camera frame; completeness appears only in the union across rows."),
+    ("fig:visibility_statistics", "visibility_statistics.png", "Deterministic camera-space diagnostic: a finite Fibonacci-sphere sample classifies one, two, or three visible faces, never four; this is not a model of human visual probability."),
     ("fig:quadray_invariants", "quadray_invariants.png", "Computational gate for the formal bridge: tetrahedral structure, exact volume, round-trip normalization, and the partial-view negative control."),
     ("fig:coordinate_conventions", "coordinate_conventions.png", "Declared coordinate and volume conventions: the local rational model, Symergetics IVM units, and the QuadCraft browser reference are related but not silently equated."),
     ("fig:fourfold_channels", "fourfold_channels.png", "Project-level interpretive channels—Vision, Imagination, Relation, and Totality—kept distinct from formal face indices."),
@@ -90,6 +92,45 @@ def write_figure_registry(output_dir: str | Path) -> Path:
     path = output_dir / "figure_registry.json"
     path.write_text(json.dumps(registry, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return path
+
+
+def validate_figure_registry(registry_path: str | Path, output_dir: str | Path) -> tuple[str, ...]:
+    """Fail closed when a registry points at missing or non-deterministic figures."""
+
+    registry_path = Path(registry_path)
+    output_dir = Path(output_dir)
+    errors: list[str] = []
+    try:
+        registry = json.loads(registry_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        return (f"figure registry unreadable: {error}",)
+    if not isinstance(registry, dict):
+        return ("figure registry must be a mapping",)
+    expected = {label: (filename, caption) for label, filename, caption in FIGURE_SPECS}
+    if set(registry) != set(expected):
+        missing = sorted(set(expected) - set(registry))
+        extra = sorted(set(registry) - set(expected))
+        if missing:
+            errors.append("figure registry missing: " + ", ".join(missing))
+        if extra:
+            errors.append("figure registry has unexpected entries: " + ", ".join(extra))
+    for label, (filename, caption) in expected.items():
+        record = registry.get(label)
+        if not isinstance(record, dict):
+            errors.append(f"figure registry record is not a mapping: {label}")
+            continue
+        if record.get("filename") != filename:
+            errors.append(f"figure registry filename mismatch: {label}")
+        if record.get("caption") != caption:
+            errors.append(f"figure registry caption mismatch: {label}")
+        if record.get("label") != label:
+            errors.append(f"figure registry label mismatch: {label}")
+        if record.get("metadata", {}).get("deterministic") is not True:
+            errors.append(f"figure is not marked deterministic: {label}")
+        figure_path = output_dir / filename
+        if not figure_path.is_file() or figure_path.stat().st_size <= 1000:
+            errors.append(f"figure artifact missing or too small: {filename}")
+    return tuple(errors)
 
 
 def generate_tetrahedron_figure(output_dir: Path) -> Path:
@@ -203,6 +244,28 @@ def generate_visibility_matrix_figure(output_dir: Path) -> Path:
     return _save(fig, output_dir, "visibility_matrix.png")
 
 
+def generate_visibility_statistics_figure(output_dir: Path) -> Path:
+    """Plot a finite, deterministic camera-direction diagnostic."""
+
+    statistics = compute_visibility_statistics(samples=720)
+    distribution = statistics.distribution
+    labels = ["0", "1", "2", "3", "4"]
+    colors = [PALETTE["latent"], PALETTE["blue"], PALETTE["orange"], PALETTE["green"], PALETTE["red"]]
+    fig, axis = plt.subplots(figsize=(7.4, 4.2))
+    bars = axis.bar(labels, [distribution[index] for index in range(5)], color=colors, edgecolor=PALETTE["ink"])
+    axis.set_xlabel("number of indexed faces classified visible")
+    axis.set_ylabel("camera directions (n=720)")
+    axis.set_title("Camera-space diagnostic: no sampled frame exposes four faces")
+    axis.set_ylim(0, max(distribution.values()) * 1.2)
+    for bar, face_count in zip(bars, range(5)):
+        count = distribution[face_count]
+        fraction = count / statistics.samples
+        axis.text(bar.get_x() + bar.get_width() / 2, count + statistics.samples * 0.02, f"{count}\n({fraction:.1%})", ha="center", va="bottom", fontsize=8)
+    axis.text(0.5, -0.23, "Fibonacci-sphere midpoints; formal classifier only, not a human-vision probability model.", transform=axis.transAxes, ha="center", fontsize=8.5, color=PALETTE["ink"])
+    fig.tight_layout()
+    return _save(fig, output_dir, "visibility_statistics.png")
+
+
 def generate_channel_mapping_figure(output_dir: Path, mapping_path: Path | None = None) -> Path:
     if mapping_path is None:
         mapping_path = output_dir.parents[1] / "data/mappings/fourfold_channels.yaml"
@@ -308,6 +371,7 @@ def generate_all_figures(output_dir: str | Path, graph_path: str | Path) -> tupl
         generate_tetrahedron_figure(output_dir),
         generate_observation_atlas_figure(output_dir),
         generate_visibility_matrix_figure(output_dir),
+        generate_visibility_statistics_figure(output_dir),
         generate_invariants_figure(output_dir),
         generate_coordinate_conventions_figure(output_dir),
         generate_channel_mapping_figure(output_dir, graph_path.parent / "mappings/fourfold_channels.yaml"),

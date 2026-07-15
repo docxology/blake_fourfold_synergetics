@@ -2,8 +2,9 @@
 
 This project is a private, publication-oriented computational manuscript about
 William Blake, Buckminster Fuller, Quadray geometry, and partial observation.
-Read this file with `README.md`, `docs/architecture.md`, and the manuscript
-guidance before changing project files.
+Read this file with `README.md`, `docs/architecture.md`,
+`docs/first_principles_reassessment.md`, and the manuscript guidance before
+changing project files.
 
 ## Boundaries
 
@@ -19,6 +20,14 @@ guidance before changing project files.
 - Use real deterministic fixtures and no mocks in tests.
 - Preserve the distinction between historical evidence, mathematical results,
   interpretive analogy, and software output.
+- Do not treat a passing validator as a historical warrant: every new claim
+  must be assigned an epistemic status and linked to a ledger record.
+- Keep generated `output/data/` artifacts reproducible and ignored; generated
+  figures remain in `output/figures/` because the publication pipeline requires
+  them there.
+- Do not run `git add` or `git commit` from the parent sidecar while its
+  worktree contains unrelated changes. This project has its own private Git
+  remote and is reconciled from this directory.
 
 ## Commands
 
@@ -28,6 +37,7 @@ uv run pytest tests/ --cov=src/fourfold_vision --cov-fail-under=90
 uv run python scripts/build_figures.py
 uv run python scripts/build_viewer.py
 uv run python scripts/validate_project.py
+uv run python scripts/verify_upstream_metadata.py
 ```
 
 Render through the sibling template checkout, not from this repository's root:
@@ -44,3 +54,14 @@ The tetrahedron analogy means that a complete invariant or atlas can preserve
 four aspects while each ordinary perspective remains partial. It must not be
 written as the literal claim that a person can visually see four tetrahedral
 faces at once, or that Blake historically anticipated Quadray.
+
+## Review loop
+
+Use the project’s three-pass review order for substantive changes:
+
+1. Deconstruct the deliverable into source, formal, software, and release
+   contracts.
+2. Challenge assumptions with malformed inputs, stale artifacts, citation
+   drift, rights leakage, and historical overclaim tests.
+3. Reconstruct the smallest coherent implementation, then render and verify
+   the full artifact through the sibling template checkout.

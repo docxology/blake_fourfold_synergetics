@@ -1,0 +1,33 @@
+# Testing and verification contracts
+
+The acceptance target is at least 90% line coverage with no mocks. Coverage is
+a floor, not the definition of correctness. The project combines unit,
+integration, publication, and release-boundary checks.
+
+| Contract | Primary implementation | Test surface |
+| --- | --- | --- |
+| exact-compatible coordinates | `geometry.py` | `test_geometry.py` |
+| typed state and partial frames | `models.py` | `test_models.py` |
+| no four-face perspective | `geometry.py` + `statistics.py` | `test_geometry.py`, `test_statistics.py` |
+| deterministic figure registry | `figures.py` | `test_figures_and_viewer.py` |
+| source-backed golden thread | `argument_graph.py` | `test_argument_graph.py` |
+| citations, DOI audit, and rights | `evidence.py` | `test_evidence.py`, `test_publication_contracts.py` |
+| public upstream adapter execution | `upstream_analysis.py` | `test_upstreams.py` |
+| token and bibliography resolution | `manuscript_variables.py` | `test_manuscript.py` |
+| end-to-end project command | `cli.py` | `test_cli.py` |
+
+The camera-space statistic is tested for deterministic direction generation,
+unit-vector quality, complete count accounting, and a zero-four-face negative
+control. Its status is `formal_diagnostic_only`; no test interprets it as a
+psychophysical result.
+
+For a fresh public checkout:
+
+```bash
+uv sync --locked
+uv run python scripts/sync_upstreams.py
+uv run python scripts/build_upstream_analysis.py
+uv run python scripts/build_figures.py
+uv run pytest tests/ --cov=src/fourfold_vision --cov-report=term-missing --cov-fail-under=90
+uv run python scripts/validate_project.py
+```

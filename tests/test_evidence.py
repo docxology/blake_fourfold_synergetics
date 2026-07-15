@@ -41,7 +41,7 @@ def test_project_ledgers_pass_private_build_validation() -> None:
     assert validate_claim_ledger(ROOT / "data/claim_ledger.yaml", citation_keys) == ()
     assert validate_cover_manifest(ROOT / "data/cover_manifest.yaml") == ()
     assert validate_bibliography(ROOT / "data/citation_ledger.yaml", ROOT / "manuscript/references.bib", ROOT / "manuscript") == ()
-    assert len(load_evidence_claims(ROOT / "data/claim_ledger.yaml")) == 12
+    assert len(load_evidence_claims(ROOT / "data/claim_ledger.yaml")) == 13
 
 
 def test_public_rights_gate_rejects_private_payloads() -> None:
@@ -68,7 +68,7 @@ def test_provenance_manifest_can_include_project_ledgers(tmp_path: Path) -> None
     assert "data/claim_ledger.yaml" in document["ledger_checksums"]
     assert "data/cover_manifest.yaml" in document["ledger_checksums"]
     assert document["cover_artifact"]["sha256"] == "47e95339881029ebbf68bd60d40ae2a3fd78d4991bc972e429c5a542368fa1f9"
-    assert document["claim_ids"][-1] == "media_figure_ground_bridge"
+    assert document["claim_ids"][-1] == "camera_space_visibility_diagnostic"
 
 
 def test_invalid_ledgers_report_missing_fields(tmp_path: Path) -> None:
@@ -140,3 +140,77 @@ def test_analysis_validator_fails_closed_when_public_checkouts_are_absent(tmp_pa
     )
     errors = validate_upstream_analysis(output)
     assert "public upstream checkout unavailable: blake" in errors
+
+
+def test_ledger_validators_fail_closed_on_malformed_records(tmp_path: Path) -> None:
+    citations = tmp_path / "citations.yaml"
+    citations.write_text(
+        "citations:\n  - scalar\n  - {}\n  - key: a\n    title: A\n    kind: test\n  - key: a\n    title: A2\n    kind: test\n",
+        encoding="utf-8",
+    )
+    assert any("not a mapping" in error for error in validate_citation_ledger(citations))
+    claims = tmp_path / "claims.yaml"
+    claims.write_text(
+        "claims:\n  - scalar\n  - {}\n  - id: c\n    status: invalid\n    source_keys: [unknown]\n",
+        encoding="utf-8",
+    )
+    assert validate_claim_ledger(claims, {"known"})
+    sources = tmp_path / "sources.yaml"
+    sources.write_text(
+        "sources:\n  - scalar\n  - {}\n  - id: s\n    citation_keys: [unknown]\n",
+        encoding="utf-8",
+    )
+    assert validate_source_ledger(sources, {"known"})
+    fonds = tmp_path / "fonds.yaml"
+    fonds.write_text(
+        "fonds:\n  - scalar\n  - {}\n  - id: f\n    citation_keys: [unknown]\n",
+        encoding="utf-8",
+    )
+    assert validate_fonds_manifest(fonds, {"known"})
+    surfaces = tmp_path / "surfaces.yaml"
+    surfaces.write_text(
+        "surfaces:\n  - scalar\n  - {}\n  - upstream: u\n    citation_keys: [unknown]\n",
+        encoding="utf-8",
+    )
+    assert validate_surface_manifest(surfaces, {"known"})
+    private = tmp_path / "private.yaml"
+    private.write_text(
+        "private: false\nrelease: raw\nsections:\n  - scalar\n  - {}\n"
+        "  - id: s\n    blob_sha: bad\n    size_bytes: nope\n"
+        "  - id: s\n    blob_sha: bad\n    size_bytes: 0\n",
+        encoding="utf-8",
+    )
+    assert validate_private_section_manifest(private)
+    upstreams = tmp_path / "upstreams.yaml"
+    upstreams.write_text(
+        "upstreams:\n  - scalar\n  - {}\n  - name: u\n    repository: local\n    source_scope: strange\n    commit: bad\n",
+        encoding="utf-8",
+    )
+    assert validate_upstream_manifest(upstreams)
+    rights = tmp_path / "rights.yaml"
+    rights.write_text(
+        "rights:\n  - scalar\n  - id: r\n    visibility: strange\n    raw_payload: false\n    decision: test\n",
+        encoding="utf-8",
+    )
+    assert validate_rights_gate(rights)
+
+
+def test_metadata_and_cover_validators_report_structural_failures(tmp_path: Path) -> None:
+    audit = tmp_path / "audit.yaml"
+    audit.write_text(
+        "schema_version: 0\nverified_on: bad\naudits:\n  - scalar\n"
+        "  - upstream: unknown\n    citation_key: unknown\n    canonical_record: {}\n"
+        "    companion_records: [{}]\n    observed_identifiers: []\n    resolution: ''\n    status: pending\n"
+        "  - upstream: quadmath\n    citation_key: unknown\n    canonical_record: {}\n    companion_records: []\n    observed_identifiers: []\n    resolution: ''\n    status: pending\n"
+        "  - upstream: quadmath\n    citation_key: unknown\n    canonical_record: {}\n    companion_records: []\n    observed_identifiers: []\n    resolution: ''\n    status: pending\n",
+        encoding="utf-8",
+    )
+    errors = validate_upstream_metadata_audit(
+        audit, ROOT / "data/upstream_manifest.yaml", ROOT / "data/citation_ledger.yaml"
+    )
+    assert any("not a mapping" in error for error in errors)
+    cover_root = tmp_path / "cover_project"
+    (cover_root / "data").mkdir(parents=True)
+    bad_cover = cover_root / "data/cover.yaml"
+    bad_cover.write_text("cover: {}\n", encoding="utf-8")
+    assert validate_cover_manifest(bad_cover)

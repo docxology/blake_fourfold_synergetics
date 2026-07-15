@@ -14,6 +14,8 @@ def test_fourfold_state_requires_exact_mapping_and_sources() -> None:
         FourfoldState({"one": 1}, {"one": "x"}, ("source",))
     with pytest.raises(ValueError):
         FourfoldState({"a": 1, "b": 2, "c": 3, "d": 4}, {"a": "a", "b": "b", "c": "c", "d": "d"}, ())
+    with pytest.raises(ValueError):
+        FourfoldState({"a": float("nan"), "b": 2, "c": 3, "d": 4}, {"a": "a", "b": "b", "c": "c", "d": "d"}, ("source",))
 
 
 def test_observation_contracts_partition_faces() -> None:
@@ -25,6 +27,8 @@ def test_observation_contracts_partition_faces() -> None:
         ObservationFrame((1.0, 2.0, 3.0), ((0.0, 0.0),) * 4, (0,), (0, 1, 2))
     with pytest.raises(ValueError):
         ObservationFrame((1.0, 2.0, 3.0), ((0.0, 0.0),) * 4, (0, 0), (1, 2, 3))
+    with pytest.raises(ValueError):
+        ObservationFrame((1.0, 2.0), ((0.0, 0.0),) * 4, (0,), (1, 2, 3))  # type: ignore[arg-type]
     atlas = FourfoldAtlas((frame,), (0, 2))
     assert not atlas.complete
     with pytest.raises(ValueError):

@@ -120,4 +120,29 @@ Relation, and Totality—without collapsing them into the face indices.
 
 ![Binary visibility matrix for the formal observability rule: rows are camera frames, columns are indexed faces, and the column-wise union is the atlas coverage state. A row of four visible faces is intentionally absent as a negative control.](../output/figures/visibility_matrix.png){#fig:visibility_matrix width=88%}
 
+## A finite camera-space statistic
+
+The atlas is a constructive existence result: these selected frames cover all
+four faces. It does not by itself describe the distribution of face counts over
+directions. To make that distinction measurable, the build samples 720
+midpoints of a deterministic Fibonacci sphere and places the camera on a remote
+exterior sphere. If $k_i=|V(mathbf{c}_i)|$, the diagnostic reports:
+
+$$
+\bar{k}=\frac{1}{N}\sum_{i=1}^{N}k_i,
+\qquad
+\bar{o}=\frac{\bar{k}}{4},
+\qquad N={{VISIBILITY_SAMPLES}}.
+$$ {#eq:visibility_statistic}
+
+The current run reports a mean of {{MEAN_VISIBLE_FACES}} visible faces and a
+mean observability of {{MEAN_OBSERVABILITY}}; its complete count distribution
+is `{{VISIBLE_FACE_DISTRIBUTION}}` (key = visible-face count, value = sampled
+directions). This is a formal classifier diagnostic. It is not a model of human
+vision, a psychophysical estimate, or a claim that any face count has a natural
+probability in Blake’s poetry. The remote-camera choice removes the otherwise
+confounding case in which a camera sphere intersects the tetrahedron itself.
+
+![Deterministic camera-space diagnostic over 720 remote Fibonacci-sphere directions. One, two, and three visible faces occur; zero and four are absent. The finite sample describes the classifier, not human visual probability.](../output/figures/visibility_statistics.png){#fig:visibility_statistics width=88%}
+
 ![Project-level interpretive channels—Vision, Imagination, Relation, and Totality—mapped to formal indices while remaining separate from the tetrahedral implementation and from any historical claim that Blake used a coordinate system.](../output/figures/fourfold_channels.png){#fig:fourfold_channels width=92%}

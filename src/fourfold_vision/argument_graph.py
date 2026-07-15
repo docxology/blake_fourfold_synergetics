@@ -16,8 +16,12 @@ def build_argument_graph(
     """Build a typed argument graph from already parsed source records."""
 
     node_ids = tuple(node.node_id for node in nodes)
+    if any(not isinstance(node_id, str) or not node_id.strip() for node_id in node_ids):
+        raise ValueError("argument graph node IDs must be non-empty strings")
     if len(set(node_ids)) != len(node_ids):
         raise ValueError("argument graph node IDs must be unique")
+    if not golden_thread:
+        raise ValueError("argument graph requires a non-empty golden thread")
     return ArgumentGraph({node.node_id: node for node in nodes}, tuple(edges), tuple(golden_thread))
 
 
@@ -52,6 +56,8 @@ def validate_argument_graph(
         if not node.source_keys:
             errors.append(f"node has no source keys: {node_id}")
     for edge in graph.edges:
+        if edge.source == edge.target:
+            errors.append(f"edge cannot be a self-loop: {edge.source}")
         if edge.source not in graph.nodes:
             errors.append(f"edge source missing: {edge.source}")
         if edge.target not in graph.nodes:

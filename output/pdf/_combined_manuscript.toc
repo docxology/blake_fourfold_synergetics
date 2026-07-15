@@ -3,60 +3,62 @@
 \contentsline {section}{\numberline {3}Introduction and golden thread}{5}{section.3}%
 \contentsline {subsection}{\numberline {3.1}The technical problem of presenting a whole}{5}{subsection.3.1}%
 \contentsline {subsection}{\numberline {3.2}Research question and contribution}{5}{subsection.3.2}%
-\contentsline {subsection}{\numberline {3.3}Scope and unit of comparison}{5}{subsection.3.3}%
-\contentsline {subsection}{\numberline {3.4}Blake as a prior theory of perceptual plurality}{5}{subsection.3.4}%
-\contentsline {subsection}{\numberline {3.5}Claims and epistemic types}{6}{subsection.3.5}%
-\contentsline {section}{\numberline {4}The Fuller Conjecture and the philosophical-system problem}{7}{section.4}%
-\contentsline {subsection}{\numberline {4.1}From omnidirectional centres to a readable system}{7}{subsection.4.1}%
-\contentsline {subsection}{\numberline {4.2}The Conjecture in its own terms}{7}{subsection.4.2}%
-\contentsline {subsection}{\numberline {4.3}Candidate routes through Fuller's system}{8}{subsection.4.3}%
-\contentsline {subsection}{\numberline {4.4}Why ``philosophical system'' is a live question}{8}{subsection.4.4}%
-\contentsline {subsection}{\numberline {4.5}The wider Synergetics University conversation}{8}{subsection.4.5}%
-\contentsline {subsection}{\numberline {4.6}The line is an interface, not an ontology}{9}{subsection.4.6}%
-\contentsline {section}{\numberline {5}Blake, Newton's sleep, and four-fold perception}{10}{section.5}%
-\contentsline {subsection}{\numberline {5.1}Against single closure}{10}{subsection.5.1}%
-\contentsline {subsection}{\numberline {5.2}The primary textual anchor}{10}{subsection.5.2}%
-\contentsline {subsection}{\numberline {5.3}Partial views as an artisanal and reconstructive problem}{10}{subsection.5.3}%
-\contentsline {subsection}{\numberline {5.4}Textual and visual plurality}{10}{subsection.5.4}%
-\contentsline {section}{\numberline {6}Four-fold vision and tetrahedral geometry}{12}{section.6}%
-\contentsline {subsection}{\numberline {6.1}A qualified analogy}{12}{subsection.6.1}%
-\contentsline {subsection}{\numberline {6.2}Quadray coordinates}{12}{subsection.6.2}%
-\contentsline {subsection}{\numberline {6.3}Unit conventions and scale discipline}{12}{subsection.6.3}%
-\contentsline {subsection}{\numberline {6.4}Partial view and total atlas}{12}{subsection.6.4}%
-\contentsline {section}{\numberline {7}Symergetics, exact arithmetic, and invariant form}{17}{section.7}%
-\contentsline {subsection}{\numberline {7.1}Why exactness matters to an analogy}{17}{subsection.7.1}%
-\contentsline {subsection}{\numberline {7.2}Invariants and interpretive restraint}{17}{subsection.7.2}%
-\contentsline {section}{\numberline {8}Kirby Urner, Quadray, and the technical lineage of the atlas}{18}{section.8}%
-\contentsline {subsection}{\numberline {8.1}An early bridge between Synergetics and computation}{18}{subsection.8.1}%
-\contentsline {subsection}{\numberline {8.2}Coordinates are conventions, not revelations}{18}{subsection.8.2}%
-\contentsline {subsection}{\numberline {8.3}From points to relational objects}{18}{subsection.8.3}%
-\contentsline {subsection}{\numberline {8.4}Urner, Fuller, and Blake}{18}{subsection.8.4}%
-\contentsline {subsection}{\numberline {8.5}Attribution and extension}{19}{subsection.8.5}%
-\contentsline {section}{\numberline {9}Computational atlas and visual system}{20}{section.9}%
-\contentsline {subsection}{\numberline {9.1}Software layers}{20}{subsection.9.1}%
-\contentsline {subsection}{\numberline {9.2}Invariants before interpretation}{20}{subsection.9.2}%
-\contentsline {subsection}{\numberline {9.3}The golden-thread graph}{21}{subsection.9.3}%
-\contentsline {section}{\numberline {10}Blake corpus, Fuller corpus, and provenance}{22}{section.10}%
-\contentsline {subsection}{\numberline {10.1}Prior Blake work as an evidence network}{22}{subsection.10.1}%
-\contentsline {subsection}{\numberline {10.2}Evidence hierarchy and non-transferable warrants}{22}{subsection.10.2}%
-\contentsline {subsection}{\numberline {10.3}Fuller's Synergetics corpus}{22}{subsection.10.3}%
-\contentsline {subsection}{\numberline {10.4}DOI drift as evidence, not clerical noise}{22}{subsection.10.4}%
+\contentsline {subsection}{\numberline {3.3}Related scholarship and genealogy of the problem}{5}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Scope and unit of comparison}{5}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Blake as a prior theory of perceptual plurality}{6}{subsection.3.5}%
+\contentsline {subsection}{\numberline {3.6}Claims and epistemic types}{6}{subsection.3.6}%
+\contentsline {section}{\numberline {4}The Fuller Conjecture and the philosophical-system problem}{8}{section.4}%
+\contentsline {subsection}{\numberline {4.1}From omnidirectional centres to a readable system}{8}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}The Conjecture in its own terms}{8}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Candidate routes through Fuller's system}{9}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Why ``philosophical system'' is a live question}{9}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.5}The wider Synergetics University conversation}{9}{subsection.4.5}%
+\contentsline {subsection}{\numberline {4.6}The line is an interface, not an ontology}{10}{subsection.4.6}%
+\contentsline {section}{\numberline {5}Blake, Newton's sleep, and four-fold perception}{11}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Against single closure}{11}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}The primary textual anchor}{11}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Partial views as an artisanal and reconstructive problem}{11}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Textual and visual plurality}{11}{subsection.5.4}%
+\contentsline {section}{\numberline {6}Four-fold vision and tetrahedral geometry}{13}{section.6}%
+\contentsline {subsection}{\numberline {6.1}A qualified analogy}{13}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Quadray coordinates}{13}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Unit conventions and scale discipline}{13}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Partial view and total atlas}{14}{subsection.6.4}%
+\contentsline {subsection}{\numberline {6.5}A finite camera-space statistic}{17}{subsection.6.5}%
+\contentsline {section}{\numberline {7}Symergetics, exact arithmetic, and invariant form}{18}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Why exactness matters to an analogy}{18}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Invariants and interpretive restraint}{18}{subsection.7.2}%
+\contentsline {section}{\numberline {8}Kirby Urner, Quadray, and the technical lineage of the atlas}{20}{section.8}%
+\contentsline {subsection}{\numberline {8.1}An early bridge between Synergetics and computation}{20}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Coordinates are conventions, not revelations}{20}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}From points to relational objects}{20}{subsection.8.3}%
+\contentsline {subsection}{\numberline {8.4}Urner, Fuller, and Blake}{21}{subsection.8.4}%
+\contentsline {subsection}{\numberline {8.5}Attribution and extension}{21}{subsection.8.5}%
+\contentsline {section}{\numberline {9}Computational atlas and visual system}{22}{section.9}%
+\contentsline {subsection}{\numberline {9.1}Software layers}{22}{subsection.9.1}%
+\contentsline {subsection}{\numberline {9.2}Invariants before interpretation}{22}{subsection.9.2}%
+\contentsline {subsection}{\numberline {9.3}The golden-thread graph}{22}{subsection.9.3}%
+\contentsline {section}{\numberline {10}Blake corpus, Fuller corpus, and provenance}{23}{section.10}%
+\contentsline {subsection}{\numberline {10.1}Prior Blake work as an evidence network}{23}{subsection.10.1}%
+\contentsline {subsection}{\numberline {10.2}Evidence hierarchy and non-transferable warrants}{23}{subsection.10.2}%
+\contentsline {subsection}{\numberline {10.3}Fuller's Synergetics corpus}{24}{subsection.10.3}%
+\contentsline {subsection}{\numberline {10.4}DOI drift as evidence, not clerical noise}{24}{subsection.10.4}%
 \contentsline {subsection}{\numberline {10.5}Rights as part of the scholarly argument}{24}{subsection.10.5}%
-\contentsline {section}{\numberline {11}Fuller's corpus, metadata, and the argument graph}{25}{section.11}%
-\contentsline {subsection}{\numberline {11.1}A private corpus as a rights-aware evidence surface}{25}{subsection.11.1}%
-\contentsline {subsection}{\numberline {11.2}A graph of claims, sources, and tensions}{25}{subsection.11.2}%
-\contentsline {section}{\numberline {12}Discussion, implications, and limits}{26}{section.12}%
-\contentsline {subsection}{\numberline {12.1}Synchronous omni-rational form}{26}{subsection.12.1}%
-\contentsline {subsection}{\numberline {12.2}Blake, Fuller, and Active Inference}{26}{subsection.12.2}%
-\contentsline {subsection}{\numberline {12.3}Objections and replies}{26}{subsection.12.3}%
-\contentsline {subsection}{\numberline {12.4}A stronger alternative reading}{27}{subsection.12.4}%
-\contentsline {subsection}{\numberline {12.5}What the analogy does not prove}{27}{subsection.12.5}%
-\contentsline {subsection}{\numberline {12.6}The Fuller Conjecture revisited}{27}{subsection.12.6}%
-\contentsline {section}{\numberline {13}Software, data, and reproducibility}{28}{section.13}%
-\contentsline {section}{\numberline {14}Software architecture, release boundaries, and accessible form}{29}{section.14}%
-\contentsline {subsection}{\numberline {14.1}Adapters instead of vendored engines}{29}{subsection.14.1}%
-\contentsline {subsection}{\numberline {14.2}The visual interface as a research instrument}{29}{subsection.14.2}%
-\contentsline {subsection}{\numberline {14.3}What public means here}{29}{subsection.14.3}%
-\contentsline {section}{\numberline {15}Conclusion}{30}{section.15}%
-\contentsline {section}{\numberline {16}Appendix: claim types, evidence obligations, and release states}{31}{section.16}%
-\contentsline {section}{\numberline {17}References}{32}{section.17}%
+\contentsline {section}{\numberline {11}Fuller's corpus, metadata, and the argument graph}{27}{section.11}%
+\contentsline {subsection}{\numberline {11.1}A private corpus as a rights-aware evidence surface}{27}{subsection.11.1}%
+\contentsline {subsection}{\numberline {11.2}A graph of claims, sources, and tensions}{27}{subsection.11.2}%
+\contentsline {section}{\numberline {12}Discussion, implications, and limits}{29}{section.12}%
+\contentsline {subsection}{\numberline {12.1}Synchronous omni-rational form}{29}{subsection.12.1}%
+\contentsline {subsection}{\numberline {12.2}Blake, Fuller, and Active Inference}{29}{subsection.12.2}%
+\contentsline {subsection}{\numberline {12.3}Objections and replies}{29}{subsection.12.3}%
+\contentsline {subsection}{\numberline {12.4}A stronger alternative reading}{30}{subsection.12.4}%
+\contentsline {subsection}{\numberline {12.5}What the analogy does not prove}{30}{subsection.12.5}%
+\contentsline {subsection}{\numberline {12.6}The Fuller Conjecture revisited}{30}{subsection.12.6}%
+\contentsline {section}{\numberline {13}Software, data, and reproducibility}{31}{section.13}%
+\contentsline {section}{\numberline {14}Software architecture, release boundaries, and accessible form}{32}{section.14}%
+\contentsline {subsection}{\numberline {14.1}Adapters instead of vendored engines}{32}{subsection.14.1}%
+\contentsline {subsection}{\numberline {14.2}The visual interface as a research instrument}{32}{subsection.14.2}%
+\contentsline {subsection}{\numberline {14.3}What public means here}{32}{subsection.14.3}%
+\contentsline {section}{\numberline {15}Conclusion}{33}{section.15}%
+\contentsline {section}{\numberline {16}Appendix: claim types, evidence obligations, and release states}{34}{section.16}%
+\contentsline {section}{\numberline {17}References}{35}{section.17}%

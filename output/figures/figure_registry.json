@@ -1,7 +1,7 @@
 {
   "fig:blake_evidence_matrix": {
     "caption": "Substantive roles of the prior Blake portfolio, showing how comparison, perception, closure, value, and provenance enter the present argument.",
-    "figure_id": "figure_007",
+    "figure_id": "figure_008",
     "filename": "blake_evidence_matrix.png",
     "generated_by": "scripts/build_figures.py",
     "label": "fig:blake_evidence_matrix",
@@ -17,7 +17,7 @@
   },
   "fig:coordinate_conventions": {
     "caption": "Declared coordinate and volume conventions: the local rational model, Symergetics IVM units, and the QuadCraft browser reference are related but not silently equated.",
-    "figure_id": "figure_004",
+    "figure_id": "figure_005",
     "filename": "coordinate_conventions.png",
     "generated_by": "scripts/build_figures.py",
     "label": "fig:coordinate_conventions",
@@ -33,7 +33,7 @@
   },
   "fig:fourfold_channels": {
     "caption": "Project-level interpretive channels\u2014Vision, Imagination, Relation, and Totality\u2014kept distinct from formal face indices.",
-    "figure_id": "figure_005",
+    "figure_id": "figure_006",
     "filename": "fourfold_channels.png",
     "generated_by": "scripts/build_figures.py",
     "label": "fig:fourfold_channels",
@@ -65,7 +65,7 @@
   },
   "fig:fuller_section_aggregate": {
     "caption": "Rights-safe aggregate of private Fuller section metadata; byte-size traces identify records but disclose no private text.",
-    "figure_id": "figure_008",
+    "figure_id": "figure_009",
     "filename": "fuller_section_aggregate.png",
     "generated_by": "scripts/build_figures.py",
     "label": "fig:fuller_section_aggregate",
@@ -81,7 +81,7 @@
   },
   "fig:golden_thread": {
     "caption": "The selected golden-thread path through a larger source-backed graph of claims, tensions, formalizations, and release limits.",
-    "figure_id": "figure_006",
+    "figure_id": "figure_007",
     "filename": "golden_thread_graph.png",
     "generated_by": "scripts/build_figures.py",
     "label": "fig:golden_thread",
@@ -113,7 +113,7 @@
   },
   "fig:quadray_invariants": {
     "caption": "Computational gate for the formal bridge: tetrahedral structure, exact volume, round-trip normalization, and the partial-view negative control.",
-    "figure_id": "figure_003",
+    "figure_id": "figure_004",
     "filename": "quadray_invariants.png",
     "generated_by": "scripts/build_figures.py",
     "label": "fig:quadray_invariants",
@@ -135,6 +135,22 @@
     "label": "fig:visibility_matrix",
     "metadata": {
       "accessibility_note": "Binary visibility matrix: each row is a partial camera frame; completeness appears only in the union across rows.",
+      "deterministic": true,
+      "epistemic_status": "formal_or_software",
+      "palette": "Wong-2011"
+    },
+    "placement": "h",
+    "section": "Visual Atlas",
+    "width": "0.88\\textwidth"
+  },
+  "fig:visibility_statistics": {
+    "caption": "Deterministic camera-space diagnostic: a finite Fibonacci-sphere sample classifies one, two, or three visible faces, never four; this is not a model of human visual probability.",
+    "figure_id": "figure_003",
+    "filename": "visibility_statistics.png",
+    "generated_by": "scripts/build_figures.py",
+    "label": "fig:visibility_statistics",
+    "metadata": {
+      "accessibility_note": "Deterministic camera-space diagnostic: a finite Fibonacci-sphere sample classifies one, two, or three visible faces, never four; this is not a model of human visual probability.",
       "deterministic": true,
       "epistemic_status": "formal_or_software",
       "palette": "Wong-2011"

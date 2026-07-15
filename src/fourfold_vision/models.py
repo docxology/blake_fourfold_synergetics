@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from enum import Enum
 from fractions import Fraction
+from math import isfinite
 from typing import Mapping
 
 
@@ -31,8 +32,19 @@ class FourfoldState:
             raise ValueError("FourfoldState requires exactly four channels")
         if set(self.channels) != set(self.semantic_map):
             raise ValueError("semantic_map must name exactly the four channels")
+        if any(not isinstance(name, str) or not name.strip() for name in self.channels):
+            raise ValueError("channel names must be non-empty strings")
+        if any(not isinstance(label, str) or not label.strip() for label in self.semantic_map.values()):
+            raise ValueError("semantic mappings must be non-empty strings")
+        for value in self.channels.values():
+            if isinstance(value, bool) or not isinstance(value, (Fraction, float, int)):
+                raise ValueError("channel values must be numeric and non-boolean")
+            if isinstance(value, float) and not isfinite(value):
+                raise ValueError("channel values must be finite")
         if not self.source_keys:
             raise ValueError("a FourfoldState must retain source provenance")
+        if any(not isinstance(key, str) or not key.strip() for key in self.source_keys):
+            raise ValueError("source keys must be non-empty strings")
 
 
 @dataclass(frozen=True)
@@ -47,8 +59,15 @@ class ObservationFrame:
     projection_parameters: tuple[tuple[str, float], ...] = ()
 
     def __post_init__(self) -> None:
+        if len(self.camera) != 3 or any(not isfinite(float(value)) for value in self.camera):
+            raise ValueError("camera requires exactly three finite components")
         if len(self.projected_vertices) != 4:
             raise ValueError("an observation frame requires four projected vertices")
+        if any(
+            len(vertex) != 2 or any(not isfinite(float(value)) for value in vertex)
+            for vertex in self.projected_vertices
+        ):
+            raise ValueError("projected vertices require two finite components")
         visible = tuple(self.visible_faces)
         latent = tuple(self.latent_faces)
         if any(face not in range(4) for face in (*visible, *latent)):
@@ -62,6 +81,10 @@ class ObservationFrame:
         if not self.projection_type:
             raise ValueError("projection_type must not be empty")
         parameter_names = tuple(name for name, _ in self.projection_parameters)
+        if any(not isinstance(name, str) or not name.strip() for name in parameter_names):
+            raise ValueError("projection parameter names must be non-empty strings")
+        if any(not isfinite(float(value)) for _, value in self.projection_parameters):
+            raise ValueError("projection parameters must be finite")
         if len(set(parameter_names)) != len(parameter_names):
             raise ValueError("projection parameters must have unique names")
 
@@ -78,6 +101,8 @@ class FourfoldAtlas:
     observed_faces: tuple[int, ...]
 
     def __post_init__(self) -> None:
+        if any(not isinstance(frame, ObservationFrame) for frame in self.frames):
+            raise ValueError("atlas frames must be ObservationFrame instances")
         if any(face not in range(4) for face in self.observed_faces):
             raise ValueError("observed face indices must be in the range 0..3")
         if tuple(sorted(set(self.observed_faces))) != self.observed_faces:

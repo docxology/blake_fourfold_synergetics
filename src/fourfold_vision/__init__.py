@@ -26,6 +26,7 @@ from .geometry import (
     project_tetrahedron,
     verify_geometry_invariants,
 )
+from .figures import validate_figure_registry
 from .models import (
     ArgumentEdge,
     ArgumentGraph,
@@ -40,6 +41,13 @@ from .models import (
 )
 from .upstreams import load_upstream_catalog, verify_local_checkout
 from .upstream_analysis import build_upstream_analysis, write_upstream_analysis
+from .statistics import (
+    VisibilityStatistics,
+    compute_visibility_statistics,
+    fibonacci_camera_directions,
+    validate_visibility_statistics,
+    write_visibility_statistics,
+)
 
 __all__ = [
     "ArgumentEdge",
@@ -56,11 +64,14 @@ __all__ = [
     "QuadrayPoint",
     "TetrahedronModel",
     "UpstreamPin",
+    "VisibilityStatistics",
     "build_fourfold_atlas",
     "build_upstream_analysis",
     "build_argument_graph",
     "compute_observability",
+    "compute_visibility_statistics",
     "extract_golden_thread",
+    "fibonacci_camera_directions",
     "load_argument_graph",
     "load_upstream_catalog",
     "load_evidence_claims",
@@ -71,14 +82,17 @@ __all__ = [
     "validate_claim_ledger",
     "validate_cover_manifest",
     "validate_fonds_manifest",
+    "validate_figure_registry",
     "validate_private_section_manifest",
     "validate_rights_gate",
     "validate_source_ledger",
     "validate_surface_manifest",
     "validate_upstream_metadata_audit",
     "validate_upstream_manifest",
+    "validate_visibility_statistics",
     "verify_geometry_invariants",
     "verify_local_checkout",
     "write_provenance_manifest",
+    "write_visibility_statistics",
     "write_upstream_analysis",
 ]

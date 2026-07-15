@@ -5,6 +5,9 @@ exact/rational geometry and float projection. \texttt{models.py} defines
 the public data contracts. \texttt{evidence.py} validates citations,
 rights, and upstream pins. The figure and viewer modules are renderers
 over those contracts, not alternate sources of mathematical truth.
+\texttt{statistics.py} adds a deterministic camera-space diagnostic; it
+reports face-count frequencies while preserving the boundary between
+formal classifier behavior and claims about human perception.
 
 The public upstreams are pinned rather than vendored.
 \texttt{docxology/blake} offers the corpus contract and rights-aware

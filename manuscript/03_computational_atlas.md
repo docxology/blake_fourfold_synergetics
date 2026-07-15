@@ -6,7 +6,9 @@ The project has four layers. `geometry.py` contains pure exact/rational
 geometry and float projection. `models.py` defines the public data contracts.
 `evidence.py` validates citations, rights, and upstream pins. The figure and
 viewer modules are renderers over those contracts, not alternate sources of
-mathematical truth.
+mathematical truth. `statistics.py` adds a deterministic camera-space
+diagnostic; it reports face-count frequencies while preserving the boundary
+between formal classifier behavior and claims about human perception.
 
 The public upstreams are pinned rather than vendored. `docxology/blake` offers
 the corpus contract and rights-aware release surfaces
@@ -45,6 +47,13 @@ azimuth and elevation, highlights visible faces, and labels latent faces. It is
 an interface for inspecting the model, not a replacement for the reproducible
 static figures. The viewer uses the same four basis vertices and face ordering
 as the Python implementation.
+
+The static atlas and the viewer have complementary epistemic roles. The static
+figures are versioned publication artifacts with captions and registry metadata;
+the viewer is a navigable instrument for exploring camera state. Neither surface
+is allowed to imply that rotating a model produces simultaneous optical access
+to four faces. The generated JSON statistic makes the same restriction
+machine-readable for downstream audits.
 
 ## The golden-thread graph
 

@@ -349,6 +349,37 @@ and the column-wise union is the atlas coverage state. A row of four
 visible faces is intentionally absent as a negative
 control.</figcaption>
 </figure>
+<h2 id="a-finite-camera-space-statistic">A finite camera-space
+statistic</h2>
+<p>The atlas is a constructive existence result: these selected frames
+cover all four faces. It does not by itself describe the distribution of
+face counts over directions. To make that distinction measurable, the
+build samples 720 midpoints of a deterministic Fibonacci sphere and
+places the camera on a remote exterior sphere. If <span
+class="math inline">\(k_i=|V(mathbf{c}_i)|\)</span>, the diagnostic
+reports:</p>
+<p><span class="math display">\[
+\bar{k}=\frac{1}{N}\sum_{i=1}^{N}k_i,
+\qquad
+\bar{o}=\frac{\bar{k}}{4},
+\qquad N=720.
+\]</span> {#eq:visibility_statistic}</p>
+<p>The current run reports a mean of 1.999 visible faces and a mean
+observability of 0.500; its complete count distribution is
+<code>0:0, 1:123, 2:475, 3:122, 4:0</code> (key = visible-face count,
+value = sampled directions). This is a formal classifier diagnostic. It
+is not a model of human vision, a psychophysical estimate, or a claim
+that any face count has a natural probability in Blake’s poetry. The
+remote-camera choice removes the otherwise confounding case in which a
+camera sphere intersects the tetrahedron itself.</p>
+<figure id="fig:visibility_statistics">
+<img src="../figures/visibility_statistics.png" style="width:88.0%"
+alt="Deterministic camera-space diagnostic over 720 remote Fibonacci-sphere directions." />
+<figcaption>Deterministic camera-space diagnostic
+over 720 remote Fibonacci-sphere directions. One, two, and three visible
+faces occur; zero and four are absent. The finite sample describes the
+classifier, not human visual probability.</figcaption>
+</figure>
 <figure id="fig:fourfold_channels">
 <img src="../figures/fourfold_channels.png" style="width:92.0%"
 alt="Project-level interpretive channels—Vision, Imagination, Relation, and Totality—mapped to formal indices while remaining separate from the tetrahedral implementation and from any historical claim that Blake used a coordinate system." />

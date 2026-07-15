@@ -25,6 +25,15 @@ $$ {#eq:synchronous_form}
 “Synchronous” means co-present aspects and relations remain inspectable; it does
 not mean simultaneous optical visibility or escape from model bounds.
 
+The adjective “omni-rational” is similarly operational rather than
+metaphysical. “Omni” refers to retaining a declared set of aspects and their
+relations across views; “rational” refers to explicit rules, exact-compatible
+coordinates, typed provenance, and a criticizable traversal. The term does not
+promise access to every aspect of an object, every meaning of a poem, or every
+route through *Synergetics*. Its value is negative as much as positive: a form
+is more comprehensive when it can display what it excludes, what it leaves
+latent, and which normalization it has chosen.
+
 ## Blake, Fuller, and Active Inference
 
 The earlier Doors of Perception paper and Active Inference make it possible to
@@ -53,6 +62,7 @@ model:
 | An atlas is not totality. | Correct. It is a finite, model-bounded coverage state. “Totality” names preservation within the selected state, not access to everything that exists. |
 | Active Inference could smuggle contemporary neuroscience into Blake. | It is used as an adjacent explanatory vocabulary for model-dependent perception, with its historical and theoretical limits stated explicitly. |
 | Exact arithmetic may give the analogy a false aura of proof. | The tests certify implementation invariants only. They constrain interpretation; they do not decide literary meaning or philosophical truth. |
+| A frequency plot may be read as a theory of seeing. | The statistic samples a formal classifier over remote directions; its caption, JSON status, and manuscript prose explicitly deny psychophysical scope. |
 
 ## A stronger alternative reading
 

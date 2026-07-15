@@ -84,6 +84,49 @@ interface among literary evidence, formal invariants, executable software, and
 rights-aware publication—not a new Blake edition, a complete Synergetics
 reconstruction, or a theorem about imagination.
 
+## Related scholarship and genealogy of the problem
+
+The paper’s comparative wager sits between several traditions that should not
+be collapsed. Blake scholarship supplies the historical problem of vision as a
+plural, embodied, and materially mediated practice. Calè’s account of the
+“practical antiquary” is especially important because it locates fourfold vision
+in the work of changing viewpoints and reconstructing appearances, rather than
+in an abstract four-part doctrine [@cale2022fourfold]. Groves’ study of Blake,
+Thomas Boston, and fourfold vision supplies a more specific historical vocabulary
+for treating “fourfold” as an interpretive term with its own theological and
+intellectual history [@groves1986fourfold]. These sources are stronger warrants
+for Blake than any symmetry in the present figures.
+
+Fuller scholarship and reception provide a different problem: how to present a
+relational system whose concepts move among geometry, design, cosmology,
+education, and rhetoric. The *Fuller Conjecture* names that presentational
+problem; the Buckminster Fuller Institute supplies institutional context; and
+Fuller’s *Synergetics* remains the primary corpus against which any modern
+reconstruction must be checked [@fullerconjecture2026; @bfi2022synergetics;
+@fuller1975synergetics]. The related Synergetics University articles extend the
+reception history through figure/ground, media ecology, historical context,
+great circles, tension/integrity, and material afterlife. They are treated here
+as contemporary interpretive scholarship, not as unmediated Fuller evidence.
+
+Kirby Urner supplies the most direct technical genealogy for the computational
+side. His early essays move from four tetrahedral rays to coordinate addresses,
+from coordinates to relational shape tables, and from those tables to volume
+and combinatorial constructions [@urner1997intro; @urner1997xyz;
+@urner1997shapes; @urner1997volume; @urner2000pascal]. The pedagogical point is
+as important as the mathematics: Quadray becomes a language game for making
+relationships manipulable, comparable, and teachable. Urner’s work therefore
+supports the atlas as a computational continuation of a Fullerian educational
+practice, while its explicit scale/orientation conventions also warn against
+claiming that all tetrahedral representations share one unit system.
+
+The present project adds a fourth literature: reproducible and rights-aware
+research infrastructure. The Blake corpus ledger, source diagnostics, and
+Mapping William Blake make provenance part of interpretation
+[@blakecorpus2026; @mappingblake2026]. In this paper, a source graph, a formal
+model, and a release gate are not ancillary engineering. They are the conditions
+under which a claim about comprehensivity can be criticized without becoming
+another unexamined totality.
+
 ## Scope and unit of comparison
 
 The unit of comparison is the relation between a partial view and a maintained
@@ -539,6 +582,31 @@ Relation, and Totality—without collapsing them into the face indices.
 
 ![Binary visibility matrix for the formal observability rule: rows are camera frames, columns are indexed faces, and the column-wise union is the atlas coverage state. A row of four visible faces is intentionally absent as a negative control.](../figures/visibility_matrix.png){#fig:visibility_matrix width=88%}
 
+## A finite camera-space statistic
+
+The atlas is a constructive existence result: these selected frames cover all
+four faces. It does not by itself describe the distribution of face counts over
+directions. To make that distinction measurable, the build samples 720
+midpoints of a deterministic Fibonacci sphere and places the camera on a remote
+exterior sphere. If $k_i=|V(mathbf{c}_i)|$, the diagnostic reports:
+
+$$
+\bar{k}=\frac{1}{N}\sum_{i=1}^{N}k_i,
+\qquad
+\bar{o}=\frac{\bar{k}}{4},
+\qquad N=720.
+$$ {#eq:visibility_statistic}
+
+The current run reports a mean of 1.999 visible faces and a
+mean observability of 0.500; its complete count distribution
+is `0:0, 1:123, 2:475, 3:122, 4:0` (key = visible-face count, value = sampled
+directions). This is a formal classifier diagnostic. It is not a model of human
+vision, a psychophysical estimate, or a claim that any face count has a natural
+probability in Blake’s poetry. The remote-camera choice removes the otherwise
+confounding case in which a camera sphere intersects the tetrahedron itself.
+
+![Deterministic camera-space diagnostic over 720 remote Fibonacci-sphere directions. One, two, and three visible faces occur; zero and four are absent. The finite sample describes the classifier, not human visual probability.](../figures/visibility_statistics.png){#fig:visibility_statistics width=88%}
+
 ![Project-level interpretive channels—Vision, Imagination, Relation, and Totality—mapped to formal indices while remaining separate from the tetrahedral implementation and from any historical claim that Blake used a coordinate system.](../figures/fourfold_channels.png){#fig:fourfold_channels width=92%}
 
 
@@ -715,7 +783,9 @@ The project has four layers. `geometry.py` contains pure exact/rational
 geometry and float projection. `models.py` defines the public data contracts.
 `evidence.py` validates citations, rights, and upstream pins. The figure and
 viewer modules are renderers over those contracts, not alternate sources of
-mathematical truth.
+mathematical truth. `statistics.py` adds a deterministic camera-space
+diagnostic; it reports face-count frequencies while preserving the boundary
+between formal classifier behavior and claims about human perception.
 
 The public upstreams are pinned rather than vendored. `docxology/blake` offers
 the corpus contract and rights-aware release surfaces
@@ -754,6 +824,13 @@ azimuth and elevation, highlights visible faces, and labels latent faces. It is
 an interface for inspecting the model, not a replacement for the reproducible
 static figures. The viewer uses the same four basis vertices and face ordering
 as the Python implementation.
+
+The static atlas and the viewer have complementary epistemic roles. The static
+figures are versioned publication artifacts with captions and registry metadata;
+the viewer is a navigable instrument for exploring camera state. Neither surface
+is allowed to imply that rotating a model produces simultaneous optical access
+to four faces. The generated JSON statistic makes the same restriction
+machine-readable for downstream audits.
 
 ## The golden-thread graph
 
@@ -947,6 +1024,15 @@ $$ {#eq:synchronous_form}
 “Synchronous” means co-present aspects and relations remain inspectable; it does
 not mean simultaneous optical visibility or escape from model bounds.
 
+The adjective “omni-rational” is similarly operational rather than
+metaphysical. “Omni” refers to retaining a declared set of aspects and their
+relations across views; “rational” refers to explicit rules, exact-compatible
+coordinates, typed provenance, and a criticizable traversal. The term does not
+promise access to every aspect of an object, every meaning of a poem, or every
+route through *Synergetics*. Its value is negative as much as positive: a form
+is more comprehensive when it can display what it excludes, what it leaves
+latent, and which normalization it has chosen.
+
 ## Blake, Fuller, and Active Inference
 
 The earlier Doors of Perception paper and Active Inference make it possible to
@@ -975,6 +1061,7 @@ model:
 | An atlas is not totality. | Correct. It is a finite, model-bounded coverage state. “Totality” names preservation within the selected state, not access to everything that exists. |
 | Active Inference could smuggle contemporary neuroscience into Blake. | It is used as an adjacent explanatory vocabulary for model-dependent perception, with its historical and theoretical limits stated explicitly. |
 | Exact arithmetic may give the analogy a false aura of proof. | The tests certify implementation invariants only. They constrain interpretation; they do not decide literary meaning or philosophical truth. |
+| A frequency plot may be read as a theory of seeing. | The statistic samples a formal classifier over remote directions; its caption, JSON status, and manuscript prose explicitly deny psychophysical scope. |
 
 ## A stronger alternative reading
 

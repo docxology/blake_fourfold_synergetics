@@ -56,6 +56,11 @@ nodes:
     kind: rights_gate
     source_keys: [mappingblake2026, blakecorpus2026, fuller1975synergetics]
     status: software
+  - id: camera_statistic
+    title: Camera-space frequencies qualify the atlas without modeling human vision
+    kind: computational_diagnostic
+    source_keys: [quadmath2025, quadcraft2026]
+    status: formal
   - id: limits
     title: Structural analogy is not historical identity
     kind: limitation
@@ -83,6 +88,12 @@ edges:
   - source: atlas
     target: system
     relation: integration
+  - source: atlas
+    target: camera_statistic
+    relation: statistical_qualification
+  - source: camera_statistic
+    target: system
+    relation: bounded_formal_support
   - source: system
     target: release
     relation: reproducibility

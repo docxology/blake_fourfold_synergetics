@@ -14,6 +14,8 @@ from .models import EpistemicStatus, EvidenceClaim, UpstreamPin
 
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 DOI_RE = re.compile(r"^10\.\d{4,9}/\S+$")
+URL_RE = re.compile(r"^https?://\S+$")
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 def load_yaml(path: str | Path) -> dict[str, Any]:
@@ -42,7 +44,10 @@ def validate_citation_ledger(
     errors: list[str] = []
     seen: set[str] = set()
     for index, record in enumerate(records):
-        key = record.get("key") if isinstance(record, dict) else None
+        if not isinstance(record, dict):
+            errors.append(f"citation {index} is not a mapping")
+            continue
+        key = record.get("key")
         if not key:
             errors.append(f"citation {index} has no key")
             continue
@@ -80,7 +85,10 @@ def validate_claim_ledger(path: str | Path, citation_keys: Iterable[str] = ()) -
     errors: list[str] = []
     seen: set[str] = set()
     for index, record in enumerate(document.get("claims", [])):
-        claim_id = record.get("id") if isinstance(record, dict) else None
+        if not isinstance(record, dict):
+            errors.append(f"claim {index} is not a mapping")
+            continue
+        claim_id = record.get("id")
         if not claim_id:
             errors.append(f"claim {index} has no id")
             continue
@@ -108,7 +116,10 @@ def validate_source_ledger(path: str | Path, citation_keys: Iterable[str] = ()) 
     errors: list[str] = []
     seen: set[str] = set()
     for index, record in enumerate(document.get("sources", [])):
-        source_id = record.get("id") if isinstance(record, dict) else None
+        if not isinstance(record, dict):
+            errors.append(f"source {index} is not a mapping")
+            continue
+        source_id = record.get("id")
         if not source_id:
             errors.append(f"source {index} has no id")
             continue
@@ -130,7 +141,10 @@ def validate_fonds_manifest(path: str | Path, citation_keys: Iterable[str] = ())
     errors: list[str] = []
     seen: set[str] = set()
     for index, record in enumerate(document.get("fonds", [])):
-        fond_id = record.get("id") if isinstance(record, dict) else None
+        if not isinstance(record, dict):
+            errors.append(f"fond {index} is not a mapping")
+            continue
+        fond_id = record.get("id")
         if not fond_id:
             errors.append(f"fond {index} has no id")
             continue
@@ -152,7 +166,10 @@ def validate_surface_manifest(path: str | Path, citation_keys: Iterable[str] = (
     errors: list[str] = []
     seen: set[str] = set()
     for index, record in enumerate(document.get("surfaces", [])):
-        upstream = record.get("upstream") if isinstance(record, dict) else None
+        if not isinstance(record, dict):
+            errors.append(f"surface {index} is not a mapping")
+            continue
+        upstream = record.get("upstream")
         if not upstream:
             errors.append(f"surface {index} has no upstream")
             continue
@@ -177,7 +194,10 @@ def validate_private_section_manifest(path: str | Path) -> tuple[str, ...]:
         errors.append("private section manifest must use metadata_only release")
     seen: set[str] = set()
     for index, record in enumerate(document.get("sections", [])):
-        section_id = record.get("id") if isinstance(record, dict) else None
+        if not isinstance(record, dict):
+            errors.append(f"private section {index} is not a mapping")
+            continue
+        section_id = record.get("id")
         if not section_id:
             errors.append(f"private section {index} has no id")
             continue
@@ -243,7 +263,11 @@ def validate_bibliography(
     ledger_keys = {record.get("key") for record in citations if isinstance(record, dict)}
     bib = Path(bibliography_path).read_text(encoding="utf-8")
     defined = set(re.findall(r"@(?:article|book|incollection|misc)\{([a-z][a-z0-9_]+)", bib))
-    errors = [f"citation missing from bibliography: {record['key']}" for record in citations if record.get("key") not in defined]
+    errors = [
+        f"citation missing from bibliography: {record['key']}"
+        for record in citations
+        if isinstance(record, dict) and record.get("key") not in defined
+    ]
     if manuscript_dir is not None:
         excluded = {"AGENTS.md", "README.md", "SYNTAX.md"}
         source = "\n".join(path.read_text(encoding="utf-8") for path in Path(manuscript_dir).glob("*.md") if path.name not in excluded)
@@ -259,7 +283,10 @@ def validate_upstream_manifest(path: str | Path) -> tuple[str, ...]:
     errors: list[str] = []
     seen: set[str] = set()
     for index, pin in enumerate(pins):
-        name = pin.get("name") if isinstance(pin, dict) else None
+        if not isinstance(pin, dict):
+            errors.append(f"upstream {index} is not a mapping")
+            continue
+        name = pin.get("name")
         if not name:
             errors.append(f"upstream {index} has no name")
             continue
@@ -269,6 +296,10 @@ def validate_upstream_manifest(path: str | Path) -> tuple[str, ...]:
         for field in ("repository", "commit", "license", "source_scope", "selected_surface"):
             if not pin.get(field):
                 errors.append(f"{name} missing {field}")
+        if pin.get("repository") and not URL_RE.fullmatch(str(pin["repository"])):
+            errors.append(f"{name} repository is not an HTTP(S) URL")
+        if pin.get("source_scope") not in {"public", "private"}:
+            errors.append(f"{name} has invalid source scope")
         if not SHA_RE.fullmatch(str(pin.get("commit", ""))):
             errors.append(f"{name} does not have a 40-character commit pin")
     return tuple(errors)
@@ -294,11 +325,14 @@ def validate_upstream_metadata_audit(
     errors: list[str] = []
     if document.get("schema_version") != 1:
         errors.append("upstream metadata audit must use schema_version 1")
-    if not document.get("verified_on"):
+    if not DATE_RE.fullmatch(str(document.get("verified_on", ""))):
         errors.append("upstream metadata audit has no verification date")
     seen: set[str] = set()
     for index, audit in enumerate(document.get("audits", [])):
-        name = audit.get("upstream") if isinstance(audit, dict) else None
+        if not isinstance(audit, dict):
+            errors.append(f"metadata audit {index} is not a mapping")
+            continue
+        name = audit.get("upstream")
         if not name:
             errors.append(f"metadata audit {index} has no upstream")
             continue
@@ -345,12 +379,19 @@ def validate_upstream_metadata_audit(
 def validate_rights_gate(path: str | Path, public_release: bool = True) -> tuple[str, ...]:
     document = load_yaml(path)
     errors: list[str] = []
-    for record in document.get("rights", []):
+    for index, record in enumerate(document.get("rights", [])):
+        if not isinstance(record, dict):
+            errors.append(f"rights record {index} is not a mapping")
+            continue
         identifier = record.get("id", "<unnamed>")
         visibility = record.get("visibility")
         raw_payload = bool(record.get("raw_payload", False))
+        if visibility not in {"public_safe", "restricted", "private"}:
+            errors.append(f"{identifier} has invalid visibility")
         if public_release and (visibility in {"private", "restricted"} or raw_payload):
             errors.append(f"{identifier} is not eligible for public release")
+        if public_release and record.get("source_scope") in {"private", "restricted"}:
+            errors.append(f"{identifier} has a non-public source scope")
         if not record.get("decision"):
             errors.append(f"{identifier} has no rights decision")
     return tuple(errors)

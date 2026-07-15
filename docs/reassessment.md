@@ -104,8 +104,9 @@ The project still has three declared limits:
 
 ## Verification status
 
-The reassessment adds two scholarly citation records, two typed claims, a DOI
-metadata audit, and a scale-convention qualification. The project must be
+The reassessment adds the related-scholarship citation cluster, typed claims, a DOI
+metadata audit, a scale-convention qualification, and the deterministic
+camera-space diagnostic. The project must be
 regenerated and rendered after this record is changed; the release handoff
 should report the final test count, coverage, PDF dimensions, figure registry,
 and provenance checksum rather than relying on this document alone.

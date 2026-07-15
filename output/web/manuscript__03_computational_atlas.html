@@ -187,7 +187,10 @@ exact/rational geometry and float projection. <code>models.py</code>
 defines the public data contracts. <code>evidence.py</code> validates
 citations, rights, and upstream pins. The figure and viewer modules are
 renderers over those contracts, not alternate sources of mathematical
-truth.</p>
+truth. <code>statistics.py</code> adds a deterministic camera-space
+diagnostic; it reports face-count frequencies while preserving the
+boundary between formal classifier behavior and claims about human
+perception.</p>
 <p>The public upstreams are pinned rather than vendored.
 <code>docxology/blake</code> offers the corpus contract and rights-aware
 release surfaces [blakecorpus2026]. The viewer is an independent small
@@ -231,6 +234,13 @@ labels latent faces. It is an interface for inspecting the model, not a
 replacement for the reproducible static figures. The viewer uses the
 same four basis vertices and face ordering as the Python
 implementation.</p>
+<p>The static atlas and the viewer have complementary epistemic roles.
+The static figures are versioned publication artifacts with captions and
+registry metadata; the viewer is a navigable instrument for exploring
+camera state. Neither surface is allowed to imply that rotating a model
+produces simultaneous optical access to four faces. The generated JSON
+statistic makes the same restriction machine-readable for downstream
+audits.</p>
 <h2 id="the-golden-thread-graph">The golden-thread graph</h2>
 <p>The argument graph is a second atlas. Its nodes are claims or
 transitions and its edges record relations such as comparative response,

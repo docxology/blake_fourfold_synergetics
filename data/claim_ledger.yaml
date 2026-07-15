@@ -60,3 +60,8 @@ claims:
     source_keys: [synu_spelling1_2026, synu_spelling2_2026, synu_spelling3_2026, synu_openletter2026, blake1794jerusalem]
     status: interpretive
     rights_status: source_citation_only
+  - id: camera_space_visibility_diagnostic
+    statement: A deterministic remote-camera sample can summarize the tetrahedral classifier's visible-face distribution while remaining a formal diagnostic rather than a model of human visual probability.
+    source_keys: [quadmath2025, quadcraft2026]
+    status: formal
+    rights_status: generated_geometry

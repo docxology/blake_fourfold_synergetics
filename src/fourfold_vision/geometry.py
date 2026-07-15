@@ -42,7 +42,7 @@ def _validate_vector3(point: Sequence[object], label: str) -> None:
 
 
 def _validate_face_index(face_index: int) -> None:
-    if face_index not in range(4):
+    if isinstance(face_index, bool) or not isinstance(face_index, int) or face_index not in range(4):
         raise ValueError("face index must be in the range 0..3")
 
 
@@ -95,6 +95,11 @@ class QuadrayPoint:
     def __post_init__(self) -> None:
         if len(self.coordinates) != 4:
             raise ValueError("Quadray coordinates require four components")
+        try:
+            normalized = tuple(_as_fraction(value) for value in self.coordinates)
+        except (TypeError, ValueError, ZeroDivisionError) as error:
+            raise ValueError("Quadray coordinates must be finite rational-compatible values") from error
+        object.__setattr__(self, "coordinates", normalized)
 
     @classmethod
     def from_numbers(cls, values: Iterable[int | float | Fraction]) -> "QuadrayPoint":
@@ -135,6 +140,13 @@ class TetrahedronModel:
             raise ValueError("a tetrahedron requires exactly four vertices")
         if any(len(vertex) != 3 for vertex in self.vertices):
             raise ValueError("tetrahedron vertices require exactly three components")
+        try:
+            normalized = tuple(
+                tuple(_as_fraction(value) for value in vertex) for vertex in self.vertices
+            )
+        except (TypeError, ValueError, ZeroDivisionError) as error:
+            raise ValueError("tetrahedron vertices must be rational-compatible values") from error
+        object.__setattr__(self, "vertices", normalized)
         if self.volume() == 0:
             raise ValueError("tetrahedron vertices must be non-coplanar")
 
@@ -222,8 +234,8 @@ def compute_observability(frame_or_faces: ObservationFrame | Iterable[int]) -> f
     if isinstance(frame_or_faces, ObservationFrame):
         return frame_or_faces.observability
     faces = tuple(set(frame_or_faces))
-    if any(face < 0 or face > 3 for face in faces):
-        raise ValueError("face indices must be in the range 0..3")
+    for face in faces:
+        _validate_face_index(face)
     return len(faces) / 4.0
 
 
