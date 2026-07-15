@@ -1,0 +1,75 @@
+"""Small console entry points; domain logic remains in package modules."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from .evidence import (
+    load_yaml,
+    validate_bibliography,
+    validate_citation_ledger,
+    validate_claim_ledger,
+    validate_cover_manifest,
+    validate_fonds_manifest,
+    validate_private_section_manifest,
+    validate_rights_gate,
+    validate_source_ledger,
+    validate_surface_manifest,
+    validate_upstream_metadata_audit,
+    validate_upstream_manifest,
+    write_provenance_manifest,
+)
+from .figures import generate_all_figures
+from .geometry import verify_geometry_invariants
+from .argument_graph import load_argument_graph, validate_argument_graph
+from .viewer import build_viewer
+from .upstream_analysis import validate_upstream_analysis
+
+
+def _root() -> Path:
+    return Path(__file__).resolve().parents[2]
+
+
+def build_figures_command() -> None:
+    root = _root()
+    paths = generate_all_figures(root / "output/figures", root / "data/argument_graph.yaml")
+    build_viewer(root / "output/web/fourfold_viewer.html")
+    print(f"generated {len(paths)} figures and the browser viewer")
+
+
+def validate_command() -> None:
+    root = _root()
+    citation_keys = {record["key"] for record in load_yaml(root / "data/citation_ledger.yaml").get("citations", [])}
+    errors = list(validate_citation_ledger(root / "data/citation_ledger.yaml"))
+    errors.extend(validate_upstream_manifest(root / "data/upstream_manifest.yaml"))
+    errors.extend(
+        validate_upstream_metadata_audit(
+            root / "data/upstream_metadata_audit.yaml",
+            root / "data/upstream_manifest.yaml",
+            root / "data/citation_ledger.yaml",
+        )
+    )
+    errors.extend(validate_rights_gate(root / "data/rights_matrix.yaml", public_release=False))
+    errors.extend(validate_source_ledger(root / "data/source_ledger.yaml", citation_keys))
+    errors.extend(validate_fonds_manifest(root / "data/fonds_manifest.yaml", citation_keys))
+    errors.extend(validate_surface_manifest(root / "data/upstream_surface_manifest.yaml", citation_keys))
+    errors.extend(validate_private_section_manifest(root / "data/fuller_section_manifest.yaml"))
+    errors.extend(validate_cover_manifest(root / "data/cover_manifest.yaml"))
+    errors.extend(validate_claim_ledger(root / "data/claim_ledger.yaml", citation_keys))
+    errors.extend(validate_bibliography(root / "data/citation_ledger.yaml", root / "manuscript/references.bib", root / "manuscript"))
+    errors.extend(validate_argument_graph(load_argument_graph(root / "data/argument_graph.yaml"), citation_keys))
+    report = verify_geometry_invariants()
+    if not report.passed:
+        errors.extend(report.errors)
+    analysis_path = root / "output/data/upstream_analysis.json"
+    if analysis_path.exists():
+        errors.extend(validate_upstream_analysis(analysis_path))
+    write_provenance_manifest(
+        root / "data/upstream_manifest.yaml",
+        root / "data/citation_ledger.yaml",
+        root / "output/data/provenance_manifest.json",
+        project_root=root,
+    )
+    if errors:
+        raise SystemExit("\n".join(errors))
+    print("project validation passed")

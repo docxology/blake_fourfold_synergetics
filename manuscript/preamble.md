@@ -1,0 +1,15 @@
+```latex
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\geometry{paperwidth=8.5in,paperheight=10in,top=0.52in,bottom=0.52in,left=0.55in,right=0.55in,headsep=0.14in}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\usepackage{natbib}
+\usepackage{listings}
+\newtheorem{remark}{Remark}
+\newtheorem{example}{Example}
+```

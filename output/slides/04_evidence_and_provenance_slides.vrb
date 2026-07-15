@@ -1,0 +1,46 @@
+\frametitle{DOI drift as evidence, not clerical noise}
+\protect\phantomsection\label{doi-drift-as-evidence-not-clerical-noise}
+The upstream audit found two families of identifiers in the QuadMath and
+Symergetics surfaces. Each family contains a paper-level record and a
+companion software-release record; in two cases the paper-level record
+also has a preceding version. Treating these as interchangeable would
+make the paper appear more stable than its provenance actually is. The
+resolved policy is therefore explicit:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Upstream
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Manuscript-facing paper record
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Companion software record
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Earlier/observed record retained in audit
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+QuadMath & \breaktt{10.5281/zenodo.16887800} &
+\breaktt{10.5281/zenodo.16887791} & \breaktt{10.5281/zenodo.16887799} \\
+Symergetics & \breaktt{10.5281/zenodo.17114390} &
+\breaktt{10.5281/zenodo.17114383} & \breaktt{10.5281/zenodo.17114389} \\
+\bottomrule\noalign{}
+\end{longtable}
+}
+
+The selection follows the DataCite record type and version relations
+inspected on 14 July 2026: the paper records are text outputs that
+declare the retained identifiers as earlier versions, whereas the
+companion records are software outputs linked to repository tags. The
+pinned checkout's README and generated metadata are preserved as
+observed locations in \breaktt{data/upstream\_metadata\_audit.yaml}. The
+citation ledger and upstream manifest must agree with the canonical
+paper DOI, and the validator fails if they drift. This is a small but
+important instance of the paper's thesis: a trustworthy whole is not one
+that erases local disagreement, but one that keeps the relations among
+records inspectable.

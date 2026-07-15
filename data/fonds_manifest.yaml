@@ -1,0 +1,143 @@
+schema_version: 1
+project_scope: local_fonds_and_upstream_surfaces
+fonds:
+  - id: blakefuller2023_fond
+    kind: prior_blake_work
+    path_or_repository: ../../ongoing/DAF/daf-skills/papers/2023_BlakeFuller
+    citation_keys: [blakefuller2023]
+    role: foundational Blake–Fuller comparison and comprehensivity thesis
+    source_scope: public_local_fond
+    analysis_questions: [comprehensivity, structural_comparison, systems_thinking]
+  - id: mathartblake2024_fond
+    kind: prior_blake_work
+    path_or_repository: ../../ongoing/DAF/daf-skills/papers/2024_MathArtBlake
+    citation_keys: [mathartblake2024]
+    role: fourfold vision, tetrahedral mnemonic, and Newtonian single vision
+    source_scope: public_local_fond
+    analysis_questions: [fourfold_vision, geometry, active_inference]
+  - id: agentandniche2025_fond
+    kind: prior_blake_work
+    path_or_repository: ../../ongoing/DAF/daf-skills/papers/2025_AgentAndNiche
+    citation_keys: [agentandniche2025]
+    role: Marriage of Heaven and Hell, contraries, ecological niche, and threshold dynamics
+    source_scope: public_local_fond
+    analysis_questions: [contraries, agent_niche, thresholds, synergetics]
+  - id: beforepragmatism2026_fond
+    kind: prior_blake_work
+    path_or_repository: ../../ongoing/DAF/daf-skills/papers/2026_BeforePragmatism
+    citation_keys: [beforepragmatism2026]
+    role: anticipatory epistemology, Four Zoas, pragmatic geometry, and Fuller
+    source_scope: public_local_fond
+    analysis_questions: [anticipation, fourfold_hierarchy, pragmatic_geometry]
+  - id: bimetalism2026_fond
+    kind: prior_blake_work
+    path_or_repository: ../../ongoing/DAF/daf-skills/papers/2026_Bimetalism
+    citation_keys: [bimetalism2026]
+    role: fractured valuation, material meta-stability, and reductive measurement
+    source_scope: public_local_fond
+    analysis_questions: [valuation, fracture, measurement, active_inference]
+  - id: blakejiang2026_fond
+    kind: prior_blake_work
+    path_or_repository: ../../ongoing/DAF/daf-skills/papers/2026_BlakeJiang
+    citation_keys: [blakejiang2026]
+    role: pathological closure, false gods, and single-vision dynamics
+    source_scope: public_local_fond
+    analysis_questions: [closure, single_vision, pathological_priors]
+  - id: doorsperception2026_fond
+    kind: prior_blake_work
+    path_or_repository: ../../ongoing/DAF/daf-skills/papers/2026_DoorsOfPerception
+    citation_keys: [doorsperception2026]
+    role: predictive perception, thresholds, and hierarchical vision
+    source_scope: public_local_fond
+    analysis_questions: [perception, prediction, markov_blankets, thresholds]
+  - id: mappingblake2026_fond
+    kind: prior_blake_work
+    path_or_repository: ../../ongoing/DAF/daf-skills/papers/2026_MappingWilliamBlake
+    citation_keys: [mappingblake2026]
+    role: corpus target ledger, provenance, diagnostics, and rights controls
+    source_scope: public_local_fond
+    analysis_questions: [corpus_coverage, provenance, rights, diagnostics]
+  - id: graphspeak2025_fond
+    kind: method_fond
+    path_or_repository: ../../ongoing/DAF/daf-skills/papers/2025_Graphspeak
+    citation_keys: [graphspeak2025]
+    role: graph decomposition and handshake/path vocabulary
+    source_scope: public_local_fond
+    analysis_questions: [argument_graph, shared_context, path_selection]
+  - id: temporaldepth2025_fond
+    kind: method_fond
+    path_or_repository: ../../ongoing/DAF/daf-skills/papers/2025_TemporalDepth
+    citation_keys: [temporaldepth2025]
+    role: hierarchical predictive processing and temporal integration
+    source_scope: public_local_fond
+    analysis_questions: [temporal_integration, predictive_processing, coherence]
+  - id: systemsprocesses2025_fond
+    kind: method_fond
+    path_or_repository: ../../ongoing/DAF/daf-skills/papers/2025_SystemsProcesses
+    citation_keys: [systemsprocesses2025]
+    role: process philosophy, systems processes, and Active Inference bridge
+    source_scope: public_local_fond
+    analysis_questions: [systems, process, active_inference, metatheory]
+  - id: reproducibleresearch2026_fond
+    kind: method_fond
+    path_or_repository: ../../ongoing/DAF/daf-skills/papers/2026_ReproducibleResearch
+    citation_keys: [reproducibleresearch2026]
+    role: template pipeline, provenance, infrastructure-as-code, and no-mock validation
+    source_scope: public_local_fond
+    analysis_questions: [reproducibility, infrastructure_as_code, publication_pipeline]
+  - id: markdowndecisionprocess2025_fond
+    kind: method_fond
+    path_or_repository: ../../ongoing/DAF/daf-skills/papers/2025_MarkdownDecisionProcess
+    citation_keys: [markdowndecisionprocess2025]
+    role: manuscript as a sequential decision process over a larger state
+    source_scope: public_local_fond
+    analysis_questions: [manuscript_generation, sequential_interface, document_state]
+  - id: generativeresearchteams2023_fond
+    kind: method_fond
+    path_or_repository: ../../ongoing/DAF/daf-skills/papers/2023_GenerativeResearchTeams
+    citation_keys: [generativeresearchteams2023]
+    role: composable human-computational research roles
+    source_scope: public_local_fond
+    analysis_questions: [research_agents, composition, active_inference]
+  - id: accessibilityactiveinference2025_fond
+    kind: method_fond
+    path_or_repository: ../../ongoing/DAF/daf-skills/papers/2025_AccessibilityActiveInference
+    citation_keys: [accessibilityactiveinference2025]
+    role: accessible technical communication and reusable learning surfaces
+    source_scope: public_local_fond
+    analysis_questions: [accessibility, pedagogy, visual_explanation]
+  - id: blake_upstream_surface
+    kind: upstream_surface
+    path_or_repository: .cache/upstreams/blake
+    citation_keys: [blakecorpus2026, mappingblake2026]
+    role: canonical Blake target ledger and rights-aware corpus contract
+    source_scope: public_pinned_checkout
+    analysis_questions: [target_coverage, source_authority, release_boundary]
+  - id: quadmath_upstream_surface
+    kind: upstream_surface
+    path_or_repository: .cache/upstreams/quadmath
+    citation_keys: [quadmath2025]
+    role: exact Quadray arithmetic, tetra-volume determinant, and information geometry
+    source_scope: public_pinned_checkout
+    analysis_questions: [exact_volume, coordinate_conversion, information_geometry]
+  - id: symergetics_upstream_surface
+    kind: upstream_surface
+    path_or_repository: .cache/upstreams/symergetics
+    citation_keys: [symergetics2025]
+    role: exact polyhedral ratios and rational coordinate utilities
+    source_scope: public_pinned_checkout
+    analysis_questions: [polyhedral_ratios, exact_arithmetic, synergetic_units]
+  - id: quadcraft_upstream_surface
+    kind: upstream_surface
+    path_or_repository: .cache/upstreams/quadcraft
+    citation_keys: [quadcraft2026]
+    role: browser projection, overlays, and JavaScript geometric identity checks
+    source_scope: public_pinned_checkout
+    analysis_questions: [interactive_projection, overlays, browser_reproducibility]
+  - id: fuller_private_metadata
+    kind: private_corpus_metadata
+    path_or_repository: .cache/upstreams/synergetics/data/sections
+    citation_keys: [fuller1975synergetics]
+    role: private Fuller section inventory and metadata-derived aggregate only
+    source_scope: private_metadata_only
+    analysis_questions: [section_inventory, aggregate_signal, rights_boundary]

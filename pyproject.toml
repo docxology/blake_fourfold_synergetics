@@ -1,0 +1,42 @@
+[project]
+name = "blake-fourfold-synergetics"
+version = "0.2.0"
+description = "Reproducible geometry, evidence, visualization, and manuscript for Blake's four-fold vision and Fuller's Synergetics"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "matplotlib>=3.8",
+    "pyyaml>=6.0",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.scripts]
+fourfold-figures = "fourfold_vision.cli:build_figures_command"
+fourfold-validate = "fourfold_vision.cli:validate_command"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-ra"
+
+[tool.coverage.run]
+source = ["src/fourfold_vision"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "if __name__ == .__main__.:",
+]

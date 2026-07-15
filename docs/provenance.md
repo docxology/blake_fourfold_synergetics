@@ -1,0 +1,52 @@
+# Provenance and upstream policy
+
+`data/upstream_manifest.yaml` pins the public Blake, QuadMath, Symergetics, and
+QuadCraft revisions by commit. It also records the private Synergetics revision
+and marks its selected surface as private. `data/citation_ledger.yaml` is the
+claim-facing bibliography inventory; `manuscript/references.bib` is its Pandoc
+rendering counterpart; `data/claim_ledger.yaml` is the typed claim surface
+linking statements to citations, epistemic status, and rights posture.
+
+`data/upstream_surface_manifest.yaml` narrows each repository to the source
+paths and symbols actually used by this project. The generated
+`output/data/upstream_analysis.json` records SHA-256 checksums for those files,
+the Blake target-ledger version and counts, executed QuadMath and Symergetics
+results, the QuadCraft identity-suite outcome, local HEAD/pin comparisons, and
+selected-symbol availability. This makes the adapter boundary inspectable
+without importing a complete upstream engine into the project.
+
+DOI identity is a separate provenance layer. `data/upstream_metadata_audit.yaml`
+records the manuscript-facing paper DOI, the companion software-release DOI,
+the earlier version identifier where present, the repository locations in which
+each was observed, and the resolution basis. The validator requires the
+canonical DOI to agree with both `data/upstream_manifest.yaml` and the citation
+ledger. A paper citation therefore does not silently stand in for a code
+release, and a repository README does not silently override a versioned paper
+record.
+
+The scholarly provenance is intentionally layered. Kirby Urner’s public
+Quadray essays are cited as a technical/pedagogical lineage for tetrahedral
+coordinates, relational shape records, volume, and combinatorial paths. The
+Synergetics University Substack cluster is cited as contemporary interpretive
+scholarship: *The Fuller Conjecture* supplies the central exposition problem;
+the *Spelling Synergetics* essays supply figure/ground and media-ecology
+bridges; and the historical-context, great-circles, tension/integrity, C60,
+and Open Letter essays supply bounded contextual comparisons. These sources
+are recorded in `data/citation_ledger.yaml` and `data/claim_ledger.yaml`, but
+their interpretations are never silently promoted to Blake or Fuller primary
+evidence.
+
+`data/cover_manifest.yaml` applies the same discipline to the generated cover:
+it records the image checksum, alt text, generator, and private-first release
+posture. The validator confirms that the versioned source asset and generated
+output copy are identical. The cover is editorial compression, never evidence
+for a historical or mathematical claim.
+
+The implementation does not vendor complete upstream repositories. A future
+adapter may acquire a pinned revision locally, but generated output must retain
+the exact pin and checksum. The QuadCraft viewer is an independent reference
+implementation checked against the selected browser surface, not a claim that
+the full engine has been imported. The private repository is never copied into
+the public template checkout or a public release package. The Fuller section
+manifest retains only section IDs, blob hashes, and byte sizes; the analysis
+report never reads private section text.

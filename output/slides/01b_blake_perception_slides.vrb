@@ -1,0 +1,17 @@
+\frametitle{Against single closure}
+\protect\phantomsection\label{against-single-closure}
+Blake's four-fold vocabulary is not imported as a hidden coordinate
+system. It is treated as a problem of perceptual closure. The MathArt
+Blake work makes the association between four-fold vision, tetrahedral
+mnemonic form, and the limits of Newtonian single vision explicit
+\breakseq{[@mathartblake2024]}. \emph{The Doors of Perception are the Threshold
+of Prediction} extends this into a hierarchical account of seeing in
+which an aperture is also a model-dependent threshold
+\breakseq{[@doorsperception2026]}.
+
+The present paper formalizes only the relation among partiality, latent
+structure, and reconstruction. Its \texttt{FourfoldState} keeps four
+labeled channels---Vision, Imagination, Relation, and
+Totality---alongside their source keys and epistemic status. The labels
+are a project construct. They do not assert that Blake's poems, images,
+or \emph{Four Zoas} are reducible to four numerical components.

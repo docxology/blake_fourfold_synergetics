@@ -1,0 +1,3 @@
+\frametitle{References}
+The bibliography is stored in \breaktt{manuscript/references.bib} and
+rendered by Pandoc with the project citation ledger.

@@ -1,0 +1,280 @@
+\begin{thebibliography}{45}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Blake(1793)]{blake1793marriage}
+William Blake.
+\newblock \emph{The Marriage of Heaven and Hell}.
+\newblock The Author, 1793.
+\newblock URL \url{https://www.loc.gov/item/50041675/}.
+
+\bibitem[Blake(1797)]{blake1797fourzoas}
+William Blake.
+\newblock \emph{Vala, or The Four Zoas}.
+\newblock Manuscript, 1797.
+\newblock URL
+  \url{https://en.wikisource.org/wiki/Vala,_or_The_Four_Zoas/Night_the_First}.
+
+\bibitem[Blake(1810{\natexlab{a}})]{blake1794milton}
+William Blake.
+\newblock \emph{Milton a Poem}.
+\newblock The Author, 1810{\natexlab{a}}.
+
+\bibitem[Blake(1810{\natexlab{b}})]{blake1818visions}
+William Blake.
+\newblock A vision of the last judgment.
+\newblock In \emph{The Complete Poetry and Prose of William Blake}. Anchor
+  Books, 1810{\natexlab{b}}.
+
+\bibitem[Blake(1820)]{blake1794jerusalem}
+William Blake.
+\newblock \emph{Jerusalem: The Emanation of the Giant Albion}.
+\newblock The Author, 1820.
+
+\bibitem[Blake(1968)]{blake1802butts}
+William Blake.
+\newblock Letter to thomas butts, 22 november 1802.
+\newblock In Geoffrey Keynes, editor, \emph{The Letters of William Blake},
+  pages 59--63. Cambridge University Press, 1968.
+\newblock URL \url{https://bq.blakearchive.org/19.4.groves}.
+
+\bibitem[{Buckminster Fuller Institute}(2022)]{bfi2022synergetics}
+{Buckminster Fuller Institute}.
+\newblock Synergetics, 2022.
+\newblock URL \url{https://www.bfi.org/about-fuller/big-ideas/synergetics/}.
+
+\bibitem[Calè(2022)]{cale2022fourfold}
+Luisa Calè.
+\newblock William blake's fourfold vision: A practical antiquary's visionary
+  contemplations among the couches of the dead.
+\newblock \emph{Modern Philology}, 120\penalty0 (1):\penalty0 24--48, 2022.
+\newblock \doi{10.1086/720423}.
+\newblock URL \url{https://eprints.bbk.ac.uk/id/eprint/47535/3/47535.pdf}.
+
+\bibitem[Diotallevi(2026{\natexlab{a}})]{synu_openletter2026}
+Dante Diotallevi.
+\newblock An open letter to daniel ari friedman, 2026{\natexlab{a}}.
+\newblock URL
+  \url{https://synergeticsuniversity.substack.com/p/an-open-letter-to-daniel-ari-friedman}.
+
+\bibitem[Diotallevi(2026{\natexlab{b}})]{synu_spelling1_2026}
+Dante Diotallevi.
+\newblock Spelling synergetics part 1: The abacus, 2026{\natexlab{b}}.
+\newblock URL
+  \url{https://synergeticsuniversity.substack.com/p/spelling-synergetics-part-1-the-abacus}.
+
+\bibitem[Diotallevi(2026{\natexlab{c}})]{synu_spelling2_2026}
+Dante Diotallevi.
+\newblock Spelling synergetics part 2: Figure and ground, 2026{\natexlab{c}}.
+\newblock URL
+  \url{https://synergeticsuniversity.substack.com/p/spelling-synergetics-part-2-figure-and-ground}.
+
+\bibitem[Diotallevi(2026{\natexlab{d}})]{synu_spelling3_2026}
+Dante Diotallevi.
+\newblock Spelling synergetics part 3: Media ecology, 2026{\natexlab{d}}.
+\newblock URL
+  \url{https://synergeticsuniversity.substack.com/p/spelling-synergetics-part-3-media}.
+
+\bibitem[Djuwidja and Friedman(2025)]{graphspeak2025}
+Andrew Djuwidja and Daniel Friedman.
+\newblock Graphspeak: of language and handshake, 2025.
+\newblock URL
+  \url{https://github.com/docxology/docxology/tree/main/papers/2025_Graphspeak}.
+
+\bibitem[Friedman and Smékal(2023)]{generativeresearchteams2023}
+Daniel Friedman and Jakub Smékal.
+\newblock The generative research team, 2023.
+\newblock URL
+  \url{https://github.com/docxology/docxology/tree/main/papers/2023_GenerativeResearchTeams}.
+
+\bibitem[Friedman(2025{\natexlab{a}})]{systemsprocesses2025}
+Daniel~A. Friedman.
+\newblock Systems processes to active inference, 2025{\natexlab{a}}.
+\newblock URL
+  \url{https://github.com/docxology/docxology/tree/main/papers/2025_SystemsProcesses}.
+
+\bibitem[Friedman and Institute(2025)]{accessibilityactiveinference2025}
+Daniel~A. Friedman and Active~Inference Institute.
+\newblock Accessibility and active inference, 2025.
+\newblock URL
+  \url{https://github.com/docxology/docxology/tree/main/papers/2025_AccessibilityActiveInference}.
+
+\bibitem[Friedman et~al.(2025)]{temporaldepth2025}
+Daniel~A. Friedman et~al.
+\newblock Temporal depth in coherent self-experience.
+\newblock \emph{Frontiers in Psychology}, 2025.
+\newblock \doi{10.3389/fpsyg.2025.1585315}.
+\newblock URL
+  \url{https://github.com/docxology/docxology/tree/main/papers/2025_TemporalDepth}.
+
+\bibitem[Friedman(2023)]{blakefuller2023}
+Daniel~Ari Friedman.
+\newblock William blake and buckminster fuller: Lives in juxtaposition, 2023.
+\newblock URL
+  \url{https://github.com/docxology/docxology/tree/main/papers/2023_BlakeFuller}.
+
+\bibitem[Friedman(2024)]{mathartblake2024}
+Daniel~Ari Friedman.
+\newblock Mathart stream 8: William blake and active inference, 2024.
+\newblock URL
+  \url{https://github.com/docxology/docxology/tree/main/papers/2024_MathArtBlake}.
+
+\bibitem[Friedman(2025{\natexlab{b}})]{agentandniche2025}
+Daniel~Ari Friedman.
+\newblock Synthesis of agent and niche, 2025{\natexlab{b}}.
+\newblock URL
+  \url{https://github.com/docxology/docxology/tree/main/papers/2025_AgentAndNiche}.
+
+\bibitem[Friedman(2025{\natexlab{c}})]{markdowndecisionprocess2025}
+Daniel~Ari Friedman.
+\newblock The markdown decision process, 2025{\natexlab{c}}.
+\newblock URL
+  \url{https://github.com/docxology/docxology/tree/main/papers/2025_MarkdownDecisionProcess}.
+
+\bibitem[Friedman(2025{\natexlab{d}})]{quadmath2025}
+Daniel~Ari Friedman.
+\newblock Quadmath: An analytical review of 4d and quadray coordinates,
+  2025{\natexlab{d}}.
+\newblock URL \url{https://github.com/docxology/QuadMath}.
+
+\bibitem[Friedman(2025{\natexlab{e}})]{symergetics2025}
+Daniel~Ari Friedman.
+\newblock Symergetics: Symbolic synergetics for rational arithmetic, geometric
+  pattern discovery, and all-integer accounting, 2025{\natexlab{e}}.
+\newblock URL \url{https://github.com/docxology/symergetics}.
+
+\bibitem[Friedman(2026{\natexlab{a}})]{beforepragmatism2026}
+Daniel~Ari Friedman.
+\newblock Before pragmatism had a name, 2026{\natexlab{a}}.
+\newblock URL
+  \url{https://github.com/docxology/docxology/tree/main/papers/2026_BeforePragmatism}.
+
+\bibitem[Friedman(2026{\natexlab{b}})]{bimetalism2026}
+Daniel~Ari Friedman.
+\newblock The golden compass and the lunar flux, 2026{\natexlab{b}}.
+\newblock URL
+  \url{https://github.com/docxology/docxology/tree/main/papers/2026_Bimetalism}.
+
+\bibitem[Friedman(2026{\natexlab{c}})]{blakecorpus2026}
+Daniel~Ari Friedman.
+\newblock docxology/blake: Reproducible corpus workflow, 2026{\natexlab{c}}.
+\newblock URL \url{https://github.com/docxology/blake}.
+
+\bibitem[Friedman(2026{\natexlab{d}})]{blakejiang2026}
+Daniel~Ari Friedman.
+\newblock The architecture of false gods: William blake, professor jiang, and
+  the active inference corrective to single vision, 2026{\natexlab{d}}.
+\newblock URL
+  \url{https://github.com/docxology/docxology/tree/main/papers/2026_BlakeJiang}.
+
+\bibitem[Friedman(2026{\natexlab{e}})]{doorsperception2026}
+Daniel~Ari Friedman.
+\newblock The doors of perception are the threshold of prediction,
+  2026{\natexlab{e}}.
+\newblock URL
+  \url{https://github.com/docxology/docxology/tree/main/papers/2026_DoorsOfPerception}.
+
+\bibitem[Friedman(2026{\natexlab{f}})]{fullerconjecture2026}
+Daniel~Ari Friedman.
+\newblock The fuller conjecture: Hugh kenner and the technical problem of
+  fuller's synergetic vision, 2026{\natexlab{f}}.
+\newblock URL
+  \url{https://synergeticsuniversity.substack.com/p/the-fuller-conjecture}.
+
+\bibitem[Friedman(2026{\natexlab{g}})]{mappingblake2026}
+Daniel~Ari Friedman.
+\newblock Mapping william blake's works, 2026{\natexlab{g}}.
+\newblock URL
+  \url{https://github.com/docxology/docxology/tree/main/papers/2026_MappingWilliamBlake}.
+
+\bibitem[Friedman(2026{\natexlab{h}})]{quadcraft2026}
+Daniel~Ari Friedman.
+\newblock Quadcraft: Minecraft with tetrahedra, 2026{\natexlab{h}}.
+\newblock URL \url{https://github.com/docxology/QuadCraft}.
+
+\bibitem[Friedman(2026{\natexlab{i}})]{reproducibleresearch2026}
+Daniel~Ari Friedman.
+\newblock A template/ approach to reproducible generative research,
+  2026{\natexlab{i}}.
+\newblock URL
+  \url{https://github.com/docxology/docxology/tree/main/papers/2026_ReproducibleResearch}.
+
+\bibitem[Friston(2010)]{friston2010free}
+Karl Friston.
+\newblock The free-energy principle: a unified brain theory?
+\newblock \emph{Nature Reviews Neuroscience}, 11:\penalty0 127--138, 2010.
+\newblock \doi{10.1016/j.tics.2009.11.009}.
+
+\bibitem[Fuller(1975)]{fuller1975synergetics}
+R.~Buckminster Fuller.
+\newblock \emph{Synergetics: Explorations in the Geometry of Thinking}.
+\newblock Macmillan, 1975.
+
+\bibitem[Groves(1986)]{groves1986fourfold}
+David Groves.
+\newblock Blake, thomas boston, and the fourfold vision.
+\newblock \emph{Blake/An Illustrated Quarterly}, 19\penalty0 (4), 1986.
+\newblock URL \url{https://bq.blakearchive.org/19.4.groves}.
+
+\bibitem[{Synergetics University}(2025)]{synu_history2025}
+{Synergetics University}.
+\newblock Synergetics and its historical context, 2025.
+\newblock URL
+  \url{https://synergeticsuniversity.substack.com/p/synergetics-and-its-historical-context}.
+
+\bibitem[{Synergetics University}(2026{\natexlab{a}})]{synu_c60_2026}
+{Synergetics University}.
+\newblock Buckminsterfullerene (c60), 2026{\natexlab{a}}.
+\newblock URL
+  \url{https://synergeticsuniversity.substack.com/p/buckminsterfullerene-c60}.
+
+\bibitem[{Synergetics University}(2026{\natexlab{b}})]{synu_greatcircles2026}
+{Synergetics University}.
+\newblock Great circles in synergetics, 2026{\natexlab{b}}.
+\newblock URL
+  \url{https://synergeticsuniversity.substack.com/p/great-circles-in-synergetics}.
+
+\bibitem[{Synergetics University}(2026{\natexlab{c}})]{synu_tension2026}
+{Synergetics University}.
+\newblock Tension and integrity, 2026{\natexlab{c}}.
+\newblock URL
+  \url{https://synergeticsuniversity.substack.com/p/tension-and-integrity-d68}.
+
+\bibitem[Urner(1997{\natexlab{a}})]{urner1997intro}
+Kirby Urner.
+\newblock An introduction to quadray coordinates, 1997{\natexlab{a}}.
+\newblock URL \url{https://www.grunch.net/synergetics/quadintro.html}.
+\newblock Last updated 2000.
+
+\bibitem[Urner(1997{\natexlab{b}})]{urner1997shapes}
+Kirby Urner.
+\newblock Quadrays and the concentric hierarchy, 1997{\natexlab{b}}.
+\newblock URL \url{https://www.grunch.net/synergetics/quadshapes.html}.
+\newblock Last updated 2000.
+
+\bibitem[Urner(1997{\natexlab{c}})]{urner1997volume}
+Kirby Urner.
+\newblock Quadrays and volume, 1997{\natexlab{c}}.
+\newblock URL \url{https://www.grunch.net/synergetics/quadvols.html}.
+\newblock Last updated 2000.
+
+\bibitem[Urner(1997{\natexlab{d}})]{urner1997xyz}
+Kirby Urner.
+\newblock Quadrays and xyz, 1997{\natexlab{d}}.
+\newblock URL \url{https://www.grunch.net/synergetics/quadxyz.html}.
+
+\bibitem[Urner(2000)]{urner2000pascal}
+Kirby Urner.
+\newblock Pascal's tetrahedron, 2000.
+\newblock URL \url{https://www.grunch.net/synergetics/pascal.html}.
+
+\bibitem[Urner(2021)]{urner2021context}
+Kirby Urner.
+\newblock Finding a context for synergetics, 2021.
+\newblock URL
+  \url{https://kirbyurner.medium.com/finding-a-context-for-synergetics-4d5a2adc75a2}.
+
+\end{thebibliography}

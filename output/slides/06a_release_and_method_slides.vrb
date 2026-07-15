@@ -1,0 +1,17 @@
+\frametitle{Adapters instead of vendored engines}
+\protect\phantomsection\label{adapters-instead-of-vendored-engines}
+The project's software architecture follows a private-first, public-safe
+posture. Public repositories are acquired at pinned commits and narrowed
+by \breaktt{data/upstream\_surface\_manifest.yaml}. The analysis artifact
+records selected source checksums, API symbols, and the results of small
+real executions. The complete upstream repositories remain in an ignored
+cache; the project ships the adapter logic, manifests, and reproducible
+commands.
+
+This follows the infrastructure-as-code and provenance discipline
+developed in the \emph{template/} reproducible-research fond
+\breakseq{[@reproducibleresearch2026]}. The manuscript is also treated as a
+stateful document surface: source Markdown, generated variables,
+resolved Markdown, figures, and rendered PDF are successive states with
+validation gates, an approach consonant with the Markdown Decision
+Process \breakseq{[@markdowndecisionprocess2025]}.

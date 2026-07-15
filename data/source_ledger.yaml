@@ -1,0 +1,38 @@
+schema_version: 1
+sources:
+  - id: blake_prior_portfolio
+    category: prior_work
+    citation_keys: [blakefuller2023, mathartblake2024, agentandniche2025, doorsperception2026, beforepragmatism2026, blakejiang2026, bimetalism2026, mappingblake2026]
+    release: public
+  - id: blake_corpus_engine
+    category: corpus_software
+    citation_keys: [blakecorpus2026]
+    release: public_code_rights_bounded_data
+  - id: fuller_primary
+    category: primary_source
+    citation_keys: [fuller1975synergetics]
+    release: citation_only_until_rights_review
+  - id: blake_primary_texts
+    category: primary_source
+    citation_keys: [blake1793marriage, blake1802butts, blake1797fourzoas, blake1794jerusalem, blake1794milton, blake1818visions]
+    release: public_edition_and_source_link_citation
+  - id: comparative_scholarship
+    category: secondary_scholarship_and_institutional_context
+    citation_keys: [groves1986fourfold, cale2022fourfold, bfi2022synergetics]
+    release: public_source_citation_only
+  - id: fuller_private_corpus
+    category: private_corpus
+    citation_keys: [fuller1975synergetics]
+    release: private_metadata_and_aggregates_only
+  - id: geometry_software
+    category: software
+    citation_keys: [quadmath2025, symergetics2025, quadcraft2026]
+    release: pinned_public_adapters
+  - id: method_fonds
+    category: analytical_precedents
+    citation_keys: [graphspeak2025, temporaldepth2025, systemsprocesses2025, reproducibleresearch2026, markdowndecisionprocess2025, generativeresearchteams2023, accessibilityactiveinference2025]
+    release: public_local_fonds_and_dois
+  - id: urner_and_synu_related_work
+    category: technical_and_related_scholarship
+    citation_keys: [urner1997intro, urner1997xyz, urner1997shapes, urner1997volume, urner2000pascal, urner2021context, synu_openletter2026, synu_spelling1_2026, synu_spelling2_2026, synu_spelling3_2026, synu_history2025, synu_greatcircles2026, synu_tension2026, synu_c60_2026]
+    release: public_source_citation_only

@@ -1,0 +1,106 @@
+schema_version: 1
+golden_thread: [problem, fourfold, methods, tetrahedron, atlas, fonds, system, release, limits]
+nodes:
+  - id: problem
+    title: Fuller’s vision is technically difficult to present linearly
+    kind: conceptual_problem
+    source_keys: [fullerconjecture2026, bfi2022synergetics]
+    status: historical
+  - id: fourfold
+    title: Blake’s four-fold vision resists single-vision closure
+    kind: comparative_claim
+    source_keys: [mathartblake2024, agentandniche2025, doorsperception2026, blake1802butts, groves1986fourfold, cale2022fourfold, blake1794jerusalem, synu_openletter2026]
+    status: interpretive
+  - id: methods
+    title: Temporal, graph, and process analyses explain how partial views can be integrated
+    kind: method_bridge
+    source_keys: [temporaldepth2025, graphspeak2025, systemsprocesses2025, cale2022fourfold, synu_spelling1_2026, synu_spelling2_2026, synu_spelling3_2026]
+    status: interpretive
+  - id: tetrahedron
+    title: Quadray supplies a four-basis tetrahedral grammar
+    kind: formal_bridge
+    source_keys: [quadmath2025, symergetics2025, quadcraft2026, urner1997intro, urner1997xyz, urner1997shapes, urner1997volume, urner2000pascal]
+    status: formal
+  - id: atlas
+    title: Partial views can be integrated without pretending to be complete
+    kind: computational_result
+    source_keys: [quadmath2025, quadcraft2026]
+    status: software
+  - id: fonds
+    title: Versioned fonds and ledgers keep the evidence network auditable
+    kind: evidence_system
+    source_keys: [mappingblake2026, blakecorpus2026, agentandniche2025]
+    status: software
+  - id: system
+    title: A readable path can traverse a non-linear synergetic graph
+    kind: philosophical_system
+    source_keys: [fullerconjecture2026, fuller1975synergetics, bfi2022synergetics, blakefuller2023, synu_history2025, synu_greatcircles2026, synu_tension2026]
+    status: interpretive
+  - id: release
+    title: Reproducible publication makes the system’s boundaries inspectable
+    kind: reproducibility
+    source_keys: [reproducibleresearch2026, markdowndecisionprocess2025, mappingblake2026]
+    status: software
+  - id: historical_gap
+    title: The analogy must not be mistaken for Blake’s historical anticipation of Quadray
+    kind: historical_tension
+    source_keys: [blakefuller2023, mappingblake2026]
+    status: historical
+  - id: value_fracture
+    title: Reductive valuation is a recurring failure mode of single vision
+    kind: counterexample
+    source_keys: [bimetalism2026, blakejiang2026]
+    status: interpretive
+  - id: private_boundary
+    title: Private corpus evidence is released only as metadata and aggregates
+    kind: rights_gate
+    source_keys: [mappingblake2026, blakecorpus2026, fuller1975synergetics]
+    status: software
+  - id: limits
+    title: Structural analogy is not historical identity
+    kind: limitation
+    source_keys: [blakefuller2023, mappingblake2026]
+    status: historical
+edges:
+  - source: problem
+    target: fourfold
+    relation: comparative_response
+  - source: fourfold
+    target: methods
+    relation: formal_analogy
+  - source: methods
+    target: tetrahedron
+    relation: formalization
+  - source: tetrahedron
+    target: atlas
+    relation: computational_test
+  - source: atlas
+    target: fonds
+    relation: evidence_integration
+  - source: fonds
+    target: system
+    relation: provenance
+  - source: atlas
+    target: system
+    relation: integration
+  - source: system
+    target: release
+    relation: reproducibility
+  - source: release
+    target: limits
+    relation: qualification
+  - source: fourfold
+    target: historical_gap
+    relation: historical_tension
+  - source: fourfold
+    target: value_fracture
+    relation: counterexample
+  - source: fonds
+    target: private_boundary
+    relation: rights_gate
+  - source: private_boundary
+    target: limits
+    relation: release_limit
+  - source: system
+    target: limits
+    relation: qualification

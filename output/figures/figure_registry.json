@@ -1,0 +1,146 @@
+{
+  "fig:blake_evidence_matrix": {
+    "caption": "Substantive roles of the prior Blake portfolio, showing how comparison, perception, closure, value, and provenance enter the present argument.",
+    "figure_id": "figure_007",
+    "filename": "blake_evidence_matrix.png",
+    "generated_by": "scripts/build_figures.py",
+    "label": "fig:blake_evidence_matrix",
+    "metadata": {
+      "accessibility_note": "Substantive roles of the prior Blake portfolio, showing how comparison, perception, closure, value, and provenance enter the present argument.",
+      "deterministic": true,
+      "epistemic_status": "interpretive_or_evidence_surface",
+      "palette": "Wong-2011"
+    },
+    "placement": "h",
+    "section": "Visual Atlas",
+    "width": "0.88\\textwidth"
+  },
+  "fig:coordinate_conventions": {
+    "caption": "Declared coordinate and volume conventions: the local rational model, Symergetics IVM units, and the QuadCraft browser reference are related but not silently equated.",
+    "figure_id": "figure_004",
+    "filename": "coordinate_conventions.png",
+    "generated_by": "scripts/build_figures.py",
+    "label": "fig:coordinate_conventions",
+    "metadata": {
+      "accessibility_note": "Declared coordinate and volume conventions: the local rational model, Symergetics IVM units, and the QuadCraft browser reference are related but not silently equated.",
+      "deterministic": true,
+      "epistemic_status": "formal_or_software",
+      "palette": "Wong-2011"
+    },
+    "placement": "h",
+    "section": "Visual Atlas",
+    "width": "0.88\\textwidth"
+  },
+  "fig:fourfold_channels": {
+    "caption": "Project-level interpretive channels\u2014Vision, Imagination, Relation, and Totality\u2014kept distinct from formal face indices.",
+    "figure_id": "figure_005",
+    "filename": "fourfold_channels.png",
+    "generated_by": "scripts/build_figures.py",
+    "label": "fig:fourfold_channels",
+    "metadata": {
+      "accessibility_note": "Project-level interpretive channels\u2014Vision, Imagination, Relation, and Totality\u2014kept distinct from formal face indices.",
+      "deterministic": true,
+      "epistemic_status": "interpretive_or_evidence_surface",
+      "palette": "Wong-2011"
+    },
+    "placement": "h",
+    "section": "Visual Atlas",
+    "width": "0.88\\textwidth"
+  },
+  "fig:fourfold_tetrahedron": {
+    "caption": "Formal tetrahedral model: four indexed faces, with color used as a computational identifier rather than a Blakean category.",
+    "figure_id": "figure_000",
+    "filename": "fourfold_tetrahedron.png",
+    "generated_by": "scripts/build_figures.py",
+    "label": "fig:fourfold_tetrahedron",
+    "metadata": {
+      "accessibility_note": "Formal tetrahedral model: four indexed faces, with color used as a computational identifier rather than a Blakean category.",
+      "deterministic": true,
+      "epistemic_status": "formal_or_software",
+      "palette": "Wong-2011"
+    },
+    "placement": "h",
+    "section": "Visual Atlas",
+    "width": "0.88\\textwidth"
+  },
+  "fig:fuller_section_aggregate": {
+    "caption": "Rights-safe aggregate of private Fuller section metadata; byte-size traces identify records but disclose no private text.",
+    "figure_id": "figure_008",
+    "filename": "fuller_section_aggregate.png",
+    "generated_by": "scripts/build_figures.py",
+    "label": "fig:fuller_section_aggregate",
+    "metadata": {
+      "accessibility_note": "Rights-safe aggregate of private Fuller section metadata; byte-size traces identify records but disclose no private text.",
+      "deterministic": true,
+      "epistemic_status": "interpretive_or_evidence_surface",
+      "palette": "Wong-2011"
+    },
+    "placement": "h",
+    "section": "Visual Atlas",
+    "width": "0.88\\textwidth"
+  },
+  "fig:golden_thread": {
+    "caption": "The selected golden-thread path through a larger source-backed graph of claims, tensions, formalizations, and release limits.",
+    "figure_id": "figure_006",
+    "filename": "golden_thread_graph.png",
+    "generated_by": "scripts/build_figures.py",
+    "label": "fig:golden_thread",
+    "metadata": {
+      "accessibility_note": "The selected golden-thread path through a larger source-backed graph of claims, tensions, formalizations, and release limits.",
+      "deterministic": true,
+      "epistemic_status": "interpretive_or_evidence_surface",
+      "palette": "Wong-2011"
+    },
+    "placement": "h",
+    "section": "Visual Atlas",
+    "width": "0.88\\textwidth"
+  },
+  "fig:observation_atlas": {
+    "caption": "Four partial orthographic camera frames whose coordinated union covers the four indexed faces without making any one frame complete.",
+    "figure_id": "figure_001",
+    "filename": "observation_atlas.png",
+    "generated_by": "scripts/build_figures.py",
+    "label": "fig:observation_atlas",
+    "metadata": {
+      "accessibility_note": "Four partial orthographic camera frames whose coordinated union covers the four indexed faces without making any one frame complete.",
+      "deterministic": true,
+      "epistemic_status": "formal_or_software",
+      "palette": "Wong-2011"
+    },
+    "placement": "h",
+    "section": "Visual Atlas",
+    "width": "0.88\\textwidth"
+  },
+  "fig:quadray_invariants": {
+    "caption": "Computational gate for the formal bridge: tetrahedral structure, exact volume, round-trip normalization, and the partial-view negative control.",
+    "figure_id": "figure_003",
+    "filename": "quadray_invariants.png",
+    "generated_by": "scripts/build_figures.py",
+    "label": "fig:quadray_invariants",
+    "metadata": {
+      "accessibility_note": "Computational gate for the formal bridge: tetrahedral structure, exact volume, round-trip normalization, and the partial-view negative control.",
+      "deterministic": true,
+      "epistemic_status": "formal_or_software",
+      "palette": "Wong-2011"
+    },
+    "placement": "h",
+    "section": "Visual Atlas",
+    "width": "0.88\\textwidth"
+  },
+  "fig:visibility_matrix": {
+    "caption": "Binary visibility matrix: each row is a partial camera frame; completeness appears only in the union across rows.",
+    "figure_id": "figure_002",
+    "filename": "visibility_matrix.png",
+    "generated_by": "scripts/build_figures.py",
+    "label": "fig:visibility_matrix",
+    "metadata": {
+      "accessibility_note": "Binary visibility matrix: each row is a partial camera frame; completeness appears only in the union across rows.",
+      "deterministic": true,
+      "epistemic_status": "formal_or_software",
+      "palette": "Wong-2011"
+    },
+    "placement": "h",
+    "section": "Visual Atlas",
+    "width": "0.88\\textwidth"
+  }
+}

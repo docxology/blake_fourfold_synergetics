@@ -1,0 +1,338 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  ignorenonframetext,
+]{beamer}
+\newif\ifbibliography
+\usepackage{pgfpages}
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{caption label separator}{: }
+\setbeamercolor{caption name}{fg=normal text.fg}
+\beamertemplatenavigationsymbolsempty
+% remove section numbering
+\setbeamertemplate{part page}{
+  \centering
+  \begin{beamercolorbox}[sep=16pt,center]{part title}
+    \usebeamerfont{part title}\insertpart\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{section page}{
+  \centering
+  \begin{beamercolorbox}[sep=12pt,center]{section title}
+    \usebeamerfont{section title}\insertsection\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{subsection page}{
+  \centering
+  \begin{beamercolorbox}[sep=8pt,center]{subsection title}
+    \usebeamerfont{subsection title}\insertsubsection\par
+  \end{beamercolorbox}
+}
+% Prevent slide breaks in the middle of a paragraph
+\widowpenalties 1 10000
+\raggedbottom
+\AtBeginPart{
+  \frame{\partpage}
+}
+\AtBeginSection{
+  \ifbibliography
+  \else
+    \frame{\sectionpage}
+  \fi
+}
+\AtBeginSubsection{
+  \frame{\subsectionpage}
+}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+\usepackage{caption}
+% Make caption package work with longtable
+\makeatletter
+\def\fnum@table{\tablename~\thetable}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+% Slide layout defaults for warning-clean scientific decks.
+\usepackage{etoolbox}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\IfFileExists{seqsplit.sty}{\usepackage{seqsplit}}{\newcommand{\seqsplit}[1]{#1}}
+\protected\def\breakseq#1{\seqsplit{#1}}
+\protected\def\breaktt#1{\begingroup\ttfamily\seqsplit{#1}\endgroup}
+\setlength{\emergencystretch}{6em}
+\tolerance=5000
+\hbadness=10000
+\hfuzz=1pt
+\setlength{\tabcolsep}{2pt}
+\AtBeginEnvironment{longtable}{\tiny\renewcommand{\arraystretch}{0.86}\setlength{\tabcolsep}{1pt}}
+\AtBeginEnvironment{tabular}{\tiny\renewcommand{\arraystretch}{0.86}\setlength{\tabcolsep}{1pt}}
+
+% Natbib and cross-reference fallbacks — slides don't load natbib
+% or cleveref, but combined-PDF manuscript prose may emit these
+% commands. The fallback renders citations as a bracketed key list
+% and cross-references as detokenized labels so slides don't fail on
+% undefined control sequences or raw underscores. \providecommand is
+% a no-op if packages load later.
+\providecommand{\citep}[1]{[#1]}
+\providecommand{\citet}[1]{#1}
+\providecommand{\citealp}[1]{#1}
+\providecommand{\citeauthor}[1]{#1}
+\providecommand{\citeyear}[1]{#1}
+\providecommand{\cref}[1]{\texttt{\detokenize{#1}}}
+\providecommand{\Cref}[1]{\texttt{\detokenize{#1}}}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{hypothesis}{Hypothesis}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{\texorpdfstring{}{}}
+\date{}
+
+\begin{document}
+
+\section{The Fuller Conjecture and the philosophical-system
+problem}\label{sec:fuller_conjecture}
+
+\begin{frame}[allowframebreaks]{From omnidirectional centres to a
+readable system}
+\protect\phantomsection\label{from-omnidirectional-centres-to-a-readable-system}
+The Fuller Conjecture names a technical problem of exposition: there
+exists a line of reasoning that presents Fuller's synergetic vision as a
+philosophical system \breakseq{[@fullerconjecture2026]}. ``Presents'' is the
+operative word: a formal and rhetorical architecture can make relations
+inspectable without replacing \emph{Synergetics}.
+
+Fuller's geometry repeatedly asks the reader to reason from relations,
+transformations, and scale rather than isolated objects
+\breakseq{[@fuller1975synergetics]}. This paper takes that as a reading
+strategy, not as a reduction of Fuller's vocabulary to graph theory. The
+golden thread walks the graph while preserving it as a separate object.
+
+The Blake comparison becomes more than juxtaposition because it shares
+this problem of comprehensivity: how can thought remain open to relation
+without becoming an unchecked totalizing metaphor
+\breakseq{[@blakefuller2023]}? The project answers with three constraints:
+relations have sources or rules, views disclose latent structure, and
+releases disclose what cannot be redistributed. A source warrants
+history; a test warrants software; neither silently warrants the other.
+\end{frame}
+
+\begin{frame}[allowframebreaks]{The Conjecture in its own terms}
+\protect\phantomsection\label{the-conjecture-in-its-own-terms}
+The source text deserves closer treatment than a single epigraph. It
+opens with Hugh Kenner's diagnosis that ``The vision that possesses
+{[}Fuller{]} eludes linearity'' \breakseq{[@fullerconjecture2026]}. Kenner's
+formulation makes linearity a technical problem rather than a mere
+stylistic preference: Fuller's local centres shift scale, recur, and
+connect by ``radiating instead of linear patterns.'' A successful
+presentation must therefore add a path without pretending that the path
+was already present as a conventional sequence.
+
+The article then deliberately calls its answer a \emph{conjecture}. It
+does not claim a proved or unique reconstruction. A design manual,
+mythic poem, theory of cultural evolution, or philosophical system could
+each be a different path through Fuller's radiating centres
+\breakseq{[@fullerconjecture2026]}. This paper selects a structural-operational
+path: it asks what can be made testable about partial views, retained
+relations, and a readable traversal. ``Omni-rational'' therefore names a
+design requirement for the representation, not a license to declare that
+every interpretation has been integrated.
+
+The puzzle metaphor in the article adds a second condition: a system
+requires both a set of facts and rules connecting them. That is close to
+the present project's separation of evidence and formalism. Primary
+texts and article claims supply facts with provenance; equations, graph
+edges, and rights rules supply connective constraints. The resulting
+system is criticizable because a reader can challenge a source, a
+relation, a normalization choice, or a release decision without having
+to reject the whole structure at once.
+
+The article also introduces a productive tension around contradiction.
+Fuller's claim that ``No generalization ever contradicts another
+generalization'' and that generalizations are ``inter-accommodating''
+expresses a strong ideal of systemic coherence \breakseq{[@fullerconjecture2026;
+@fuller1975synergetics]}. The article's own discussion of
+paraconsistency complicates that ideal: a philosophical system may need
+to preserve tensions long enough for criticism and revision to operate.
+This is where the comparison with Blake becomes intellectually useful.
+Blake's contraries are not equivalent to paraconsistent logic, but they
+warn against confusing harmony with the elimination of difference. The
+present graph keeps a historical-gap edge and a value-fracture branch
+for the same reason: a system that hides its conflicts is less
+comprehensive than one that can expose and qualify them.
+
+Blake's own formulation of system-building adds a warning to this
+conjecture: ``I must create a system, or be enslav'd by another man's''
+\breakseq{[@blake1794jerusalem]}. The line does not make Blake a proto-Fuller,
+and it does not settle what a philosophical system is. It does, however,
+name the political and perceptual stakes of the problem. A system can be
+an instrument for making relations visible, or it can become an imposed
+closure that dictates in advance what counts as real. The Fuller
+Conjecture and the Blake corpus meet here as diagnostics of
+construction: both make it necessary to ask who supplies the rules, what
+remains outside the frame, and whether a system can expose the
+conditions of its own seeing. The paper's source, geometry, and rights
+gates are practical answers to those questions, not evidence that the
+two authors shared a doctrine.
+\end{frame}
+
+\begin{frame}[allowframebreaks]{Candidate routes through Fuller's
+system}
+\protect\phantomsection\label{candidate-routes-through-fullers-system}
+The Fuller Conjecture's three proposed routes---naturalism, structural
+realism, and psychohistoricism---should be read as candidate paths, not
+settled labels. Naturalism emphasizes Fuller's attempt to derive
+generalizations from nature; structural realism emphasizes the
+persistence of relations across changing descriptions; psychohistoricism
+joins mathematical form to the historical and psychological conditions
+of discovery \breakseq{[@fullerconjecture2026]}. The present paper leans toward
+structural realism while borrowing from the other two. Its tetrahedron
+is a formal structure, its Blake comparison is historically situated,
+and its visual atlas is a psychological/epistemic model of what a frame
+can and cannot disclose. None of these routes is allowed to stand in for
+the others.
+\end{frame}
+
+\begin{frame}[allowframebreaks]{Why ``philosophical system'' is a live
+question}
+\protect\phantomsection\label{why-philosophical-system-is-a-live-question}
+The institutional Fuller literature gives the Conjecture a useful
+external check. The Buckminster Fuller Institute describes
+\emph{Synergetics} as the name Fuller gave to lifelong philosophical
+explorations, published in two volumes with E. J. Applewhite, while also
+noting that the work's genre is difficult to classify
+\breakseq{[@bfi2022synergetics]}. That description does not prove that Fuller's
+system is philosophically adequate, nor does it resolve the article's
+conjectural problem. It does show why the phrase ``philosophical
+system'' is not an arbitrary label invented by this paper: it is a
+historically situated description that still requires a defensible
+presentation.
+
+The distinction between \emph{being} a system and \emph{being
+presentable as} a system is central. Fuller's own claims may be broad,
+recursive, and heterogeneous; the Conjecture asks whether their
+relations can be made criticizable without flattening them. The present
+graph, atlas, and evidence ledgers are therefore not proposed as a
+reconstruction of all of \emph{Synergetics}. They are a test case for
+one presentation criterion: a route must make its sources,
+transformations, invariants, and exclusions inspectable.
+\end{frame}
+
+\begin{frame}[allowframebreaks]{The wider Synergetics University
+conversation}
+\protect\phantomsection\label{the-wider-synergetics-university-conversation}
+The surrounding Synergetics University articles make the Conjecture a
+living research conversation rather than a solitary prompt. The
+following articles are used as related scholarship and explicitly
+assigned roles:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Article
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Contribution to this paper
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\emph{An Open Letter to Daniel Ari Friedman} & Connects Fuller's
+Self-experiment to Active Inference, revisits Blake's ``Newton's
+sleep,'' and warns that knowledge can produce its own blindness
+\breakseq{[@synu\_openletter2026]}. \\
+\emph{Spelling Synergetics}, Parts 1--3 & Develops the abacus,
+figure/ground, indexical signs, and media ecology as a way to move
+between visual diagrams and dynamic processes \breakseq{[@synu\_spelling1\_2026;
+@synu\_spelling2\_2026; @synu\_spelling3\_2026]}. \\
+\emph{Synergetics and its Historical Context} & Places Fuller among
+Bauersfeld, Bell, Coxeter, Loeb, Kepler, Fludd, and other precedents,
+strengthening attributional caution \breakseq{[@synu\_history2025]}. \\
+\emph{Great Circles in Synergetics} & Recasts systems as finite,
+partially overlapping events connected by economical paths; this informs
+the graph/atlas analogy without being imported as a physical law
+\breakseq{[@synu\_greatcircles2026]}. \\
+\emph{Tension and Integrity} & Keeps Snelson, Johansons, and the ethics
+of attribution inside the Synergetics story rather than treating Fuller
+as an isolated inventor \breakseq{[@synu\_tension2026]}. \\
+\emph{Buckminsterfullerene (C60)} & Shows how later material science
+became a reception surface for Fuller's geodesic claims, without making
+the later discovery a retroactive proof \breakseq{[@synu\_c60\_2026]}. \\
+\bottomrule\noalign{}
+\end{longtable}
+}
+
+The Open Letter's claim that ``knowledge produces its own blindness''
+offers a particularly sharp bridge to Blake: Blake's closed perceptive
+organs and the article's media-induced closure describe related risks,
+but not the same theory. \emph{Spelling Synergetics Part 2} provides the
+complementary semiotic rule that ``Indexes are figures that carry us
+into their ground'' \breakseq{[@synu\_spelling2\_2026]}. The visual atlas
+adopts that rule as an interpretive heuristic: each colored face draws
+attention to a formal object while the pale faces mark the ground of
+what the current frame does not expose. The figure is therefore a prompt
+to inspect hidden relations, not evidence that the historical authors
+shared one semiotic vocabulary.
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{The line is an interface, not an
+ontology}
+\protect\phantomsection\label{the-line-is-an-interface-not-an-ontology}
+The graph has two outputs. \breaktt{extract\_golden\_thread} returns the
+ordered path; \breaktt{validate\_argument\_graph} checks source-backed
+transitions and declared edges. The graph retains historical tension,
+reductive valuation, and rights branches, so a sequential paper can
+expose a relational system without treating reading order as its final
+shape.
+
+The graph/path distinction is compatible with the process orientation of
+\emph{SystemsProcesses}, which treats systems as organized
+transformations rather than static inventories
+\breakseq{[@systemsprocesses2025]}. It also aligns with the handshake idea in
+\emph{Graphspeak}: understanding occurs in a relation that can be
+traced, not merely in a node that can be quoted \breakseq{[@graphspeak2025]}.
+\end{frame}
+
+\end{document}

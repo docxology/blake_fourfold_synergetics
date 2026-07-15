@@ -1,0 +1,22 @@
+schema_version: 1
+cover:
+  id: fourfold_vision_cover
+  source_asset: assets/fourfold_vision_cover.png
+  output_asset: output/figures/fourfold_vision_cover.png
+  generated_by: BeCreative/imagegen built-in workflow
+  generated_on: 2026-07-14
+  source_sha256: 47e95339881029ebbf68bd60d40ae2a3fd78d4991bc972e429c5a542368fa1f9
+  rights_status: generated_project_asset
+  release_posture: private_first_release_review
+  use: cover_only
+  typography: typeset_in_manuscript
+  alt_text: >-
+    A midnight-blue scholarly geometric composition: a luminous four-faced
+    tetrahedron with blue, vermilion, green, and parchment facets, surrounded
+    by four smaller partial tetrahedral views, Quadray-like rays, relational
+    lattice lines, and a continuous antique-gold thread joining the views.
+  conceptual_scope: >-
+    Original editorial artwork representing the paper's qualified analogy
+    among Blakean fourfold vision, Fuller's relational geometry, Quadray
+    coordinates, and atlas-level reconstruction. It is not historical Blake
+    evidence and contains no reproduced Blake engraving.

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>02_fourfold_geometry.md.web</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script data-template-mathjax-config>
+window.MathJax = window.MathJax || {};
+window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
+  fontURL: "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0/chtml/woff2",
+  dynamicPrefix: "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0/chtml/dynamic"
+});
+window.normalizeTemplateMathJaxAria = function () {
+  document.querySelectorAll("mjx-speech[aria-roledescription]").forEach(function (node) {
+    var roleDescription = node.getAttribute("aria-roledescription") || "";
+    if (/[-]/.test(roleDescription)) {
+      node.setAttribute("aria-roledescription", "mathematical expression");
+    }
+  });
+};
+window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
+  ready: function () {
+    window.MathJax.startup.defaultReady();
+    window.MathJax.startup.promise.then(window.normalizeTemplateMathJaxAria);
+  }
+});
+</script>
+<script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js"
+  type="text/javascript" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
+<h1 id="sec:geometry">Four-fold vision and tetrahedral geometry</h1>
+<h2 id="a-qualified-analogy">A qualified analogy</h2>
+<p>The tetrahedron is the smallest regular polyhedron with four faces
+and four vertices. In the implementation, the four vertices are the four
+Quadray basis vectors; the four <em>faces</em> are indexed opposite
+those vertices. The distinction between basis directions and faces
+matters: the paper’s “four aspects” are not four independently observed
+objects. A camera observes a subset of faces according to outward face
+normals; the remaining faces are latent for that frame. This makes the
+analogy operational without pretending that a metaphor is already a
+measurement.</p>
+<p>The four-channel interpretive mapping is stored in
+<code>data/mappings/fourfold_channels.yaml</code>. Its labels are
+Vision, Imagination, Relation, and Totality. They are deliberately not
+hard-coded into the geometry class. The geometry knows four indexed
+faces; the evidence layer records why a particular Blake or Fuller
+concept has been associated with a channel.</p>
+<h2 id="quadray-coordinates">Quadray coordinates</h2>
+<p>Let <span
+class="math inline">\(\mathbf{b}_1,\ldots,\mathbf{b}_4\)</span> be the
+tetrahedral basis. A Quadray point is represented as:</p>
+<p><span class="math display">\[
+\mathbf{x} = \sum_{i=1}^{4} q_i \mathbf{b}_i.
+\]</span> {#eq:quadray_embedding}</p>
+<p>Because the four basis vectors sum to zero, adding a common scalar to
+all components leaves the Cartesian point unchanged. The implementation
+therefore normalizes by subtracting the minimum component while
+retaining exact rational values. The normalization is a gauge choice for
+representation, not an additional physical or semantic dimension. It is
+a computational restatement of coordinate redundancy, not a claim about
+the semantic meaning of Blake’s fourfold vision.</p>
+<p>The exact-volume implementation uses a determinant divided by six.
+The default model has positive volume and four faces, and the test suite
+checks those invariants directly. The mathematical and computational
+precedents are documented by QuadMath and Symergetics [quadmath2025;
+symergetics2025]. These invariants establish that the model is
+internally coherent; they do not establish that tetrahedral geometry is
+Blake’s intended ontology.</p>
+<h2 id="unit-conventions-and-scale-discipline">Unit conventions and
+scale discipline</h2>
+<p>The project’s local basis is deliberately simple rather than silently
+interchangeable with every upstream unit convention. Its four vectors
+are the even-parity sign combinations of unit Cartesian components, so
+the default Cartesian tetrahedron has exact volume <span
+class="math inline">\(8/3\)</span>. Urner’s Quadray discussions
+emphasize that scale and orientation must be declared when converting to
+XYZ [urner1997xyz]. Symergetics instead reports normalized Isotropic
+Vector Matrix (IVM) volumes in which a unit tetrahedron is <span
+class="math inline">\(1\)</span>, an octahedron is <span
+class="math inline">\(4\)</span>, and a cuboctahedron is <span
+class="math inline">\(20\)</span> [symergetics2025]. QuadCraft’s browser
+conventions also introduce their own normalization constants
+[quadcraft2026].</p>
+<p>These are compatible coordinate <em>families</em>, not identical
+numerical units. If all vertices are rescaled by <span
+class="math inline">\(s\)</span>, face visibility is unchanged while
+volume scales as <span class="math inline">\(s^3\)</span>:</p>
+<p><span class="math display">\[
+V(sM)=s^3V(M),\qquad V(M)&gt;0.
+\]</span> {#eq:scale_law}</p>
+<p>Accordingly, this paper uses the local rational basis for exact
+round-trip and observability tests, and quotes upstream IVM values only
+in their declared normalized units. The bridge is invariant structure
+plus an audited conversion boundary, not an assertion that <span
+class="math inline">\(8/3\)</span> and <span
+class="math inline">\(1\)</span> are the same volume. This small
+distinction is essential: without it, numerical agreement could be
+produced by unit drift rather than by a genuine invariant.</p>
+<figure id="fig:coordinate_conventions">
+<img src="../figures/coordinate_conventions.png" style="width:94.0%"
+alt="Declared coordinate and volume conventions across the local exact model, Symergetics, and the QuadCraft browser reference." />
+<figcaption>Declared coordinate and volume
+conventions across the local exact model, Symergetics, and the QuadCraft
+browser reference. The table makes the scale boundary visible before any
+ratio or identity is compared.</figcaption>
+</figure>
+<h2 id="partial-view-and-total-atlas">Partial view and total atlas</h2>
+<p>For a camera at position <span
+class="math inline">\(\mathbf{c}\)</span>, a face is visible when its
+outward normal has positive dot product with the direction from the face
+centroid to <span class="math inline">\(\mathbf{c}\)</span>. Each frame
+is therefore a partial observation. Four deterministic camera positions
+produce the atlas in [fig:observation_atlas]. The maximum number of
+visible faces in a frame is 3, while the atlas contains all 4 faces.</p>
+<p>The strict inequality is intentional. A camera lying exactly on a
+face’s supporting plane produces a tangent or degenerate boundary case;
+that face is not counted as visible in this discrete model. A camera at
+the tetrahedron’s center is rejected because it does not define an
+oriented observation. These choices are formal conventions for a
+reproducible classifier, not claims about the phenomenology of human
+sight.</p>
+<p>Let <span class="math inline">\(F=\{0,1,2,3\}\)</span> be the indexed
+face set, <span class="math inline">\(\mathbf{g}_f\)</span> the centroid
+of face <span class="math inline">\(f\)</span>, and <span
+class="math inline">\(\mathbf{n}_f\)</span> its outward unit normal. For
+a camera position <span class="math inline">\(\mathbf{c}\)</span>, the
+visible and latent sets are defined by:</p>
+<p><span class="math display">\[
+V(\mathbf{c})=\{f\in
+F:\mathbf{n}_f\cdot(\mathbf{c}-\mathbf{g}_f)&gt;0\},\qquad
+L(\mathbf{c})=F\setminus V(\mathbf{c}).
+\]</span> {#eq:visibility_rule}</p>
+<p>For an atlas <span
+class="math inline">\(A=\{\mathbf{c}_1,\ldots,\mathbf{c}_m\}\)</span>,
+completeness is a coverage condition, not a claim of four-face
+visibility in any one frame:</p>
+<p><span class="math display">\[
+\bigcup_{i=1}^{m}V(\mathbf{c}_i)=F,\qquad
+\max_i|V(\mathbf{c}_i)|\leq 3.
+\]</span> {#eq:atlas_coverage}</p>
+<figure id="fig:fourfold_tetrahedron">
+<img src="../figures/fourfold_tetrahedron.png" style="width:78.0%"
+alt="Formal tetrahedral model: four indexed faces, with color used as a computational identifier rather than a Blakean category." />
+<figcaption>Formal tetrahedral model: four indexed
+faces, with color used as a computational identifier rather than a
+Blakean category. The model preserves the distinction between a
+four-part state and any single perspective on it.</figcaption>
+</figure>
+<figure id="fig:observation_atlas">
+<img src="../figures/observation_atlas.png" style="width:92.0%"
+alt="Four deterministic orthographic camera frames." />
+<figcaption>Four deterministic orthographic camera
+frames. Saturated faces are classified as visible and pale faces are
+latent in each selected frame; the coordinated union, rather than any
+one view, covers all four faces.</figcaption>
+</figure>
+<p>The atlas is the crucial qualification. It does not make every face
+visible at once. It preserves the object across coordinated
+observations, much as a systematic account can preserve relations that
+no single proposition contains. That is the precise sense in which the
+project uses “seeing all four sides.”</p>
+<p>The visibility matrix makes the negative control explicit:
+<code>1</code> means visible in a particular frame and <code>0</code>
+means latent. The column-wise union is complete, but no row is allowed
+to become a four-face perspective. The companion channel figure shows
+the project’s four interpretive labels—Vision, Imagination, Relation,
+and Totality—without collapsing them into the face indices.</p>
+<figure id="fig:visibility_matrix">
+<img src="../figures/visibility_matrix.png" style="width:88.0%"
+alt="Binary visibility matrix for the formal observability rule: rows are camera frames, columns are indexed faces, and the column-wise union is the atlas coverage state." />
+<figcaption>Binary visibility matrix for the formal
+observability rule: rows are camera frames, columns are indexed faces,
+and the column-wise union is the atlas coverage state. A row of four
+visible faces is intentionally absent as a negative
+control.</figcaption>
+</figure>
+<figure id="fig:fourfold_channels">
+<img src="../figures/fourfold_channels.png" style="width:92.0%"
+alt="Project-level interpretive channels—Vision, Imagination, Relation, and Totality—mapped to formal indices while remaining separate from the tetrahedral implementation and from any historical claim that Blake used a coordinate system." />
+<figcaption>Project-level interpretive
+channels—Vision, Imagination, Relation, and Totality—mapped to formal
+indices while remaining separate from the tetrahedral implementation and
+from any historical claim that Blake used a coordinate
+system.</figcaption>
+</figure>
+</main>
+</body>
+</html>

@@ -1,0 +1,36 @@
+schema_version: 1
+project: blake_fourfold_synergetics
+upstreams:
+  - name: blake
+    repository: https://github.com/docxology/blake
+    commit: 2c555efad12a104d6811909f06d099093edbf46e
+    license: MIT
+    source_scope: public
+    selected_surface: BlakeCorpus, canonical_target, source_audit
+    doi: 10.5281/zenodo.21047574
+  - name: quadmath
+    repository: https://github.com/docxology/QuadMath
+    commit: 2cf2a19c4ad5e5ef0258494dd3c4df07508e7ced
+    license: Apache-2.0
+    source_scope: public
+    selected_surface: Quadray coordinates, exact volume, tetrahedral lattice
+    doi: 10.5281/zenodo.16887800
+  - name: symergetics
+    repository: https://github.com/docxology/symergetics
+    commit: 1ca0f4cf26314ddd507a69e13b991e36c9589de2
+    license: Apache-2.0
+    source_scope: public
+    selected_surface: rational arithmetic, polyhedral ratios, visualization
+    doi: 10.5281/zenodo.17114390
+  - name: quadcraft
+    repository: https://github.com/docxology/QuadCraft
+    commit: cfd612bf34ddc3272bd0fb1a9a303ad4d60dcd7a
+    license: Apache-2.0
+    source_scope: public
+    selected_surface: browser Quadray projection and coordinate overlay
+  - name: fuller_synergetics_corpus
+    repository: https://github.com/docxology/synergetics
+    commit: 4b851f53f0745c0391b30909090bb8d3e586b9a1
+    license: private-review-required
+    source_scope: private
+    selected_surface: section identifiers, figure provenance, derived aggregates

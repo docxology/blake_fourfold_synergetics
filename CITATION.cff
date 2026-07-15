@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this private research project, cite the software and manuscript together."
+title: "Fourfold Vision: William Blake, Buckminster Fuller, and the Geometry of Omnirational Seeing"
+version: 0.2.0
+date-released: 2026-07-14
+authors:
+  - family-names: Friedman
+    given-names: Daniel Ari
+    orcid: https://orcid.org/0000-0001-6232-9096
+repository-code: https://github.com/docxology/projects
+keywords:
+  - William Blake
+  - Buckminster Fuller
+  - Synergetics
+  - Quadray
+  - tetrahedral geometry
+  - visual epistemology
+license: Proprietary

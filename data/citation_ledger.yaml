@@ -1,0 +1,248 @@
+schema_version: 1
+citations:
+  - key: fullerconjecture2026
+    title: "The Fuller Conjecture: Hugh Kenner and the Technical Problem of Fuller's Synergetic Vision"
+    kind: conceptual_prompt
+    url: https://synergeticsuniversity.substack.com/p/the-fuller-conjecture
+  - key: blakefuller2023
+    title: "William Blake & Buckminster Fuller: Lives in Juxtaposition"
+    kind: prior_paper
+    doi: 10.5281/zenodo.7514367
+    url: https://github.com/docxology/docxology/tree/main/papers/2023_BlakeFuller
+  - key: mathartblake2024
+    title: "MathArt Stream #8 ~ William Blake and Active Inference"
+    kind: prior_paper
+    doi: 10.5281/zenodo.13711301
+    url: https://github.com/docxology/docxology/tree/main/papers/2024_MathArtBlake
+  - key: agentandniche2025
+    title: "Synthesis of Agent and Niche"
+    kind: prior_paper
+    doi: 10.5281/zenodo.17235137
+    url: https://github.com/docxology/docxology/tree/main/papers/2025_AgentAndNiche
+  - key: doorsperception2026
+    title: "The Doors of Perception are the Threshold of Prediction"
+    kind: prior_paper
+    doi: 10.5281/zenodo.18600040
+    url: https://github.com/docxology/docxology/tree/main/papers/2026_DoorsOfPerception
+  - key: beforepragmatism2026
+    title: "Before Pragmatism Had a Name"
+    kind: prior_paper
+    doi: 10.5281/zenodo.18807970
+    url: https://github.com/docxology/docxology/tree/main/papers/2026_BeforePragmatism
+  - key: blakejiang2026
+    title: "The Architecture of False Gods: William Blake, Professor Jiang, and the Active Inference Corrective to Single Vision"
+    kind: prior_paper
+    doi: 10.5281/zenodo.20144984
+    url: https://github.com/docxology/docxology/tree/main/papers/2026_BlakeJiang
+  - key: bimetalism2026
+    title: "The Golden Compass and the Lunar Flux"
+    kind: prior_paper
+    doi: 10.5281/zenodo.19335195
+    url: https://github.com/docxology/docxology/tree/main/papers/2026_Bimetalism
+  - key: mappingblake2026
+    title: "Mapping William Blake's Works"
+    kind: prior_paper
+    doi: 10.5281/zenodo.21047573
+    url: https://github.com/docxology/docxology/tree/main/papers/2026_MappingWilliamBlake
+  - key: blakecorpus2026
+    title: "docxology/blake: reproducible corpus workflow"
+    kind: software
+    url: https://github.com/docxology/blake
+  - key: quadmath2025
+    title: "QuadMath: An Analytical Review of 4D and Quadray Coordinates"
+    kind: software_and_prior_paper
+    doi: 10.5281/zenodo.16887800
+    url: https://github.com/docxology/QuadMath
+  - key: symergetics2025
+    title: "Symergetics: Symbolic Synergetics for Rational Arithmetic, Geometric Pattern Discovery, and All-Integer Accounting"
+    kind: software_and_prior_paper
+    doi: 10.5281/zenodo.17114390
+    url: https://github.com/docxology/symergetics
+  - key: quadcraft2026
+    title: "QuadCraft: MineCraft with Tetrahedra"
+    kind: software
+    url: https://github.com/docxology/QuadCraft
+  - key: fuller1975synergetics
+    title: "Synergetics: Explorations in the Geometry of Thinking"
+    kind: primary_book
+    author: "R. Buckminster Fuller"
+    year: 1975
+  - key: blake1794jerusalem
+    title: "Jerusalem: The Emanation of the Giant Albion"
+    kind: primary_poem
+    author: "William Blake"
+    year: 1820
+  - key: blake1794milton
+    title: "Milton a Poem"
+    kind: primary_poem
+    author: "William Blake"
+    year: 1810
+  - key: blake1818visions
+    title: "A Vision of the Last Judgment"
+    kind: primary_prose
+    author: "William Blake"
+    year: 1810
+  - key: blake1793marriage
+    title: "The Marriage of Heaven and Hell"
+    kind: primary_illuminated_book
+    author: "William Blake"
+    year: 1793
+    url: https://www.loc.gov/item/50041675/
+  - key: blake1802butts
+    title: "Letter to Thomas Butts, 22 November 1802"
+    kind: primary_letter
+    author: "William Blake"
+    year: 1802
+    url: https://bq.blakearchive.org/19.4.groves
+  - key: blake1797fourzoas
+    title: "Vala, or The Four Zoas"
+    kind: primary_manuscript
+    author: "William Blake"
+    year: 1797
+    url: https://en.wikisource.org/wiki/Vala,_or_The_Four_Zoas/Night_the_First
+  - key: groves1986fourfold
+    title: "Blake, Thomas Boston, and the Fourfold Vision"
+    kind: secondary_scholarship
+    author: "David Groves"
+    year: 1986
+    url: https://bq.blakearchive.org/19.4.groves
+  - key: cale2022fourfold
+    title: "William Blake's Fourfold Vision: A Practical Antiquary's Visionary Contemplations among the Couches of the Dead"
+    kind: secondary_scholarship
+    author: "Luisa Calè"
+    year: 2022
+    doi: 10.1086/720423
+    url: https://eprints.bbk.ac.uk/id/eprint/47535/3/47535.pdf
+  - key: bfi2022synergetics
+    title: "Synergetics"
+    kind: institutional_context
+    author: "Buckminster Fuller Institute"
+    year: 2022
+    url: https://www.bfi.org/about-fuller/big-ideas/synergetics/
+  - key: friston2010free
+    title: "The free-energy principle: a unified brain theory?"
+    kind: related_theory
+    doi: 10.1016/j.tics.2009.11.009
+  - key: wong2011points
+    title: "Points of view: Color blindness"
+    kind: visualization_standard
+    doi: 10.1038/nmeth.1618
+  - key: graphspeak2025
+    title: "Graphspeak: of language and handshake"
+    kind: method_fond
+    doi: 10.5281/zenodo.14737157
+    url: https://github.com/docxology/docxology/tree/main/papers/2025_Graphspeak
+  - key: temporaldepth2025
+    title: "Temporal depth in coherent self-experience"
+    kind: method_fond
+    doi: 10.3389/fpsyg.2025.1585315
+    url: https://github.com/docxology/docxology/tree/main/papers/2025_TemporalDepth
+  - key: systemsprocesses2025
+    title: "Systems Processes to Active Inference"
+    kind: method_fond
+    doi: 10.5281/zenodo.17138223
+    url: https://github.com/docxology/docxology/tree/main/papers/2025_SystemsProcesses
+  - key: reproducibleresearch2026
+    title: "A template/ approach to Reproducible Generative Research"
+    kind: method_fond
+    doi: 10.5281/zenodo.16903351
+    url: https://github.com/docxology/docxology/tree/main/papers/2026_ReproducibleResearch
+  - key: markdowndecisionprocess2025
+    title: "The Markdown Decision Process"
+    kind: method_fond
+    doi: 10.5281/zenodo.17244386
+    url: https://github.com/docxology/docxology/tree/main/papers/2025_MarkdownDecisionProcess
+  - key: generativeresearchteams2023
+    title: "The Generative Research Team"
+    kind: method_fond
+    doi: 10.5281/zenodo.8164666
+    url: https://github.com/docxology/docxology/tree/main/papers/2023_GenerativeResearchTeams
+  - key: accessibilityactiveinference2025
+    title: "Accessibility and Active Inference"
+    kind: method_fond
+    doi: 10.5281/zenodo.15061666
+    url: https://github.com/docxology/docxology/tree/main/papers/2025_AccessibilityActiveInference
+  - key: urner1997intro
+    title: "An Introduction to Quadray Coordinates"
+    kind: technical_primary
+    author: "Kirby Urner"
+    year: 1997
+    url: https://www.grunch.net/synergetics/quadintro.html
+  - key: urner1997xyz
+    title: "Quadrays and XYZ"
+    kind: technical_primary
+    author: "Kirby Urner"
+    year: 1997
+    url: https://www.grunch.net/synergetics/quadxyz.html
+  - key: urner1997shapes
+    title: "Quadrays and the Concentric Hierarchy"
+    kind: technical_primary
+    author: "Kirby Urner"
+    year: 1997
+    url: https://www.grunch.net/synergetics/quadshapes.html
+  - key: urner1997volume
+    title: "Quadrays and Volume"
+    kind: technical_primary
+    author: "Kirby Urner"
+    year: 1997
+    url: https://www.grunch.net/synergetics/quadvols.html
+  - key: urner2000pascal
+    title: "Pascal's Tetrahedron"
+    kind: technical_primary
+    author: "Kirby Urner"
+    year: 2000
+    url: https://www.grunch.net/synergetics/pascal.html
+  - key: urner2021context
+    title: "Finding A Context for Synergetics"
+    kind: technical_secondary
+    author: "Kirby Urner"
+    year: 2021
+    url: https://kirbyurner.medium.com/finding-a-context-for-synergetics-4d5a2adc75a2
+  - key: synu_openletter2026
+    title: "An Open Letter to Daniel Ari Friedman"
+    kind: related_scholarship
+    author: "Dante Diotallevi"
+    year: 2026
+    url: https://synergeticsuniversity.substack.com/p/an-open-letter-to-daniel-ari-friedman
+  - key: synu_spelling1_2026
+    title: "Spelling Synergetics Part 1: The Abacus"
+    kind: related_scholarship
+    author: "Dante Diotallevi"
+    year: 2026
+    url: https://synergeticsuniversity.substack.com/p/spelling-synergetics-part-1-the-abacus
+  - key: synu_spelling2_2026
+    title: "Spelling Synergetics Part 2: Figure and Ground"
+    kind: related_scholarship
+    author: "Dante Diotallevi"
+    year: 2026
+    url: https://synergeticsuniversity.substack.com/p/spelling-synergetics-part-2-figure-and-ground
+  - key: synu_spelling3_2026
+    title: "Spelling Synergetics Part 3: Media Ecology"
+    kind: related_scholarship
+    author: "Dante Diotallevi"
+    year: 2026
+    url: https://synergeticsuniversity.substack.com/p/spelling-synergetics-part-3-media
+  - key: synu_history2025
+    title: "Synergetics and its Historical Context"
+    kind: related_scholarship
+    author: "Synergetics University"
+    year: 2025
+    url: https://synergeticsuniversity.substack.com/p/synergetics-and-its-historical-context
+  - key: synu_greatcircles2026
+    title: "Great Circles in Synergetics"
+    kind: related_scholarship
+    author: "Synergetics University"
+    year: 2026
+    url: https://synergeticsuniversity.substack.com/p/great-circles-in-synergetics
+  - key: synu_tension2026
+    title: "Tension and Integrity"
+    kind: related_scholarship
+    author: "Synergetics University"
+    year: 2026
+    url: https://synergeticsuniversity.substack.com/p/tension-and-integrity-d68
+  - key: synu_c60_2026
+    title: "Buckminsterfullerene (C60)"
+    kind: related_scholarship
+    author: "Synergetics University"
+    year: 2026
+    url: https://synergeticsuniversity.substack.com/p/buckminsterfullerene-c60

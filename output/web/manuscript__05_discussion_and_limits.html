@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>05_discussion_and_limits.md.web</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script data-template-mathjax-config>
+window.MathJax = window.MathJax || {};
+window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
+  fontURL: "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0/chtml/woff2",
+  dynamicPrefix: "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0/chtml/dynamic"
+});
+window.normalizeTemplateMathJaxAria = function () {
+  document.querySelectorAll("mjx-speech[aria-roledescription]").forEach(function (node) {
+    var roleDescription = node.getAttribute("aria-roledescription") || "";
+    if (/[-]/.test(roleDescription)) {
+      node.setAttribute("aria-roledescription", "mathematical expression");
+    }
+  });
+};
+window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
+  ready: function () {
+    window.MathJax.startup.defaultReady();
+    window.MathJax.startup.promise.then(window.normalizeTemplateMathJaxAria);
+  }
+});
+</script>
+<script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js"
+  type="text/javascript" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
+<h1 id="sec:discussion">Discussion, implications, and limits</h1>
+<h2 id="synchronous-omni-rational-form">Synchronous omni-rational
+form</h2>
+<p>This paper uses “synchronous omni-rational form” for a representation
+that:</p>
+<ol type="1">
+<li>it retains several aspects at once as a structured state;</li>
+<li>it records the relation among those aspects rather than flattening
+them into independent observations;</li>
+<li>it still offers a sequential interface for explanation and
+critique.</li>
+</ol>
+<p>The tetrahedral atlas is a minimal instance: one camera remains
+partial, while the atlas preserves identity, relations, and coverage.
+The argument graph is its conceptual counterpart: the golden-thread path
+is generated from, but not identical to, the graph.</p>
+<p>Let <span class="math inline">\(C\)</span> denote the four recorded
+channels, <span class="math inline">\(\mathcal{R}\)</span> their typed
+relations, <span class="math inline">\(\mathcal{A}\)</span> the atlas of
+partial frames, and <span class="math inline">\(T\)</span> the selected
+golden-thread traversal. The operational form is therefore:</p>
+<p><span class="math display">\[
+\mathcal{S}=(C,\mathcal{R},\mathcal{A},T).
+\]</span> {#eq:synchronous_form}</p>
+<p>“Synchronous” means co-present aspects and relations remain
+inspectable; it does not mean simultaneous optical visibility or escape
+from model bounds.</p>
+<h2 id="blake-fuller-and-active-inference">Blake, Fuller, and Active
+Inference</h2>
+<p>The earlier Doors of Perception paper and Active Inference make it
+possible to describe perception as inference under a generative model
+[doorsperception2026; friston2010free]. The project does not require
+that vocabulary to validate its geometry; it uses it to discuss why a
+local view can be adequate yet globally incomplete, and why imagination
+can construct what a view does not expose.</p>
+<p>Three adjacent fonds sharpen the bridge: <em>Agent and Niche</em>
+makes observer and environment reciprocal [agentandniche2025];
+<em>TemporalDepth</em> supports integration across temporal scales
+[temporaldepth2025]; and <em>SystemsProcesses</em> places it within
+process philosophy [systemsprocesses2025]. These are interpretive
+supports, not evidence that Blake or Fuller used contemporary Active
+Inference terminology.</p>
+<h2 id="objections-and-replies">Objections and replies</h2>
+<p>The comparison is most useful when its strongest objections remain
+inside the model:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Objection</th>
+<th>Reply in this paper</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A tetrahedron has faces, whereas “vision” is a literary and
+theological term.</td>
+<td>Correct. The relation is structural and operational: partial
+exposure, latent aspects, and coordinated reconstruction. No semantic
+identity is asserted.</td>
+</tr>
+<tr>
+<td>The comparison is anachronistic.</td>
+<td>The 1802 Butts letter is treated as historical evidence in its own
+context; Quadray and Fuller enter as later formal and comparative
+resources, not as Blake’s hidden vocabulary.</td>
+</tr>
+<tr>
+<td>An atlas is not totality.</td>
+<td>Correct. It is a finite, model-bounded coverage state. “Totality”
+names preservation within the selected state, not access to everything
+that exists.</td>
+</tr>
+<tr>
+<td>Active Inference could smuggle contemporary neuroscience into
+Blake.</td>
+<td>It is used as an adjacent explanatory vocabulary for model-dependent
+perception, with its historical and theoretical limits stated
+explicitly.</td>
+</tr>
+<tr>
+<td>Exact arithmetic may give the analogy a false aura of proof.</td>
+<td>The tests certify implementation invariants only. They constrain
+interpretation; they do not decide literary meaning or philosophical
+truth.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="a-stronger-alternative-reading">A stronger alternative
+reading</h2>
+<p>A skeptical reader might argue that Calè’s reconstructive account
+already supplies the relevant visual theory, making the tetrahedron
+unnecessary. That objection is partly right. The literary-historical
+account is richer than the software model and should remain the primary
+interpretation of Blake. The tetrahedron earns its place only as a
+deliberately impoverished laboratory: it makes one relation—coverage
+across partial views—computable, repeatable, and falsifiable by a
+four-visible-faces negative control. It is not a rival explanation of
+Blake’s craft.</p>
+<p>The converse objection is equally important. A formal atlas can
+appear more rigorous than the historical material because its boundaries
+are crisp. This is a rhetorical asymmetry, not an epistemic victory. The
+atlas has exact coordinates because the project chose a finite object;
+Blake’s vision is historically difficult precisely because its media,
+bodies, theology, and revision practices exceed that object. The paper’s
+strongest conclusion is therefore comparative and methodological: a good
+system should reveal where its precision comes from and where that
+precision stops.</p>
+<p>These replies are negative controls: they prevent a formal or visual
+result from silently expanding the claim’s scope.</p>
+<h2 id="what-the-analogy-does-not-prove">What the analogy does not
+prove</h2>
+<p>The project does not prove that Blake possessed a tetrahedral
+ontology, that Fuller derived his system from Blake, or that Quadray is
+the uniquely correct mathematics of imagination. It does not turn the
+<em>Four Zoas</em> into coordinates; the mapping file marks such
+associations as project constructs with source keys.</p>
+<p>The historical limitation is part of the result: a comprehensive
+system must represent blind spots, disputed sources, and unlicensed
+payloads. Bimetalism and BlakeJiang show how single vision can become
+valuation or cognitive capture [bimetalism2026; blakejiang2026].</p>
+<h2 id="the-fuller-conjecture-revisited">The Fuller Conjecture
+revisited</h2>
+<p>The golden thread has a concrete form. Fuller’s vision can be
+presented as a philosophical system when presentation means a coupled
+graph and path, geometry supplies invariants without exhausting meaning,
+and release limits remain visible. Blake’s fourfold vision gives
+philosophical language to the demand that a view not be mistaken for the
+whole.</p>
+</main>
+</body>
+</html>

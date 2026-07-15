@@ -1,0 +1,34 @@
+\frametitle{From points to relational objects}
+\protect\phantomsection\label{from-points-to-relational-objects}
+Urner's \emph{Quadrays and the Concentric Hierarchy} treats polyhedra as
+relational data: points are stored as four-tuples and shapes as
+collections of edges \breakseq{[@urner1997shapes]}. This is a direct antecedent
+for the project's separation of models from renderers. A figure is not
+the object; it is one view generated from an indexed object and a
+declared camera. The current \breaktt{TetrahedronModel},
+\breaktt{ObservationFrame}, and figure registry extend this principle
+into a rights-aware publication pipeline.
+
+The same essay is pedagogically important because it treats the
+tetrahedron, dual tetrahedron, octahedron, and related forms as a
+connected family rather than as isolated solids. Urner's \emph{Quadrays
+and Volume} then moves from edge differences to volume calculation and
+links the coordinate representation to the Synergetics concentric
+hierarchy \breakseq{[@urner1997volume]}. \emph{Pascal's Tetrahedron} extends
+the lineage toward combinatorial paths and integer-addressed motion
+\breakseq{[@urner2000pascal]}. These precedents sharpen the present distinction
+between three layers:
+
+\begin{enumerate}
+\tightlist
+\item
+  a coordinate convention;
+\item
+  a relational object model; and
+\item
+  a rendered or traversed observation.
+\end{enumerate}
+
+The visual atlas is consequently not a claim to have found the ``true''
+view of a tetrahedron. It is a controlled experiment in how several
+partial views can be registered against one relational object.

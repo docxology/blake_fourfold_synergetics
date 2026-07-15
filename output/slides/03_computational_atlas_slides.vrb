@@ -1,0 +1,30 @@
+\frametitle{Software layers}
+\protect\phantomsection\label{software-layers}
+The project has four layers. \texttt{geometry.py} contains pure
+exact/rational geometry and float projection. \texttt{models.py} defines
+the public data contracts. \texttt{evidence.py} validates citations,
+rights, and upstream pins. The figure and viewer modules are renderers
+over those contracts, not alternate sources of mathematical truth.
+
+The public upstreams are pinned rather than vendored.
+\texttt{docxology/blake} offers the corpus contract and rights-aware
+release surfaces \breakseq{[@blakecorpus2026]}. The viewer is an independent
+small implementation checked against QuadCraft's browser projection
+precedents \breakseq{[@quadcraft2026]}, while the exact arithmetic remains
+local and auditable against the QuadMath and Symergetics precedents.
+This wording matters: no upstream engine is silently repackaged as if it
+were project-native code.
+
+The build now exercises those surfaces. The Blake adapter parses the
+canonical target ledger at version \texttt{2026-06-22}: 104 target
+records in 12 categories. The QuadMath adapter imports the real
+\texttt{Quadray}, determinant-volume, Cartesian round-trip, and
+\breaktt{fisher\_information\_quadray} surfaces, exposing 6 selected
+symbols in the analysis report \breakseq{[@quadmath2025]}. The Symergetics
+adapter instantiates its unit tetrahedron, octahedron, and cuboctahedron
+and records the executed ratio 1:4:20 \breakseq{[@symergetics2025]}. Finally, a
+Node subprocess runs QuadCraft's eight-check geometric identity suite;
+the selected surface reports 8 checks before the browser viewer uses the
+related projection module \breakseq{[@quadcraft2026]}. The analysis records 11
+selected-file checksums and reports 0 missing selected symbols, so a
+passing geometry figure cannot conceal a changed adapter surface.

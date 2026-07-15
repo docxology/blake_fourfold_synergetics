@@ -1,0 +1,60 @@
+\frametitle{Software, data, and reproducibility}
+The project contains 46 ledger entries and a golden thread of 9 nodes.
+Its fonds register contains 19 available local records, while the
+private Fuller manifest contributes 14 metadata-only section records.
+The current build reports 0 upstream pin mismatches and 0 private
+metadata hash matches (not\_checked\_private\_checkout\_absent). The
+source tree is organized so that pure geometry can be tested without
+network access, figures can be regenerated from the local data
+manifests, and upstream revisions can be checked separately.
+
+The cover is handled as a versioned editorial asset rather than as
+evidence. \breaktt{data/cover\_manifest.yaml} records its checksum, alt
+text, generated-art status, and private-first release posture; the build
+copies the checked asset from \texttt{assets/} into
+\texttt{output/figures/}. This keeps the publication visually coherent
+without allowing generated imagery to acquire the authority of a primary
+Blake or Fuller source.
+
+The reproducibility sequence is:
+
+\begin{enumerate}
+\tightlist
+\item
+  validate ledgers and verify pinned public checkouts;
+\item
+  run upstream/fonds analysis and persist checksums;
+\item
+  hydrate tokens and run exact geometry/observability tests;
+\item
+  generate figures and the dependency-free browser viewer;
+\item
+  render and validate the manuscript through
+  \breaktt{docxology/template}.
+\end{enumerate}
+
+The canonical local sequence is:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{uv}\NormalTok{ run python scripts/sync\_upstreams.py}
+\ExtensionTok{uv}\NormalTok{ run python scripts/build\_upstream\_analysis.py}
+\ExtensionTok{uv}\NormalTok{ run python scripts/z\_generate\_manuscript\_variables.py}
+\ExtensionTok{uv}\NormalTok{ run python scripts/build\_figures.py}
+\ExtensionTok{uv}\NormalTok{ run python scripts/build\_viewer.py}
+\end{Highlighting}
+\end{Shaded}
+
+The upstream manifest pins public repositories by commit and records the
+private Fuller corpus separately. The provenance manifest is
+deterministic and contains source identities and citation keys, not raw
+private payloads. Public release packaging must pass the rights gate
+before it can include any data artifact beyond code, metadata, aggregate
+diagnostics, or generated geometry.
+
+Tests enforce the key negative control: an atlas may cover four faces,
+but no camera frame may expose all four. They also require generated
+token values and reject unresolved placeholders. The architecture
+follows the \texttt{template/} precedent \breakseq{[@reproducibleresearch2026]}
+and treats manuscript generation as a stateful decision surface
+\breakseq{[@markdowndecisionprocess2025]}.

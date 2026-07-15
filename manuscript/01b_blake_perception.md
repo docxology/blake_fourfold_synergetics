@@ -1,0 +1,85 @@
+# Blake, Newton’s sleep, and four-fold perception {#sec:blake_perception}
+
+## Against single closure
+
+Blake’s four-fold vocabulary is not imported as a hidden coordinate system.
+It is treated as a problem of perceptual closure. The MathArt Blake work makes
+the association between four-fold vision, tetrahedral mnemonic form, and the
+limits of Newtonian single vision explicit [@mathartblake2024]. *The Doors of
+Perception are the Threshold of Prediction* extends this into a hierarchical
+account of seeing in which an aperture is also a model-dependent threshold
+[@doorsperception2026].
+
+The present paper formalizes only the relation among partiality, latent
+structure, and reconstruction. Its `FourfoldState` keeps four labeled
+channels—Vision, Imagination, Relation, and Totality—alongside their source
+keys and epistemic status. The labels are a project construct. They do not
+assert that Blake’s poems, images, or *Four Zoas* are reducible to four
+numerical components.
+
+## The primary textual anchor
+
+The strongest historical anchor is not a geometric passage in *Jerusalem* but
+Blake’s letter-poem to Thomas Butts from November 1802. In the closing lines,
+Blake writes:
+
+> Now I a fourfold vision see, / And a fourfold vision is given to me; / ’Tis
+> fourfold in my supreme delight / And threefold in soft Beulah’s night / And
+> twofold Always. May God us keep / From Single vision & Newton’s sleep!
+
+The passage establishes a graded vocabulary of vision and a rhetorical
+opposition to “single vision”; it does not specify four Cartesian coordinates,
+four tetrahedral faces, or a general theory of observation. David Groves’s
+scholarly discussion places the letter within Blake’s recurring use of
+“fourfold,” while also warning against treating the phrase as a free-floating
+technical term [@blake1802butts; @groves1986fourfold]. This distinction is
+decisive for the paper’s method: the quotation supplies historical evidence,
+the tetrahedron supplies a formal analogy, and the bridge between them remains
+interpretive.
+
+## Partial views as an artisanal and reconstructive problem
+
+Luisa Calè adds a crucial dimension that a purely verbal reading would miss.
+Her account connects Blake’s apprenticeship as a draftsman and engraver with
+the problem of representing a three-dimensional monument on a flat page from
+changing points of view [@cale2022fourfold]. Fourfold vision consequently need
+not be imagined as a supernatural camera that simply receives more data. It
+can also be understood as a practice of moving among views, carrying
+orientation and material technique across them, and reconstructing a volume
+from appearances that are each locally incomplete.
+
+This is the strongest scholarly bridge to the present atlas, but it remains a
+bridge rather than an identity. Calè’s object is Blake’s physiological,
+artisanal, and prophetic aesthetics; the software object is a regular
+tetrahedron with declared basis vectors, face normals, and camera states. The
+formal atlas therefore models one narrow operation—registration of partial
+views—while leaving Blake’s historical media, bodily practice, biblical
+imagery, and poetic transformation intact. The analogy becomes more precise
+by becoming smaller: it concerns reconstructive plurality, not the meaning of
+Blake’s vision as a whole.
+
+## Textual and visual plurality
+
+The primary Blake records in this project include *The Marriage of Heaven and
+Hell*, *Vala, or The Four Zoas*, *Jerusalem*, *Milton*, and the prose account of
+*A Vision of the Last Judgment* [@blake1793marriage; @blake1797fourzoas;
+@blake1794jerusalem; @blake1794milton; @blake1818visions]. They are used as
+historical and literary evidence for a vocabulary of vision, imagination,
+contraries, and perceptual transformation, not as proof of a modern
+mathematical anticipation. The *Four Zoas* is especially important as an
+unfinished, revision-rich manuscript surface; its fourfold mythic structure
+must not be converted into a clean four-variable schema by editorial fiat.
+*Before Pragmatism Had a Name* contributes a further account of anticipation
+and fourfold hierarchy [@beforepragmatism2026].
+
+The missed eighth portfolio work, *Synthesis of Agent and Niche*, matters
+because it changes the unit of analysis. Seeing is not only an observer’s
+internal completion; it is a relation between an agent and the niche that
+affords or resists its predictions [@agentandniche2025]. This supports a
+qualified analogy to an atlas: each view is situated, and a broader state is
+constructed by retaining the relations among situated views.
+
+The analogy remains historically asymmetric. Blake’s “four-fold” language is
+poetic, theological, and visual; Quadray’s four coordinates are formal and
+computational. Their structural resonance is a question for modeling, not a
+claim of influence.

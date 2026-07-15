@@ -1,0 +1,22 @@
+schema_version: 1
+rights:
+  - id: project_code
+    visibility: public_safe
+    raw_payload: false
+    decision: release_code_with_license_and_upstream_pins
+  - id: provider_supplied_blake_materials
+    visibility: restricted
+    raw_payload: true
+    decision: exclude_raw_payloads; release_manifests_and_aggregate_diagnostics_only
+  - id: private_synergetics_pdf_and_scraped_records
+    visibility: private
+    raw_payload: true
+    decision: private_build_only; no_public_export
+  - id: generated_geometry_figures
+    visibility: public_safe
+    raw_payload: false
+    decision: release_with_source_and_reproducibility_metadata
+  - id: fuller_section_metadata_manifest
+    visibility: restricted
+    raw_payload: false
+    decision: private_build_metadata_only; release_only_after_separate_clearance

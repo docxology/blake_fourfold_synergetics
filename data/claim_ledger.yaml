@@ -1,0 +1,62 @@
+schema_version: 1
+claims:
+  - id: qualified_structural_analogy
+    statement: Blake's four-fold vision is structurally analogous to preserving four tetrahedral aspects across partial observations, not historically identical to Quadray.
+    source_keys: [blakefuller2023, mathartblake2024, fullerconjecture2026, blake1802butts, groves1986fourfold]
+    status: interpretive
+    rights_status: source_citation_only
+  - id: fourfold_textual_anchor
+    statement: Blake's fourfold vision is directly anchored in the 22 November 1802 letter to Thomas Butts, where it is opposed to single vision and Newton's sleep; that anchor is historical evidence, not a tetrahedral theorem.
+    source_keys: [blake1802butts, groves1986fourfold]
+    status: historical
+    rights_status: source_citation_only
+  - id: blake_partial_view_reconstruction
+    statement: Luisa Calè's account connects Blake's fourfold vision to artisanal practices of shifting viewpoints and reconstructive work across partial appearances; this strengthens the visual analogy without making it geometric identity.
+    source_keys: [cale2022fourfold, blake1802butts, blake1797fourzoas, blake1794milton]
+    status: interpretive
+    rights_status: source_citation_only
+  - id: perspective_partiality
+    statement: Every ordinary perspective frame in the model exposes at most three of four tetrahedral faces.
+    source_keys: [quadmath2025, quadcraft2026]
+    status: formal
+    rights_status: generated_geometry
+  - id: atlas_completeness
+    statement: A finite atlas can preserve all four indexed faces while each constituent view remains partial.
+    source_keys: [quadmath2025, symergetics2025, quadcraft2026]
+    status: software
+    rights_status: generated_geometry
+  - id: synchronous_omnirational_form
+    statement: Synchronous omni-rational form is an operational representation that retains aspects, relations, and a sequential interface together.
+    source_keys: [fullerconjecture2026, fuller1975synergetics, systemsprocesses2025]
+    status: interpretive
+    rights_status: project_construct
+  - id: corpus_rights_boundary
+    statement: The private Fuller corpus can contribute section metadata and aggregates without exporting private text or raw scraped records.
+    source_keys: [mappingblake2026, blakecorpus2026, fuller1975synergetics]
+    status: software
+    rights_status: metadata_only_private
+  - id: upstream_reproducibility
+    statement: Pinned upstream revisions, selected-surface checksums, and executable adapter checks make the formal bridge reproducible.
+    source_keys: [quadmath2025, symergetics2025, quadcraft2026, reproducibleresearch2026]
+    status: software
+    rights_status: public_code_and_metadata
+  - id: fuller_conjecture_multiple_routes
+    statement: The Fuller Conjecture frames system-building as a conjectural, multi-route passage through radiating centres; this paper selects a structural and operational route rather than claiming a unique solution.
+    source_keys: [fullerconjecture2026, fuller1975synergetics, synu_history2025]
+    status: interpretive
+    rights_status: source_citation_only
+  - id: fuller_system_context
+    statement: The Buckminster Fuller Institute presents Synergetics as a two-volume philosophical exploration whose genre is deliberately difficult to classify; this is institutional context for the Fuller Conjecture, not an independent proof of the conjecture.
+    source_keys: [bfi2022synergetics, fullerconjecture2026, fuller1975synergetics]
+    status: historical
+    rights_status: source_citation_only
+  - id: urner_quadray_provenance
+    statement: Kirby Urner's technical essays document a formative Quadray practice of tetrahedral rays, explicit scale and orientation conventions, relational shape tables, and volume calculation; the present adapters extend that lineage without claiming exclusive authorship.
+    source_keys: [urner1997intro, urner1997xyz, urner1997shapes, urner1997volume, urner2000pascal]
+    status: historical
+    rights_status: source_citation_only
+  - id: media_figure_ground_bridge
+    statement: Synergetics University's Spelling Synergetics essays treat diagrams as conceptual technologies whose figures index hidden grounds and motion; this paper uses that as an interpretive bridge to the visual atlas, not as historical proof about Blake.
+    source_keys: [synu_spelling1_2026, synu_spelling2_2026, synu_spelling3_2026, synu_openletter2026, blake1794jerusalem]
+    status: interpretive
+    rights_status: source_citation_only

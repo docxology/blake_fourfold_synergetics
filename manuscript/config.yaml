@@ -1,0 +1,31 @@
+paper:
+  title: "Fourfold Vision: William Blake, Buckminster Fuller, and the Geometry of Omnirational Seeing"
+  short_title: "Fourfold Vision"
+  version: "0.1"
+  date: "2026-07-14"
+  keywords:
+    - William Blake
+    - Buckminster Fuller
+    - Synergetics
+    - Quadray
+    - tetrahedral geometry
+    - visual epistemology
+authors:
+  - name: "Daniel Ari Friedman"
+    corresponding: true
+testing:
+  max_test_failures: 0
+  max_infra_test_failures: 3
+  max_project_test_failures: 0
+render:
+  formats:
+    pdf: true
+    html: true
+    slides: true
+    docx: false
+    epub: false
+project_config:
+  release_posture: private_first_rights_safe_public
+  source_manifest: data/upstream_manifest.yaml
+  citation_ledger: data/citation_ledger.yaml
+  required_figure_directory: output/figures

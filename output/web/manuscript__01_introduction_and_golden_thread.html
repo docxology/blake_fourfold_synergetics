@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>01_introduction_and_golden_thread.md.web</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
+<h1 id="sec:introduction">Introduction and golden thread</h1>
+<h2 id="the-technical-problem-of-presenting-a-whole">The technical
+problem of presenting a whole</h2>
+<p>The Fuller Conjecture begins from a presentational difficulty.
+Fuller’s Synergetics radiates, recurs, and acquires meaning through
+relations among centres rather than through a straight line of
+exposition. A sequential paper can therefore make a relational system
+look like a list of independent propositions. This paper treats
+exposition as an epistemic operation: every sequence foregrounds some
+relations and leaves others latent.</p>
+<h2 id="research-question-and-contribution">Research question and
+contribution</h2>
+<p>The question is not whether Blake secretly possessed a
+twentieth-century coordinate system, but whether a constrained model can
+make a shared problem inspectable: how can a finite viewpoint
+participate in a relational whole without being mistaken for that whole?
+Primary Blake evidence establishes the historical vocabulary; Quadray
+supplies a testable model of partial observation; the graph and
+provenance surface retain branches, source status, and limits.</p>
+<p>The contribution is methodological as much as comparative: a
+disciplined interface among literary evidence, formal invariants,
+executable software, and rights-aware publication—not a new Blake
+edition, a complete Synergetics reconstruction, or a theorem about
+imagination.</p>
+<h2 id="scope-and-unit-of-comparison">Scope and unit of comparison</h2>
+<p>The unit of comparison is the relation between a partial view and a
+maintained relational state, not a shared vocabulary or historical
+influence. The scope is therefore explicit:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Included</th>
+<th>Excluded</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blake</td>
+<td>1802 letter, selected poems/manuscripts, images, and prior Blake
+scholarship</td>
+<td>Claim that Blake anticipated Quadray or Fuller’s later
+terminology</td>
+</tr>
+<tr>
+<td>Fuller</td>
+<td>Published <em>Synergetics</em>, the Fuller Conjecture, and
+rights-safe private metadata</td>
+<td>Public reproduction of the private corpus or a complete Fuller
+exegesis</td>
+</tr>
+<tr>
+<td>Formal model</td>
+<td>Quadray coordinates, tetrahedral visibility, atlas coverage, exact
+invariants</td>
+<td>Proof that a mathematical structure determines literary meaning</td>
+</tr>
+<tr>
+<td>Software</td>
+<td>Pinned adapters, deterministic figures, viewer, ledgers, and release
+checks</td>
+<td>Vendoring or reproducing the full QuadCraft engine</td>
+</tr>
+</tbody>
+</table>
+<p>The technical background is also historical in the modest sense that
+methods have lineages. Kirby Urner’s late-1990s Quadray essays show how
+Fullerian tetrahedral thinking was translated into web pedagogy: four
+rays become coordinates, coordinates become relational shape records,
+and those records become volume and combinatorial exercises
+[urner1997intro; urner1997shapes; urner1997volume; urner2000pascal]. The
+present project inherits that computational impulse while adding
+explicit camera state, evidence status, and rights metadata. This
+matters to the introduction because the atlas is not a decorative
+analogy added after the literary argument; it is a deliberately bounded
+continuation of a technical practice that has long treated geometry as
+something to compute, teach, and inspect.</p>
+<p>This project calls the solution a golden thread: a selected path
+through a larger argument graph. The graph retains branching, tensions,
+and reciprocal edges. The path gives a reader a stable route from
+problem to formal model to qualified conclusion. The distinction matters
+because the linear path is an interface to the system, not the system’s
+exhaustive ontology.</p>
+<h2 id="blake-as-a-prior-theory-of-perceptual-plurality">Blake as a
+prior theory of perceptual plurality</h2>
+<p>The prior Blake portfolio supplies the argument’s working vocabulary.
+The Blake–Fuller paper establishes the comprehensivity problem
+[blakefuller2023]; MathArt supplies fourfold and tetrahedral mnemonics
+[mathartblake2024]; Doors of Perception supplies predictive thresholds
+[doorsperception2026]; Before Pragmatism supplies fourfold hierarchy and
+Fuller’s pragmatic geometry [beforepragmatism2026]; BlakeJiang supplies
+a negative case of cognitive closure [blakejiang2026]; Bimetalism
+extends reduction into material valuation [bimetalism2026]; and Mapping
+William Blake supplies corpus, audit, and rights discipline
+[mappingblake2026]. <em>Agent and Niche</em> adds the important
+ecological constraint that observer and niche co-specify what can be
+seen [agentandniche2025].</p>
+<p>The method fonds make the graph and pipeline explicit:
+<em>Graphspeak</em> supplies relation and handshake vocabulary
+[graphspeak2025], <em>TemporalDepth</em> supports integration across
+temporal scales [temporaldepth2025], and <em>SystemsProcesses</em>
+supplies a process-philosophical bridge to Active Inference
+[systemsprocesses2025].</p>
+<p>The present paper synthesizes those threads but adds a stricter
+boundary. The four-fold mapping below is a project model, not a claim
+that Blake named the four channels in the same terms as Fuller or
+Quadray. The mapping is useful only if each interpretive link remains
+inspectable and if formal computation is not mistaken for historical
+proof.</p>
+<h2 id="claims-and-epistemic-types">Claims and epistemic types</h2>
+<p>Four statement types are kept separate:</p>
+<ol type="1">
+<li>historical claims about Blake, Fuller, and their texts;</li>
+<li>formal claims proved or checked by the geometry implementation;</li>
+<li>interpretive analogies connecting the two domains;</li>
+<li>software claims about reproducibility, provenance, and
+visualization.</li>
+</ol>
+<p>This is the paper’s first defense against single vision: a diagram
+does not become historical evidence through symmetry, and resonance does
+not become a theorem through coordinates.</p>
+<p>The graph preserves three branches alongside its golden thread:
+historical tension, value-fracture, and the rights gate for private
+Fuller records. The selected path is a navigational interface to a
+larger system, not a claim that every relation is sequential.</p>
+</main>
+</body>
+</html>

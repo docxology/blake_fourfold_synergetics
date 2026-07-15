@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>02b_kirby_urner_quadray_lineage.md.web</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
+<h1 id="sec:urner">Kirby Urner, Quadray, and the technical lineage of
+the atlas</h1>
+<h2 id="an-early-bridge-between-synergetics-and-computation">An early
+bridge between Synergetics and computation</h2>
+<p>Kirby Urner’s Quadray essays provide an important technical and
+pedagogical lineage for this project. They are not peer-reviewed
+historical scholarship on Blake, and they should not be treated as
+Fuller’s own unmediated voice. They are, however, primary records of an
+early effort to make Synergetics executable and teachable on the web.
+Urner’s introduction begins with a sentence that could serve as a
+compact prehistory of the present viewer: “The game of quadrays starts
+with a regular tetrahedron and four rays pointing from its center to the
+four corners” [urner1997intro].</p>
+<p>That sentence changes the status of the tetrahedron. It is not merely
+an illustration placed beside a theory; it is a construction interface.
+A learner can start with four directions, combine them, and ask what
+spatial relations follow. This is close to the present paper’s
+operational move: fourfold vision is not assigned four meanings by fiat,
+but modeled as a state whose aspects, views, and relations can be
+inspected.</p>
+<h2 id="coordinates-are-conventions-not-revelations">Coordinates are
+conventions, not revelations</h2>
+<p>Urner’s <em>Quadrays and XYZ</em> is especially useful because it
+refuses to hide the choices that make a coordinate system usable. The
+relation between Quadray and Cartesian coordinates requires declared
+conventions of scale and orientation [urner1997xyz]. This is the right
+scholarly posture for the Blake comparison. The tetrahedron does not
+reveal Blake’s meaning by itself; it supplies a convention under which
+partiality, visibility, and reconstruction can be calculated.</p>
+<p>The present implementation makes the same convention explicit in a
+slightly different way. Its four basis vectors sum to zero, so adding a
+common scalar to all four coordinates leaves the Cartesian point
+unchanged. Subtracting the minimum component chooses a normalized
+representative. Urner’s work helps locate this operation historically as
+a practical coordinate problem; the current code treats it as a declared
+gauge choice. Neither normalization nor the four basis labels should be
+mistaken for an additional physical dimension or a semantic partition of
+Blake.</p>
+<p>This distinction also prevents a common form of technical mythology.
+A coordinate system can be elegant, old, influential, or useful without
+being the unique language of nature. In <em>Finding A Context for
+Synergetics</em>, Urner distinguishes the overstrong claim that Fuller
+discovered nature’s geometry from the more defensible claim that Fuller
+helped popularize a geometry nature already uses [urner2021context]. The
+same restraint governs this paper’s historical claims.</p>
+<h2 id="from-points-to-relational-objects">From points to relational
+objects</h2>
+<p>Urner’s <em>Quadrays and the Concentric Hierarchy</em> treats
+polyhedra as relational data: points are stored as four-tuples and
+shapes as collections of edges [urner1997shapes]. This is a direct
+antecedent for the project’s separation of models from renderers. A
+figure is not the object; it is one view generated from an indexed
+object and a declared camera. The current <code>TetrahedronModel</code>,
+<code>ObservationFrame</code>, and figure registry extend this principle
+into a rights-aware publication pipeline.</p>
+<p>The same essay is pedagogically important because it treats the
+tetrahedron, dual tetrahedron, octahedron, and related forms as a
+connected family rather than as isolated solids. Urner’s <em>Quadrays
+and Volume</em> then moves from edge differences to volume calculation
+and links the coordinate representation to the Synergetics concentric
+hierarchy [urner1997volume]. <em>Pascal’s Tetrahedron</em> extends the
+lineage toward combinatorial paths and integer-addressed motion
+[urner2000pascal]. These precedents sharpen the present distinction
+between three layers:</p>
+<ol type="1">
+<li>a coordinate convention;</li>
+<li>a relational object model; and</li>
+<li>a rendered or traversed observation.</li>
+</ol>
+<p>The visual atlas is consequently not a claim to have found the “true”
+view of a tetrahedron. It is a controlled experiment in how several
+partial views can be registered against one relational object.</p>
+<h2 id="urner-fuller-and-blake">Urner, Fuller, and Blake</h2>
+<p>Urner’s technical work clarifies how Fuller’s geometry can become a
+curriculum: four rays become addresses, addresses become points, points
+become edges and polyhedra, and polyhedra become computations. Fuller’s
+philosophical language then supplies a larger vocabulary—Universe,
+interaccommodation, minimum structural event—within which those
+computations can be interpreted. The levels remain distinct. Urner’s
+pages are evidence for a technical lineage and an educational practice;
+Fuller’s books are evidence for Fuller; Blake’s texts are evidence for
+Blake.</p>
+<p>The analogy to Blake enters at the level of perceptual organization.
+Blake’s <em>Jerusalem</em> states: “If the Perceptive Organs vary,
+Objects of Perception seem to vary: / If the Perceptive Organs close,
+their Objects seem to close also” [blake1794jerusalem]. Urner’s
+coordinate pedagogy does not prove this claim, but it gives the paper a
+precise model of what “closure” can mean in one restricted domain: a
+view is generated from a frame, and the frame determines which faces are
+visible, latent, or reconstructed. The model makes the relation
+inspectable without collapsing Blake’s theological and poetic argument
+into geometry.</p>
+<h2 id="attribution-and-extension">Attribution and extension</h2>
+<p>This project therefore cites Urner as a formative technical
+interlocutor, not as a token name in a bibliography. The adapter
+boundary preserves that distinction: the project does not vendor Urner’s
+pages or claim to reproduce his historical code; it reimplements a
+small, tested surface and records the upstream QuadMath, Symergetics,
+and QuadCraft executions separately. The result is a lineage with
+visible seams: Urner’s coordinate pedagogy, Fuller’s Synergetic system,
+the public software surfaces, and the new interpretive mapping each
+remain identifiable.</p>
+</main>
+</body>
+</html>

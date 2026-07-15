@@ -1,0 +1,15 @@
+\frametitle{The line is an interface, not an ontology}
+\protect\phantomsection\label{the-line-is-an-interface-not-an-ontology}
+The graph has two outputs. \breaktt{extract\_golden\_thread} returns the
+ordered path; \breaktt{validate\_argument\_graph} checks source-backed
+transitions and declared edges. The graph retains historical tension,
+reductive valuation, and rights branches, so a sequential paper can
+expose a relational system without treating reading order as its final
+shape.
+
+The graph/path distinction is compatible with the process orientation of
+\emph{SystemsProcesses}, which treats systems as organized
+transformations rather than static inventories
+\breakseq{[@systemsprocesses2025]}. It also aligns with the handshake idea in
+\emph{Graphspeak}: understanding occurs in a relation that can be
+traced, not merely in a node that can be quoted \breakseq{[@graphspeak2025]}.

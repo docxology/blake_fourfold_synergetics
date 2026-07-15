@@ -1,0 +1,71 @@
+schema_version: 1
+purpose: "Resolve repository README, software-release, and paper-level DOI drift without silently normalizing it."
+verified_on: 2026-07-14
+verification_method: "DataCite REST DOI metadata, cross-checked against the pinned checkout's README, paper metadata, and generated author metadata."
+audits:
+  - upstream: quadmath
+    citation_key: quadmath2025
+    verification_urls:
+      - https://api.datacite.org/dois/10.5281/zenodo.16887800
+      - https://api.datacite.org/dois/10.5281/zenodo.16887799
+      - https://api.datacite.org/dois/10.5281/zenodo.16887791
+    canonical_record:
+      doi: 10.5281/zenodo.16887800
+      record_type: paper
+      title: "QuadMath: An Analytical Review of 4D and Quadray Coordinates"
+      version: v1
+      publisher: "4D"
+      basis: "DataCite record is a Text record and declares 10.5281/zenodo.16887799 as its earlier version."
+      url: https://doi.org/10.5281/zenodo.16887800
+    companion_records:
+      - doi: 10.5281/zenodo.16887791
+        record_type: software
+        title: "docxology/QuadMath: 0.1"
+        version: "0.1"
+        basis: "DataCite software record linked to the repository tag 0.1."
+        url: https://doi.org/10.5281/zenodo.16887791
+    observed_identifiers:
+      - doi: 10.5281/zenodo.16887800
+        locations: ["generated manuscript metadata", "paper citation surface"]
+        interpretation: "current paper-level record"
+      - doi: 10.5281/zenodo.16887799
+        locations: ["previous project manifest", "previous project bibliography", "DataCite related identifier of 16887800"]
+        interpretation: "earlier paper-level record, not the selected current record"
+      - doi: 10.5281/zenodo.16887791
+        locations: ["pinned checkout README", "repository release citation"]
+        interpretation: "companion software release"
+    resolution: "Cite 16887800 for the prior paper and retain 16887791 as the companion software record; preserve 16887799 as an explicit version-history audit entry."
+    status: resolved
+  - upstream: symergetics
+    citation_key: symergetics2025
+    verification_urls:
+      - https://api.datacite.org/dois/10.5281/zenodo.17114390
+      - https://api.datacite.org/dois/10.5281/zenodo.17114389
+      - https://api.datacite.org/dois/10.5281/zenodo.17114383
+    canonical_record:
+      doi: 10.5281/zenodo.17114390
+      record_type: paper
+      title: "Symergetics: Symbolic Synergetics for Rational Arithmetic, Geometric Pattern Discovery, and All-Integer Accounting"
+      version: v1
+      publisher: Self
+      basis: "DataCite record is a Text record and declares 10.5281/zenodo.17114389 as its earlier version."
+      url: https://doi.org/10.5281/zenodo.17114390
+    companion_records:
+      - doi: 10.5281/zenodo.17114383
+        record_type: software
+        title: "docxology/symergetics: v1"
+        version: "1"
+        basis: "DataCite software record linked to the repository tag 1."
+        url: https://doi.org/10.5281/zenodo.17114383
+    observed_identifiers:
+      - doi: 10.5281/zenodo.17114390
+        locations: ["pinned checkout paper/markdown/00_title.md", "repository paper citation"]
+        interpretation: "current paper-level record"
+      - doi: 10.5281/zenodo.17114389
+        locations: ["previous project manifest", "previous project bibliography", "DataCite related identifier of 17114390"]
+        interpretation: "earlier paper-level record, not the selected current record"
+      - doi: 10.5281/zenodo.17114383
+        locations: ["pinned checkout README badge", "repository software citation"]
+        interpretation: "companion software release"
+    resolution: "Cite 17114390 for the prior paper and retain 17114383 as the companion software record; preserve 17114389 as an explicit version-history audit entry."
+    status: resolved

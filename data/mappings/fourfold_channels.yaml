@@ -1,0 +1,20 @@
+schema_version: 1
+mapping_name: formal_fourfold_channels
+interpretive_status: project_construct
+channels:
+  - id: vision
+    label: Vision
+    gloss: perceptual aperture and the active selection of a view
+    source_keys: [mathartblake2024, doorsperception2026, blake1802butts, blake1818visions]
+  - id: imagination
+    label: Imagination
+    gloss: generative completion beyond the immediately exposed surface
+    source_keys: [mathartblake2024, beforepragmatism2026, blake1794jerusalem, blake1797fourzoas]
+  - id: relation
+    label: Relation
+    gloss: reciprocal structure connecting local aspects into a system
+    source_keys: [blakefuller2023, fuller1975synergetics, symergetics2025]
+  - id: totality
+    label: Totality
+    gloss: invariant or atlas-level preservation of the whole configuration
+    source_keys: [fullerconjecture2026, quadmath2025, blakefuller2023]

@@ -1,0 +1,27 @@
+schema_version: 1
+surfaces:
+  - upstream: blake
+    source_paths: [blake/corpus/canonical_target.json, blake/corpus/models.py, blake/corpus/targets.py]
+    api_symbols: [CorpusTarget, CorpusTargetEntry, CorpusManifest, load_corpus_target]
+    citation_keys: [blakecorpus2026, mappingblake2026]
+    purpose: versioned target coverage and rights-aware corpus accounting
+  - upstream: quadmath
+    source_paths: [src/quadray.py, src/information.py, src/discrete_variational.py]
+    api_symbols: [Quadray, integer_tetra_volume, ace_tetravolume_5x5, quadray_from_xyz, fisher_information_quadray, active_inference_step]
+    citation_keys: [quadmath2025]
+    purpose: exact tetrahedral coordinates, invariant volume, and information-geometric bridge
+  - upstream: symergetics
+    source_paths: [symergetics/core/coordinates.py, symergetics/geometry/polyhedra.py]
+    api_symbols: [QuadrayCoordinate, create_unit_tetrahedron, create_octahedron, create_cuboctahedron, VOLUME_RATIOS]
+    citation_keys: [symergetics2025]
+    purpose: all-integer polyhedral volumes and canonical Synergetics ratios
+  - upstream: quadcraft
+    source_paths: [games/4d_generic/quadray.js, games/4d_generic/synergetics.js, games/4d_generic/projection.js]
+    api_symbols: [Quadray, SYNERGETICS, verifyRoundTrip, verifyGeometricIdentities, projectQuadray, drawQuadrayAxes]
+    citation_keys: [quadcraft2026]
+    purpose: browser-facing projection and executable geometric identity checks
+  - upstream: fuller_synergetics_corpus
+    source_paths: [data/sections/section_*.json]
+    api_symbols: [section_identifier, blob_sha, size_bytes]
+    citation_keys: [fuller1975synergetics]
+    purpose: metadata-only private section inventory; never exports private text

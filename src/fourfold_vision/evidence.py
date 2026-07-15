@@ -1,0 +1,426 @@
+"""Citation, provenance, upstream, and rights-gate validation."""
+
+from __future__ import annotations
+
+import json
+import re
+import hashlib
+from pathlib import Path
+from typing import Any, Iterable
+
+import yaml
+
+from .models import EpistemicStatus, EvidenceClaim, UpstreamPin
+
+SHA_RE = re.compile(r"^[0-9a-f]{40}$")
+DOI_RE = re.compile(r"^10\.\d{4,9}/\S+$")
+
+
+def load_yaml(path: str | Path) -> dict[str, Any]:
+    with Path(path).open(encoding="utf-8") as handle:
+        value = yaml.safe_load(handle) or {}
+    if not isinstance(value, dict):
+        raise ValueError(f"expected a mapping in {path}")
+    return value
+
+
+def sha256_file(path: str | Path) -> str:
+    """Return a deterministic checksum for a provenance-bearing file."""
+
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def validate_citation_ledger(
+    path: str | Path, required_keys: Iterable[str] = ()
+) -> tuple[str, ...]:
+    document = load_yaml(path)
+    records = document.get("citations", [])
+    errors: list[str] = []
+    seen: set[str] = set()
+    for index, record in enumerate(records):
+        key = record.get("key") if isinstance(record, dict) else None
+        if not key:
+            errors.append(f"citation {index} has no key")
+            continue
+        if key in seen:
+            errors.append(f"duplicate citation key: {key}")
+        seen.add(key)
+        for field in ("title", "kind"):
+            if not record.get(field):
+                errors.append(f"{key} missing {field}")
+        if not record.get("doi") and not record.get("url") and not (record.get("author") and record.get("year")):
+            errors.append(f"{key} has neither DOI/URL nor author/year provenance")
+    missing = sorted(set(required_keys) - seen)
+    errors.extend(f"missing required citation: {key}" for key in missing)
+    return tuple(errors)
+
+
+def load_evidence_claims(path: str | Path) -> tuple[EvidenceClaim, ...]:
+    """Load the typed claim surface used by the evidence graph."""
+
+    return tuple(
+        EvidenceClaim(
+            claim_id=record["id"],
+            statement=record["statement"],
+            source_keys=tuple(record.get("source_keys", [])),
+            status=EpistemicStatus(record["status"]),
+            rights_status=record["rights_status"],
+        )
+        for record in load_yaml(path).get("claims", [])
+    )
+
+
+def validate_claim_ledger(path: str | Path, citation_keys: Iterable[str] = ()) -> tuple[str, ...]:
+    document = load_yaml(path)
+    known_citations = set(citation_keys)
+    errors: list[str] = []
+    seen: set[str] = set()
+    for index, record in enumerate(document.get("claims", [])):
+        claim_id = record.get("id") if isinstance(record, dict) else None
+        if not claim_id:
+            errors.append(f"claim {index} has no id")
+            continue
+        if claim_id in seen:
+            errors.append(f"duplicate claim id: {claim_id}")
+        seen.add(claim_id)
+        for field in ("statement", "status", "rights_status"):
+            if not record.get(field):
+                errors.append(f"{claim_id} missing {field}")
+        try:
+            EpistemicStatus(record.get("status"))
+        except (TypeError, ValueError):
+            errors.append(f"{claim_id} has invalid epistemic status")
+        if not record.get("source_keys"):
+            errors.append(f"{claim_id} has no source keys")
+        for source_key in record.get("source_keys", []):
+            if known_citations and source_key not in known_citations:
+                errors.append(f"{claim_id} cites unknown source: {source_key}")
+    return tuple(errors)
+
+
+def validate_source_ledger(path: str | Path, citation_keys: Iterable[str] = ()) -> tuple[str, ...]:
+    document = load_yaml(path)
+    known_citations = set(citation_keys)
+    errors: list[str] = []
+    seen: set[str] = set()
+    for index, record in enumerate(document.get("sources", [])):
+        source_id = record.get("id") if isinstance(record, dict) else None
+        if not source_id:
+            errors.append(f"source {index} has no id")
+            continue
+        if source_id in seen:
+            errors.append(f"duplicate source id: {source_id}")
+        seen.add(source_id)
+        for field in ("category", "release", "citation_keys"):
+            if not record.get(field):
+                errors.append(f"{source_id} missing {field}")
+        for source_key in record.get("citation_keys", []):
+            if known_citations and source_key not in known_citations:
+                errors.append(f"{source_id} cites unknown source: {source_key}")
+    return tuple(errors)
+
+
+def validate_fonds_manifest(path: str | Path, citation_keys: Iterable[str] = ()) -> tuple[str, ...]:
+    document = load_yaml(path)
+    known_citations = set(citation_keys)
+    errors: list[str] = []
+    seen: set[str] = set()
+    for index, record in enumerate(document.get("fonds", [])):
+        fond_id = record.get("id") if isinstance(record, dict) else None
+        if not fond_id:
+            errors.append(f"fond {index} has no id")
+            continue
+        if fond_id in seen:
+            errors.append(f"duplicate fond id: {fond_id}")
+        seen.add(fond_id)
+        for field in ("kind", "path_or_repository", "citation_keys", "role", "source_scope"):
+            if not record.get(field):
+                errors.append(f"{fond_id} missing {field}")
+        for source_key in record.get("citation_keys", []):
+            if known_citations and source_key not in known_citations:
+                errors.append(f"{fond_id} cites unknown source: {source_key}")
+    return tuple(errors)
+
+
+def validate_surface_manifest(path: str | Path, citation_keys: Iterable[str] = ()) -> tuple[str, ...]:
+    document = load_yaml(path)
+    known_citations = set(citation_keys)
+    errors: list[str] = []
+    seen: set[str] = set()
+    for index, record in enumerate(document.get("surfaces", [])):
+        upstream = record.get("upstream") if isinstance(record, dict) else None
+        if not upstream:
+            errors.append(f"surface {index} has no upstream")
+            continue
+        if upstream in seen:
+            errors.append(f"duplicate surface upstream: {upstream}")
+        seen.add(upstream)
+        for field in ("source_paths", "api_symbols", "citation_keys", "purpose"):
+            if not record.get(field):
+                errors.append(f"{upstream} surface missing {field}")
+        for source_key in record.get("citation_keys", []):
+            if known_citations and source_key not in known_citations:
+                errors.append(f"{upstream} surface cites unknown source: {source_key}")
+    return tuple(errors)
+
+
+def validate_private_section_manifest(path: str | Path) -> tuple[str, ...]:
+    document = load_yaml(path)
+    errors: list[str] = []
+    if document.get("private") is not True:
+        errors.append("private section manifest must be marked private")
+    if document.get("release") != "metadata_only":
+        errors.append("private section manifest must use metadata_only release")
+    seen: set[str] = set()
+    for index, record in enumerate(document.get("sections", [])):
+        section_id = record.get("id") if isinstance(record, dict) else None
+        if not section_id:
+            errors.append(f"private section {index} has no id")
+            continue
+        if section_id in seen:
+            errors.append(f"duplicate private section id: {section_id}")
+        seen.add(section_id)
+        if not SHA_RE.fullmatch(str(record.get("blob_sha", ""))):
+            errors.append(f"{section_id} has invalid blob SHA")
+        try:
+            size_bytes = int(record.get("size_bytes", 0))
+        except (TypeError, ValueError):
+            size_bytes = 0
+            errors.append(f"{section_id} has non-integer byte size")
+        if size_bytes <= 0:
+            errors.append(f"{section_id} has no positive byte size")
+    return tuple(errors)
+
+
+def validate_cover_manifest(path: str | Path) -> tuple[str, ...]:
+    """Validate the rights and checksum boundary for the editorial cover asset."""
+
+    manifest_path = Path(path)
+    document = load_yaml(manifest_path)
+    cover = document.get("cover", {})
+    errors: list[str] = []
+    required = (
+        "id",
+        "source_asset",
+        "output_asset",
+        "generated_by",
+        "source_sha256",
+        "rights_status",
+        "release_posture",
+        "alt_text",
+    )
+    errors.extend(f"cover missing {field}" for field in required if not cover.get(field))
+    if cover.get("rights_status") != "generated_project_asset":
+        errors.append("cover must be marked generated_project_asset")
+    if cover.get("use") != "cover_only":
+        errors.append("cover must be marked cover_only")
+    expected_sha = str(cover.get("source_sha256", ""))
+    if not re.fullmatch(r"[0-9a-f]{64}", expected_sha):
+        errors.append("cover has invalid SHA-256")
+    root = manifest_path.parents[1]
+    source = root / str(cover.get("source_asset", ""))
+    output = root / str(cover.get("output_asset", ""))
+    for label, asset in (("source", source), ("output", output)):
+        if not asset.is_file():
+            errors.append(f"cover {label} asset missing: {asset}")
+    if source.is_file() and expected_sha and sha256_file(source) != expected_sha:
+        errors.append("cover source checksum does not match manifest")
+    if source.is_file() and output.is_file() and sha256_file(source) != sha256_file(output):
+        errors.append("cover source and output assets differ")
+    return tuple(errors)
+
+
+def validate_bibliography(
+    citation_path: str | Path, bibliography_path: str | Path, manuscript_dir: str | Path | None = None
+) -> tuple[str, ...]:
+    """Ensure ledger citations and manuscript citation tokens resolve in BibTeX."""
+
+    citations = load_yaml(citation_path).get("citations", [])
+    ledger_keys = {record.get("key") for record in citations if isinstance(record, dict)}
+    bib = Path(bibliography_path).read_text(encoding="utf-8")
+    defined = set(re.findall(r"@(?:article|book|incollection|misc)\{([a-z][a-z0-9_]+)", bib))
+    errors = [f"citation missing from bibliography: {record['key']}" for record in citations if record.get("key") not in defined]
+    if manuscript_dir is not None:
+        excluded = {"AGENTS.md", "README.md", "SYNTAX.md"}
+        source = "\n".join(path.read_text(encoding="utf-8") for path in Path(manuscript_dir).glob("*.md") if path.name not in excluded)
+        used = set(re.findall(r"@([a-z][a-z0-9_]+)", source)) - {"fig", "sec", "eq", "tbl"}
+        errors.extend(f"manuscript citation missing from bibliography: {key}" for key in sorted(used - defined))
+        errors.extend(f"manuscript citation missing from ledger: {key}" for key in sorted(used - ledger_keys))
+    return tuple(errors)
+
+
+def validate_upstream_manifest(path: str | Path) -> tuple[str, ...]:
+    document = load_yaml(path)
+    pins = document.get("upstreams", [])
+    errors: list[str] = []
+    seen: set[str] = set()
+    for index, pin in enumerate(pins):
+        name = pin.get("name") if isinstance(pin, dict) else None
+        if not name:
+            errors.append(f"upstream {index} has no name")
+            continue
+        if name in seen:
+            errors.append(f"duplicate upstream: {name}")
+        seen.add(name)
+        for field in ("repository", "commit", "license", "source_scope", "selected_surface"):
+            if not pin.get(field):
+                errors.append(f"{name} missing {field}")
+        if not SHA_RE.fullmatch(str(pin.get("commit", ""))):
+            errors.append(f"{name} does not have a 40-character commit pin")
+    return tuple(errors)
+
+
+def validate_upstream_metadata_audit(
+    path: str | Path,
+    upstream_manifest_path: str | Path,
+    citation_path: str | Path,
+) -> tuple[str, ...]:
+    """Check that DOI resolution is explicit, current, and tied to project pins.
+
+    The audit deliberately permits more than one DOI per upstream: a paper and
+    its companion software release are different citable objects. It fails if
+    the manuscript-facing canonical DOI drifts from either the citation ledger
+    or the upstream manifest, which prevents a README/release discrepancy from
+    being silently normalized during rendering.
+    """
+
+    document = load_yaml(path)
+    pins = {record.get("name"): record for record in load_yaml(upstream_manifest_path).get("upstreams", [])}
+    citations = {record.get("key"): record for record in load_yaml(citation_path).get("citations", [])}
+    errors: list[str] = []
+    if document.get("schema_version") != 1:
+        errors.append("upstream metadata audit must use schema_version 1")
+    if not document.get("verified_on"):
+        errors.append("upstream metadata audit has no verification date")
+    seen: set[str] = set()
+    for index, audit in enumerate(document.get("audits", [])):
+        name = audit.get("upstream") if isinstance(audit, dict) else None
+        if not name:
+            errors.append(f"metadata audit {index} has no upstream")
+            continue
+        if name in seen:
+            errors.append(f"duplicate metadata audit upstream: {name}")
+        seen.add(name)
+        if name not in pins:
+            errors.append(f"metadata audit names unknown upstream: {name}")
+        citation_key = audit.get("citation_key")
+        if citation_key not in citations:
+            errors.append(f"{name} metadata audit names unknown citation: {citation_key}")
+        canonical = audit.get("canonical_record", {})
+        canonical_doi = str(canonical.get("doi", ""))
+        if not DOI_RE.fullmatch(canonical_doi):
+            errors.append(f"{name} metadata audit has invalid canonical DOI")
+        if not canonical.get("record_type") or not canonical.get("title") or not canonical.get("basis"):
+            errors.append(f"{name} metadata audit canonical record is incomplete")
+        if pins.get(name, {}).get("doi") != canonical_doi:
+            errors.append(f"{name} canonical DOI does not match upstream manifest")
+        if citations.get(citation_key, {}).get("doi") != canonical_doi:
+            errors.append(f"{name} canonical DOI does not match citation ledger")
+        verification_urls = audit.get("verification_urls", [])
+        if not verification_urls or not any(canonical_doi in str(url) for url in verification_urls):
+            errors.append(f"{name} metadata audit has no canonical verification URL")
+        companions = audit.get("companion_records", [])
+        if not companions:
+            errors.append(f"{name} metadata audit has no companion record inventory")
+        for companion in companions:
+            if not DOI_RE.fullmatch(str(companion.get("doi", ""))):
+                errors.append(f"{name} has invalid companion DOI")
+            for field in ("record_type", "title", "basis"):
+                if not companion.get(field):
+                    errors.append(f"{name} companion record missing {field}")
+        observed = {record.get("doi") for record in audit.get("observed_identifiers", [])}
+        if canonical_doi not in observed:
+            errors.append(f"{name} audit does not record its canonical DOI as observed")
+        if not audit.get("resolution") or audit.get("status") != "resolved":
+            errors.append(f"{name} metadata audit is not resolved")
+    expected = {name for name in pins if name in {"quadmath", "symergetics"}}
+    errors.extend(f"missing metadata audit: {name}" for name in sorted(expected - seen))
+    return tuple(errors)
+
+
+def validate_rights_gate(path: str | Path, public_release: bool = True) -> tuple[str, ...]:
+    document = load_yaml(path)
+    errors: list[str] = []
+    for record in document.get("rights", []):
+        identifier = record.get("id", "<unnamed>")
+        visibility = record.get("visibility")
+        raw_payload = bool(record.get("raw_payload", False))
+        if public_release and (visibility in {"private", "restricted"} or raw_payload):
+            errors.append(f"{identifier} is not eligible for public release")
+        if not record.get("decision"):
+            errors.append(f"{identifier} has no rights decision")
+    return tuple(errors)
+
+
+def write_provenance_manifest(
+    upstream_path: str | Path,
+    citation_path: str | Path,
+    output_path: str | Path,
+    project_root: str | Path | None = None,
+) -> Path:
+    upstream = load_yaml(upstream_path)
+    citations = load_yaml(citation_path)
+    manifest = {
+        "schema_version": 1,
+        "project": "blake_fourfold_synergetics",
+        "upstreams": upstream.get("upstreams", []),
+        "citation_keys": sorted(record["key"] for record in citations.get("citations", [])),
+        "citation_count": len(citations.get("citations", [])),
+        "private_payload_policy": "metadata_and_rights_cleared_aggregates_only",
+    }
+    if project_root is not None:
+        root = Path(project_root)
+        ledger_names = (
+            "data/citation_ledger.yaml",
+            "data/source_ledger.yaml",
+            "data/rights_matrix.yaml",
+            "data/argument_graph.yaml",
+            "data/fonds_manifest.yaml",
+            "data/fuller_section_manifest.yaml",
+            "data/upstream_surface_manifest.yaml",
+            "data/claim_ledger.yaml",
+            "data/cover_manifest.yaml",
+            "data/upstream_metadata_audit.yaml",
+        )
+        manifest["ledger_checksums"] = {
+            name: sha256_file(root / name) for name in ledger_names if (root / name).exists()
+        }
+        metadata_path = root / "data/upstream_metadata_audit.yaml"
+        if metadata_path.exists():
+            metadata = load_yaml(metadata_path)
+            manifest["upstream_metadata_audit"] = {
+                "path": "data/upstream_metadata_audit.yaml",
+                "verified_on": str(metadata.get("verified_on")),
+                "canonical_dois": {
+                    record["upstream"]: record["canonical_record"]["doi"]
+                    for record in metadata.get("audits", [])
+                },
+            }
+        claim_path = root / "data/claim_ledger.yaml"
+        if claim_path.exists():
+            manifest["claim_ids"] = [claim.claim_id for claim in load_evidence_claims(claim_path)]
+        analysis_path = root / "output/data/upstream_analysis.json"
+        if analysis_path.exists():
+            manifest["analysis_artifact"] = {
+                "path": "output/data/upstream_analysis.json",
+                "sha256": sha256_file(analysis_path),
+            }
+        cover_manifest = root / "data/cover_manifest.yaml"
+        cover_asset = root / "output/figures/fourfold_vision_cover.png"
+        if cover_manifest.exists() and cover_asset.exists():
+            manifest["cover_artifact"] = {
+                "path": "output/figures/fourfold_vision_cover.png",
+                "sha256": sha256_file(cover_asset),
+            }
+    output = Path(output_path)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return output
+
+
+def pins_from_manifest(path: str | Path) -> tuple[UpstreamPin, ...]:
+    return tuple(UpstreamPin(**pin) for pin in load_yaml(path).get("upstreams", []))

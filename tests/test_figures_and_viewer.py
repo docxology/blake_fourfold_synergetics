@@ -1,0 +1,22 @@
+from pathlib import Path
+
+from fourfold_vision.figures import generate_all_figures
+from fourfold_vision.viewer import build_viewer
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_figures_and_viewer_are_generated(tmp_path: Path) -> None:
+    figures = generate_all_figures(tmp_path / "figures", ROOT / "data/argument_graph.yaml")
+    assert len(figures) == 10
+    assert all(path.exists() and path.stat().st_size > 1000 for path in figures)
+    assert figures[-1].name == "fourfold_vision_cover.png"
+    assert (tmp_path / "figures/figure_registry.json").exists()
+    viewer = build_viewer(tmp_path / "web/index.html")
+    content = viewer.read_text(encoding="utf-8")
+    assert "Quadray basis" in content
+    assert "latent faces" in content
+    assert "show Quadray axes" in content
+    assert "Face coordinates" in content
+    assert "Atlas coverage" in content

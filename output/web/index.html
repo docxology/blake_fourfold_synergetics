@@ -1,0 +1,2604 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Daniel Ari Friedman" />
+  <title>Fourfold Vision: William Blake, Buckminster Fuller, and the
+Geometry of Omnirational Seeing</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <script data-template-mathjax-config>
+window.MathJax = window.MathJax || {};
+window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
+  fontURL: "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0/chtml/woff2",
+  dynamicPrefix: "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0/chtml/dynamic"
+});
+window.normalizeTemplateMathJaxAria = function () {
+  document.querySelectorAll("mjx-speech[aria-roledescription]").forEach(function (node) {
+    var roleDescription = node.getAttribute("aria-roledescription") || "";
+    if (/[-]/.test(roleDescription)) {
+      node.setAttribute("aria-roledescription", "mathematical expression");
+    }
+  });
+};
+window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
+  ready: function () {
+    window.MathJax.startup.defaultReady();
+    window.MathJax.startup.promise.then(window.normalizeTemplateMathJaxAria);
+  }
+});
+</script>
+<script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js"
+  type="text/javascript" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+
+<style>
+:root {
+  --brand-1: #5b6ee0;
+  --web-bg: #f8f8f8;
+  --web-surface: #ffffff;
+  --web-text: #2c3e50;
+  --web-border: #bdc3c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-1: #7e8ce8;
+    --web-bg: #0f1420;
+    --web-surface: #161c2b;
+    --web-text: #e6eaf2;
+    --web-border: #2a3447;
+  }
+}
+.theorem-box {
+  border-left: 4px solid var(--brand-1);
+  background: var(--web-surface);
+  padding: 0.6em 1em;
+  margin: 1.1em 0;
+  border-radius: 0 4px 4px 0;
+}
+.theorem-box.definition { border-left-style: dashed; }
+.theorem-box > p:first-child { margin-top: 0; }
+.theorem-box > p:last-child { margin-bottom: 0; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+}
+
+body {
+  font-family: 'Liberation Serif', 'Times New Roman', serif;
+  line-height: 1.6;
+  width: min(100%, 800px);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f8f8;
+  color: #1a1a1a;
+  overflow-x: visible;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0.65rem 0.9rem;
+  transform: translateY(-120%);
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.skip-link:visited {
+  color: #ffffff;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  body {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  figure img {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 800px) {
+  body {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0 auto;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+code {
+  background-color: #ecf0f1;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Liberation Mono', 'Courier New', monospace;
+}
+
+pre {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 15px;
+  border-radius: 5px;
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+}
+
+figure {
+  max-width: 100%;
+  margin: 1.5rem 0;
+}
+
+th, td {
+  border: 1px solid #bdc3c7;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1f6f8b;
+  color: white;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  margin: 20px 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+a {
+  color: #b91c1c;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+a:visited {
+  color: #8f1d1d;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+a:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.toc {
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+.toc a,
+#TOC a {
+  color: #b91c1c;
+  display: inline-block;
+  min-height: 28px;
+  line-height: 1.5;
+  padding-block: 2px;
+}
+
+.toc li,
+#TOC li {
+  margin-block: 1px;
+}
+
+.math {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.1em;
+}
+
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 0.25rem;
+}
+
+.figure {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.figure img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.figure-caption {
+  font-style: italic;
+  color: #4b5563;
+  margin-top: 10px;
+  text-align: center;
+}
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header id="title-block-header">
+<h1 class="title">Fourfold Vision: William Blake, Buckminster Fuller,
+and the Geometry of Omnirational Seeing</h1>
+<p class="author">Daniel Ari Friedman</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#sec:abstract" id="toc-sec:abstract"><span
+class="toc-section-number">1</span> Abstract</a></li>
+<li><a href="#sec:cover" id="toc-sec:cover"><span
+class="toc-section-number">2</span> Cover</a></li>
+<li><a href="#sec:introduction" id="toc-sec:introduction"><span
+class="toc-section-number">3</span> Introduction and golden thread</a>
+<ul>
+<li><a href="#the-technical-problem-of-presenting-a-whole"
+id="toc-the-technical-problem-of-presenting-a-whole"><span
+class="toc-section-number">3.1</span> The technical problem of
+presenting a whole</a></li>
+<li><a href="#research-question-and-contribution"
+id="toc-research-question-and-contribution"><span
+class="toc-section-number">3.2</span> Research question and
+contribution</a></li>
+<li><a href="#scope-and-unit-of-comparison"
+id="toc-scope-and-unit-of-comparison"><span
+class="toc-section-number">3.3</span> Scope and unit of
+comparison</a></li>
+<li><a href="#blake-as-a-prior-theory-of-perceptual-plurality"
+id="toc-blake-as-a-prior-theory-of-perceptual-plurality"><span
+class="toc-section-number">3.4</span> Blake as a prior theory of
+perceptual plurality</a></li>
+<li><a href="#claims-and-epistemic-types"
+id="toc-claims-and-epistemic-types"><span
+class="toc-section-number">3.5</span> Claims and epistemic
+types</a></li>
+</ul></li>
+<li><a href="#sec:fuller_conjecture"
+id="toc-sec:fuller_conjecture"><span class="toc-section-number">4</span>
+The Fuller Conjecture and the philosophical-system problem</a>
+<ul>
+<li><a href="#from-omnidirectional-centres-to-a-readable-system"
+id="toc-from-omnidirectional-centres-to-a-readable-system"><span
+class="toc-section-number">4.1</span> From omnidirectional centres to a
+readable system</a></li>
+<li><a href="#the-conjecture-in-its-own-terms"
+id="toc-the-conjecture-in-its-own-terms"><span
+class="toc-section-number">4.2</span> The Conjecture in its own
+terms</a></li>
+<li><a href="#candidate-routes-through-fullers-system"
+id="toc-candidate-routes-through-fullers-system"><span
+class="toc-section-number">4.3</span> Candidate routes through Fuller’s
+system</a></li>
+<li><a href="#why-philosophical-system-is-a-live-question"
+id="toc-why-philosophical-system-is-a-live-question"><span
+class="toc-section-number">4.4</span> Why “philosophical system” is a
+live question</a></li>
+<li><a href="#the-wider-synergetics-university-conversation"
+id="toc-the-wider-synergetics-university-conversation"><span
+class="toc-section-number">4.5</span> The wider Synergetics University
+conversation</a></li>
+<li><a href="#the-line-is-an-interface-not-an-ontology"
+id="toc-the-line-is-an-interface-not-an-ontology"><span
+class="toc-section-number">4.6</span> The line is an interface, not an
+ontology</a></li>
+</ul></li>
+<li><a href="#sec:blake_perception" id="toc-sec:blake_perception"><span
+class="toc-section-number">5</span> Blake, Newton’s sleep, and four-fold
+perception</a>
+<ul>
+<li><a href="#against-single-closure"
+id="toc-against-single-closure"><span
+class="toc-section-number">5.1</span> Against single closure</a></li>
+<li><a href="#the-primary-textual-anchor"
+id="toc-the-primary-textual-anchor"><span
+class="toc-section-number">5.2</span> The primary textual
+anchor</a></li>
+<li><a href="#partial-views-as-an-artisanal-and-reconstructive-problem"
+id="toc-partial-views-as-an-artisanal-and-reconstructive-problem"><span
+class="toc-section-number">5.3</span> Partial views as an artisanal and
+reconstructive problem</a></li>
+<li><a href="#textual-and-visual-plurality"
+id="toc-textual-and-visual-plurality"><span
+class="toc-section-number">5.4</span> Textual and visual
+plurality</a></li>
+</ul></li>
+<li><a href="#sec:geometry" id="toc-sec:geometry"><span
+class="toc-section-number">6</span> Four-fold vision and tetrahedral
+geometry</a>
+<ul>
+<li><a href="#a-qualified-analogy" id="toc-a-qualified-analogy"><span
+class="toc-section-number">6.1</span> A qualified analogy</a></li>
+<li><a href="#quadray-coordinates" id="toc-quadray-coordinates"><span
+class="toc-section-number">6.2</span> Quadray coordinates</a></li>
+<li><a href="#unit-conventions-and-scale-discipline"
+id="toc-unit-conventions-and-scale-discipline"><span
+class="toc-section-number">6.3</span> Unit conventions and scale
+discipline</a></li>
+<li><a href="#partial-view-and-total-atlas"
+id="toc-partial-view-and-total-atlas"><span
+class="toc-section-number">6.4</span> Partial view and total
+atlas</a></li>
+</ul></li>
+<li><a href="#sec:symergetics" id="toc-sec:symergetics"><span
+class="toc-section-number">7</span> Symergetics, exact arithmetic, and
+invariant form</a>
+<ul>
+<li><a href="#why-exactness-matters-to-an-analogy"
+id="toc-why-exactness-matters-to-an-analogy"><span
+class="toc-section-number">7.1</span> Why exactness matters to an
+analogy</a></li>
+<li><a href="#invariants-and-interpretive-restraint"
+id="toc-invariants-and-interpretive-restraint"><span
+class="toc-section-number">7.2</span> Invariants and interpretive
+restraint</a></li>
+</ul></li>
+<li><a href="#sec:urner" id="toc-sec:urner"><span
+class="toc-section-number">8</span> Kirby Urner, Quadray, and the
+technical lineage of the atlas</a>
+<ul>
+<li><a href="#an-early-bridge-between-synergetics-and-computation"
+id="toc-an-early-bridge-between-synergetics-and-computation"><span
+class="toc-section-number">8.1</span> An early bridge between
+Synergetics and computation</a></li>
+<li><a href="#coordinates-are-conventions-not-revelations"
+id="toc-coordinates-are-conventions-not-revelations"><span
+class="toc-section-number">8.2</span> Coordinates are conventions, not
+revelations</a></li>
+<li><a href="#from-points-to-relational-objects"
+id="toc-from-points-to-relational-objects"><span
+class="toc-section-number">8.3</span> From points to relational
+objects</a></li>
+<li><a href="#urner-fuller-and-blake"
+id="toc-urner-fuller-and-blake"><span
+class="toc-section-number">8.4</span> Urner, Fuller, and Blake</a></li>
+<li><a href="#attribution-and-extension"
+id="toc-attribution-and-extension"><span
+class="toc-section-number">8.5</span> Attribution and extension</a></li>
+</ul></li>
+<li><a href="#sec:computational_atlas"
+id="toc-sec:computational_atlas"><span
+class="toc-section-number">9</span> Computational atlas and visual
+system</a>
+<ul>
+<li><a href="#software-layers" id="toc-software-layers"><span
+class="toc-section-number">9.1</span> Software layers</a></li>
+<li><a href="#invariants-before-interpretation"
+id="toc-invariants-before-interpretation"><span
+class="toc-section-number">9.2</span> Invariants before
+interpretation</a></li>
+<li><a href="#the-golden-thread-graph"
+id="toc-the-golden-thread-graph"><span
+class="toc-section-number">9.3</span> The golden-thread graph</a></li>
+</ul></li>
+<li><a href="#sec:evidence" id="toc-sec:evidence"><span
+class="toc-section-number">10</span> Blake corpus, Fuller corpus, and
+provenance</a>
+<ul>
+<li><a href="#prior-blake-work-as-an-evidence-network"
+id="toc-prior-blake-work-as-an-evidence-network"><span
+class="toc-section-number">10.1</span> Prior Blake work as an evidence
+network</a></li>
+<li><a href="#evidence-hierarchy-and-non-transferable-warrants"
+id="toc-evidence-hierarchy-and-non-transferable-warrants"><span
+class="toc-section-number">10.2</span> Evidence hierarchy and
+non-transferable warrants</a></li>
+<li><a href="#fullers-synergetics-corpus"
+id="toc-fullers-synergetics-corpus"><span
+class="toc-section-number">10.3</span> Fuller’s Synergetics
+corpus</a></li>
+<li><a href="#doi-drift-as-evidence-not-clerical-noise"
+id="toc-doi-drift-as-evidence-not-clerical-noise"><span
+class="toc-section-number">10.4</span> DOI drift as evidence, not
+clerical noise</a></li>
+<li><a href="#rights-as-part-of-the-scholarly-argument"
+id="toc-rights-as-part-of-the-scholarly-argument"><span
+class="toc-section-number">10.5</span> Rights as part of the scholarly
+argument</a></li>
+</ul></li>
+<li><a href="#sec:fuller_corpus" id="toc-sec:fuller_corpus"><span
+class="toc-section-number">11</span> Fuller’s corpus, metadata, and the
+argument graph</a>
+<ul>
+<li><a href="#a-private-corpus-as-a-rights-aware-evidence-surface"
+id="toc-a-private-corpus-as-a-rights-aware-evidence-surface"><span
+class="toc-section-number">11.1</span> A private corpus as a
+rights-aware evidence surface</a></li>
+<li><a href="#a-graph-of-claims-sources-and-tensions"
+id="toc-a-graph-of-claims-sources-and-tensions"><span
+class="toc-section-number">11.2</span> A graph of claims, sources, and
+tensions</a></li>
+</ul></li>
+<li><a href="#sec:discussion" id="toc-sec:discussion"><span
+class="toc-section-number">12</span> Discussion, implications, and
+limits</a>
+<ul>
+<li><a href="#synchronous-omni-rational-form"
+id="toc-synchronous-omni-rational-form"><span
+class="toc-section-number">12.1</span> Synchronous omni-rational
+form</a></li>
+<li><a href="#blake-fuller-and-active-inference"
+id="toc-blake-fuller-and-active-inference"><span
+class="toc-section-number">12.2</span> Blake, Fuller, and Active
+Inference</a></li>
+<li><a href="#objections-and-replies"
+id="toc-objections-and-replies"><span
+class="toc-section-number">12.3</span> Objections and replies</a></li>
+<li><a href="#a-stronger-alternative-reading"
+id="toc-a-stronger-alternative-reading"><span
+class="toc-section-number">12.4</span> A stronger alternative
+reading</a></li>
+<li><a href="#what-the-analogy-does-not-prove"
+id="toc-what-the-analogy-does-not-prove"><span
+class="toc-section-number">12.5</span> What the analogy does not
+prove</a></li>
+<li><a href="#the-fuller-conjecture-revisited"
+id="toc-the-fuller-conjecture-revisited"><span
+class="toc-section-number">12.6</span> The Fuller Conjecture
+revisited</a></li>
+</ul></li>
+<li><a href="#sec:reproducibility" id="toc-sec:reproducibility"><span
+class="toc-section-number">13</span> Software, data, and
+reproducibility</a></li>
+<li><a href="#sec:release" id="toc-sec:release"><span
+class="toc-section-number">14</span> Software architecture, release
+boundaries, and accessible form</a>
+<ul>
+<li><a href="#adapters-instead-of-vendored-engines"
+id="toc-adapters-instead-of-vendored-engines"><span
+class="toc-section-number">14.1</span> Adapters instead of vendored
+engines</a></li>
+<li><a href="#the-visual-interface-as-a-research-instrument"
+id="toc-the-visual-interface-as-a-research-instrument"><span
+class="toc-section-number">14.2</span> The visual interface as a
+research instrument</a></li>
+<li><a href="#what-public-means-here"
+id="toc-what-public-means-here"><span
+class="toc-section-number">14.3</span> What public means here</a></li>
+</ul></li>
+<li><a href="#sec:conclusion" id="toc-sec:conclusion"><span
+class="toc-section-number">15</span> Conclusion</a></li>
+<li><a href="#sec:appendix_schema" id="toc-sec:appendix_schema"><span
+class="toc-section-number">16</span> Appendix: claim types, evidence
+obligations, and release states</a></li>
+<li><a href="#sec:references" id="toc-sec:references"><span
+class="toc-section-number">17</span> References</a></li>
+</ul>
+</nav>
+<main id="main-content" tabindex="-1">
+<h1 data-number="1" id="sec:abstract"><span
+class="header-section-number">1</span> Abstract</h1>
+<p>This paper places William Blake’s fourfold vision beside Buckminster
+Fuller’s Synergetics without turning either into an anachronistic
+version of the other. Its organizing question is the Fuller Conjecture:
+whether “there exists a line of reasoning that presents Fuller’s
+synergetic vision as a philosophical system” <span class="citation"
+data-cites="fullerconjecture2026">(<a href="#ref-fullerconjecture2026"
+role="doc-biblioref">Friedman 2026h</a>)</span>. The answer is a
+qualified structural analogy. Blake’s 1802 opposition between “fourfold
+vision” and “Single vision &amp; Newton’s sleep” supplies historical
+evidence about perceptual plurality <span class="citation"
+data-cites="blake1802butts groves1986fourfold">(<a
+href="#ref-blake1802butts" role="doc-biblioref">Blake 1968</a>; <a
+href="#ref-groves1986fourfold" role="doc-biblioref">Groves
+1986</a>)</span>; Quadray and tetrahedral geometry supply a reproducible
+model of relational aspects, partial views, and reconstruction.</p>
+<p>The paper contributes a source-backed argument graph, exact rational
+geometry, a deterministic visual atlas, a rights-aware corpus ledger,
+and a dependency- free browser viewer. The formal result is narrow: each
+ordinary camera frame is partial, while a finite atlas can cover all
+four tetrahedral faces. The interpretive result is that “synchronous
+omni-rational form” names a modeled configuration preserved for
+inspection while remaining readable in sequence. No historical
+anticipation, conceptual identity, or literal four-face perspective is
+claimed.</p>
+<p>The build currently contains 4 deterministic frames, observes 4 faces
+across the atlas, and passes the geometry invariant suite: passed.</p>
+<p>The evidence surface comprises 5 pinned upstream surfaces, 104
+versioned Blake targets across 12 categories, and 19 local fonds.
+Historical, formal, interpretive, software, and rights claims remain
+separate in the ledgers.</p>
+<hr />
+<h1 data-number="2" id="sec:cover"><span
+class="header-section-number">2</span> Cover</h1>
+<figure>
+<img src="../figures/fourfold_vision_cover.png" style="width:65.0%"
+alt="Original cover artwork: a complete luminous tetrahedron connected to four partial perspective views by a continuous gold thread." />
+<figcaption>Original cover artwork: a complete
+luminous tetrahedron connected to four partial perspective views by a
+continuous gold thread.</figcaption>
+</figure>
+<p><em>Fourfold Vision: William Blake, Buckminster Fuller, and the
+Geometry of Omnirational Seeing</em></p>
+<p>Daniel Ari Friedman · private-first research edition · 2026</p>
+<p>The cover is an original editorial visualization, not a Blake source
+image. It stages the paper’s central distinction: a local view can be
+partial while a versioned atlas can preserve the relations among four
+aspects. Typography is typeset here rather than embedded in the
+generated artwork so that the title, metadata, and accessibility text
+remain searchable and revisable.</p>
+<hr />
+<h1 data-number="3" id="sec:introduction"><span
+class="header-section-number">3</span> Introduction and golden
+thread</h1>
+<h2 data-number="3.1"
+id="the-technical-problem-of-presenting-a-whole"><span
+class="header-section-number">3.1</span> The technical problem of
+presenting a whole</h2>
+<p>The Fuller Conjecture begins from a presentational difficulty.
+Fuller’s Synergetics radiates, recurs, and acquires meaning through
+relations among centres rather than through a straight line of
+exposition. A sequential paper can therefore make a relational system
+look like a list of independent propositions. This paper treats
+exposition as an epistemic operation: every sequence foregrounds some
+relations and leaves others latent.</p>
+<h2 data-number="3.2" id="research-question-and-contribution"><span
+class="header-section-number">3.2</span> Research question and
+contribution</h2>
+<p>The question is not whether Blake secretly possessed a
+twentieth-century coordinate system, but whether a constrained model can
+make a shared problem inspectable: how can a finite viewpoint
+participate in a relational whole without being mistaken for that whole?
+Primary Blake evidence establishes the historical vocabulary; Quadray
+supplies a testable model of partial observation; the graph and
+provenance surface retain branches, source status, and limits.</p>
+<p>The contribution is methodological as much as comparative: a
+disciplined interface among literary evidence, formal invariants,
+executable software, and rights-aware publication—not a new Blake
+edition, a complete Synergetics reconstruction, or a theorem about
+imagination.</p>
+<h2 data-number="3.3" id="scope-and-unit-of-comparison"><span
+class="header-section-number">3.3</span> Scope and unit of
+comparison</h2>
+<p>The unit of comparison is the relation between a partial view and a
+maintained relational state, not a shared vocabulary or historical
+influence. The scope is therefore explicit:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Included</th>
+<th>Excluded</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blake</td>
+<td>1802 letter, selected poems/manuscripts, images, and prior Blake
+scholarship</td>
+<td>Claim that Blake anticipated Quadray or Fuller’s later
+terminology</td>
+</tr>
+<tr>
+<td>Fuller</td>
+<td>Published <em>Synergetics</em>, the Fuller Conjecture, and
+rights-safe private metadata</td>
+<td>Public reproduction of the private corpus or a complete Fuller
+exegesis</td>
+</tr>
+<tr>
+<td>Formal model</td>
+<td>Quadray coordinates, tetrahedral visibility, atlas coverage, exact
+invariants</td>
+<td>Proof that a mathematical structure determines literary meaning</td>
+</tr>
+<tr>
+<td>Software</td>
+<td>Pinned adapters, deterministic figures, viewer, ledgers, and release
+checks</td>
+<td>Vendoring or reproducing the full QuadCraft engine</td>
+</tr>
+</tbody>
+</table>
+<p>The technical background is also historical in the modest sense that
+methods have lineages. Kirby Urner’s late-1990s Quadray essays show how
+Fullerian tetrahedral thinking was translated into web pedagogy: four
+rays become coordinates, coordinates become relational shape records,
+and those records become volume and combinatorial exercises <span
+class="citation"
+data-cites="urner1997intro urner1997shapes urner1997volume urner2000pascal">(<a
+href="#ref-urner1997intro" role="doc-biblioref">Urner 1997a</a>, <a
+href="#ref-urner1997shapes" role="doc-biblioref">1997b</a>, <a
+href="#ref-urner1997volume" role="doc-biblioref">1997c</a>, <a
+href="#ref-urner2000pascal" role="doc-biblioref">2000</a>)</span>. The
+present project inherits that computational impulse while adding
+explicit camera state, evidence status, and rights metadata. This
+matters to the introduction because the atlas is not a decorative
+analogy added after the literary argument; it is a deliberately bounded
+continuation of a technical practice that has long treated geometry as
+something to compute, teach, and inspect.</p>
+<p>This project calls the solution a golden thread: a selected path
+through a larger argument graph. The graph retains branching, tensions,
+and reciprocal edges. The path gives a reader a stable route from
+problem to formal model to qualified conclusion. The distinction matters
+because the linear path is an interface to the system, not the system’s
+exhaustive ontology.</p>
+<h2 data-number="3.4"
+id="blake-as-a-prior-theory-of-perceptual-plurality"><span
+class="header-section-number">3.4</span> Blake as a prior theory of
+perceptual plurality</h2>
+<p>The prior Blake portfolio supplies the argument’s working vocabulary.
+The Blake–Fuller paper establishes the comprehensivity problem <span
+class="citation" data-cites="blakefuller2023">(<a
+href="#ref-blakefuller2023" role="doc-biblioref">Friedman
+2023</a>)</span>; MathArt supplies fourfold and tetrahedral mnemonics
+<span class="citation" data-cites="mathartblake2024">(<a
+href="#ref-mathartblake2024" role="doc-biblioref">Friedman
+2024</a>)</span>; Doors of Perception supplies predictive thresholds
+<span class="citation" data-cites="doorsperception2026">(<a
+href="#ref-doorsperception2026" role="doc-biblioref">Friedman
+2026g</a>)</span>; Before Pragmatism supplies fourfold hierarchy and
+Fuller’s pragmatic geometry <span class="citation"
+data-cites="beforepragmatism2026">(<a href="#ref-beforepragmatism2026"
+role="doc-biblioref">Friedman 2026b</a>)</span>; BlakeJiang supplies a
+negative case of cognitive closure <span class="citation"
+data-cites="blakejiang2026">(<a href="#ref-blakejiang2026"
+role="doc-biblioref">Friedman 2026f</a>)</span>; Bimetalism extends
+reduction into material valuation <span class="citation"
+data-cites="bimetalism2026">(<a href="#ref-bimetalism2026"
+role="doc-biblioref">Friedman 2026i</a>)</span>; and Mapping William
+Blake supplies corpus, audit, and rights discipline <span
+class="citation" data-cites="mappingblake2026">(<a
+href="#ref-mappingblake2026" role="doc-biblioref">Friedman
+2026d</a>)</span>. <em>Agent and Niche</em> adds the important
+ecological constraint that observer and niche co-specify what can be
+seen <span class="citation" data-cites="agentandniche2025">(<a
+href="#ref-agentandniche2025" role="doc-biblioref">Daniel Ari Friedman
+2025c</a>)</span>.</p>
+<p>The method fonds make the graph and pipeline explicit:
+<em>Graphspeak</em> supplies relation and handshake vocabulary <span
+class="citation" data-cites="graphspeak2025">(<a
+href="#ref-graphspeak2025" role="doc-biblioref">Djuwidja and Friedman
+2025</a>)</span>, <em>TemporalDepth</em> supports integration across
+temporal scales <span class="citation"
+data-cites="temporaldepth2025">(<a href="#ref-temporaldepth2025"
+role="doc-biblioref"><span class="nocase">Friedman et al.</span>
+2025</a>)</span>, and <em>SystemsProcesses</em> supplies a
+process-philosophical bridge to Active Inference <span class="citation"
+data-cites="systemsprocesses2025">(<a href="#ref-systemsprocesses2025"
+role="doc-biblioref">Daniel A. Friedman 2025</a>)</span>.</p>
+<p>The present paper synthesizes those threads but adds a stricter
+boundary. The four-fold mapping below is a project model, not a claim
+that Blake named the four channels in the same terms as Fuller or
+Quadray. The mapping is useful only if each interpretive link remains
+inspectable and if formal computation is not mistaken for historical
+proof.</p>
+<h2 data-number="3.5" id="claims-and-epistemic-types"><span
+class="header-section-number">3.5</span> Claims and epistemic types</h2>
+<p>Four statement types are kept separate:</p>
+<ol type="1">
+<li>historical claims about Blake, Fuller, and their texts;</li>
+<li>formal claims proved or checked by the geometry implementation;</li>
+<li>interpretive analogies connecting the two domains;</li>
+<li>software claims about reproducibility, provenance, and
+visualization.</li>
+</ol>
+<p>This is the paper’s first defense against single vision: a diagram
+does not become historical evidence through symmetry, and resonance does
+not become a theorem through coordinates.</p>
+<p>The graph preserves three branches alongside its golden thread:
+historical tension, value-fracture, and the rights gate for private
+Fuller records. The selected path is a navigational interface to a
+larger system, not a claim that every relation is sequential.</p>
+<hr />
+<h1 data-number="4" id="sec:fuller_conjecture"><span
+class="header-section-number">4</span> The Fuller Conjecture and the
+philosophical-system problem</h1>
+<h2 data-number="4.1"
+id="from-omnidirectional-centres-to-a-readable-system"><span
+class="header-section-number">4.1</span> From omnidirectional centres to
+a readable system</h2>
+<p>The Fuller Conjecture names a technical problem of exposition: there
+exists a line of reasoning that presents Fuller’s synergetic vision as a
+philosophical system <span class="citation"
+data-cites="fullerconjecture2026">(<a href="#ref-fullerconjecture2026"
+role="doc-biblioref">Friedman 2026h</a>)</span>. “Presents” is the
+operative word: a formal and rhetorical architecture can make relations
+inspectable without replacing <em>Synergetics</em>.</p>
+<p>Fuller’s geometry repeatedly asks the reader to reason from
+relations, transformations, and scale rather than isolated objects <span
+class="citation" data-cites="fuller1975synergetics">(<a
+href="#ref-fuller1975synergetics" role="doc-biblioref">Fuller
+1975</a>)</span>. This paper takes that as a reading strategy, not as a
+reduction of Fuller’s vocabulary to graph theory. The golden thread
+walks the graph while preserving it as a separate object.</p>
+<p>The Blake comparison becomes more than juxtaposition because it
+shares this problem of comprehensivity: how can thought remain open to
+relation without becoming an unchecked totalizing metaphor <span
+class="citation" data-cites="blakefuller2023">(<a
+href="#ref-blakefuller2023" role="doc-biblioref">Friedman
+2023</a>)</span>? The project answers with three constraints: relations
+have sources or rules, views disclose latent structure, and releases
+disclose what cannot be redistributed. A source warrants history; a test
+warrants software; neither silently warrants the other.</p>
+<h2 data-number="4.2" id="the-conjecture-in-its-own-terms"><span
+class="header-section-number">4.2</span> The Conjecture in its own
+terms</h2>
+<p>The source text deserves closer treatment than a single epigraph. It
+opens with Hugh Kenner’s diagnosis that “The vision that possesses
+[Fuller] eludes linearity” <span class="citation"
+data-cites="fullerconjecture2026">(<a href="#ref-fullerconjecture2026"
+role="doc-biblioref">Friedman 2026h</a>)</span>. Kenner’s formulation
+makes linearity a technical problem rather than a mere stylistic
+preference: Fuller’s local centres shift scale, recur, and connect by
+“radiating instead of linear patterns.” A successful presentation must
+therefore add a path without pretending that the path was already
+present as a conventional sequence.</p>
+<p>The article then deliberately calls its answer a <em>conjecture</em>.
+It does not claim a proved or unique reconstruction. A design manual,
+mythic poem, theory of cultural evolution, or philosophical system could
+each be a different path through Fuller’s radiating centres <span
+class="citation" data-cites="fullerconjecture2026">(<a
+href="#ref-fullerconjecture2026" role="doc-biblioref">Friedman
+2026h</a>)</span>. This paper selects a structural-operational path: it
+asks what can be made testable about partial views, retained relations,
+and a readable traversal. “Omni-rational” therefore names a design
+requirement for the representation, not a license to declare that every
+interpretation has been integrated.</p>
+<p>The puzzle metaphor in the article adds a second condition: a system
+requires both a set of facts and rules connecting them. That is close to
+the present project’s separation of evidence and formalism. Primary
+texts and article claims supply facts with provenance; equations, graph
+edges, and rights rules supply connective constraints. The resulting
+system is criticizable because a reader can challenge a source, a
+relation, a normalization choice, or a release decision without having
+to reject the whole structure at once.</p>
+<p>The article also introduces a productive tension around
+contradiction. Fuller’s claim that “No generalization ever contradicts
+another generalization” and that generalizations are
+“inter-accommodating” expresses a strong ideal of systemic coherence
+<span class="citation"
+data-cites="fullerconjecture2026 fuller1975synergetics">(<a
+href="#ref-fullerconjecture2026" role="doc-biblioref">Friedman
+2026h</a>; <a href="#ref-fuller1975synergetics"
+role="doc-biblioref">Fuller 1975</a>)</span>. The article’s own
+discussion of paraconsistency complicates that ideal: a philosophical
+system may need to preserve tensions long enough for criticism and
+revision to operate. This is where the comparison with Blake becomes
+intellectually useful. Blake’s contraries are not equivalent to
+paraconsistent logic, but they warn against confusing harmony with the
+elimination of difference. The present graph keeps a historical-gap edge
+and a value-fracture branch for the same reason: a system that hides its
+conflicts is less comprehensive than one that can expose and qualify
+them.</p>
+<p>Blake’s own formulation of system-building adds a warning to this
+conjecture: “I must create a system, or be enslav’d by another man’s”
+<span class="citation" data-cites="blake1794jerusalem">(<a
+href="#ref-blake1794jerusalem" role="doc-biblioref">Blake
+1820</a>)</span>. The line does not make Blake a proto-Fuller, and it
+does not settle what a philosophical system is. It does, however, name
+the political and perceptual stakes of the problem. A system can be an
+instrument for making relations visible, or it can become an imposed
+closure that dictates in advance what counts as real. The Fuller
+Conjecture and the Blake corpus meet here as diagnostics of
+construction: both make it necessary to ask who supplies the rules, what
+remains outside the frame, and whether a system can expose the
+conditions of its own seeing. The paper’s source, geometry, and rights
+gates are practical answers to those questions, not evidence that the
+two authors shared a doctrine.</p>
+<h2 data-number="4.3" id="candidate-routes-through-fullers-system"><span
+class="header-section-number">4.3</span> Candidate routes through
+Fuller’s system</h2>
+<p>The Fuller Conjecture’s three proposed routes—naturalism, structural
+realism, and psychohistoricism—should be read as candidate paths, not
+settled labels. Naturalism emphasizes Fuller’s attempt to derive
+generalizations from nature; structural realism emphasizes the
+persistence of relations across changing descriptions; psychohistoricism
+joins mathematical form to the historical and psychological conditions
+of discovery <span class="citation"
+data-cites="fullerconjecture2026">(<a href="#ref-fullerconjecture2026"
+role="doc-biblioref">Friedman 2026h</a>)</span>. The present paper leans
+toward structural realism while borrowing from the other two. Its
+tetrahedron is a formal structure, its Blake comparison is historically
+situated, and its visual atlas is a psychological/epistemic model of
+what a frame can and cannot disclose. None of these routes is allowed to
+stand in for the others.</p>
+<h2 data-number="4.4"
+id="why-philosophical-system-is-a-live-question"><span
+class="header-section-number">4.4</span> Why “philosophical system” is a
+live question</h2>
+<p>The institutional Fuller literature gives the Conjecture a useful
+external check. The Buckminster Fuller Institute describes
+<em>Synergetics</em> as the name Fuller gave to lifelong philosophical
+explorations, published in two volumes with E. J. Applewhite, while also
+noting that the work’s genre is difficult to classify <span
+class="citation" data-cites="bfi2022synergetics">(<a
+href="#ref-bfi2022synergetics" role="doc-biblioref">Buckminster Fuller
+Institute 2022</a>)</span>. That description does not prove that
+Fuller’s system is philosophically adequate, nor does it resolve the
+article’s conjectural problem. It does show why the phrase
+“philosophical system” is not an arbitrary label invented by this paper:
+it is a historically situated description that still requires a
+defensible presentation.</p>
+<p>The distinction between <em>being</em> a system and <em>being
+presentable as</em> a system is central. Fuller’s own claims may be
+broad, recursive, and heterogeneous; the Conjecture asks whether their
+relations can be made criticizable without flattening them. The present
+graph, atlas, and evidence ledgers are therefore not proposed as a
+reconstruction of all of <em>Synergetics</em>. They are a test case for
+one presentation criterion: a route must make its sources,
+transformations, invariants, and exclusions inspectable.</p>
+<h2 data-number="4.5"
+id="the-wider-synergetics-university-conversation"><span
+class="header-section-number">4.5</span> The wider Synergetics
+University conversation</h2>
+<p>The surrounding Synergetics University articles make the Conjecture a
+living research conversation rather than a solitary prompt. The
+following articles are used as related scholarship and explicitly
+assigned roles:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Article</th>
+<th>Contribution to this paper</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>An Open Letter to Daniel Ari Friedman</em></td>
+<td>Connects Fuller’s Self-experiment to Active Inference, revisits
+Blake’s “Newton’s sleep,” and warns that knowledge can produce its own
+blindness <span class="citation" data-cites="synu_openletter2026">(<a
+href="#ref-synu_openletter2026" role="doc-biblioref">Diotallevi
+2026a</a>)</span>.</td>
+</tr>
+<tr>
+<td><em>Spelling Synergetics</em>, Parts 1–3</td>
+<td>Develops the abacus, figure/ground, indexical signs, and media
+ecology as a way to move between visual diagrams and dynamic processes
+<span class="citation"
+data-cites="synu_spelling1_2026 synu_spelling2_2026 synu_spelling3_2026">(<a
+href="#ref-synu_spelling1_2026" role="doc-biblioref">Diotallevi
+2026b</a>, <a href="#ref-synu_spelling2_2026"
+role="doc-biblioref">2026c</a>, <a href="#ref-synu_spelling3_2026"
+role="doc-biblioref">2026d</a>)</span>.</td>
+</tr>
+<tr>
+<td><em>Synergetics and its Historical Context</em></td>
+<td>Places Fuller among Bauersfeld, Bell, Coxeter, Loeb, Kepler, Fludd,
+and other precedents, strengthening attributional caution <span
+class="citation" data-cites="synu_history2025">(<a
+href="#ref-synu_history2025" role="doc-biblioref">Synergetics University
+2025</a>)</span>.</td>
+</tr>
+<tr>
+<td><em>Great Circles in Synergetics</em></td>
+<td>Recasts systems as finite, partially overlapping events connected by
+economical paths; this informs the graph/atlas analogy without being
+imported as a physical law <span class="citation"
+data-cites="synu_greatcircles2026">(<a href="#ref-synu_greatcircles2026"
+role="doc-biblioref">Synergetics University 2026b</a>)</span>.</td>
+</tr>
+<tr>
+<td><em>Tension and Integrity</em></td>
+<td>Keeps Snelson, Johansons, and the ethics of attribution inside the
+Synergetics story rather than treating Fuller as an isolated inventor
+<span class="citation" data-cites="synu_tension2026">(<a
+href="#ref-synu_tension2026" role="doc-biblioref">Synergetics University
+2026c</a>)</span>.</td>
+</tr>
+<tr>
+<td><em>Buckminsterfullerene (C60)</em></td>
+<td>Shows how later material science became a reception surface for
+Fuller’s geodesic claims, without making the later discovery a
+retroactive proof <span class="citation" data-cites="synu_c60_2026">(<a
+href="#ref-synu_c60_2026" role="doc-biblioref">Synergetics University
+2026a</a>)</span>.</td>
+</tr>
+</tbody>
+</table>
+<p>The Open Letter’s claim that “knowledge produces its own blindness”
+offers a particularly sharp bridge to Blake: Blake’s closed perceptive
+organs and the article’s media-induced closure describe related risks,
+but not the same theory. <em>Spelling Synergetics Part 2</em> provides
+the complementary semiotic rule that “Indexes are figures that carry us
+into their ground” <span class="citation"
+data-cites="synu_spelling2_2026">(<a href="#ref-synu_spelling2_2026"
+role="doc-biblioref">Diotallevi 2026c</a>)</span>. The visual atlas
+adopts that rule as an interpretive heuristic: each colored face draws
+attention to a formal object while the pale faces mark the ground of
+what the current frame does not expose. The figure is therefore a prompt
+to inspect hidden relations, not evidence that the historical authors
+shared one semiotic vocabulary.</p>
+<h2 data-number="4.6"
+id="the-line-is-an-interface-not-an-ontology"><span
+class="header-section-number">4.6</span> The line is an interface, not
+an ontology</h2>
+<p>The graph has two outputs. <code>extract_golden_thread</code> returns
+the ordered path; <code>validate_argument_graph</code> checks
+source-backed transitions and declared edges. The graph retains
+historical tension, reductive valuation, and rights branches, so a
+sequential paper can expose a relational system without treating reading
+order as its final shape.</p>
+<p>The graph/path distinction is compatible with the process orientation
+of <em>SystemsProcesses</em>, which treats systems as organized
+transformations rather than static inventories <span class="citation"
+data-cites="systemsprocesses2025">(<a href="#ref-systemsprocesses2025"
+role="doc-biblioref">Daniel A. Friedman 2025</a>)</span>. It also aligns
+with the handshake idea in <em>Graphspeak</em>: understanding occurs in
+a relation that can be traced, not merely in a node that can be quoted
+<span class="citation" data-cites="graphspeak2025">(<a
+href="#ref-graphspeak2025" role="doc-biblioref">Djuwidja and Friedman
+2025</a>)</span>.</p>
+<hr />
+<h1 data-number="5" id="sec:blake_perception"><span
+class="header-section-number">5</span> Blake, Newton’s sleep, and
+four-fold perception</h1>
+<h2 data-number="5.1" id="against-single-closure"><span
+class="header-section-number">5.1</span> Against single closure</h2>
+<p>Blake’s four-fold vocabulary is not imported as a hidden coordinate
+system. It is treated as a problem of perceptual closure. The MathArt
+Blake work makes the association between four-fold vision, tetrahedral
+mnemonic form, and the limits of Newtonian single vision explicit <span
+class="citation" data-cites="mathartblake2024">(<a
+href="#ref-mathartblake2024" role="doc-biblioref">Friedman
+2024</a>)</span>. <em>The Doors of Perception are the Threshold of
+Prediction</em> extends this into a hierarchical account of seeing in
+which an aperture is also a model-dependent threshold <span
+class="citation" data-cites="doorsperception2026">(<a
+href="#ref-doorsperception2026" role="doc-biblioref">Friedman
+2026g</a>)</span>.</p>
+<p>The present paper formalizes only the relation among partiality,
+latent structure, and reconstruction. Its <code>FourfoldState</code>
+keeps four labeled channels—Vision, Imagination, Relation, and
+Totality—alongside their source keys and epistemic status. The labels
+are a project construct. They do not assert that Blake’s poems, images,
+or <em>Four Zoas</em> are reducible to four numerical components.</p>
+<h2 data-number="5.2" id="the-primary-textual-anchor"><span
+class="header-section-number">5.2</span> The primary textual anchor</h2>
+<p>The strongest historical anchor is not a geometric passage in
+<em>Jerusalem</em> but Blake’s letter-poem to Thomas Butts from November
+1802. In the closing lines, Blake writes:</p>
+<blockquote>
+<p>Now I a fourfold vision see, / And a fourfold vision is given to me;
+/ ’Tis fourfold in my supreme delight / And threefold in soft Beulah’s
+night / And twofold Always. May God us keep / From Single vision &amp;
+Newton’s sleep!</p>
+</blockquote>
+<p>The passage establishes a graded vocabulary of vision and a
+rhetorical opposition to “single vision”; it does not specify four
+Cartesian coordinates, four tetrahedral faces, or a general theory of
+observation. David Groves’s scholarly discussion places the letter
+within Blake’s recurring use of “fourfold,” while also warning against
+treating the phrase as a free-floating technical term <span
+class="citation" data-cites="blake1802butts groves1986fourfold">(<a
+href="#ref-blake1802butts" role="doc-biblioref">Blake 1968</a>; <a
+href="#ref-groves1986fourfold" role="doc-biblioref">Groves
+1986</a>)</span>. This distinction is decisive for the paper’s method:
+the quotation supplies historical evidence, the tetrahedron supplies a
+formal analogy, and the bridge between them remains interpretive.</p>
+<h2 data-number="5.3"
+id="partial-views-as-an-artisanal-and-reconstructive-problem"><span
+class="header-section-number">5.3</span> Partial views as an artisanal
+and reconstructive problem</h2>
+<p>Luisa Calè adds a crucial dimension that a purely verbal reading
+would miss. Her account connects Blake’s apprenticeship as a draftsman
+and engraver with the problem of representing a three-dimensional
+monument on a flat page from changing points of view <span
+class="citation" data-cites="cale2022fourfold">(<a
+href="#ref-cale2022fourfold" role="doc-biblioref">Calè 2022</a>)</span>.
+Fourfold vision consequently need not be imagined as a supernatural
+camera that simply receives more data. It can also be understood as a
+practice of moving among views, carrying orientation and material
+technique across them, and reconstructing a volume from appearances that
+are each locally incomplete.</p>
+<p>This is the strongest scholarly bridge to the present atlas, but it
+remains a bridge rather than an identity. Calè’s object is Blake’s
+physiological, artisanal, and prophetic aesthetics; the software object
+is a regular tetrahedron with declared basis vectors, face normals, and
+camera states. The formal atlas therefore models one narrow
+operation—registration of partial views—while leaving Blake’s historical
+media, bodily practice, biblical imagery, and poetic transformation
+intact. The analogy becomes more precise by becoming smaller: it
+concerns reconstructive plurality, not the meaning of Blake’s vision as
+a whole.</p>
+<h2 data-number="5.4" id="textual-and-visual-plurality"><span
+class="header-section-number">5.4</span> Textual and visual
+plurality</h2>
+<p>The primary Blake records in this project include <em>The Marriage of
+Heaven and Hell</em>, <em>Vala, or The Four Zoas</em>,
+<em>Jerusalem</em>, <em>Milton</em>, and the prose account of <em>A
+Vision of the Last Judgment</em> <span class="citation"
+data-cites="blake1793marriage blake1797fourzoas blake1794jerusalem blake1794milton blake1818visions">(<a
+href="#ref-blake1793marriage" role="doc-biblioref">Blake 1793</a>, <a
+href="#ref-blake1797fourzoas" role="doc-biblioref">1797</a>, <a
+href="#ref-blake1794jerusalem" role="doc-biblioref">1820</a>, <a
+href="#ref-blake1794milton" role="doc-biblioref">1810b</a>, <a
+href="#ref-blake1818visions" role="doc-biblioref">1810a</a>)</span>.
+They are used as historical and literary evidence for a vocabulary of
+vision, imagination, contraries, and perceptual transformation, not as
+proof of a modern mathematical anticipation. The <em>Four Zoas</em> is
+especially important as an unfinished, revision-rich manuscript surface;
+its fourfold mythic structure must not be converted into a clean
+four-variable schema by editorial fiat. <em>Before Pragmatism Had a
+Name</em> contributes a further account of anticipation and fourfold
+hierarchy <span class="citation" data-cites="beforepragmatism2026">(<a
+href="#ref-beforepragmatism2026" role="doc-biblioref">Friedman
+2026b</a>)</span>.</p>
+<p>The missed eighth portfolio work, <em>Synthesis of Agent and
+Niche</em>, matters because it changes the unit of analysis. Seeing is
+not only an observer’s internal completion; it is a relation between an
+agent and the niche that affords or resists its predictions <span
+class="citation" data-cites="agentandniche2025">(<a
+href="#ref-agentandniche2025" role="doc-biblioref">Daniel Ari Friedman
+2025c</a>)</span>. This supports a qualified analogy to an atlas: each
+view is situated, and a broader state is constructed by retaining the
+relations among situated views.</p>
+<p>The analogy remains historically asymmetric. Blake’s “four-fold”
+language is poetic, theological, and visual; Quadray’s four coordinates
+are formal and computational. Their structural resonance is a question
+for modeling, not a claim of influence.</p>
+<hr />
+<h1 data-number="6" id="sec:geometry"><span
+class="header-section-number">6</span> Four-fold vision and tetrahedral
+geometry</h1>
+<h2 data-number="6.1" id="a-qualified-analogy"><span
+class="header-section-number">6.1</span> A qualified analogy</h2>
+<p>The tetrahedron is the smallest regular polyhedron with four faces
+and four vertices. In the implementation, the four vertices are the four
+Quadray basis vectors; the four <em>faces</em> are indexed opposite
+those vertices. The distinction between basis directions and faces
+matters: the paper’s “four aspects” are not four independently observed
+objects. A camera observes a subset of faces according to outward face
+normals; the remaining faces are latent for that frame. This makes the
+analogy operational without pretending that a metaphor is already a
+measurement.</p>
+<p>The four-channel interpretive mapping is stored in
+<code>data/mappings/fourfold_channels.yaml</code>. Its labels are
+Vision, Imagination, Relation, and Totality. They are deliberately not
+hard-coded into the geometry class. The geometry knows four indexed
+faces; the evidence layer records why a particular Blake or Fuller
+concept has been associated with a channel.</p>
+<h2 data-number="6.2" id="quadray-coordinates"><span
+class="header-section-number">6.2</span> Quadray coordinates</h2>
+<p>Let <span
+class="math inline">\(\mathbf{b}_1,\ldots,\mathbf{b}_4\)</span> be the
+tetrahedral basis. A Quadray point is represented as:</p>
+<p><span id="eq:quadray_embedding"><span class="math display">\[
+\mathbf{x} = \sum_{i=1}^{4} q_i \mathbf{b}_i.
+\qquad{(1)}\]</span></span></p>
+<p>Because the four basis vectors sum to zero, adding a common scalar to
+all components leaves the Cartesian point unchanged. The implementation
+therefore normalizes by subtracting the minimum component while
+retaining exact rational values. The normalization is a gauge choice for
+representation, not an additional physical or semantic dimension. It is
+a computational restatement of coordinate redundancy, not a claim about
+the semantic meaning of Blake’s fourfold vision.</p>
+<p>The exact-volume implementation uses a determinant divided by six.
+The default model has positive volume and four faces, and the test suite
+checks those invariants directly. The mathematical and computational
+precedents are documented by QuadMath and Symergetics <span
+class="citation" data-cites="quadmath2025 symergetics2025">(<a
+href="#ref-quadmath2025" role="doc-biblioref">Daniel Ari Friedman
+2025a</a>, <a href="#ref-symergetics2025"
+role="doc-biblioref">2025b</a>)</span>. These invariants establish that
+the model is internally coherent; they do not establish that tetrahedral
+geometry is Blake’s intended ontology.</p>
+<h2 data-number="6.3" id="unit-conventions-and-scale-discipline"><span
+class="header-section-number">6.3</span> Unit conventions and scale
+discipline</h2>
+<p>The project’s local basis is deliberately simple rather than silently
+interchangeable with every upstream unit convention. Its four vectors
+are the even-parity sign combinations of unit Cartesian components, so
+the default Cartesian tetrahedron has exact volume <span
+class="math inline">\(8/3\)</span>. Urner’s Quadray discussions
+emphasize that scale and orientation must be declared when converting to
+XYZ <span class="citation" data-cites="urner1997xyz">(<a
+href="#ref-urner1997xyz" role="doc-biblioref">Urner 1997d</a>)</span>.
+Symergetics instead reports normalized Isotropic Vector Matrix (IVM)
+volumes in which a unit tetrahedron is <span
+class="math inline">\(1\)</span>, an octahedron is <span
+class="math inline">\(4\)</span>, and a cuboctahedron is <span
+class="math inline">\(20\)</span> <span class="citation"
+data-cites="symergetics2025">(<a href="#ref-symergetics2025"
+role="doc-biblioref">Daniel Ari Friedman 2025b</a>)</span>. QuadCraft’s
+browser conventions also introduce their own normalization constants
+<span class="citation" data-cites="quadcraft2026">(<a
+href="#ref-quadcraft2026" role="doc-biblioref">Friedman
+2026e</a>)</span>.</p>
+<p>These are compatible coordinate <em>families</em>, not identical
+numerical units. If all vertices are rescaled by <span
+class="math inline">\(s\)</span>, face visibility is unchanged while
+volume scales as <span class="math inline">\(s^3\)</span>:</p>
+<p><span id="eq:scale_law"><span class="math display">\[
+V(sM)=s^3V(M),\qquad V(M)&gt;0.
+\qquad{(2)}\]</span></span></p>
+<p>Accordingly, this paper uses the local rational basis for exact
+round-trip and observability tests, and quotes upstream IVM values only
+in their declared normalized units. The bridge is invariant structure
+plus an audited conversion boundary, not an assertion that <span
+class="math inline">\(8/3\)</span> and <span
+class="math inline">\(1\)</span> are the same volume. This small
+distinction is essential: without it, numerical agreement could be
+produced by unit drift rather than by a genuine invariant.</p>
+<figure id="fig:coordinate_conventions">
+<img src="../figures/coordinate_conventions.png" style="width:94.0%"
+alt="Figure 1: Declared coordinate and volume conventions across the local exact model, Symergetics, and the QuadCraft browser reference." />
+<figcaption>Figure 1: Declared coordinate and volume
+conventions across the local exact model, Symergetics, and the QuadCraft
+browser reference. The table makes the scale boundary visible before any
+ratio or identity is compared.</figcaption>
+</figure>
+<h2 data-number="6.4" id="partial-view-and-total-atlas"><span
+class="header-section-number">6.4</span> Partial view and total
+atlas</h2>
+<p>For a camera at position <span
+class="math inline">\(\mathbf{c}\)</span>, a face is visible when its
+outward normal has positive dot product with the direction from the face
+centroid to <span class="math inline">\(\mathbf{c}\)</span>. Each frame
+is therefore a partial observation. Four deterministic camera positions
+produce the atlas in fig. <a href="#fig:observation_atlas">3</a>. The
+maximum number of visible faces in a frame is 3, while the atlas
+contains all 4 faces.</p>
+<p>The strict inequality is intentional. A camera lying exactly on a
+face’s supporting plane produces a tangent or degenerate boundary case;
+that face is not counted as visible in this discrete model. A camera at
+the tetrahedron’s center is rejected because it does not define an
+oriented observation. These choices are formal conventions for a
+reproducible classifier, not claims about the phenomenology of human
+sight.</p>
+<p>Let <span class="math inline">\(F=\{0,1,2,3\}\)</span> be the indexed
+face set, <span class="math inline">\(\mathbf{g}_f\)</span> the centroid
+of face <span class="math inline">\(f\)</span>, and <span
+class="math inline">\(\mathbf{n}_f\)</span> its outward unit normal. For
+a camera position <span class="math inline">\(\mathbf{c}\)</span>, the
+visible and latent sets are defined by:</p>
+<p><span id="eq:visibility_rule"><span class="math display">\[
+V(\mathbf{c})=\{f\in
+F:\mathbf{n}_f\cdot(\mathbf{c}-\mathbf{g}_f)&gt;0\},\qquad
+L(\mathbf{c})=F\setminus V(\mathbf{c}).
+\qquad{(3)}\]</span></span></p>
+<p>For an atlas <span
+class="math inline">\(A=\{\mathbf{c}_1,\ldots,\mathbf{c}_m\}\)</span>,
+completeness is a coverage condition, not a claim of four-face
+visibility in any one frame:</p>
+<p><span id="eq:atlas_coverage"><span class="math display">\[
+\bigcup_{i=1}^{m}V(\mathbf{c}_i)=F,\qquad
+\max_i|V(\mathbf{c}_i)|\leq 3.
+\qquad{(4)}\]</span></span></p>
+<figure id="fig:fourfold_tetrahedron">
+<img src="../figures/fourfold_tetrahedron.png" style="width:78.0%"
+alt="Figure 2: Formal tetrahedral model: four indexed faces, with color used as a computational identifier rather than a Blakean category." />
+<figcaption>Figure 2: Formal tetrahedral model: four
+indexed faces, with color used as a computational identifier rather than
+a Blakean category. The model preserves the distinction between a
+four-part state and any single perspective on it.</figcaption>
+</figure>
+<figure id="fig:observation_atlas">
+<img src="../figures/observation_atlas.png" style="width:92.0%"
+alt="Figure 3: Four deterministic orthographic camera frames." />
+<figcaption>Figure 3: Four deterministic orthographic
+camera frames. Saturated faces are classified as visible and pale faces
+are latent in each selected frame; the coordinated union, rather than
+any one view, covers all four faces.</figcaption>
+</figure>
+<p>The atlas is the crucial qualification. It does not make every face
+visible at once. It preserves the object across coordinated
+observations, much as a systematic account can preserve relations that
+no single proposition contains. That is the precise sense in which the
+project uses “seeing all four sides.”</p>
+<p>The visibility matrix makes the negative control explicit:
+<code>1</code> means visible in a particular frame and <code>0</code>
+means latent. The column-wise union is complete, but no row is allowed
+to become a four-face perspective. The companion channel figure shows
+the project’s four interpretive labels—Vision, Imagination, Relation,
+and Totality—without collapsing them into the face indices.</p>
+<figure id="fig:visibility_matrix">
+<img src="../figures/visibility_matrix.png" style="width:88.0%"
+alt="Figure 4: Binary visibility matrix for the formal observability rule: rows are camera frames, columns are indexed faces, and the column-wise union is the atlas coverage state." />
+<figcaption>Figure 4: Binary visibility matrix for
+the formal observability rule: rows are camera frames, columns are
+indexed faces, and the column-wise union is the atlas coverage state. A
+row of four visible faces is intentionally absent as a negative
+control.</figcaption>
+</figure>
+<figure id="fig:fourfold_channels">
+<img src="../figures/fourfold_channels.png" style="width:92.0%"
+alt="Figure 5: Project-level interpretive channels—Vision, Imagination, Relation, and Totality—mapped to formal indices while remaining separate from the tetrahedral implementation and from any historical claim that Blake used a coordinate…" />
+<figcaption>Figure 5: Project-level interpretive
+channels—Vision, Imagination, Relation, and Totality—mapped to formal
+indices while remaining separate from the tetrahedral implementation and
+from any historical claim that Blake used a coordinate
+system.</figcaption>
+</figure>
+<hr />
+<h1 data-number="7" id="sec:symergetics"><span
+class="header-section-number">7</span> Symergetics, exact arithmetic,
+and invariant form</h1>
+<h2 data-number="7.1" id="why-exactness-matters-to-an-analogy"><span
+class="header-section-number">7.1</span> Why exactness matters to an
+analogy</h2>
+<p>An analogy becomes intellectually useful when it has a failure
+condition. In this project, exact arithmetic supplies that condition.
+The local geometry core uses rational coordinates and determinant
+checks; the QuadMath adapter executes two independent integer
+tetra-volume routes, while Symergetics instantiates standard polyhedra
+and their IVM volumes <span class="citation"
+data-cites="quadmath2025 symergetics2025">(<a href="#ref-quadmath2025"
+role="doc-biblioref">Daniel Ari Friedman 2025a</a>, <a
+href="#ref-symergetics2025" role="doc-biblioref">2025b</a>)</span>.</p>
+<p>The Symergetics surface reports a unit tetrahedron of volume 1, an
+octahedron of volume 4, and a cuboctahedron of volume 20. The ratio is
+therefore 1:4:20, not an illustrative number chosen for the figure.
+These are the normalized volumes used by the selected upstream surface;
+they should not be confused with the local model’s exact <span
+class="math inline">\(8/3\)</span> Cartesian volume or with a claim that
+every physical or historical object has been reduced to an integer
+lattice. The scale law in eq. <a href="#eq:scale_law">2</a> explains why
+the ratio can be portable while the absolute number is not. The same
+constants are independently asserted in QuadCraft’s JavaScript identity
+suite <span class="citation" data-cites="quadcraft2026">(<a
+href="#ref-quadcraft2026" role="doc-biblioref">Friedman
+2026e</a>)</span>. Agreement across the Python and JavaScript surfaces
+is not a proof of Fuller’s philosophy, but it is a reproducibility check
+on the formal bridge.</p>
+<h2 data-number="7.2" id="invariants-and-interpretive-restraint"><span
+class="header-section-number">7.2</span> Invariants and interpretive
+restraint</h2>
+<p>The invariant report tests positive tetrahedral volume, four faces,
+exact coordinate normalization, Cartesian round trips, and the
+observability negative control. The negative control is essential: if a
+camera were labeled as exposing all four faces, the visual metaphor
+would have silently changed from “atlas-level totality” to “ordinary
+perspective sees everything.”</p>
+<p>QuadMath’s information-geometry module also makes the bridge
+operationally extendable. Its Fisher-information and Active-Inference
+functions are recorded as an analyzed surface, not smuggled into the
+geometry theorem. They support a future experiment in which view
+selection or perceptual updating is assigned a metric, but the present
+paper makes no claim that Fisher geometry validates Blake’s imagination.
+The layers remain separate: exact invariants constrain the
+interpretation; they do not determine it.</p>
+<hr />
+<h1 data-number="8" id="sec:urner"><span
+class="header-section-number">8</span> Kirby Urner, Quadray, and the
+technical lineage of the atlas</h1>
+<h2 data-number="8.1"
+id="an-early-bridge-between-synergetics-and-computation"><span
+class="header-section-number">8.1</span> An early bridge between
+Synergetics and computation</h2>
+<p>Kirby Urner’s Quadray essays provide an important technical and
+pedagogical lineage for this project. They are not peer-reviewed
+historical scholarship on Blake, and they should not be treated as
+Fuller’s own unmediated voice. They are, however, primary records of an
+early effort to make Synergetics executable and teachable on the web.
+Urner’s introduction begins with a sentence that could serve as a
+compact prehistory of the present viewer: “The game of quadrays starts
+with a regular tetrahedron and four rays pointing from its center to the
+four corners” <span class="citation" data-cites="urner1997intro">(<a
+href="#ref-urner1997intro" role="doc-biblioref">Urner
+1997a</a>)</span>.</p>
+<p>That sentence changes the status of the tetrahedron. It is not merely
+an illustration placed beside a theory; it is a construction interface.
+A learner can start with four directions, combine them, and ask what
+spatial relations follow. This is close to the present paper’s
+operational move: fourfold vision is not assigned four meanings by fiat,
+but modeled as a state whose aspects, views, and relations can be
+inspected.</p>
+<h2 data-number="8.2"
+id="coordinates-are-conventions-not-revelations"><span
+class="header-section-number">8.2</span> Coordinates are conventions,
+not revelations</h2>
+<p>Urner’s <em>Quadrays and XYZ</em> is especially useful because it
+refuses to hide the choices that make a coordinate system usable. The
+relation between Quadray and Cartesian coordinates requires declared
+conventions of scale and orientation <span class="citation"
+data-cites="urner1997xyz">(<a href="#ref-urner1997xyz"
+role="doc-biblioref">Urner 1997d</a>)</span>. This is the right
+scholarly posture for the Blake comparison. The tetrahedron does not
+reveal Blake’s meaning by itself; it supplies a convention under which
+partiality, visibility, and reconstruction can be calculated.</p>
+<p>The present implementation makes the same convention explicit in a
+slightly different way. Its four basis vectors sum to zero, so adding a
+common scalar to all four coordinates leaves the Cartesian point
+unchanged. Subtracting the minimum component chooses a normalized
+representative. Urner’s work helps locate this operation historically as
+a practical coordinate problem; the current code treats it as a declared
+gauge choice. Neither normalization nor the four basis labels should be
+mistaken for an additional physical dimension or a semantic partition of
+Blake.</p>
+<p>This distinction also prevents a common form of technical mythology.
+A coordinate system can be elegant, old, influential, or useful without
+being the unique language of nature. In <em>Finding A Context for
+Synergetics</em>, Urner distinguishes the overstrong claim that Fuller
+discovered nature’s geometry from the more defensible claim that Fuller
+helped popularize a geometry nature already uses <span class="citation"
+data-cites="urner2021context">(<a href="#ref-urner2021context"
+role="doc-biblioref">Urner 2021</a>)</span>. The same restraint governs
+this paper’s historical claims.</p>
+<h2 data-number="8.3" id="from-points-to-relational-objects"><span
+class="header-section-number">8.3</span> From points to relational
+objects</h2>
+<p>Urner’s <em>Quadrays and the Concentric Hierarchy</em> treats
+polyhedra as relational data: points are stored as four-tuples and
+shapes as collections of edges <span class="citation"
+data-cites="urner1997shapes">(<a href="#ref-urner1997shapes"
+role="doc-biblioref">Urner 1997b</a>)</span>. This is a direct
+antecedent for the project’s separation of models from renderers. A
+figure is not the object; it is one view generated from an indexed
+object and a declared camera. The current <code>TetrahedronModel</code>,
+<code>ObservationFrame</code>, and figure registry extend this principle
+into a rights-aware publication pipeline.</p>
+<p>The same essay is pedagogically important because it treats the
+tetrahedron, dual tetrahedron, octahedron, and related forms as a
+connected family rather than as isolated solids. Urner’s <em>Quadrays
+and Volume</em> then moves from edge differences to volume calculation
+and links the coordinate representation to the Synergetics concentric
+hierarchy <span class="citation" data-cites="urner1997volume">(<a
+href="#ref-urner1997volume" role="doc-biblioref">Urner
+1997c</a>)</span>. <em>Pascal’s Tetrahedron</em> extends the lineage
+toward combinatorial paths and integer-addressed motion <span
+class="citation" data-cites="urner2000pascal">(<a
+href="#ref-urner2000pascal" role="doc-biblioref">Urner 2000</a>)</span>.
+These precedents sharpen the present distinction between three
+layers:</p>
+<ol type="1">
+<li>a coordinate convention;</li>
+<li>a relational object model; and</li>
+<li>a rendered or traversed observation.</li>
+</ol>
+<p>The visual atlas is consequently not a claim to have found the “true”
+view of a tetrahedron. It is a controlled experiment in how several
+partial views can be registered against one relational object.</p>
+<h2 data-number="8.4" id="urner-fuller-and-blake"><span
+class="header-section-number">8.4</span> Urner, Fuller, and Blake</h2>
+<p>Urner’s technical work clarifies how Fuller’s geometry can become a
+curriculum: four rays become addresses, addresses become points, points
+become edges and polyhedra, and polyhedra become computations. Fuller’s
+philosophical language then supplies a larger vocabulary—Universe,
+interaccommodation, minimum structural event—within which those
+computations can be interpreted. The levels remain distinct. Urner’s
+pages are evidence for a technical lineage and an educational practice;
+Fuller’s books are evidence for Fuller; Blake’s texts are evidence for
+Blake.</p>
+<p>The analogy to Blake enters at the level of perceptual organization.
+Blake’s <em>Jerusalem</em> states: “If the Perceptive Organs vary,
+Objects of Perception seem to vary: / If the Perceptive Organs close,
+their Objects seem to close also” <span class="citation"
+data-cites="blake1794jerusalem">(<a href="#ref-blake1794jerusalem"
+role="doc-biblioref">Blake 1820</a>)</span>. Urner’s coordinate pedagogy
+does not prove this claim, but it gives the paper a precise model of
+what “closure” can mean in one restricted domain: a view is generated
+from a frame, and the frame determines which faces are visible, latent,
+or reconstructed. The model makes the relation inspectable without
+collapsing Blake’s theological and poetic argument into geometry.</p>
+<h2 data-number="8.5" id="attribution-and-extension"><span
+class="header-section-number">8.5</span> Attribution and extension</h2>
+<p>This project therefore cites Urner as a formative technical
+interlocutor, not as a token name in a bibliography. The adapter
+boundary preserves that distinction: the project does not vendor Urner’s
+pages or claim to reproduce his historical code; it reimplements a
+small, tested surface and records the upstream QuadMath, Symergetics,
+and QuadCraft executions separately. The result is a lineage with
+visible seams: Urner’s coordinate pedagogy, Fuller’s Synergetic system,
+the public software surfaces, and the new interpretive mapping each
+remain identifiable.</p>
+<hr />
+<h1 data-number="9" id="sec:computational_atlas"><span
+class="header-section-number">9</span> Computational atlas and visual
+system</h1>
+<h2 data-number="9.1" id="software-layers"><span
+class="header-section-number">9.1</span> Software layers</h2>
+<p>The project has four layers. <code>geometry.py</code> contains pure
+exact/rational geometry and float projection. <code>models.py</code>
+defines the public data contracts. <code>evidence.py</code> validates
+citations, rights, and upstream pins. The figure and viewer modules are
+renderers over those contracts, not alternate sources of mathematical
+truth.</p>
+<p>The public upstreams are pinned rather than vendored.
+<code>docxology/blake</code> offers the corpus contract and rights-aware
+release surfaces <span class="citation" data-cites="blakecorpus2026">(<a
+href="#ref-blakecorpus2026" role="doc-biblioref">Friedman
+2026c</a>)</span>. The viewer is an independent small implementation
+checked against QuadCraft’s browser projection precedents <span
+class="citation" data-cites="quadcraft2026">(<a
+href="#ref-quadcraft2026" role="doc-biblioref">Friedman
+2026e</a>)</span>, while the exact arithmetic remains local and
+auditable against the QuadMath and Symergetics precedents. This wording
+matters: no upstream engine is silently repackaged as if it were
+project-native code.</p>
+<p>The build now exercises those surfaces. The Blake adapter parses the
+canonical target ledger at version <code>2026-06-22</code>: 104 target
+records in 12 categories. The QuadMath adapter imports the real
+<code>Quadray</code>, determinant-volume, Cartesian round-trip, and
+<code>fisher_information_quadray</code> surfaces, exposing 6 selected
+symbols in the analysis report <span class="citation"
+data-cites="quadmath2025">(<a href="#ref-quadmath2025"
+role="doc-biblioref">Daniel Ari Friedman 2025a</a>)</span>. The
+Symergetics adapter instantiates its unit tetrahedron, octahedron, and
+cuboctahedron and records the executed ratio 1:4:20 <span
+class="citation" data-cites="symergetics2025">(<a
+href="#ref-symergetics2025" role="doc-biblioref">Daniel Ari Friedman
+2025b</a>)</span>. Finally, a Node subprocess runs QuadCraft’s
+eight-check geometric identity suite; the selected surface reports 8
+checks before the browser viewer uses the related projection module
+<span class="citation" data-cites="quadcraft2026">(<a
+href="#ref-quadcraft2026" role="doc-biblioref">Friedman
+2026e</a>)</span>. The analysis records 11 selected-file checksums and
+reports 0 missing selected symbols, so a passing geometry figure cannot
+conceal a changed adapter surface.</p>
+<h2 data-number="9.2" id="invariants-before-interpretation"><span
+class="header-section-number">9.2</span> Invariants before
+interpretation</h2>
+<p>The generated invariant figure reports the checks that must pass
+before the interpretive figures are trusted: four vertices, four faces,
+positive volume, no more than three faces exposed in an orthographic
+camera frame, and four faces covered by the atlas. The results are shown
+in fig. <a href="#fig:quadray_invariants">6</a>.</p>
+<figure id="fig:quadray_invariants">
+<img src="../figures/quadray_invariants.png" style="width:88.0%"
+alt="Figure 6: Computational gate for the formal bridge: tetrahedral structure, exact volume, Quadray/Cartesian round-trip normalization, atlas coverage, and the partial-view negative control." />
+<figcaption>Figure 6: Computational gate for the
+formal bridge: tetrahedral structure, exact volume, Quadray/Cartesian
+round-trip normalization, atlas coverage, and the partial-view negative
+control. These checks certify the implementation, not a Blakean
+ontology.</figcaption>
+</figure>
+<p>The browser viewer makes the same distinction interactively. It
+exposes camera azimuth and elevation, highlights visible faces, and
+labels latent faces. It is an interface for inspecting the model, not a
+replacement for the reproducible static figures. The viewer uses the
+same four basis vertices and face ordering as the Python
+implementation.</p>
+<h2 data-number="9.3" id="the-golden-thread-graph"><span
+class="header-section-number">9.3</span> The golden-thread graph</h2>
+<p>The argument graph is a second atlas. Its nodes are claims or
+transitions and its edges record relations such as comparative response,
+formal analogy, computational test, integration, and qualification. The
+golden thread selects one path: the presentation problem leads to
+Blake’s fourfold critique, then to the tetrahedral grammar, the
+partial-observation atlas, the philosophical-system claim, and finally
+the historical limitation.</p>
+<figure id="fig:golden_thread">
+<img src="../figures/golden_thread_graph.png" style="width:95.0%"
+alt="Figure 7: The selected golden-thread path is a readable traversal through a larger source-backed argument graph." />
+<figcaption>Figure 7: The selected golden-thread path
+is a readable traversal through a larger source-backed argument graph.
+Radiating alternatives, formal tests, tensions, and qualifications
+remain in the graph even when the manuscript presents one ordered
+route.</figcaption>
+</figure>
+<p>This graph structure formalizes the Fuller Conjecture’s
+presentational problem. The path is sequential because a reader needs an
+order; the graph remains non-linear because the meaning of each node
+depends on reciprocal relations. The software can therefore expose the
+line without claiming that the line is the whole system. This graph/path
+distinction follows the language-decomposition and handshake intuition
+of <em>Graphspeak</em> <span class="citation"
+data-cites="graphspeak2025">(<a href="#ref-graphspeak2025"
+role="doc-biblioref">Djuwidja and Friedman 2025</a>)</span>.</p>
+<hr />
+<h1 data-number="10" id="sec:evidence"><span
+class="header-section-number">10</span> Blake corpus, Fuller corpus, and
+provenance</h1>
+<h2 data-number="10.1"
+id="prior-blake-work-as-an-evidence-network"><span
+class="header-section-number">10.1</span> Prior Blake work as an
+evidence network</h2>
+<p>The project treats previous work as a connected evidence network. The
+matrix in fig. <a href="#fig:blake_evidence_matrix">8</a> records each
+paper’s substantive role: comparison <span class="citation"
+data-cites="blakefuller2023">(<a href="#ref-blakefuller2023"
+role="doc-biblioref">Friedman 2023</a>)</span>, fourfold/tetrahedral
+vocabulary <span class="citation" data-cites="mathartblake2024">(<a
+href="#ref-mathartblake2024" role="doc-biblioref">Friedman
+2024</a>)</span>, predictive perception <span class="citation"
+data-cites="doorsperception2026">(<a href="#ref-doorsperception2026"
+role="doc-biblioref">Friedman 2026g</a>)</span>, fourfold hierarchy and
+pragmatic geometry <span class="citation"
+data-cites="beforepragmatism2026">(<a href="#ref-beforepragmatism2026"
+role="doc-biblioref">Friedman 2026b</a>)</span>, closure <span
+class="citation" data-cites="blakejiang2026">(<a
+href="#ref-blakejiang2026" role="doc-biblioref">Friedman
+2026f</a>)</span>, material valuation <span class="citation"
+data-cites="bimetalism2026">(<a href="#ref-bimetalism2026"
+role="doc-biblioref">Friedman 2026i</a>)</span>, corpus and rights
+discipline <span class="citation" data-cites="mappingblake2026">(<a
+href="#ref-mappingblake2026" role="doc-biblioref">Friedman
+2026d</a>)</span>, and the agent–niche relation <span class="citation"
+data-cites="agentandniche2025">(<a href="#ref-agentandniche2025"
+role="doc-biblioref">Daniel Ari Friedman 2025c</a>)</span>. The eighth
+Blake-related fond is therefore present in the matrix and ledger rather
+than silently omitted.</p>
+<h2 data-number="10.2"
+id="evidence-hierarchy-and-non-transferable-warrants"><span
+class="header-section-number">10.2</span> Evidence hierarchy and
+non-transferable warrants</h2>
+<p>The paper’s central discipline is not simply “more citations.” It is
+a rule about what each kind of evidence is allowed to warrant:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Evidence layer</th>
+<th>What it can support here</th>
+<th>What it cannot support by itself</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blake primary text or image</td>
+<td>A claim about Blake’s wording, object, or historical textual
+situation</td>
+<td>A Quadray theorem or Fuller’s later conceptual identity</td>
+</tr>
+<tr>
+<td>Blake or Fuller scholarship</td>
+<td>Editorial context, competing interpretations, and historiographic
+caution</td>
+<td>A substitute for inspecting the primary object or a software
+execution</td>
+</tr>
+<tr>
+<td>Formal mathematics</td>
+<td>Coordinate identities, normalization, volume, and visibility
+invariants</td>
+<td>Blakean meaning, historical influence, or philosophical truth</td>
+</tr>
+<tr>
+<td>Executed software surface</td>
+<td>A reproducible result at a pinned revision and selected API
+boundary</td>
+<td>The correctness of an upstream’s entire repository or corpus</td>
+</tr>
+<tr>
+<td>Private metadata and aggregates</td>
+<td>Section identity, provenance, and release-safe corpus structure</td>
+<td>The content or argument of an unexported private section</td>
+</tr>
+<tr>
+<td>Interpretive mapping</td>
+<td>A readable, inspectable analogy marked as a project construct</td>
+<td>Evidence that the historical actors held the mapped concepts</td>
+</tr>
+</tbody>
+</table>
+<p>This hierarchy prevents a common category error: a formal diagram can
+clarify a comparison without becoming evidence for the historical
+proposition that motivated it. <code>claim_ledger.yaml</code> and the
+argument graph encode that boundary.</p>
+<figure id="fig:blake_evidence_matrix">
+<img src="../figures/blake_evidence_matrix.png" style="width:88.0%"
+alt="Figure 8: Blake portfolio evidence matrix: each prior work has a substantive role in the present argument, while primary texts, interpretive scholarship, software diagnostics, and release status remain distinct evidence layers." />
+<figcaption>Figure 8: Blake portfolio evidence
+matrix: each prior work has a substantive role in the present argument,
+while primary texts, interpretive scholarship, software diagnostics, and
+release status remain distinct evidence layers.</figcaption>
+</figure>
+<p>The public <code>blake</code> ledger and diagnostics support
+reproducible corpus claims without granting permission to redistribute
+provider materials.</p>
+<h2 data-number="10.3" id="fullers-synergetics-corpus"><span
+class="header-section-number">10.3</span> Fuller’s Synergetics
+corpus</h2>
+<p>The private Synergetics repository contributes fourteen section
+identifiers, blob hashes, byte sizes, figure provenance, and derived
+metadata aggregates. It does not become a second publication channel for
+the private PDF or scraped records. The visual shown in fig. <a
+href="#fig:fuller_section_aggregate">9</a> plots the manifested byte
+sizes of those section records; it is intentionally a metadata-derived
+aggregate rather than a transcription or facsimile of a private source.
+The public boundary is tested by the rights matrix and the private
+manifest’s explicit <code>metadata_only</code> release posture.</p>
+<figure id="fig:fuller_section_aggregate">
+<img src="../figures/fuller_section_aggregate.png" style="width:90.0%"
+alt="Figure 9: Rights-safe aggregate of private Fuller section identifiers: the plot uses manifest metadata such as byte size and section identity, contains no private text or raw figure payload, and therefore supports provenance rather than…" />
+<figcaption>Figure 9: Rights-safe aggregate of
+private Fuller section identifiers: the plot uses manifest metadata such
+as byte size and section identity, contains no private text or raw
+figure payload, and therefore supports provenance rather than
+substantive quotation.</figcaption>
+</figure>
+<h2 data-number="10.4"
+id="doi-drift-as-evidence-not-clerical-noise"><span
+class="header-section-number">10.4</span> DOI drift as evidence, not
+clerical noise</h2>
+<p>The upstream audit found two families of identifiers in the QuadMath
+and Symergetics surfaces. Each family contains a paper-level record and
+a companion software-release record; in two cases the paper-level record
+also has a preceding version. Treating these as interchangeable would
+make the paper appear more stable than its provenance actually is. The
+resolved policy is therefore explicit:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Upstream</th>
+<th>Manuscript-facing paper record</th>
+<th>Companion software record</th>
+<th>Earlier/observed record retained in audit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>QuadMath</td>
+<td><code>10.5281/zenodo.16887800</code></td>
+<td><code>10.5281/zenodo.16887791</code></td>
+<td><code>10.5281/zenodo.16887799</code></td>
+</tr>
+<tr>
+<td>Symergetics</td>
+<td><code>10.5281/zenodo.17114390</code></td>
+<td><code>10.5281/zenodo.17114383</code></td>
+<td><code>10.5281/zenodo.17114389</code></td>
+</tr>
+</tbody>
+</table>
+<p>The selection follows the DataCite record type and version relations
+inspected on 14 July 2026: the paper records are text outputs that
+declare the retained identifiers as earlier versions, whereas the
+companion records are software outputs linked to repository tags. The
+pinned checkout’s README and generated metadata are preserved as
+observed locations in <code>data/upstream_metadata_audit.yaml</code>.
+The citation ledger and upstream manifest must agree with the canonical
+paper DOI, and the validator fails if they drift. This is a small but
+important instance of the paper’s thesis: a trustworthy whole is not one
+that erases local disagreement, but one that keeps the relations among
+records inspectable.</p>
+<h2 data-number="10.5"
+id="rights-as-part-of-the-scholarly-argument"><span
+class="header-section-number">10.5</span> Rights as part of the
+scholarly argument</h2>
+<p>The rights matrix distinguishes project code, provider-supplied Blake
+payloads, private Fuller records, and generated geometry. Public
+preflight rejects raw private or provider-supplied payloads; the
+artifact exposes code, manifests, checksums, source URLs, aggregates,
+and rights decisions only.</p>
+<hr />
+<h1 data-number="11" id="sec:fuller_corpus"><span
+class="header-section-number">11</span> Fuller’s corpus, metadata, and
+the argument graph</h1>
+<h2 data-number="11.1"
+id="a-private-corpus-as-a-rights-aware-evidence-surface"><span
+class="header-section-number">11.1</span> A private corpus as a
+rights-aware evidence surface</h2>
+<p>The private <code>docxology/synergetics</code> repository is used as
+a corpus of section identifiers and provenance metadata, not as an
+unbounded text source. The project records fourteen section manifests at
+the pinned revision, each with a path, Git blob SHA, and byte size. The
+resulting aggregate is plotted in fig. <a
+href="#fig:fuller_section_aggregate">9</a>. No private section text is
+read into the public manuscript, and no raw scraped JSON or
+provider-supplied PDF is copied into this sidecar’s release surface.</p>
+<p>This boundary is analytically productive. The section inventory lets
+the project ask how a corpus is partitioned, how a figure or claim might
+be located, and how a private source can participate in a reproducible
+argument without being redistributed. It also makes the corpus’s
+incompleteness visible: metadata can establish that a section exists and
+has a stable blob, but cannot stand in for the section’s argument.</p>
+<p>The distinction also limits the paper’s Fuller scholarship. The
+private section inventory is not treated as direct evidence for a
+proposition about Fuller’s philosophy in the public manuscript. Those
+propositions are cited to Fuller’s published <em>Synergetics</em> and to
+the public Fuller Conjecture prompt; the private corpus contributes
+provenance, partitioning, and release discipline. This is a deliberately
+weaker claim, but it is the claim the available rights surface can
+honestly support.</p>
+<h2 data-number="11.2" id="a-graph-of-claims-sources-and-tensions"><span
+class="header-section-number">11.2</span> A graph of claims, sources,
+and tensions</h2>
+<p>The argument graph joins the Fuller Conjecture, Blake’s perceptual
+plurality, formal tetrahedral geometry, the computational atlas, fonds
+and ledgers, the philosophical-system claim, and the release boundary.
+Its branches are not noise. The historical-gap branch prevents the
+structural analogy from being read as anticipation. The value-fracture
+branch connects single-vision closure to the material valuation problem
+developed in <em>The Golden Compass and the Lunar Flux</em> and the
+cognitive closure analyzed in BlakeJiang <span class="citation"
+data-cites="bimetalism2026 blakejiang2026">(<a
+href="#ref-bimetalism2026" role="doc-biblioref">Friedman 2026i</a>, <a
+href="#ref-blakejiang2026" role="doc-biblioref">2026f</a>)</span>. The
+private-boundary branch ensures that comprehensivity includes what
+cannot ethically be exposed.</p>
+<p>The golden thread traverses problem, fourfold vision, method bridge,
+tetrahedron, atlas, fonds, system, release, and limits. This is a
+readable sequence, not a claim that the Fuller corpus itself is
+sequential. It is a small executable answer to the Conjecture’s
+presentation problem.</p>
+<hr />
+<h1 data-number="12" id="sec:discussion"><span
+class="header-section-number">12</span> Discussion, implications, and
+limits</h1>
+<h2 data-number="12.1" id="synchronous-omni-rational-form"><span
+class="header-section-number">12.1</span> Synchronous omni-rational
+form</h2>
+<p>This paper uses “synchronous omni-rational form” for a representation
+that:</p>
+<ol type="1">
+<li>it retains several aspects at once as a structured state;</li>
+<li>it records the relation among those aspects rather than flattening
+them into independent observations;</li>
+<li>it still offers a sequential interface for explanation and
+critique.</li>
+</ol>
+<p>The tetrahedral atlas is a minimal instance: one camera remains
+partial, while the atlas preserves identity, relations, and coverage.
+The argument graph is its conceptual counterpart: the golden-thread path
+is generated from, but not identical to, the graph.</p>
+<p>Let <span class="math inline">\(C\)</span> denote the four recorded
+channels, <span class="math inline">\(\mathcal{R}\)</span> their typed
+relations, <span class="math inline">\(\mathcal{A}\)</span> the atlas of
+partial frames, and <span class="math inline">\(T\)</span> the selected
+golden-thread traversal. The operational form is therefore:</p>
+<p><span id="eq:synchronous_form"><span class="math display">\[
+\mathcal{S}=(C,\mathcal{R},\mathcal{A},T).
+\qquad{(5)}\]</span></span></p>
+<p>“Synchronous” means co-present aspects and relations remain
+inspectable; it does not mean simultaneous optical visibility or escape
+from model bounds.</p>
+<h2 data-number="12.2" id="blake-fuller-and-active-inference"><span
+class="header-section-number">12.2</span> Blake, Fuller, and Active
+Inference</h2>
+<p>The earlier Doors of Perception paper and Active Inference make it
+possible to describe perception as inference under a generative model
+<span class="citation"
+data-cites="doorsperception2026 friston2010free">(<a
+href="#ref-doorsperception2026" role="doc-biblioref">Friedman 2026g</a>;
+<a href="#ref-friston2010free" role="doc-biblioref">Friston
+2010</a>)</span>. The project does not require that vocabulary to
+validate its geometry; it uses it to discuss why a local view can be
+adequate yet globally incomplete, and why imagination can construct what
+a view does not expose.</p>
+<p>Three adjacent fonds sharpen the bridge: <em>Agent and Niche</em>
+makes observer and environment reciprocal <span class="citation"
+data-cites="agentandniche2025">(<a href="#ref-agentandniche2025"
+role="doc-biblioref">Daniel Ari Friedman 2025c</a>)</span>;
+<em>TemporalDepth</em> supports integration across temporal scales <span
+class="citation" data-cites="temporaldepth2025">(<a
+href="#ref-temporaldepth2025" role="doc-biblioref"><span
+class="nocase">Friedman et al.</span> 2025</a>)</span>; and
+<em>SystemsProcesses</em> places it within process philosophy <span
+class="citation" data-cites="systemsprocesses2025">(<a
+href="#ref-systemsprocesses2025" role="doc-biblioref">Daniel A. Friedman
+2025</a>)</span>. These are interpretive supports, not evidence that
+Blake or Fuller used contemporary Active Inference terminology.</p>
+<h2 data-number="12.3" id="objections-and-replies"><span
+class="header-section-number">12.3</span> Objections and replies</h2>
+<p>The comparison is most useful when its strongest objections remain
+inside the model:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Objection</th>
+<th>Reply in this paper</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A tetrahedron has faces, whereas “vision” is a literary and
+theological term.</td>
+<td>Correct. The relation is structural and operational: partial
+exposure, latent aspects, and coordinated reconstruction. No semantic
+identity is asserted.</td>
+</tr>
+<tr>
+<td>The comparison is anachronistic.</td>
+<td>The 1802 Butts letter is treated as historical evidence in its own
+context; Quadray and Fuller enter as later formal and comparative
+resources, not as Blake’s hidden vocabulary.</td>
+</tr>
+<tr>
+<td>An atlas is not totality.</td>
+<td>Correct. It is a finite, model-bounded coverage state. “Totality”
+names preservation within the selected state, not access to everything
+that exists.</td>
+</tr>
+<tr>
+<td>Active Inference could smuggle contemporary neuroscience into
+Blake.</td>
+<td>It is used as an adjacent explanatory vocabulary for model-dependent
+perception, with its historical and theoretical limits stated
+explicitly.</td>
+</tr>
+<tr>
+<td>Exact arithmetic may give the analogy a false aura of proof.</td>
+<td>The tests certify implementation invariants only. They constrain
+interpretation; they do not decide literary meaning or philosophical
+truth.</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="12.4" id="a-stronger-alternative-reading"><span
+class="header-section-number">12.4</span> A stronger alternative
+reading</h2>
+<p>A skeptical reader might argue that Calè’s reconstructive account
+already supplies the relevant visual theory, making the tetrahedron
+unnecessary. That objection is partly right. The literary-historical
+account is richer than the software model and should remain the primary
+interpretation of Blake. The tetrahedron earns its place only as a
+deliberately impoverished laboratory: it makes one relation—coverage
+across partial views—computable, repeatable, and falsifiable by a
+four-visible-faces negative control. It is not a rival explanation of
+Blake’s craft.</p>
+<p>The converse objection is equally important. A formal atlas can
+appear more rigorous than the historical material because its boundaries
+are crisp. This is a rhetorical asymmetry, not an epistemic victory. The
+atlas has exact coordinates because the project chose a finite object;
+Blake’s vision is historically difficult precisely because its media,
+bodies, theology, and revision practices exceed that object. The paper’s
+strongest conclusion is therefore comparative and methodological: a good
+system should reveal where its precision comes from and where that
+precision stops.</p>
+<p>These replies are negative controls: they prevent a formal or visual
+result from silently expanding the claim’s scope.</p>
+<h2 data-number="12.5" id="what-the-analogy-does-not-prove"><span
+class="header-section-number">12.5</span> What the analogy does not
+prove</h2>
+<p>The project does not prove that Blake possessed a tetrahedral
+ontology, that Fuller derived his system from Blake, or that Quadray is
+the uniquely correct mathematics of imagination. It does not turn the
+<em>Four Zoas</em> into coordinates; the mapping file marks such
+associations as project constructs with source keys.</p>
+<p>The historical limitation is part of the result: a comprehensive
+system must represent blind spots, disputed sources, and unlicensed
+payloads. Bimetalism and BlakeJiang show how single vision can become
+valuation or cognitive capture <span class="citation"
+data-cites="bimetalism2026 blakejiang2026">(<a
+href="#ref-bimetalism2026" role="doc-biblioref">Friedman 2026i</a>, <a
+href="#ref-blakejiang2026" role="doc-biblioref">2026f</a>)</span>.</p>
+<h2 data-number="12.6" id="the-fuller-conjecture-revisited"><span
+class="header-section-number">12.6</span> The Fuller Conjecture
+revisited</h2>
+<p>The golden thread has a concrete form. Fuller’s vision can be
+presented as a philosophical system when presentation means a coupled
+graph and path, geometry supplies invariants without exhausting meaning,
+and release limits remain visible. Blake’s fourfold vision gives
+philosophical language to the demand that a view not be mistaken for the
+whole.</p>
+<hr />
+<h1 data-number="13" id="sec:reproducibility"><span
+class="header-section-number">13</span> Software, data, and
+reproducibility</h1>
+<p>The project contains 46 ledger entries and a golden thread of 9
+nodes. Its fonds register contains 19 available local records, while the
+private Fuller manifest contributes 14 metadata-only section records.
+The current build reports 0 upstream pin mismatches and 0 private
+metadata hash matches (not_checked_private_checkout_absent). The source
+tree is organized so that pure geometry can be tested without network
+access, figures can be regenerated from the local data manifests, and
+upstream revisions can be checked separately.</p>
+<p>The cover is handled as a versioned editorial asset rather than as
+evidence. <code>data/cover_manifest.yaml</code> records its checksum,
+alt text, generated-art status, and private-first release posture; the
+build copies the checked asset from <code>assets/</code> into
+<code>../figures/</code>. This keeps the publication visually coherent
+without allowing generated imagery to acquire the authority of a primary
+Blake or Fuller source.</p>
+<p>The reproducibility sequence is:</p>
+<ol type="1">
+<li>validate ledgers and verify pinned public checkouts;</li>
+<li>run upstream/fonds analysis and persist checksums;</li>
+<li>hydrate tokens and run exact geometry/observability tests;</li>
+<li>generate figures and the dependency-free browser viewer;</li>
+<li>render and validate the manuscript through
+<code>docxology/template</code>.</li>
+</ol>
+<p>The canonical local sequence is:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python scripts/sync_upstreams.py</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python scripts/build_upstream_analysis.py</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python scripts/z_generate_manuscript_variables.py</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python scripts/build_figures.py</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python scripts/build_viewer.py</span></code></pre></div>
+<p>The upstream manifest pins public repositories by commit and records
+the private Fuller corpus separately. The provenance manifest is
+deterministic and contains source identities and citation keys, not raw
+private payloads. Public release packaging must pass the rights gate
+before it can include any data artifact beyond code, metadata, aggregate
+diagnostics, or generated geometry.</p>
+<p>Tests enforce the key negative control: an atlas may cover four
+faces, but no camera frame may expose all four. They also require
+generated token values and reject unresolved placeholders. The
+architecture follows the <code>template/</code> precedent <span
+class="citation" data-cites="reproducibleresearch2026">(<a
+href="#ref-reproducibleresearch2026" role="doc-biblioref">Friedman
+2026a</a>)</span> and treats manuscript generation as a stateful
+decision surface <span class="citation"
+data-cites="markdowndecisionprocess2025">(<a
+href="#ref-markdowndecisionprocess2025" role="doc-biblioref">Daniel Ari
+Friedman 2025d</a>)</span>.</p>
+<hr />
+<h1 data-number="14" id="sec:release"><span
+class="header-section-number">14</span> Software architecture, release
+boundaries, and accessible form</h1>
+<h2 data-number="14.1" id="adapters-instead-of-vendored-engines"><span
+class="header-section-number">14.1</span> Adapters instead of vendored
+engines</h2>
+<p>The project’s software architecture follows a private-first,
+public-safe posture. Public repositories are acquired at pinned commits
+and narrowed by <code>data/upstream_surface_manifest.yaml</code>. The
+analysis artifact records selected source checksums, API symbols, and
+the results of small real executions. The complete upstream repositories
+remain in an ignored cache; the project ships the adapter logic,
+manifests, and reproducible commands.</p>
+<p>This follows the infrastructure-as-code and provenance discipline
+developed in the <em>template/</em> reproducible-research fond <span
+class="citation" data-cites="reproducibleresearch2026">(<a
+href="#ref-reproducibleresearch2026" role="doc-biblioref">Friedman
+2026a</a>)</span>. The manuscript is also treated as a stateful document
+surface: source Markdown, generated variables, resolved Markdown,
+figures, and rendered PDF are successive states with validation gates,
+an approach consonant with the Markdown Decision Process <span
+class="citation" data-cites="markdowndecisionprocess2025">(<a
+href="#ref-markdowndecisionprocess2025" role="doc-biblioref">Daniel Ari
+Friedman 2025d</a>)</span>.</p>
+<h2 data-number="14.2"
+id="the-visual-interface-as-a-research-instrument"><span
+class="header-section-number">14.2</span> The visual interface as a
+research instrument</h2>
+<p>QuadCraft’s JavaScript coordinate and projection logic is used as a
+declared reference surface for a dependency-free browser viewer. The
+viewer’s small implementation is tested independently; rotation, face
+highlighting, basis overlays, and latent-face labels expose the
+distinction between visible and reconstructed state. It is deliberately
+smaller than the C++ engine: its purpose is to make the paper’s formal
+claim inspectable in a browser, not to reproduce an entire game <span
+class="citation" data-cites="quadcraft2026">(<a
+href="#ref-quadcraft2026" role="doc-biblioref">Friedman
+2026e</a>)</span>. The distinction between “reference surface” and
+“copied implementation” is recorded in the upstream manifest and keeps
+provenance honest.</p>
+<p>The release surface also includes accessible color choices, explicit
+labels, machine-readable figure metadata, and a static fallback for
+every interactive view. This responds to the accessibility and
+open-learning concerns of the Active Inference accessibility fond <span
+class="citation" data-cites="accessibilityactiveinference2025">(<a
+href="#ref-accessibilityactiveinference2025"
+role="doc-biblioref">Friedman and Institute 2025</a>)</span>. The
+Generative Research Team precedent supplies a complementary model of
+modular human, computational, and informational roles <span
+class="citation" data-cites="generativeresearchteams2023">(<a
+href="#ref-generativeresearchteams2023" role="doc-biblioref">Friedman
+and Smékal 2023</a>)</span>.</p>
+<p>The cover follows the same separation of concerns. Its generated
+image carries an explicit alt-text record and a checksum, while the
+title and subtitle remain typeset in the manuscript. The image can
+therefore carry atmosphere and conceptual compression without becoming a
+rasterized source citation or a barrier to text extraction.</p>
+<h2 data-number="14.3" id="what-public-means-here"><span
+class="header-section-number">14.3</span> What public means here</h2>
+<p>Public-safe does not mean source-free. It means that the public
+artifact can reconstruct the project’s code, pins, ledgers, generated
+geometry, and aggregate diagnostics while directing readers to the
+authoritative source repositories for material that is not
+redistributed. Rights status is carried as data and checked as code.</p>
+<hr />
+<h1 data-number="15" id="sec:conclusion"><span
+class="header-section-number">15</span> Conclusion</h1>
+<p>The paper’s central claim is deliberately qualified: Blake’s fourfold
+vision, anchored in the 1802 Butts letter, is structurally analogous to
+a tetrahedral totality whose four aspects cannot be simultaneously
+exposed from one ordinary viewpoint. Quadray and Synergetics model
+partial observation and integration; they do not prove a historical
+identity between Blake and Fuller.</p>
+<p>The Fuller Conjecture becomes tractable when presentation is a
+coupled graph, atlas, and golden thread: the graph preserves branches,
+the atlas preserves four faces across partial views, and the thread
+provides a route through the state. Exact arithmetic, upstream
+execution, citation ledgers, and rights gates keep the metaphor
+checkable.</p>
+<p>Synchronous omni-rational form is therefore a state that retains
+mutually conditioning aspects, relations, and evidentiary limits while
+permitting sequential reading. It is modest enough to test and open
+enough for systems philosophy, visual epistemology, digital Blake
+scholarship, and Active Inference. The next step is to test more
+specific Blake objects, edition histories, and Fuller passages under the
+same claim-type discipline.</p>
+<hr />
+<h1 data-number="16" id="sec:appendix_schema"><span
+class="header-section-number">16</span> Appendix: claim types, evidence
+obligations, and release states</h1>
+<p>The paper’s central analogy is easiest to audit when its obligations
+are written as a small schema. The following table is the interpretive
+contract implemented by the project rather than a claim about the
+structure of Blake’s or Fuller’s thought.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Claim type</th>
+<th>Required support</th>
+<th>Executable check</th>
+<th>Release state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Historical</td>
+<td>Primary text, image, manuscript record, or source-owned catalogue
+plus an explicit edition/scope</td>
+<td>Citation key and source-ledger resolution</td>
+<td>Citation or rights-cleared source only</td>
+</tr>
+<tr>
+<td>Scholarly context</td>
+<td>Identifiable secondary scholarship or prior paper with a stated
+role</td>
+<td>Bibliography and citation-ledger resolution</td>
+<td>Public citation metadata</td>
+</tr>
+<tr>
+<td>Formal</td>
+<td>Definitions, equations, declared coordinate convention, and
+invariant</td>
+<td>Rational arithmetic, round-trip, volume, and observability
+tests</td>
+<td>Generated result with source code</td>
+</tr>
+<tr>
+<td>Software</td>
+<td>Pinned revision, selected API surface, checksum, and real
+execution</td>
+<td>Upstream analysis and pin validation</td>
+<td>Public adapter and metadata; no vendored engine</td>
+</tr>
+<tr>
+<td>Interpretive</td>
+<td>Explicit status as analogy or project construct, with source keys on
+both sides of the bridge</td>
+<td>Claim ledger, channel mapping, and argument-graph validation</td>
+<td>Public prose with qualifications</td>
+</tr>
+<tr>
+<td>Rights/provenance</td>
+<td>Visibility, payload status, decision, and release boundary</td>
+<td>Rights gate, private-manifest, and checksum validation</td>
+<td>Public-safe aggregate or private-only metadata</td>
+</tr>
+</tbody>
+</table>
+<p>Two negative controls follow from this schema. First, a row of the
+visibility matrix may never contain four visible faces, even though the
+atlas-level union may contain all four. Second, a generated cover may
+never be cited as evidence for Blake, Fuller, or Quadray. These controls
+preserve the paper’s distinction between seeing a relation clearly and
+claiming that the relation is historical fact.</p>
+<p>The schema also explains why the paper keeps a golden thread
+alongside the full graph. A reader needs a sequential route, but a
+scholarly claim needs to retain its alternate sources, objections,
+epistemic status, and release limits. The path is therefore an interface
+to the evidence state, not a substitute for it.</p>
+<hr />
+<h1 data-number="17" id="sec:references"><span
+class="header-section-number">17</span> References</h1>
+<p>The bibliography is stored in <code>manuscript/references.bib</code>
+and rendered by Pandoc with the project citation ledger.</p>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="list">
+<div id="ref-blake1793marriage" class="csl-entry" role="listitem">
+Blake, William. 1793. <em>The Marriage of Heaven and Hell</em>. The
+Author. <a
+href="https://www.loc.gov/item/50041675/">https://www.loc.gov/item/50041675/</a>.
+</div>
+<div id="ref-blake1797fourzoas" class="csl-entry" role="listitem">
+Blake, William. 1797. <em>Vala, or the Four Zoas</em>. Manuscript. <a
+href="https://en.wikisource.org/wiki/Vala,_or_The_Four_Zoas/Night_the_First">https://en.wikisource.org/wiki/Vala,_or_The_Four_Zoas/Night_the_First</a>.
+</div>
+<div id="ref-blake1818visions" class="csl-entry" role="listitem">
+Blake, William. 1810a. <span>“A Vision of the Last Judgment.”</span> In
+<em>The Complete Poetry and Prose of William Blake</em>. Anchor Books.
+</div>
+<div id="ref-blake1794milton" class="csl-entry" role="listitem">
+Blake, William. 1810b. <em>Milton a Poem</em>. The Author.
+</div>
+<div id="ref-blake1794jerusalem" class="csl-entry" role="listitem">
+Blake, William. 1820. <em>Jerusalem: The Emanation of the Giant
+Albion</em>. The Author.
+</div>
+<div id="ref-blake1802butts" class="csl-entry" role="listitem">
+Blake, William. 1968. <span>“Letter to Thomas Butts, 22 November
+1802.”</span> In <em>The Letters of William Blake</em>, edited by
+Geoffrey Keynes. Cambridge University Press. <a
+href="https://bq.blakearchive.org/19.4.groves">https://bq.blakearchive.org/19.4.groves</a>.
+</div>
+<div id="ref-bfi2022synergetics" class="csl-entry" role="listitem">
+Buckminster Fuller Institute. 2022. <em>Synergetics</em>. <a
+href="https://www.bfi.org/about-fuller/big-ideas/synergetics/">https://www.bfi.org/about-fuller/big-ideas/synergetics/</a>.
+</div>
+<div id="ref-cale2022fourfold" class="csl-entry" role="listitem">
+Calè, Luisa. 2022. <span>“William Blake’s Fourfold Vision: A Practical
+Antiquary’s Visionary Contemplations Among the Couches of the
+Dead.”</span> <em>Modern Philology</em> 120 (1): 24–48. <a
+href="https://doi.org/10.1086/720423">https://doi.org/10.1086/720423</a>.
+</div>
+<div id="ref-synu_openletter2026" class="csl-entry" role="listitem">
+Diotallevi, Dante. 2026a. <em>An Open Letter to Daniel Ari
+Friedman</em>. <a
+href="https://synergeticsuniversity.substack.com/p/an-open-letter-to-daniel-ari-friedman">https://synergeticsuniversity.substack.com/p/an-open-letter-to-daniel-ari-friedman</a>.
+</div>
+<div id="ref-synu_spelling1_2026" class="csl-entry" role="listitem">
+Diotallevi, Dante. 2026b. <em>Spelling Synergetics Part 1: The
+Abacus</em>. <a
+href="https://synergeticsuniversity.substack.com/p/spelling-synergetics-part-1-the-abacus">https://synergeticsuniversity.substack.com/p/spelling-synergetics-part-1-the-abacus</a>.
+</div>
+<div id="ref-synu_spelling2_2026" class="csl-entry" role="listitem">
+Diotallevi, Dante. 2026c. <em>Spelling Synergetics Part 2: Figure and
+Ground</em>. <a
+href="https://synergeticsuniversity.substack.com/p/spelling-synergetics-part-2-figure-and-ground">https://synergeticsuniversity.substack.com/p/spelling-synergetics-part-2-figure-and-ground</a>.
+</div>
+<div id="ref-synu_spelling3_2026" class="csl-entry" role="listitem">
+Diotallevi, Dante. 2026d. <em>Spelling Synergetics Part 3: Media
+Ecology</em>. <a
+href="https://synergeticsuniversity.substack.com/p/spelling-synergetics-part-3-media">https://synergeticsuniversity.substack.com/p/spelling-synergetics-part-3-media</a>.
+</div>
+<div id="ref-graphspeak2025" class="csl-entry" role="listitem">
+Djuwidja, Andrew, and Daniel Friedman. 2025. <em>Graphspeak: Of Language
+and Handshake</em>. <a
+href="https://doi.org/10.5281/zenodo.14737157">https://doi.org/10.5281/zenodo.14737157</a>.
+</div>
+<div id="ref-systemsprocesses2025" class="csl-entry" role="listitem">
+Friedman, Daniel A. 2025. <em>Systems Processes to Active
+Inference</em>. <a
+href="https://doi.org/10.5281/zenodo.17138223">https://doi.org/10.5281/zenodo.17138223</a>.
+</div>
+<div id="ref-temporaldepth2025" class="csl-entry" role="listitem">
+<span class="nocase">Friedman, Daniel A. et al.</span> 2025.
+<span>“Temporal Depth in Coherent Self-Experience.”</span> <em>Frontiers
+in Psychology</em>, ahead of print. <a
+href="https://doi.org/10.3389/fpsyg.2025.1585315">https://doi.org/10.3389/fpsyg.2025.1585315</a>.
+</div>
+<div id="ref-accessibilityactiveinference2025" class="csl-entry"
+role="listitem">
+Friedman, Daniel A., and Active Inference Institute. 2025.
+<em>Accessibility and Active Inference</em>. <a
+href="https://doi.org/10.5281/zenodo.15061666">https://doi.org/10.5281/zenodo.15061666</a>.
+</div>
+<div id="ref-blakefuller2023" class="csl-entry" role="listitem">
+Friedman, Daniel Ari. 2023. <em>William Blake and Buckminster Fuller:
+Lives in Juxtaposition</em>. <a
+href="https://doi.org/10.5281/zenodo.7514367">https://doi.org/10.5281/zenodo.7514367</a>.
+</div>
+<div id="ref-mathartblake2024" class="csl-entry" role="listitem">
+Friedman, Daniel Ari. 2024. <em>MathArt Stream 8: William Blake and
+Active Inference</em>. <a
+href="https://doi.org/10.5281/zenodo.13711301">https://doi.org/10.5281/zenodo.13711301</a>.
+</div>
+<div id="ref-quadmath2025" class="csl-entry" role="listitem">
+Friedman, Daniel Ari. 2025a. <em>QuadMath: An Analytical Review of 4D
+and Quadray Coordinates</em>. <a
+href="https://doi.org/10.5281/zenodo.16887800">https://doi.org/10.5281/zenodo.16887800</a>.
+</div>
+<div id="ref-symergetics2025" class="csl-entry" role="listitem">
+Friedman, Daniel Ari. 2025b. <em>Symergetics: Symbolic Synergetics for
+Rational Arithmetic, Geometric Pattern Discovery, and All-Integer
+Accounting</em>. <a
+href="https://doi.org/10.5281/zenodo.17114390">https://doi.org/10.5281/zenodo.17114390</a>.
+</div>
+<div id="ref-agentandniche2025" class="csl-entry" role="listitem">
+Friedman, Daniel Ari. 2025c. <em>Synthesis of Agent and Niche</em>. <a
+href="https://doi.org/10.5281/zenodo.17235137">https://doi.org/10.5281/zenodo.17235137</a>.
+</div>
+<div id="ref-markdowndecisionprocess2025" class="csl-entry"
+role="listitem">
+Friedman, Daniel Ari. 2025d. <em>The Markdown Decision Process</em>. <a
+href="https://doi.org/10.5281/zenodo.17244386">https://doi.org/10.5281/zenodo.17244386</a>.
+</div>
+<div id="ref-reproducibleresearch2026" class="csl-entry"
+role="listitem">
+Friedman, Daniel Ari. 2026a. <em>A Template/ Approach to Reproducible
+Generative Research</em>. <a
+href="https://doi.org/10.5281/zenodo.16903351">https://doi.org/10.5281/zenodo.16903351</a>.
+</div>
+<div id="ref-beforepragmatism2026" class="csl-entry" role="listitem">
+Friedman, Daniel Ari. 2026b. <em>Before Pragmatism Had a Name</em>. <a
+href="https://doi.org/10.5281/zenodo.18807970">https://doi.org/10.5281/zenodo.18807970</a>.
+</div>
+<div id="ref-blakecorpus2026" class="csl-entry" role="listitem">
+Friedman, Daniel Ari. 2026c. <em>Docxology/Blake: Reproducible Corpus
+Workflow</em>. <a
+href="https://github.com/docxology/blake">https://github.com/docxology/blake</a>.
+</div>
+<div id="ref-mappingblake2026" class="csl-entry" role="listitem">
+Friedman, Daniel Ari. 2026d. <em>Mapping William Blake’s Works</em>. <a
+href="https://doi.org/10.5281/zenodo.21047573">https://doi.org/10.5281/zenodo.21047573</a>.
+</div>
+<div id="ref-quadcraft2026" class="csl-entry" role="listitem">
+Friedman, Daniel Ari. 2026e. <em>QuadCraft: MineCraft with
+Tetrahedra</em>. <a
+href="https://github.com/docxology/QuadCraft">https://github.com/docxology/QuadCraft</a>.
+</div>
+<div id="ref-blakejiang2026" class="csl-entry" role="listitem">
+Friedman, Daniel Ari. 2026f. <em>The Architecture of False Gods: William
+Blake, Professor Jiang, and the Active Inference Corrective to Single
+Vision</em>. <a
+href="https://doi.org/10.5281/zenodo.20144984">https://doi.org/10.5281/zenodo.20144984</a>.
+</div>
+<div id="ref-doorsperception2026" class="csl-entry" role="listitem">
+Friedman, Daniel Ari. 2026g. <em>The Doors of Perception Are the
+Threshold of Prediction</em>. <a
+href="https://doi.org/10.5281/zenodo.18600040">https://doi.org/10.5281/zenodo.18600040</a>.
+</div>
+<div id="ref-fullerconjecture2026" class="csl-entry" role="listitem">
+Friedman, Daniel Ari. 2026h. <em>The Fuller Conjecture: Hugh Kenner and
+the Technical Problem of Fuller’s Synergetic Vision</em>. <a
+href="https://synergeticsuniversity.substack.com/p/the-fuller-conjecture">https://synergeticsuniversity.substack.com/p/the-fuller-conjecture</a>.
+</div>
+<div id="ref-bimetalism2026" class="csl-entry" role="listitem">
+Friedman, Daniel Ari. 2026i. <em>The Golden Compass and the Lunar
+Flux</em>. <a
+href="https://doi.org/10.5281/zenodo.19335195">https://doi.org/10.5281/zenodo.19335195</a>.
+</div>
+<div id="ref-generativeresearchteams2023" class="csl-entry"
+role="listitem">
+Friedman, Daniel, and Jakub Smékal. 2023. <em>The Generative Research
+Team</em>. <a
+href="https://doi.org/10.5281/zenodo.8164666">https://doi.org/10.5281/zenodo.8164666</a>.
+</div>
+<div id="ref-friston2010free" class="csl-entry" role="listitem">
+Friston, Karl. 2010. <span>“The Free-Energy Principle: A Unified Brain
+Theory?”</span> <em>Nature Reviews Neuroscience</em> 11: 127–38. <a
+href="https://doi.org/10.1016/j.tics.2009.11.009">https://doi.org/10.1016/j.tics.2009.11.009</a>.
+</div>
+<div id="ref-fuller1975synergetics" class="csl-entry" role="listitem">
+Fuller, R. Buckminster. 1975. <em>Synergetics: Explorations in the
+Geometry of Thinking</em>. Macmillan.
+</div>
+<div id="ref-groves1986fourfold" class="csl-entry" role="listitem">
+Groves, David. 1986. <span>“Blake, Thomas Boston, and the Fourfold
+Vision.”</span> <em>Blake/An Illustrated Quarterly</em> 19 (4). <a
+href="https://bq.blakearchive.org/19.4.groves">https://bq.blakearchive.org/19.4.groves</a>.
+</div>
+<div id="ref-synu_history2025" class="csl-entry" role="listitem">
+Synergetics University. 2025. <em>Synergetics and Its Historical
+Context</em>. <a
+href="https://synergeticsuniversity.substack.com/p/synergetics-and-its-historical-context">https://synergeticsuniversity.substack.com/p/synergetics-and-its-historical-context</a>.
+</div>
+<div id="ref-synu_c60_2026" class="csl-entry" role="listitem">
+Synergetics University. 2026a. <em>Buckminsterfullerene (C60)</em>. <a
+href="https://synergeticsuniversity.substack.com/p/buckminsterfullerene-c60">https://synergeticsuniversity.substack.com/p/buckminsterfullerene-c60</a>.
+</div>
+<div id="ref-synu_greatcircles2026" class="csl-entry" role="listitem">
+Synergetics University. 2026b. <em>Great Circles in Synergetics</em>. <a
+href="https://synergeticsuniversity.substack.com/p/great-circles-in-synergetics">https://synergeticsuniversity.substack.com/p/great-circles-in-synergetics</a>.
+</div>
+<div id="ref-synu_tension2026" class="csl-entry" role="listitem">
+Synergetics University. 2026c. <em>Tension and Integrity</em>. <a
+href="https://synergeticsuniversity.substack.com/p/tension-and-integrity-d68">https://synergeticsuniversity.substack.com/p/tension-and-integrity-d68</a>.
+</div>
+<div id="ref-urner1997intro" class="csl-entry" role="listitem">
+Urner, Kirby. 1997a. <em>An Introduction to Quadray Coordinates</em>. <a
+href="https://www.grunch.net/synergetics/quadintro.html">https://www.grunch.net/synergetics/quadintro.html</a>.
+</div>
+<div id="ref-urner1997shapes" class="csl-entry" role="listitem">
+Urner, Kirby. 1997b. <em>Quadrays and the Concentric Hierarchy</em>. <a
+href="https://www.grunch.net/synergetics/quadshapes.html">https://www.grunch.net/synergetics/quadshapes.html</a>.
+</div>
+<div id="ref-urner1997volume" class="csl-entry" role="listitem">
+Urner, Kirby. 1997c. <em>Quadrays and Volume</em>. <a
+href="https://www.grunch.net/synergetics/quadvols.html">https://www.grunch.net/synergetics/quadvols.html</a>.
+</div>
+<div id="ref-urner1997xyz" class="csl-entry" role="listitem">
+Urner, Kirby. 1997d. <em>Quadrays and XYZ</em>. <a
+href="https://www.grunch.net/synergetics/quadxyz.html">https://www.grunch.net/synergetics/quadxyz.html</a>.
+</div>
+<div id="ref-urner2000pascal" class="csl-entry" role="listitem">
+Urner, Kirby. 2000. <em>Pascal’s Tetrahedron</em>. <a
+href="https://www.grunch.net/synergetics/pascal.html">https://www.grunch.net/synergetics/pascal.html</a>.
+</div>
+<div id="ref-urner2021context" class="csl-entry" role="listitem">
+Urner, Kirby. 2021. <em>Finding a Context for Synergetics</em>. <a
+href="https://kirbyurner.medium.com/finding-a-context-for-synergetics-4d5a2adc75a2">https://kirbyurner.medium.com/finding-a-context-for-synergetics-4d5a2adc75a2</a>.
+</div>
+</div>
+</main>
+</body>
+</html>

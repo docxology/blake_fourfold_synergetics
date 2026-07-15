@@ -1,0 +1,1 @@
+\beamer@sectionintoc {1}{Software architecture, release boundaries, and accessible form}{1}{0}{1}
