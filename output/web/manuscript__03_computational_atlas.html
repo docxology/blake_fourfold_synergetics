@@ -179,9 +179,10 @@
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 id="sec:computational_atlas">Computational atlas and visual
-system</h1>
-<h2 id="software-layers">Software layers</h2>
+<h1 id="sec:computational_atlas">The Executable Atlas: Geometry,
+Evidence, and the Golden Thread</h1>
+<h2 id="pinned-surfaces-and-local-adapters">Pinned Surfaces and Local
+Adapters</h2>
 <p>The project has four layers. <code>geometry.py</code> contains pure
 exact/rational geometry and float projection. <code>models.py</code>
 defines the public data contracts. <code>evidence.py</code> validates
@@ -212,27 +213,28 @@ selected surface reports 8 checks before the browser viewer uses the
 related projection module [quadcraft2026]. The analysis records 11
 selected-file checksums and reports 0 missing selected symbols, so a
 passing geometry figure cannot conceal a changed adapter surface.</p>
-<h2 id="invariants-before-interpretation">Invariants before
-interpretation</h2>
+<h2 id="a-verification-gate-before-interpretation">A Verification Gate
+Before Interpretation</h2>
 <p>The generated invariant figure reports the checks that must pass
 before the interpretive figures are trusted: four vertices, four faces,
-positive volume, no more than three faces exposed in an orthographic
-camera frame, and four faces covered by the atlas. The results are shown
-in [fig:quadray_invariants].</p>
+positive volume, exactly one, two, or three faces exposed in every
+accepted orthographic camera frame, and four faces covered by the atlas.
+The results are shown in [fig:quadray_invariants].</p>
 <figure id="fig:quadray_invariants">
 <img src="../figures/quadray_invariants.png" style="width:88.0%"
-alt="Computational gate for the formal bridge: tetrahedral structure, exact volume, Quadray/Cartesian round-trip normalization, atlas coverage, and the partial-view negative control." />
-<figcaption>Computational gate for the formal bridge:
-tetrahedral structure, exact volume, Quadray/Cartesian round-trip
-normalization, atlas coverage, and the partial-view negative control.
-These checks certify the implementation, not a Blakean
+alt="FORMAL — Computational gate for the formal bridge: tetrahedral structure, exact volume, Quadray/Cartesian round-trip normalization, atlas coverage, and the partial-view negative control." />
+<figcaption>FORMAL — Computational gate for the
+formal bridge: tetrahedral structure, exact volume, Quadray/Cartesian
+round-trip normalization, atlas coverage, and the partial-view negative
+control. These checks certify the implementation, not a Blakean
 ontology.</figcaption>
 </figure>
 <p>The browser viewer makes the same distinction interactively. It
-exposes camera azimuth and elevation, highlights visible faces, and
-labels latent faces. It is an interface for inspecting the model, not a
-replacement for the reproducible static figures. The viewer uses the
-same four basis vertices and face ordering as the Python
+exposes camera azimuth and elevation, highlights visible faces, labels
+latent faces, and provides face-on/edge-oriented/vertex-oriented presets
+for cardinalities 1, 2, and 3. It is an interface for inspecting the
+model, not a replacement for the reproducible static figures. The viewer
+uses the same four basis vertices and face ordering as the Python
 implementation.</p>
 <p>The static atlas and the viewer have complementary epistemic roles.
 The static figures are versioned publication artifacts with captions and
@@ -241,7 +243,8 @@ camera state. Neither surface is allowed to imply that rotating a model
 produces simultaneous optical access to four faces. The generated JSON
 statistic makes the same restriction machine-readable for downstream
 audits.</p>
-<h2 id="the-golden-thread-graph">The golden-thread graph</h2>
+<h2 id="a-readable-path-through-a-radiating-graph">A Readable Path
+Through a Radiating Graph</h2>
 <p>The argument graph is a second atlas. Its nodes are claims or
 transitions and its edges record relations such as comparative response,
 formal analogy, computational test, integration, and qualification. The
@@ -251,12 +254,12 @@ partial-observation atlas, the philosophical-system claim, and finally
 the historical limitation.</p>
 <figure id="fig:golden_thread">
 <img src="../figures/golden_thread_graph.png" style="width:95.0%"
-alt="The selected golden-thread path is a readable traversal through a larger source-backed argument graph." />
-<figcaption>The selected golden-thread path is a
-readable traversal through a larger source-backed argument graph.
-Radiating alternatives, formal tests, tensions, and qualifications
-remain in the graph even when the manuscript presents one ordered
-route.</figcaption>
+alt="INTERPRETIVE — The selected golden-thread path is a readable traversal through a larger source-backed argument graph." />
+<figcaption>INTERPRETIVE — The selected golden-thread
+path is a readable traversal through a larger source-backed argument
+graph. Radiating alternatives, formal tests, tensions, and
+qualifications remain in the graph even when the manuscript presents one
+ordered route.</figcaption>
 </figure>
 <p>This graph structure formalizes the Fuller Conjecture’s
 presentational problem. The path is sequential because a reader needs an

@@ -1,5 +1,5 @@
-\frametitle{The line is an interface, not an ontology}
-\protect\phantomsection\label{the-line-is-an-interface-not-an-ontology}
+\frametitle{The Golden Thread Is an Interface}
+\protect\phantomsection\label{the-golden-thread-is-an-interface}
 The graph has two outputs. \breaktt{extract\_golden\_thread} returns the
 ordered path; \breaktt{validate\_argument\_graph} checks source-backed
 transitions and declared edges. The graph retains historical tension,

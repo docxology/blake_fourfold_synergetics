@@ -3,7 +3,7 @@
 The project separates pure computation, source evidence, and rendering.
 
 ```text
-source/claim/cover ledgers ──> evidence validators ──> provenance manifest
+source/claim/article/title/cover ledgers ──> evidence validators ──> provenance manifest
 upstream pins ──────────> executable adapters ──> analysis + checksums
                               │
 geometry models ──────────────┼──> figure renderers ──> output/figures/
@@ -20,6 +20,18 @@ represented in metadata and derived aggregates; raw private payloads are never
 required for the public-safe test suite. The visibility sampler is deterministic
 and remote-camera based: it diagnoses the classifier’s face-count distribution
 without making a claim about human visual probability.
+
+`data/synergetics_university_ledger.yaml` assigns each reception article a
+canonical URL, role, manuscript reach, claim IDs, and quote/argument locators.
+The Fuller Conjecture is its anchor and its URL is a publication contract.
+`data/title_map.yaml` is the source of truth for manuscript H1/H2 titles while
+preserving explicit anchors. `manuscript/config.yaml` is the renderer-facing
+source for the cover path, ORCID, and empty forthcoming DOI state.
+
+`TetrahedronModel.is_exterior_camera` rejects interior and hull-boundary
+locations. The canonical fixtures are face-on (1), edge-oriented (2), and
+vertex-oriented (3). `ObservationFrame` rejects cardinality 0 and 4, while
+`FourfoldAtlas` may legitimately reconstruct cardinality 4 through a union.
 
 The verifier surfaces are deliberately layered. Typed model constructors reject
 malformed state; pure functions establish geometric and statistical invariants;

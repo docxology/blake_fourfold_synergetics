@@ -1,0 +1,212 @@
+schema_version: 1
+anchor_policy: preserve_existing_explicit_anchors
+titles:
+  - file: 00_abstract.md
+    level: 1
+    title: "Abstract: A Whole Preserved Across Partial Views"
+    anchor: sec:abstract
+  - file: 00_cover.md
+    level: 1
+    title: "Graphical Abstract: The Golden Thread Around a Tetrahedral Whole"
+    anchor: sec:cover
+  - file: 01_introduction_and_golden_thread.md
+    level: 1
+    title: "Introduction: How to Present a Whole Without Closing It"
+    anchor: sec:introduction
+  - file: 01_introduction_and_golden_thread.md
+    level: 2
+    title: "The Presentational Problem: How a Whole Becomes a Sequence"
+  - file: 01_introduction_and_golden_thread.md
+    level: 2
+    title: Question, Contribution, and Boundary
+  - file: 01_introduction_and_golden_thread.md
+    level: 2
+    title: "Lineages of the Problem: Blake, Fuller, Urner, and Reproducibility"
+  - file: 01_introduction_and_golden_thread.md
+    level: 2
+    title: What Is Being Compared—and What Is Not
+  - file: 01_introduction_and_golden_thread.md
+    level: 2
+    title: Blake’s Anti-Closure Vocabulary
+  - file: 01_introduction_and_golden_thread.md
+    level: 2
+    title: Four Kinds of Warrant
+  - file: 01a_fuller_conjecture.md
+    level: 1
+    title: "The Fuller Conjecture: From Radiating Centres to a Philosophical System"
+    anchor: sec:fuller_conjecture
+  - file: 01a_fuller_conjecture.md
+    level: 2
+    title: Radiating Centres, Sequential Pages
+  - file: 01a_fuller_conjecture.md
+    level: 2
+    title: What the Conjecture Actually Claims
+  - file: 01a_fuller_conjecture.md
+    level: 2
+    title: Three Routes Through a Synergetic System
+  - file: 01a_fuller_conjecture.md
+    level: 2
+    title: Why “Philosophical System” Remains a Question
+  - file: 01a_fuller_conjecture.md
+    level: 2
+    title: The Substack Conversation as Reception History
+  - file: 01a_fuller_conjecture.md
+    level: 2
+    title: The Golden Thread Is an Interface
+  - file: 01b_blake_perception.md
+    level: 1
+    title: "Blake’s Fourfold Vision: Against Newton’s Sleep"
+    anchor: sec:blake_perception
+  - file: 01b_blake_perception.md
+    level: 2
+    title: Newton’s Sleep and the Problem of Closure
+  - file: 01b_blake_perception.md
+    level: 2
+    title: "The Butts Letter: A Primary Anchor"
+  - file: 01b_blake_perception.md
+    level: 2
+    title: Changing Viewpoints, Reconstructing Appearances
+  - file: 01b_blake_perception.md
+    level: 2
+    title: Poems, Images, and Plural Seeing
+  - file: 02_fourfold_geometry.md
+    level: 1
+    title: "The Tetrahedral Atlas: Quadray, Partiality, and Fourfold Form"
+    anchor: sec:geometry
+  - file: 02_fourfold_geometry.md
+    level: 2
+    title: Four Faces, Four Aspects, One Qualified Analogy
+  - file: 02_fourfold_geometry.md
+    level: 2
+    title: Four Rays, One Cartesian Space
+  - file: 02_fourfold_geometry.md
+    level: 2
+    title: 'Units First: Why $8/3$ Is Not $1$'
+  - file: 02_fourfold_geometry.md
+    level: 2
+    title: "The Cardinality of a View: One, Two, or Three"
+  - file: 02_fourfold_geometry.md
+    level: 2
+    title: "Sampling the Exterior: A Diagnostic, Not a Psychology"
+  - file: 02a_symergetics_and_exact_arithmetic.md
+    level: 1
+    title: "Symergetics as Discipline: Exact Arithmetic and Invariant Form"
+    anchor: sec:symergetics
+  - file: 02a_symergetics_and_exact_arithmetic.md
+    level: 2
+    title: Exactness as a Constraint on Metaphor
+  - file: 02a_symergetics_and_exact_arithmetic.md
+    level: 2
+    title: What the Invariants Do—and Do Not—Warrant
+  - file: 02b_kirby_urner_quadray_lineage.md
+    level: 1
+    title: "Kirby Urner’s Quadray Lineage: Computation as Synergetic Pedagogy"
+    anchor: sec:urner
+  - file: 02b_kirby_urner_quadray_lineage.md
+    level: 2
+    title: From Four Rays to a Computable Language
+  - file: 02b_kirby_urner_quadray_lineage.md
+    level: 2
+    title: Coordinate Systems Are Choices, Not Revelations
+  - file: 02b_kirby_urner_quadray_lineage.md
+    level: 2
+    title: Shapes as Relations, Not Inventories
+  - file: 02b_kirby_urner_quadray_lineage.md
+    level: 2
+    title: Three Lineages, No Historical Shortcut
+  - file: 02b_kirby_urner_quadray_lineage.md
+    level: 2
+    title: What This Project Adds
+  - file: 03_computational_atlas.md
+    level: 1
+    title: "The Executable Atlas: Geometry, Evidence, and the Golden Thread"
+    anchor: sec:computational_atlas
+  - file: 03_computational_atlas.md
+    level: 2
+    title: Pinned Surfaces and Local Adapters
+  - file: 03_computational_atlas.md
+    level: 2
+    title: A Verification Gate Before Interpretation
+  - file: 03_computational_atlas.md
+    level: 2
+    title: A Readable Path Through a Radiating Graph
+  - file: 04_evidence_and_provenance.md
+    level: 1
+    title: "Fonds, Sources, and Warrants: A Rights-Aware Blake–Fuller Corpus"
+    anchor: sec:evidence
+  - file: 04_evidence_and_provenance.md
+    level: 2
+    title: Seven Blake Studies, Seven Jobs in the Argument
+  - file: 04_evidence_and_provenance.md
+    level: 2
+    title: Warrants That Do Not Transfer
+  - file: 04_evidence_and_provenance.md
+    level: 2
+    title: "The Fuller Corpus: Primary Text, Private Metadata, Public Limits"
+  - file: 04_evidence_and_provenance.md
+    level: 2
+    title: DOI Drift as Scholarly Evidence
+  - file: 04_evidence_and_provenance.md
+    level: 2
+    title: Rights Are Part of the Argument
+  - file: 04a_fuller_corpus_and_argument_graph.md
+    level: 1
+    title: "The Fuller Fonds as Graph: Metadata, Tensions, and Traversal"
+    anchor: sec:fuller_corpus
+  - file: 04a_fuller_corpus_and_argument_graph.md
+    level: 2
+    title: Metadata Without Leakage
+  - file: 04a_fuller_corpus_and_argument_graph.md
+    level: 2
+    title: The Graph Behind the Golden Thread
+  - file: 05_discussion_and_limits.md
+    level: 1
+    title: "Discussion: Synchronous Form, Historical Limits, and Consequences"
+    anchor: sec:discussion
+  - file: 05_discussion_and_limits.md
+    level: 2
+    title: Synchronous Form Without Omniscience
+  - file: 05_discussion_and_limits.md
+    level: 2
+    title: Perception, Prediction, and Ecological Constraint
+  - file: 05_discussion_and_limits.md
+    level: 2
+    title: Objections That Strengthen the Model
+  - file: 05_discussion_and_limits.md
+    level: 2
+    title: "The Strongest Alternative: Do We Need the Tetrahedron?"
+  - file: 05_discussion_and_limits.md
+    level: 2
+    title: The Negative Knowledge of the Analogy
+  - file: 05_discussion_and_limits.md
+    level: 2
+    title: Returning to the Conjecture
+  - file: 06_reproducibility.md
+    level: 1
+    title: "Reproducibility: From Pinned Surfaces to a Public Artifact"
+    anchor: sec:reproducibility
+  - file: 06a_release_and_method.md
+    level: 1
+    title: "Release and Method: Adapters, Interfaces, and the Ethics of Access"
+    anchor: sec:release
+  - file: 06a_release_and_method.md
+    level: 2
+    title: Adapters Instead of Vendored Engines
+  - file: 06a_release_and_method.md
+    level: 2
+    title: The Visual Interface as a Research Instrument
+  - file: 06a_release_and_method.md
+    level: 2
+    title: What Public Means Here
+  - file: 07_conclusion.md
+    level: 1
+    title: "Conclusion: Seeing One, Two, or Three—and Keeping Four in View"
+    anchor: sec:conclusion
+  - file: 08_appendix_evidence_schema.md
+    level: 1
+    title: "Appendix: Evidence Obligations, Claim Types, and Release States"
+    anchor: sec:appendix_schema
+  - file: 99_references.md
+    level: 1
+    title: "References: The Sources Behind the Golden Thread"
+    anchor: sec:references

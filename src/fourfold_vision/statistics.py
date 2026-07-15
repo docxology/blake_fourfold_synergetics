@@ -27,6 +27,8 @@ class VisibilityStatistics:
     counts: tuple[tuple[int, int], ...]
     mean_visible_faces: Fraction
     method: str = "fibonacci_sphere_midpoints"
+    allowed_cardinalities: tuple[int, ...] = (1, 2, 3)
+    camera_domain: str = "strictly_exterior_remote_sphere"
 
     def __post_init__(self) -> None:
         if self.samples <= 0:
@@ -42,6 +44,12 @@ class VisibilityStatistics:
             raise ValueError("mean visible faces must lie between zero and four")
         if not self.method.strip():
             raise ValueError("visibility statistics require a named method")
+        if self.allowed_cardinalities != tuple(sorted(set(self.allowed_cardinalities))):
+            raise ValueError("allowed cardinalities must be sorted and unique")
+        if not self.allowed_cardinalities or any(value not in (1, 2, 3) for value in self.allowed_cardinalities):
+            raise ValueError("allowed cardinalities must be a non-empty subset of 1, 2, and 3")
+        if not self.camera_domain.strip():
+            raise ValueError("visibility statistics require a named camera domain")
 
     @property
     def distribution(self) -> dict[int, int]:
@@ -106,6 +114,8 @@ def write_visibility_statistics(output_path: str | Path, samples: int = 720) -> 
         "counts": {str(key): value for key, value in statistics.counts},
         "mean_visible_faces": str(statistics.mean_visible_faces),
         "mean_observability": str(statistics.mean_observability),
+        "allowed_cardinalities": list(statistics.allowed_cardinalities),
+        "camera_domain": statistics.camera_domain,
         "interpretive_status": "formal_diagnostic_only",
     }
     output = Path(output_path)
@@ -131,6 +141,8 @@ def validate_visibility_statistics(path: str | Path) -> tuple[str, ...]:
             counts=counts,
             mean_visible_faces=Fraction(document["mean_visible_faces"]),
             method=str(document["method"]),
+            allowed_cardinalities=tuple(document.get("allowed_cardinalities", (1, 2, 3))),
+            camera_domain=str(document.get("camera_domain", "strictly_exterior_remote_sphere")),
         )
     except (KeyError, TypeError, ValueError, ZeroDivisionError) as error:
         errors.append(f"invalid visibility statistics: {error}")
@@ -139,4 +151,10 @@ def validate_visibility_statistics(path: str | Path) -> tuple[str, ...]:
         errors.append("visibility mean observability is inconsistent")
     if document.get("interpretive_status") != "formal_diagnostic_only":
         errors.append("visibility statistics must be marked formal_diagnostic_only")
+    if tuple(document.get("allowed_cardinalities", ())) != (1, 2, 3):
+        errors.append("visibility statistics must declare allowed cardinalities 1, 2, and 3")
+    if document.get("camera_domain") != "strictly_exterior_remote_sphere":
+        errors.append("visibility statistics must declare a strictly exterior camera domain")
+    if statistics.distribution[0] or statistics.distribution[4]:
+        errors.append("strictly exterior visibility statistics must contain zero 0-face and 4-face samples")
     return tuple(errors)

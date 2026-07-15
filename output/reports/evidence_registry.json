@@ -1,16 +1,16 @@
 {
   "claim_boundary": "Compact evidence summary for manuscript validation; full fact dumps are opt-in debug output.",
-  "fact_count": 626,
+  "fact_count": 834,
   "freshness_warnings": [],
   "kind_counts": {
-    "artifact": 200,
-    "citation": 46,
-    "equation": 6,
-    "figure": 22,
-    "number": 335,
+    "artifact": 203,
+    "citation": 50,
+    "equation": 7,
+    "figure": 26,
+    "number": 531,
     "section": 17
   },
-  "omitted_fact_count": 426,
+  "omitted_fact_count": 634,
   "sample_facts": [
     {
       "active": true,
@@ -122,6 +122,234 @@
     },
     {
       "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/synergetics_university_ledger.yaml:$.schema_version",
+      "source_field": "$.schema_version",
+      "source_path": "data/synergetics_university_ledger.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "1"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.schema_version",
+      "source_field": "$.schema_version",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "1"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[0].level",
+      "source_field": "$.titles[0].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "1"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[1].level",
+      "source_field": "$.titles[1].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "1"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[2].level",
+      "source_field": "$.titles[2].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "1"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[9].level",
+      "source_field": "$.titles[9].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "1"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[16].level",
+      "source_field": "$.titles[16].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "1"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[21].level",
+      "source_field": "$.titles[21].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "1"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[27].level",
+      "source_field": "$.titles[27].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "1"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[30].level",
+      "source_field": "$.titles[30].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "1"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[36].level",
+      "source_field": "$.titles[36].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "1"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[40].level",
+      "source_field": "$.titles[40].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "1"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[46].level",
+      "source_field": "$.titles[46].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "1"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[49].level",
+      "source_field": "$.titles[49].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "1"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[56].level",
+      "source_field": "$.titles[56].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "1"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[57].level",
+      "source_field": "$.titles[57].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "1"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[61].level",
+      "source_field": "$.titles[61].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "1"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[62].level",
+      "source_field": "$.titles[62].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "1"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[63].level",
+      "source_field": "$.titles[63].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "1"
+    },
+    {
+      "active": true,
       "checked_at": "2026-07-14T21:33:33+00:00",
       "kind": "number",
       "source": "data/upstream_manifest.yaml:$.schema_version",
@@ -152,6 +380,18 @@
       "source_field": "$.schema_version",
       "source_path": "data/upstream_surface_manifest.yaml",
       "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "1"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "output/data/visibility_statistics.json:$.allowed_cardinalities[0]",
+      "source_field": "$.allowed_cardinalities[0]",
+      "source_path": "output/data/visibility_statistics.json",
+      "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
       "value": "1"
@@ -286,7 +526,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -298,7 +538,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -310,7 +550,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -322,7 +562,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -334,7 +574,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -346,7 +586,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -358,7 +598,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -370,7 +610,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -382,7 +622,235 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/synergetics_university_ledger.yaml:$.schema_version (numeric variant)",
+      "source_field": "$.schema_version",
+      "source_path": "data/synergetics_university_ledger.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.schema_version (numeric variant)",
+      "source_field": "$.schema_version",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[0].level (numeric variant)",
+      "source_field": "$.titles[0].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[1].level (numeric variant)",
+      "source_field": "$.titles[1].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[2].level (numeric variant)",
+      "source_field": "$.titles[2].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[9].level (numeric variant)",
+      "source_field": "$.titles[9].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[16].level (numeric variant)",
+      "source_field": "$.titles[16].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[21].level (numeric variant)",
+      "source_field": "$.titles[21].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[27].level (numeric variant)",
+      "source_field": "$.titles[27].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[30].level (numeric variant)",
+      "source_field": "$.titles[30].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[36].level (numeric variant)",
+      "source_field": "$.titles[36].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[40].level (numeric variant)",
+      "source_field": "$.titles[40].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[46].level (numeric variant)",
+      "source_field": "$.titles[46].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[49].level (numeric variant)",
+      "source_field": "$.titles[49].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[56].level (numeric variant)",
+      "source_field": "$.titles[56].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[57].level (numeric variant)",
+      "source_field": "$.titles[57].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[61].level (numeric variant)",
+      "source_field": "$.titles[61].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[62].level (numeric variant)",
+      "source_field": "$.titles[62].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[63].level (numeric variant)",
+      "source_field": "$.titles[63].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100"
     },
     {
       "active": true,
@@ -394,7 +862,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -406,7 +874,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -418,7 +886,19 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "output/data/visibility_statistics.json:$.allowed_cardinalities[0] (numeric variant)",
+      "source_field": "$.allowed_cardinalities[0]",
+      "source_path": "output/data/visibility_statistics.json",
+      "source_tier": "generated_metric",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100"
     },
     {
       "active": true,
@@ -430,7 +910,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -442,7 +922,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -454,7 +934,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -466,7 +946,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -478,7 +958,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -490,7 +970,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -502,7 +982,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -514,7 +994,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -526,7 +1006,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -538,7 +1018,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100%"
+      "value": "100"
     },
     {
       "active": true,
@@ -550,7 +1030,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -562,7 +1042,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -574,7 +1054,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -586,7 +1066,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -598,7 +1078,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -610,7 +1090,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -622,7 +1102,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -634,7 +1114,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -646,7 +1126,235 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/synergetics_university_ledger.yaml:$.schema_version (numeric variant)",
+      "source_field": "$.schema_version",
+      "source_path": "data/synergetics_university_ledger.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100%"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.schema_version (numeric variant)",
+      "source_field": "$.schema_version",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100%"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[0].level (numeric variant)",
+      "source_field": "$.titles[0].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100%"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[1].level (numeric variant)",
+      "source_field": "$.titles[1].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100%"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[2].level (numeric variant)",
+      "source_field": "$.titles[2].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100%"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[9].level (numeric variant)",
+      "source_field": "$.titles[9].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100%"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[16].level (numeric variant)",
+      "source_field": "$.titles[16].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100%"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[21].level (numeric variant)",
+      "source_field": "$.titles[21].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100%"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[27].level (numeric variant)",
+      "source_field": "$.titles[27].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100%"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[30].level (numeric variant)",
+      "source_field": "$.titles[30].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100%"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[36].level (numeric variant)",
+      "source_field": "$.titles[36].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100%"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[40].level (numeric variant)",
+      "source_field": "$.titles[40].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100%"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[46].level (numeric variant)",
+      "source_field": "$.titles[46].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100%"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[49].level (numeric variant)",
+      "source_field": "$.titles[49].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100%"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[56].level (numeric variant)",
+      "source_field": "$.titles[56].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100%"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[57].level (numeric variant)",
+      "source_field": "$.titles[57].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100%"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[61].level (numeric variant)",
+      "source_field": "$.titles[61].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100%"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[62].level (numeric variant)",
+      "source_field": "$.titles[62].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100%"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/title_map.yaml:$.titles[63].level (numeric variant)",
+      "source_field": "$.titles[63].level",
+      "source_path": "data/title_map.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100%"
     },
     {
       "active": true,
@@ -658,7 +1366,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -670,7 +1378,7 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -682,7 +1390,19 @@
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "output/data/visibility_statistics.json:$.allowed_cardinalities[0] (numeric variant)",
+      "source_field": "$.allowed_cardinalities[0]",
+      "source_path": "output/data/visibility_statistics.json",
+      "source_tier": "generated_metric",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "100%"
     },
     {
       "active": true,
@@ -694,7 +1414,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -706,7 +1426,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -718,7 +1438,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -730,7 +1450,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -742,7 +1462,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -754,7 +1474,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -766,7 +1486,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -778,7 +1498,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -790,7 +1510,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -802,7 +1522,7 @@
       "source_tier": "generated_metric",
       "stale": false,
       "tolerance": 0.0,
-      "value": "100"
+      "value": "100%"
     },
     {
       "active": true,
@@ -1010,10 +1730,10 @@
     },
     {
       "active": true,
-      "checked_at": "2026-07-15T02:53:29+00:00",
+      "checked_at": "2026-07-15T17:30:15+00:00",
       "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[22].year",
-      "source_field": "$.citations[22].year",
+      "source": "data/citation_ledger.yaml:$.citations[26].year",
+      "source_field": "$.citations[26].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
@@ -1034,10 +1754,10 @@
     },
     {
       "active": true,
-      "checked_at": "2026-07-15T02:53:29+00:00",
+      "checked_at": "2026-07-15T17:30:15+00:00",
       "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[22].year (numeric variant)",
-      "source_field": "$.citations[22].year",
+      "source": "data/citation_ledger.yaml:$.citations[26].year (numeric variant)",
+      "source_field": "$.citations[26].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
@@ -1046,106 +1766,202 @@
     },
     {
       "active": true,
-      "checked_at": "2026-07-15T01:00:59+00:00",
+      "checked_at": "2026-07-15T17:30:15+00:00",
       "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[32].year",
-      "source_field": "$.citations[32].year",
+      "source": "data/citation_ledger.yaml:$.citations[22].year",
+      "source_field": "$.citations[22].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "1997"
+      "value": "1974"
     },
     {
       "active": true,
-      "checked_at": "2026-07-15T01:00:59+00:00",
+      "checked_at": "2026-07-15T17:30:15+00:00",
       "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[33].year",
-      "source_field": "$.citations[33].year",
+      "source": "data/citation_ledger.yaml:$.citations[22].year (numeric variant)",
+      "source_field": "$.citations[22].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "1997"
+      "value": "19.74"
     },
     {
       "active": true,
-      "checked_at": "2026-07-15T02:53:29+00:00",
+      "checked_at": "2026-07-15T17:30:15+00:00",
       "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[34].year",
-      "source_field": "$.citations[34].year",
+      "source": "data/citation_ledger.yaml:$.citations[23].year",
+      "source_field": "$.citations[23].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "1997"
+      "value": "1987"
     },
     {
       "active": true,
-      "checked_at": "2026-07-15T02:53:29+00:00",
+      "checked_at": "2026-07-15T17:30:15+00:00",
       "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[35].year",
-      "source_field": "$.citations[35].year",
+      "source": "data/citation_ledger.yaml:$.citations[23].year (numeric variant)",
+      "source_field": "$.citations[23].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "1997"
+      "value": "19.87"
     },
     {
       "active": true,
-      "checked_at": "2026-07-15T01:00:59+00:00",
+      "checked_at": "2026-07-15T17:30:15+00:00",
       "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[32].year (numeric variant)",
-      "source_field": "$.citations[32].year",
+      "source": "data/citation_ledger.yaml:$.citations[24].year",
+      "source_field": "$.citations[24].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "19.97"
+      "value": "2024"
     },
     {
       "active": true,
-      "checked_at": "2026-07-15T01:00:59+00:00",
+      "checked_at": "2026-07-15T17:30:15+00:00",
       "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[33].year (numeric variant)",
-      "source_field": "$.citations[33].year",
+      "source": "data/citation_ledger.yaml:$.citations[24].year (numeric variant)",
+      "source_field": "$.citations[24].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "19.97"
+      "value": "20.24"
     },
     {
       "active": true,
-      "checked_at": "2026-07-15T02:53:29+00:00",
+      "checked_at": "2026-07-15T17:30:15+00:00",
       "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[34].year (numeric variant)",
-      "source_field": "$.citations[34].year",
+      "source": "data/citation_ledger.yaml:$.citations[25].year",
+      "source_field": "$.citations[25].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "19.97"
+      "value": "1988"
     },
     {
       "active": true,
-      "checked_at": "2026-07-15T02:53:29+00:00",
+      "checked_at": "2026-07-15T17:30:15+00:00",
       "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[35].year (numeric variant)",
-      "source_field": "$.citations[35].year",
+      "source": "data/citation_ledger.yaml:$.citations[25].year (numeric variant)",
+      "source_field": "$.citations[25].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "19.97"
+      "value": "19.88"
     },
     {
       "active": true,
-      "checked_at": "2026-07-15T02:53:29+00:00",
+      "checked_at": "2026-07-15T17:30:15+00:00",
       "kind": "number",
       "source": "data/citation_ledger.yaml:$.citations[36].year",
       "source_field": "$.citations[36].year",
+      "source_path": "data/citation_ledger.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "1997"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/citation_ledger.yaml:$.citations[37].year",
+      "source_field": "$.citations[37].year",
+      "source_path": "data/citation_ledger.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "1997"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/citation_ledger.yaml:$.citations[38].year",
+      "source_field": "$.citations[38].year",
+      "source_path": "data/citation_ledger.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "1997"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/citation_ledger.yaml:$.citations[39].year",
+      "source_field": "$.citations[39].year",
+      "source_path": "data/citation_ledger.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "1997"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/citation_ledger.yaml:$.citations[36].year (numeric variant)",
+      "source_field": "$.citations[36].year",
+      "source_path": "data/citation_ledger.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "19.97"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/citation_ledger.yaml:$.citations[37].year (numeric variant)",
+      "source_field": "$.citations[37].year",
+      "source_path": "data/citation_ledger.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "19.97"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/citation_ledger.yaml:$.citations[38].year (numeric variant)",
+      "source_field": "$.citations[38].year",
+      "source_path": "data/citation_ledger.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "19.97"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/citation_ledger.yaml:$.citations[39].year (numeric variant)",
+      "source_field": "$.citations[39].year",
+      "source_path": "data/citation_ledger.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "19.97"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/citation_ledger.yaml:$.citations[40].year",
+      "source_field": "$.citations[40].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
@@ -1154,10 +1970,10 @@
     },
     {
       "active": true,
-      "checked_at": "2026-07-15T02:53:29+00:00",
+      "checked_at": "2026-07-15T17:30:15+00:00",
       "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[36].year (numeric variant)",
-      "source_field": "$.citations[36].year",
+      "source": "data/citation_ledger.yaml:$.citations[40].year (numeric variant)",
+      "source_field": "$.citations[40].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
@@ -1226,10 +2042,10 @@
     },
     {
       "active": true,
-      "checked_at": "2026-07-15T02:53:29+00:00",
+      "checked_at": "2026-07-15T17:30:15+00:00",
       "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[37].year",
-      "source_field": "$.citations[37].year",
+      "source": "data/citation_ledger.yaml:$.citations[41].year",
+      "source_field": "$.citations[41].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
@@ -1238,10 +2054,10 @@
     },
     {
       "active": true,
-      "checked_at": "2026-07-15T02:53:29+00:00",
+      "checked_at": "2026-07-15T17:30:15+00:00",
       "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[37].year (numeric variant)",
-      "source_field": "$.citations[37].year",
+      "source": "data/citation_ledger.yaml:$.citations[41].year (numeric variant)",
+      "source_field": "$.citations[41].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
@@ -1250,46 +2066,10 @@
     },
     {
       "active": true,
-      "checked_at": "2026-07-15T01:00:59+00:00",
+      "checked_at": "2026-07-15T17:30:15+00:00",
       "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[38].year",
-      "source_field": "$.citations[38].year",
-      "source_path": "data/citation_ledger.yaml",
-      "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "2026"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-15T01:00:59+00:00",
-      "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[39].year",
-      "source_field": "$.citations[39].year",
-      "source_path": "data/citation_ledger.yaml",
-      "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "2026"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-15T02:53:29+00:00",
-      "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[40].year",
-      "source_field": "$.citations[40].year",
-      "source_path": "data/citation_ledger.yaml",
-      "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "2026"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-15T01:00:59+00:00",
-      "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[41].year",
-      "source_field": "$.citations[41].year",
+      "source": "data/citation_ledger.yaml:$.citations[42].year",
+      "source_field": "$.citations[42].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
@@ -1334,46 +2114,142 @@
     },
     {
       "active": true,
-      "checked_at": "2026-07-15T01:00:59+00:00",
+      "checked_at": "2026-07-15T17:30:15+00:00",
       "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[38].year (numeric variant)",
-      "source_field": "$.citations[38].year",
+      "source": "data/citation_ledger.yaml:$.citations[47].year",
+      "source_field": "$.citations[47].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "20.26"
+      "value": "2026"
     },
     {
       "active": true,
-      "checked_at": "2026-07-15T01:00:59+00:00",
+      "checked_at": "2026-07-15T17:30:15+00:00",
       "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[39].year (numeric variant)",
-      "source_field": "$.citations[39].year",
+      "source": "data/citation_ledger.yaml:$.citations[48].year",
+      "source_field": "$.citations[48].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "20.26"
+      "value": "2026"
     },
     {
       "active": true,
-      "checked_at": "2026-07-15T02:53:29+00:00",
+      "checked_at": "2026-07-15T17:30:15+00:00",
       "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[40].year (numeric variant)",
-      "source_field": "$.citations[40].year",
+      "source": "data/citation_ledger.yaml:$.citations[49].year",
+      "source_field": "$.citations[49].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "20.26"
+      "value": "2026"
     },
     {
       "active": true,
-      "checked_at": "2026-07-15T01:00:59+00:00",
+      "checked_at": "2026-07-15T17:30:15+00:00",
       "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[41].year (numeric variant)",
-      "source_field": "$.citations[41].year",
+      "source": "data/synergetics_university_ledger.yaml:$.records[0].year",
+      "source_field": "$.records[0].year",
+      "source_path": "data/synergetics_university_ledger.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "2026"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/synergetics_university_ledger.yaml:$.records[1].year",
+      "source_field": "$.records[1].year",
+      "source_path": "data/synergetics_university_ledger.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "2026"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/synergetics_university_ledger.yaml:$.records[2].year",
+      "source_field": "$.records[2].year",
+      "source_path": "data/synergetics_university_ledger.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "2026"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/synergetics_university_ledger.yaml:$.records[3].year",
+      "source_field": "$.records[3].year",
+      "source_path": "data/synergetics_university_ledger.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "2026"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/synergetics_university_ledger.yaml:$.records[4].year",
+      "source_field": "$.records[4].year",
+      "source_path": "data/synergetics_university_ledger.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "2026"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/synergetics_university_ledger.yaml:$.records[6].year",
+      "source_field": "$.records[6].year",
+      "source_path": "data/synergetics_university_ledger.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "2026"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/synergetics_university_ledger.yaml:$.records[7].year",
+      "source_field": "$.records[7].year",
+      "source_path": "data/synergetics_university_ledger.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "2026"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/synergetics_university_ledger.yaml:$.records[8].year",
+      "source_field": "$.records[8].year",
+      "source_path": "data/synergetics_university_ledger.yaml",
+      "source_tier": "configuration",
+      "stale": false,
+      "tolerance": 0.0,
+      "value": "2026"
+    },
+    {
+      "active": true,
+      "checked_at": "2026-07-15T17:30:15+00:00",
+      "kind": "number",
+      "source": "data/citation_ledger.yaml:$.citations[42].year (numeric variant)",
+      "source_field": "$.citations[42].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
@@ -1418,1006 +2294,130 @@
     },
     {
       "active": true,
-      "checked_at": "2026-07-15T02:53:29+00:00",
+      "checked_at": "2026-07-15T17:30:15+00:00",
       "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[42].year",
-      "source_field": "$.citations[42].year",
+      "source": "data/citation_ledger.yaml:$.citations[47].year (numeric variant)",
+      "source_field": "$.citations[47].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "2025"
+      "value": "20.26"
     },
     {
       "active": true,
-      "checked_at": "2026-07-15T02:53:29+00:00",
+      "checked_at": "2026-07-15T17:30:15+00:00",
       "kind": "number",
-      "source": "data/citation_ledger.yaml:$.citations[42].year (numeric variant)",
-      "source_field": "$.citations[42].year",
+      "source": "data/citation_ledger.yaml:$.citations[48].year (numeric variant)",
+      "source_field": "$.citations[48].year",
       "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "20.25"
+      "value": "20.26"
     },
     {
       "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
+      "checked_at": "2026-07-15T17:30:15+00:00",
       "kind": "number",
-      "source": "data/fuller_section_manifest.yaml:$.sections[0].size_bytes",
-      "source_field": "$.sections[0].size_bytes",
-      "source_path": "data/fuller_section_manifest.yaml",
+      "source": "data/citation_ledger.yaml:$.citations[49].year (numeric variant)",
+      "source_field": "$.citations[49].year",
+      "source_path": "data/citation_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "38624"
+      "value": "20.26"
     },
     {
       "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
+      "checked_at": "2026-07-15T17:30:15+00:00",
       "kind": "number",
-      "source": "data/fuller_section_manifest.yaml:$.sections[0].size_bytes (numeric variant)",
-      "source_field": "$.sections[0].size_bytes",
-      "source_path": "data/fuller_section_manifest.yaml",
+      "source": "data/synergetics_university_ledger.yaml:$.records[0].year (numeric variant)",
+      "source_field": "$.records[0].year",
+      "source_path": "data/synergetics_university_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "386.24"
+      "value": "20.26"
     },
     {
       "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
+      "checked_at": "2026-07-15T17:30:15+00:00",
       "kind": "number",
-      "source": "data/fuller_section_manifest.yaml:$.sections[1].size_bytes",
-      "source_field": "$.sections[1].size_bytes",
-      "source_path": "data/fuller_section_manifest.yaml",
+      "source": "data/synergetics_university_ledger.yaml:$.records[1].year (numeric variant)",
+      "source_field": "$.records[1].year",
+      "source_path": "data/synergetics_university_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "129461"
+      "value": "20.26"
     },
     {
       "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
+      "checked_at": "2026-07-15T17:30:15+00:00",
       "kind": "number",
-      "source": "data/fuller_section_manifest.yaml:$.sections[1].size_bytes (numeric variant)",
-      "source_field": "$.sections[1].size_bytes",
-      "source_path": "data/fuller_section_manifest.yaml",
+      "source": "data/synergetics_university_ledger.yaml:$.records[2].year (numeric variant)",
+      "source_field": "$.records[2].year",
+      "source_path": "data/synergetics_university_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "1294.61"
+      "value": "20.26"
     },
     {
       "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
+      "checked_at": "2026-07-15T17:30:15+00:00",
       "kind": "number",
-      "source": "data/fuller_section_manifest.yaml:$.sections[2].size_bytes",
-      "source_field": "$.sections[2].size_bytes",
-      "source_path": "data/fuller_section_manifest.yaml",
+      "source": "data/synergetics_university_ledger.yaml:$.records[3].year (numeric variant)",
+      "source_field": "$.records[3].year",
+      "source_path": "data/synergetics_university_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "756135"
+      "value": "20.26"
     },
     {
       "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
+      "checked_at": "2026-07-15T17:30:15+00:00",
       "kind": "number",
-      "source": "data/fuller_section_manifest.yaml:$.sections[2].size_bytes (numeric variant)",
-      "source_field": "$.sections[2].size_bytes",
-      "source_path": "data/fuller_section_manifest.yaml",
+      "source": "data/synergetics_university_ledger.yaml:$.records[4].year (numeric variant)",
+      "source_field": "$.records[4].year",
+      "source_path": "data/synergetics_university_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "7561.35"
+      "value": "20.26"
     },
     {
       "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
+      "checked_at": "2026-07-15T17:30:15+00:00",
       "kind": "number",
-      "source": "data/fuller_section_manifest.yaml:$.sections[3].size_bytes",
-      "source_field": "$.sections[3].size_bytes",
-      "source_path": "data/fuller_section_manifest.yaml",
+      "source": "data/synergetics_university_ledger.yaml:$.records[6].year (numeric variant)",
+      "source_field": "$.records[6].year",
+      "source_path": "data/synergetics_university_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "137297"
+      "value": "20.26"
     },
     {
       "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
+      "checked_at": "2026-07-15T17:30:15+00:00",
       "kind": "number",
-      "source": "data/fuller_section_manifest.yaml:$.sections[3].size_bytes (numeric variant)",
-      "source_field": "$.sections[3].size_bytes",
-      "source_path": "data/fuller_section_manifest.yaml",
+      "source": "data/synergetics_university_ledger.yaml:$.records[7].year (numeric variant)",
+      "source_field": "$.records[7].year",
+      "source_path": "data/synergetics_university_ledger.yaml",
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
-      "value": "1372.97"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "data/fuller_section_manifest.yaml:$.sections[4].size_bytes",
-      "source_field": "$.sections[4].size_bytes",
-      "source_path": "data/fuller_section_manifest.yaml",
-      "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "910294"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "data/fuller_section_manifest.yaml:$.sections[4].size_bytes (numeric variant)",
-      "source_field": "$.sections[4].size_bytes",
-      "source_path": "data/fuller_section_manifest.yaml",
-      "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "9102.94"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "data/fuller_section_manifest.yaml:$.sections[5].size_bytes",
-      "source_field": "$.sections[5].size_bytes",
-      "source_path": "data/fuller_section_manifest.yaml",
-      "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "13142"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "data/fuller_section_manifest.yaml:$.sections[5].size_bytes (numeric variant)",
-      "source_field": "$.sections[5].size_bytes",
-      "source_path": "data/fuller_section_manifest.yaml",
-      "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "131.42"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "data/fuller_section_manifest.yaml:$.sections[6].size_bytes",
-      "source_field": "$.sections[6].size_bytes",
-      "source_path": "data/fuller_section_manifest.yaml",
-      "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "412871"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "data/fuller_section_manifest.yaml:$.sections[6].size_bytes (numeric variant)",
-      "source_field": "$.sections[6].size_bytes",
-      "source_path": "data/fuller_section_manifest.yaml",
-      "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "4128.71"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "data/fuller_section_manifest.yaml:$.sections[7].size_bytes",
-      "source_field": "$.sections[7].size_bytes",
-      "source_path": "data/fuller_section_manifest.yaml",
-      "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "119659"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "data/fuller_section_manifest.yaml:$.sections[7].size_bytes (numeric variant)",
-      "source_field": "$.sections[7].size_bytes",
-      "source_path": "data/fuller_section_manifest.yaml",
-      "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "1196.59"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "data/fuller_section_manifest.yaml:$.sections[8].size_bytes",
-      "source_field": "$.sections[8].size_bytes",
-      "source_path": "data/fuller_section_manifest.yaml",
-      "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "495513"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "data/fuller_section_manifest.yaml:$.sections[8].size_bytes (numeric variant)",
-      "source_field": "$.sections[8].size_bytes",
-      "source_path": "data/fuller_section_manifest.yaml",
-      "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "4955.13"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "data/fuller_section_manifest.yaml:$.sections[9].size_bytes",
-      "source_field": "$.sections[9].size_bytes",
-      "source_path": "data/fuller_section_manifest.yaml",
-      "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "574801"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "data/fuller_section_manifest.yaml:$.sections[9].size_bytes (numeric variant)",
-      "source_field": "$.sections[9].size_bytes",
-      "source_path": "data/fuller_section_manifest.yaml",
-      "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "5748.01"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "data/fuller_section_manifest.yaml:$.sections[10].size_bytes",
-      "source_field": "$.sections[10].size_bytes",
-      "source_path": "data/fuller_section_manifest.yaml",
-      "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "257125"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "data/fuller_section_manifest.yaml:$.sections[10].size_bytes (numeric variant)",
-      "source_field": "$.sections[10].size_bytes",
-      "source_path": "data/fuller_section_manifest.yaml",
-      "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "2571.25"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "data/fuller_section_manifest.yaml:$.sections[11].size_bytes",
-      "source_field": "$.sections[11].size_bytes",
-      "source_path": "data/fuller_section_manifest.yaml",
-      "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "340225"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "data/fuller_section_manifest.yaml:$.sections[11].size_bytes (numeric variant)",
-      "source_field": "$.sections[11].size_bytes",
-      "source_path": "data/fuller_section_manifest.yaml",
-      "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "3402.25"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "data/fuller_section_manifest.yaml:$.sections[12].size_bytes",
-      "source_field": "$.sections[12].size_bytes",
-      "source_path": "data/fuller_section_manifest.yaml",
-      "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "184797"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "data/fuller_section_manifest.yaml:$.sections[12].size_bytes (numeric variant)",
-      "source_field": "$.sections[12].size_bytes",
-      "source_path": "data/fuller_section_manifest.yaml",
-      "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "1847.97"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "data/fuller_section_manifest.yaml:$.sections[13].size_bytes",
-      "source_field": "$.sections[13].size_bytes",
-      "source_path": "data/fuller_section_manifest.yaml",
-      "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "1087533"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.fuller_private_metadata.max_size_bytes",
-      "source_field": "$.fuller_private_metadata.max_size_bytes",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "1087533"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "data/fuller_section_manifest.yaml:$.sections[13].size_bytes (numeric variant)",
-      "source_field": "$.sections[13].size_bytes",
-      "source_path": "data/fuller_section_manifest.yaml",
-      "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "10875.3"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.fuller_private_metadata.max_size_bytes (numeric variant)",
-      "source_field": "$.fuller_private_metadata.max_size_bytes",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "10875.3"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T21:33:33+00:00",
-      "kind": "number",
-      "source": "manuscript/config.yaml:$.testing.max_test_failures",
-      "source_field": "$.testing.max_test_failures",
-      "source_path": "manuscript/config.yaml",
-      "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "0"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T21:33:33+00:00",
-      "kind": "number",
-      "source": "manuscript/config.yaml:$.testing.max_project_test_failures",
-      "source_field": "$.testing.max_project_test_failures",
-      "source_path": "manuscript/config.yaml",
-      "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "0"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-15T16:10:14+00:00",
-      "kind": "number",
-      "source": "output/data/visibility_statistics.json:$.counts.0",
-      "source_field": "$.counts.0",
-      "source_path": "output/data/visibility_statistics.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "0"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-15T16:10:14+00:00",
-      "kind": "number",
-      "source": "output/data/visibility_statistics.json:$.counts.4",
-      "source_field": "$.counts.4",
-      "source_path": "output/data/visibility_statistics.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "0"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.fonds.records[19].readme_bytes",
-      "source_field": "$.fonds.records[19].readme_bytes",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "0"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:28:16+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.fuller_private_metadata.metadata_checked",
-      "source_field": "$.fuller_private_metadata.metadata_checked",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "0"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:28:16+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.fuller_private_metadata.metadata_matches",
-      "source_field": "$.fuller_private_metadata.metadata_matches",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "0"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:28:16+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.summary.missing_surface_symbols",
-      "source_field": "$.summary.missing_surface_symbols",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "0"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:28:16+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.summary.private_metadata_matches",
-      "source_field": "$.summary.private_metadata_matches",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "0"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:28:16+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.summary.upstream_pin_mismatches",
-      "source_field": "$.summary.upstream_pin_mismatches",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "0"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T21:33:33+00:00",
-      "kind": "number",
-      "source": "manuscript/config.yaml:$.testing.max_infra_test_failures",
-      "source_field": "$.testing.max_infra_test_failures",
-      "source_path": "manuscript/config.yaml",
-      "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "3"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.blake.category_counts.paintings",
-      "source_field": "$.blake.category_counts.paintings",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "3"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.blake.category_counts.typographic_works",
-      "source_field": "$.blake.category_counts.typographic_works",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "3"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.blake.work_type_counts.painting",
-      "source_field": "$.blake.work_type_counts.painting",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "3"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.quadmath.execution.fisher_quadray_shape[0]",
-      "source_field": "$.quadmath.execution.fisher_quadray_shape[0]",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "3"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.quadmath.execution.fisher_quadray_shape[1]",
-      "source_field": "$.quadmath.execution.fisher_quadray_shape[1]",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "3"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.quadmath.execution.fisher_shape[0]",
-      "source_field": "$.quadmath.execution.fisher_shape[0]",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "3"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.quadmath.execution.fisher_shape[1]",
-      "source_field": "$.quadmath.execution.fisher_shape[1]",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "3"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T21:33:33+00:00",
-      "kind": "number",
-      "source": "manuscript/config.yaml:$.testing.max_infra_test_failures (numeric variant)",
-      "source_field": "$.testing.max_infra_test_failures",
-      "source_path": "manuscript/config.yaml",
-      "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "0.03"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.blake.category_counts.paintings (numeric variant)",
-      "source_field": "$.blake.category_counts.paintings",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "0.03"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.blake.category_counts.typographic_works (numeric variant)",
-      "source_field": "$.blake.category_counts.typographic_works",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "0.03"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.blake.work_type_counts.painting (numeric variant)",
-      "source_field": "$.blake.work_type_counts.painting",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "0.03"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.quadmath.execution.fisher_quadray_shape[0] (numeric variant)",
-      "source_field": "$.quadmath.execution.fisher_quadray_shape[0]",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "0.03"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.quadmath.execution.fisher_quadray_shape[1] (numeric variant)",
-      "source_field": "$.quadmath.execution.fisher_quadray_shape[1]",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "0.03"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.quadmath.execution.fisher_shape[0] (numeric variant)",
-      "source_field": "$.quadmath.execution.fisher_shape[0]",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "0.03"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.quadmath.execution.fisher_shape[1] (numeric variant)",
-      "source_field": "$.quadmath.execution.fisher_shape[1]",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "0.03"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T21:33:33+00:00",
-      "kind": "number",
-      "source": "pyproject.toml:$.project.requires-python",
-      "source_field": "$.project.requires-python",
-      "source_path": "pyproject.toml",
-      "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "3.10"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T21:33:33+00:00",
-      "kind": "number",
-      "source": "pyproject.toml:$.project.requires-python (numeric variant)",
-      "source_field": "$.project.requires-python",
-      "source_path": "pyproject.toml",
-      "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "3.1"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T21:33:33+00:00",
-      "kind": "number",
-      "source": "pyproject.toml:$.project.requires-python (numeric variant)",
-      "source_field": "$.project.requires-python",
-      "source_path": "pyproject.toml",
-      "source_tier": "configuration",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "0.031"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-15T16:10:14+00:00",
-      "kind": "number",
-      "source": "output/data/visibility_statistics.json:$.counts.1",
-      "source_field": "$.counts.1",
-      "source_path": "output/data/visibility_statistics.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "123"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-15T16:10:14+00:00",
-      "kind": "number",
-      "source": "output/data/visibility_statistics.json:$.counts.1 (numeric variant)",
-      "source_field": "$.counts.1",
-      "source_path": "output/data/visibility_statistics.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "1.23"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-15T16:10:14+00:00",
-      "kind": "number",
-      "source": "output/data/visibility_statistics.json:$.counts.2",
-      "source_field": "$.counts.2",
-      "source_path": "output/data/visibility_statistics.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "475"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-15T16:10:14+00:00",
-      "kind": "number",
-      "source": "output/data/visibility_statistics.json:$.counts.2 (numeric variant)",
-      "source_field": "$.counts.2",
-      "source_path": "output/data/visibility_statistics.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "4.75"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-15T16:10:14+00:00",
-      "kind": "number",
-      "source": "output/data/visibility_statistics.json:$.counts.3",
-      "source_field": "$.counts.3",
-      "source_path": "output/data/visibility_statistics.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "122"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-15T16:10:14+00:00",
-      "kind": "number",
-      "source": "output/data/visibility_statistics.json:$.counts.3 (numeric variant)",
-      "source_field": "$.counts.3",
-      "source_path": "output/data/visibility_statistics.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "1.22"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-15T16:10:14+00:00",
-      "kind": "number",
-      "source": "output/data/visibility_statistics.json:$.samples",
-      "source_field": "$.samples",
-      "source_path": "output/data/visibility_statistics.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "720"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-15T16:10:14+00:00",
-      "kind": "number",
-      "source": "output/data/visibility_statistics.json:$.samples (numeric variant)",
-      "source_field": "$.samples",
-      "source_path": "output/data/visibility_statistics.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "7.2"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.blake.category_count",
-      "source_field": "$.blake.category_count",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "12"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.blake.work_type_counts.illuminated_book",
-      "source_field": "$.blake.work_type_counts.illuminated_book",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "12"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.quadmath.modules.src/information.py.top_level_definitions",
-      "source_field": "$.quadmath.modules.src/information.py.top_level_definitions",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "12"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.quadmath.modules.src/quadray.py.top_level_definitions",
-      "source_field": "$.quadmath.modules.src/quadray.py.top_level_definitions",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "12"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.summary.blake_categories",
-      "source_field": "$.summary.blake_categories",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "12"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.blake.category_count (numeric variant)",
-      "source_field": "$.blake.category_count",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "0.12"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.blake.work_type_counts.illuminated_book (numeric variant)",
-      "source_field": "$.blake.work_type_counts.illuminated_book",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "0.12"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.quadmath.modules.src/information.py.top_level_definitions (numeric variant)",
-      "source_field": "$.quadmath.modules.src/information.py.top_level_definitions",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "0.12"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.quadmath.modules.src/quadray.py.top_level_definitions (numeric variant)",
-      "source_field": "$.quadmath.modules.src/quadray.py.top_level_definitions",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "0.12"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.summary.blake_categories (numeric variant)",
-      "source_field": "$.summary.blake_categories",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "0.12"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.blake.category_counts.commercial_illustrations",
-      "source_field": "$.blake.category_counts.commercial_illustrations",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "18"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.blake.category_counts.watercolors_drawings",
-      "source_field": "$.blake.category_counts.watercolors_drawings",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "18"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.blake.work_type_counts.illustration",
-      "source_field": "$.blake.work_type_counts.illustration",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "18"
-    },
-    {
-      "active": true,
-      "checked_at": "2026-07-14T22:05:42+00:00",
-      "kind": "number",
-      "source": "output/data/upstream_analysis.json:$.blake.category_counts.commercial_illustrations (numeric variant)",
-      "source_field": "$.blake.category_counts.commercial_illustrations",
-      "source_path": "output/data/upstream_analysis.json",
-      "source_tier": "generated_metric",
-      "stale": false,
-      "tolerance": 0.0,
-      "value": "0.18"
+      "value": "20.26"
     }
   ],
   "schema": "template-evidence-registry-report-v1",
   "source_tiers": {
-    "artifact": 245,
-    "bibliography": 46,
-    "configuration": 119,
-    "generated_metric": 216
+    "artifact": 253,
+    "bibliography": 50,
+    "configuration": 308,
+    "generated_metric": 223
   }
 }

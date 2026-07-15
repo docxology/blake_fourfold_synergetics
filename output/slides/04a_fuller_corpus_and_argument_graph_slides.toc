@@ -1,1 +1,1 @@
-\beamer@sectionintoc {1}{Fuller's corpus, metadata, and the argument graph}{1}{0}{1}
+\beamer@sectionintoc {1}{The Fuller Fonds as Graph: Metadata, Tensions, and Traversal}{1}{0}{1}

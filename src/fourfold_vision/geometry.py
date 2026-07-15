@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from fractions import Fraction
 from itertools import combinations
 from math import sqrt
-from typing import Iterable, Sequence
+from typing import Iterable, Mapping, Sequence
 
 from .models import FourfoldAtlas, InvariantReport, ObservationFrame
 
@@ -155,6 +155,12 @@ class TetrahedronModel:
         indices = FACE_VERTICES[face_index]
         return tuple(sum(self.vertices[index][axis] for index in indices) / 3 for axis in range(3))  # type: ignore[return-value]
 
+    @property
+    def centroid(self) -> ExactVector3:
+        """Return the exact arithmetic centroid of the four vertices."""
+
+        return tuple(sum(vertex[axis] for vertex in self.vertices) / 4 for axis in range(3))  # type: ignore[return-value]
+
     def volume(self) -> Fraction:
         a, b, c, d = self.vertices
         ab = tuple(b[i] - a[i] for i in range(3))
@@ -182,21 +188,48 @@ class TetrahedronModel:
             normal = _scale(normal, -1.0)
         return _unit(normal)
 
+    def _signed_face_distances(self, camera: Vector3) -> tuple[float, ...]:
+        """Return outward-oriented signed face-plane distances."""
+
+        return tuple(
+            _dot(
+                self.face_normal(face_index),
+                _sub(camera, tuple(float(value) for value in self.face_centroid(face_index))),
+            )
+            for face_index in range(4)
+        )
+
+    def is_exterior_camera(self, camera: Vector3, tolerance: float = 1e-10) -> bool:
+        """Return whether ``camera`` lies strictly outside the tetrahedron.
+
+        Interior points and points on the closed tetrahedral hull are not
+        admissible observation locations.  A point outside a supporting face
+        can still have a zero distance to another face plane; the strict test
+        therefore requires only one positive outward distance.
+        """
+
+        _validate_vector3(camera, "camera")
+        if _norm(_sub(camera, tuple(float(value) for value in self.centroid))) == 0:
+            return False
+        distances = self._signed_face_distances(camera)
+        return any(distance > tolerance for distance in distances)
+
     def visible_faces(self, camera: Vector3) -> tuple[int, ...]:
         _validate_vector3(camera, "camera")
-        if _norm(camera) == 0:
-            raise ValueError("camera must not be at the tetrahedron centre")
+        if not self.is_exterior_camera(camera):
+            raise ValueError("camera must lie strictly outside the tetrahedron")
         visible = []
-        for face_index in range(4):
-            centroid = tuple(float(v) for v in self.face_centroid(face_index))
-            normal = self.face_normal(face_index)
-            if _dot(normal, _sub(camera, centroid)) > 1e-10:
+        for face_index, distance in enumerate(self._signed_face_distances(camera)):
+            if distance > 1e-10:
                 visible.append(face_index)
-        return tuple(visible)
+        result = tuple(visible)
+        if not 1 <= len(result) <= 3:
+            raise ValueError("an exterior tetrahedral observation must expose one, two, or three faces")
+        return result
 
 
-def _projection_basis(camera: Vector3) -> tuple[Vector3, Vector3]:
-    view = _unit(camera)
+def _projection_basis(camera: Vector3, target: Vector3) -> tuple[Vector3, Vector3]:
+    view = _unit(_sub(camera, target))
     up = (0.0, 0.0, 1.0)
     if abs(_dot(view, up)) > 0.92:
         up = (0.0, 1.0, 0.0)
@@ -211,12 +244,13 @@ def project_tetrahedron(
     """Project vertices orthographically and classify visible/latent faces."""
 
     _validate_vector3(camera, "camera")
-    right, screen_up = _projection_basis(camera)
+    visible = model.visible_faces(camera)
+    target = tuple(float(value) for value in model.centroid)
+    right, screen_up = _projection_basis(camera, target)
     projected = tuple(
         (_dot(tuple(float(v) for v in vertex), right), _dot(tuple(float(v) for v in vertex), screen_up))
         for vertex in model.vertices
     )
-    visible = model.visible_faces(camera)
     latent = tuple(index for index in range(4) if index not in visible)
     return ObservationFrame(
         tuple(float(value) for value in camera),
@@ -226,6 +260,35 @@ def project_tetrahedron(
         projection_type="orthographic",
         projection_parameters=tuple((name, float(value)) for name, value in zip(("camera_x", "camera_y", "camera_z"), camera)),
     )
+
+
+def canonical_visibility_cases(
+    model: TetrahedronModel | None = None,
+) -> Mapping[str, ObservationFrame]:
+    """Return deterministic one-, two-, and three-face exterior observations."""
+
+    model = model or TetrahedronModel()
+    center = tuple(float(value) for value in model.centroid)
+    normals = tuple(model.face_normal(index) for index in range(4))
+
+    def exterior_along(direction: Vector3) -> Vector3:
+        return _add(center, _scale(_unit(direction), 100.0))
+
+    face_on_camera = _add(
+        tuple(float(value) for value in model.face_centroid(0)),
+        _scale(normals[0], 100.0),
+    )
+    edge_on_camera = exterior_along(_add(normals[1], normals[2]))
+    vertex_on_camera = exterior_along(_sub(tuple(float(value) for value in model.vertices[0]), center))
+    cases = {
+        "face-on (1)": project_tetrahedron(model, face_on_camera),
+        "edge-oriented (2)": project_tetrahedron(model, edge_on_camera),
+        "vertex-oriented (3)": project_tetrahedron(model, vertex_on_camera),
+    }
+    expected = {"face-on (1)": 1, "edge-oriented (2)": 2, "vertex-oriented (3)": 3}
+    if any(frame.cardinality != expected[label] for label, frame in cases.items()):
+        raise ValueError("canonical visibility cases do not realize cardinalities 1, 2, and 3")
+    return cases
 
 
 def compute_observability(frame_or_faces: ObservationFrame | Iterable[int]) -> float:
@@ -265,7 +328,8 @@ def verify_geometry_invariants(
         "four_vertices": len(model.vertices) == 4,
         "four_faces": len(FACE_VERTICES) == 4,
         "positive_volume": model.volume() > 0,
-        "perspective_is_partial": all(len(frame.visible_faces) <= 3 for frame in atlas.frames),
+        "perspective_cardinality_is_1_2_or_3": all(1 <= len(frame.visible_faces) <= 3 for frame in atlas.frames),
+        "no_perspective_has_four_faces": all(len(frame.visible_faces) != 4 for frame in atlas.frames),
         "atlas_covers_all_faces": atlas.complete,
     }
     for name, passed in checks.items():

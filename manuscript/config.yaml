@@ -1,8 +1,14 @@
 paper:
   title: "Fourfold Vision: William Blake, Buckminster Fuller, and the Geometry of Omnirational Seeing"
+  subtitle: "A qualified structural analogy among Blakean perception, Fullerian Synergetics, Quadray geometry, and executable provenance"
   short_title: "Fourfold Vision"
-  version: "0.1"
+  version: "0.2.0"
   date: "2026-07-15"
+  cover:
+    image: "../output/figures/fourfold_vision_cover.png"
+    role: "cover_and_graphical_abstract"
+    alt_text: "Original editorial geometric composition: a luminous tetrahedron, partial one-, two-, and three-face views, Quadray-like rays, and a continuous golden thread connecting local observations to an atlas-level whole."
+    visual_provenance: "BeCreative-generated original editorial artwork, retained and versioned by this project; not historical Blake evidence."
   keywords:
     - William Blake
     - Buckminster Fuller
@@ -12,7 +18,18 @@ paper:
     - visual epistemology
 authors:
   - name: "Daniel Ari Friedman"
+    orcid: "0000-0001-6232-9096"
+    affiliation: "Active Inference Institute"
     corresponding: true
+publication:
+  doi: ""
+  doi_status: "forthcoming"
+  github_repository: "docxology/blake_fourfold_synergetics"
+  repository_url: "https://github.com/docxology/blake_fourfold_synergetics"
+  suggested_citation: "Friedman, Daniel Ari (2026). Fourfold Vision: William Blake, Buckminster Fuller, and the Geometry of Omnirational Seeing. Version 0.2.0. DOI forthcoming."
+  doi_migration: "When minted, replace publication.doi, set doi_status to minted, update CITATION.cff and the suggested citation, then regenerate the provenance manifest and PDF."
+  year: "2026"
+  release_posture: "private_first_rights_safe_public"
 testing:
   max_test_failures: 0
   max_infra_test_failures: 3
@@ -29,3 +46,10 @@ project_config:
   source_manifest: data/upstream_manifest.yaml
   citation_ledger: data/citation_ledger.yaml
   required_figure_directory: output/figures
+metadata:
+  language: "en"
+  geometry: "paperwidth=8.5in,paperheight=9.2in,top=0.38in,bottom=0.38in,left=0.40in,right=0.40in,headsep=0.12in"
+rendering:
+  cover_height_fraction: 0.42
+  front_matter_figure_height_fraction: 0.42
+  figure_height_fraction: 0.48

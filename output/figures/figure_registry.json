@@ -1,159 +1,295 @@
 {
   "fig:blake_evidence_matrix": {
-    "caption": "Substantive roles of the prior Blake portfolio, showing how comparison, perception, closure, value, and provenance enter the present argument.",
-    "figure_id": "figure_008",
+    "caption": "[HISTORICAL] Substantive roles of the prior Blake portfolio, showing how comparison, perception, closure, value, and provenance enter the present argument.",
+    "figure_id": "figure_009",
     "filename": "blake_evidence_matrix.png",
     "generated_by": "scripts/build_figures.py",
     "label": "fig:blake_evidence_matrix",
     "metadata": {
-      "accessibility_note": "Substantive roles of the prior Blake portfolio, showing how comparison, perception, closure, value, and provenance enter the present argument.",
+      "accessibility_note": "[HISTORICAL] Substantive roles of the prior Blake portfolio, showing how comparison, perception, closure, value, and provenance enter the present argument.",
+      "alt_text": "[HISTORICAL] Substantive roles of the prior Blake portfolio, showing how comparison, perception, closure, value, and provenance enter the present argument.",
+      "claim_ids": [
+        "qualified_structural_analogy",
+        "corpus_rights_boundary"
+      ],
       "deterministic": true,
-      "epistemic_status": "interpretive_or_evidence_surface",
-      "palette": "Wong-2011"
+      "epistemic_status": "historical",
+      "palette": "Wong-2011",
+      "rights_status": "public_safe",
+      "source_scope": "public_prior_work"
     },
     "placement": "h",
     "section": "Visual Atlas",
     "width": "0.88\\textwidth"
   },
   "fig:coordinate_conventions": {
-    "caption": "Declared coordinate and volume conventions: the local rational model, Symergetics IVM units, and the QuadCraft browser reference are related but not silently equated.",
-    "figure_id": "figure_005",
+    "caption": "[FORMAL] Declared coordinate and volume conventions: the local rational model, Symergetics IVM units, and the QuadCraft browser reference are related but not silently equated.",
+    "figure_id": "figure_006",
     "filename": "coordinate_conventions.png",
     "generated_by": "scripts/build_figures.py",
     "label": "fig:coordinate_conventions",
     "metadata": {
-      "accessibility_note": "Declared coordinate and volume conventions: the local rational model, Symergetics IVM units, and the QuadCraft browser reference are related but not silently equated.",
+      "accessibility_note": "[FORMAL] Declared coordinate and volume conventions: the local rational model, Symergetics IVM units, and the QuadCraft browser reference are related but not silently equated.",
+      "alt_text": "[FORMAL] Declared coordinate and volume conventions: the local rational model, Symergetics IVM units, and the QuadCraft browser reference are related but not silently equated.",
+      "claim_ids": [
+        "urner_quadray_provenance",
+        "upstream_reproducibility"
+      ],
       "deterministic": true,
-      "epistemic_status": "formal_or_software",
-      "palette": "Wong-2011"
+      "epistemic_status": "formal",
+      "palette": "Wong-2011",
+      "rights_status": "public_safe",
+      "source_scope": "public_upstream_adapters"
     },
     "placement": "h",
     "section": "Visual Atlas",
     "width": "0.88\\textwidth"
   },
   "fig:fourfold_channels": {
-    "caption": "Project-level interpretive channels\u2014Vision, Imagination, Relation, and Totality\u2014kept distinct from formal face indices.",
-    "figure_id": "figure_006",
+    "caption": "[INTERPRETIVE] Project-level channels\u2014Vision, Imagination, Relation, and Totality\u2014kept distinct from formal face indices.",
+    "figure_id": "figure_007",
     "filename": "fourfold_channels.png",
     "generated_by": "scripts/build_figures.py",
     "label": "fig:fourfold_channels",
     "metadata": {
-      "accessibility_note": "Project-level interpretive channels\u2014Vision, Imagination, Relation, and Totality\u2014kept distinct from formal face indices.",
+      "accessibility_note": "[INTERPRETIVE] Project-level channels\u2014Vision, Imagination, Relation, and Totality\u2014kept distinct from formal face indices.",
+      "alt_text": "[INTERPRETIVE] Project-level channels\u2014Vision, Imagination, Relation, and Totality\u2014kept distinct from formal face indices.",
+      "claim_ids": [
+        "qualified_structural_analogy"
+      ],
       "deterministic": true,
-      "epistemic_status": "interpretive_or_evidence_surface",
-      "palette": "Wong-2011"
+      "epistemic_status": "interpretive",
+      "palette": "Wong-2011",
+      "rights_status": "public_safe",
+      "source_scope": "project_construct"
     },
     "placement": "h",
     "section": "Visual Atlas",
     "width": "0.88\\textwidth"
   },
   "fig:fourfold_tetrahedron": {
-    "caption": "Formal tetrahedral model: four indexed faces, with color used as a computational identifier rather than a Blakean category.",
+    "caption": "[FORMAL] Tetrahedral model with four indexed faces; color is a computational identifier, not a Blakean category.",
     "figure_id": "figure_000",
     "filename": "fourfold_tetrahedron.png",
     "generated_by": "scripts/build_figures.py",
     "label": "fig:fourfold_tetrahedron",
     "metadata": {
-      "accessibility_note": "Formal tetrahedral model: four indexed faces, with color used as a computational identifier rather than a Blakean category.",
+      "accessibility_note": "[FORMAL] Tetrahedral model with four indexed faces; color is a computational identifier, not a Blakean category.",
+      "alt_text": "[FORMAL] Tetrahedral model with four indexed faces; color is a computational identifier, not a Blakean category.",
+      "claim_ids": [
+        "perspective_partiality"
+      ],
       "deterministic": true,
-      "epistemic_status": "formal_or_software",
-      "palette": "Wong-2011"
+      "epistemic_status": "formal",
+      "palette": "Wong-2011",
+      "rights_status": "public_safe",
+      "source_scope": "generated_geometry"
     },
     "placement": "h",
     "section": "Visual Atlas",
     "width": "0.88\\textwidth"
   },
   "fig:fuller_section_aggregate": {
-    "caption": "Rights-safe aggregate of private Fuller section metadata; byte-size traces identify records but disclose no private text.",
-    "figure_id": "figure_009",
+    "caption": "[RIGHTS] Rights-safe aggregate of private Fuller section metadata; byte-size traces identify records but disclose no private text.",
+    "figure_id": "figure_010",
     "filename": "fuller_section_aggregate.png",
     "generated_by": "scripts/build_figures.py",
     "label": "fig:fuller_section_aggregate",
     "metadata": {
-      "accessibility_note": "Rights-safe aggregate of private Fuller section metadata; byte-size traces identify records but disclose no private text.",
+      "accessibility_note": "[RIGHTS] Rights-safe aggregate of private Fuller section metadata; byte-size traces identify records but disclose no private text.",
+      "alt_text": "[RIGHTS] Rights-safe aggregate of private Fuller section metadata; byte-size traces identify records but disclose no private text.",
+      "claim_ids": [
+        "corpus_rights_boundary"
+      ],
       "deterministic": true,
-      "epistemic_status": "interpretive_or_evidence_surface",
-      "palette": "Wong-2011"
+      "epistemic_status": "rights",
+      "palette": "Wong-2011",
+      "rights_status": "metadata_only_private",
+      "source_scope": "private_metadata_only"
     },
     "placement": "h",
     "section": "Visual Atlas",
     "width": "0.88\\textwidth"
   },
   "fig:golden_thread": {
-    "caption": "The selected golden-thread path through a larger source-backed graph of claims, tensions, formalizations, and release limits.",
-    "figure_id": "figure_007",
+    "caption": "[INTERPRETIVE] Selected golden-thread path through a larger source-backed graph of claims, tensions, formalizations, and release limits.",
+    "figure_id": "figure_008",
     "filename": "golden_thread_graph.png",
     "generated_by": "scripts/build_figures.py",
     "label": "fig:golden_thread",
     "metadata": {
-      "accessibility_note": "The selected golden-thread path through a larger source-backed graph of claims, tensions, formalizations, and release limits.",
+      "accessibility_note": "[INTERPRETIVE] Selected golden-thread path through a larger source-backed graph of claims, tensions, formalizations, and release limits.",
+      "alt_text": "[INTERPRETIVE] Selected golden-thread path through a larger source-backed graph of claims, tensions, formalizations, and release limits.",
+      "claim_ids": [
+        "fuller_conjecture_multiple_routes",
+        "synchronous_omnirational_form"
+      ],
       "deterministic": true,
-      "epistemic_status": "interpretive_or_evidence_surface",
-      "palette": "Wong-2011"
+      "epistemic_status": "interpretive",
+      "palette": "Wong-2011",
+      "rights_status": "public_safe",
+      "source_scope": "source_backed_graph"
     },
     "placement": "h",
     "section": "Visual Atlas",
     "width": "0.88\\textwidth"
   },
   "fig:observation_atlas": {
-    "caption": "Four partial orthographic camera frames whose coordinated union covers the four indexed faces without making any one frame complete.",
+    "caption": "[FORMAL] Four partial orthographic camera frames whose union covers the four indexed faces without making any one frame complete.",
     "figure_id": "figure_001",
     "filename": "observation_atlas.png",
     "generated_by": "scripts/build_figures.py",
     "label": "fig:observation_atlas",
     "metadata": {
-      "accessibility_note": "Four partial orthographic camera frames whose coordinated union covers the four indexed faces without making any one frame complete.",
+      "accessibility_note": "[FORMAL] Four partial orthographic camera frames whose union covers the four indexed faces without making any one frame complete.",
+      "alt_text": "[FORMAL] Four partial orthographic camera frames whose union covers the four indexed faces without making any one frame complete.",
+      "camera_domain": "strictly_exterior_atlas_fixtures",
+      "cardinality": [
+        1,
+        2,
+        3
+      ],
+      "claim_ids": [
+        "atlas_completeness",
+        "visibility_cardinality"
+      ],
       "deterministic": true,
-      "epistemic_status": "formal_or_software",
-      "palette": "Wong-2011"
+      "epistemic_status": "formal",
+      "palette": "Wong-2011",
+      "rights_status": "public_safe",
+      "source_scope": "generated_geometry"
     },
     "placement": "h",
     "section": "Visual Atlas",
     "width": "0.88\\textwidth"
   },
   "fig:quadray_invariants": {
-    "caption": "Computational gate for the formal bridge: tetrahedral structure, exact volume, round-trip normalization, and the partial-view negative control.",
-    "figure_id": "figure_004",
+    "caption": "[FORMAL] Verification gate for the bridge: tetrahedral structure, exact volume, round-trip normalization, and partial-view cardinality.",
+    "figure_id": "figure_005",
     "filename": "quadray_invariants.png",
     "generated_by": "scripts/build_figures.py",
     "label": "fig:quadray_invariants",
     "metadata": {
-      "accessibility_note": "Computational gate for the formal bridge: tetrahedral structure, exact volume, round-trip normalization, and the partial-view negative control.",
+      "accessibility_note": "[FORMAL] Verification gate for the bridge: tetrahedral structure, exact volume, round-trip normalization, and partial-view cardinality.",
+      "alt_text": "[FORMAL] Verification gate for the bridge: tetrahedral structure, exact volume, round-trip normalization, and partial-view cardinality.",
+      "claim_ids": [
+        "atlas_completeness",
+        "upstream_reproducibility"
+      ],
       "deterministic": true,
-      "epistemic_status": "formal_or_software",
-      "palette": "Wong-2011"
+      "epistemic_status": "formal",
+      "palette": "Wong-2011",
+      "rights_status": "public_safe",
+      "source_scope": "generated_geometry"
+    },
+    "placement": "h",
+    "section": "Visual Atlas",
+    "width": "0.88\\textwidth"
+  },
+  "fig:synergetics_university_matrix": {
+    "caption": "[HISTORICAL] Article-role matrix for the Synergetics University reception cluster; these sources are citation-only related scholarship, not private Fuller text.",
+    "figure_id": "figure_011",
+    "filename": "synergetics_university_matrix.png",
+    "generated_by": "scripts/build_figures.py",
+    "label": "fig:synergetics_university_matrix",
+    "metadata": {
+      "accessibility_note": "[HISTORICAL] Article-role matrix for the Synergetics University reception cluster; these sources are citation-only related scholarship, not private Fuller text.",
+      "alt_text": "[HISTORICAL] Article-role matrix for the Synergetics University reception cluster; these sources are citation-only related scholarship, not private Fuller text.",
+      "claim_ids": [
+        "media_figure_ground_bridge",
+        "fuller_conjecture_multiple_routes"
+      ],
+      "deterministic": true,
+      "epistemic_status": "historical",
+      "palette": "Wong-2011",
+      "rights_status": "public_safe",
+      "source_scope": "public_citation_only"
+    },
+    "placement": "h",
+    "section": "Visual Atlas",
+    "width": "0.88\\textwidth"
+  },
+  "fig:visibility_cardinality": {
+    "caption": "[FORMAL] Canonical exterior observations: face-on exposes one face, edge-oriented exposes two, and vertex-oriented exposes three; four-face visibility belongs only to the atlas.",
+    "figure_id": "figure_004",
+    "filename": "visibility_cardinality_sequence.png",
+    "generated_by": "scripts/build_figures.py",
+    "label": "fig:visibility_cardinality",
+    "metadata": {
+      "accessibility_note": "[FORMAL] Canonical exterior observations: face-on exposes one face, edge-oriented exposes two, and vertex-oriented exposes three; four-face visibility belongs only to the atlas.",
+      "alt_text": "[FORMAL] Canonical exterior observations: face-on exposes one face, edge-oriented exposes two, and vertex-oriented exposes three; four-face visibility belongs only to the atlas.",
+      "camera_domain": "strictly_exterior_canonical_cases",
+      "cardinality": [
+        1,
+        2,
+        3
+      ],
+      "claim_ids": [
+        "visibility_cardinality"
+      ],
+      "deterministic": true,
+      "epistemic_status": "formal",
+      "palette": "Wong-2011",
+      "rights_status": "public_safe",
+      "source_scope": "generated_geometry"
     },
     "placement": "h",
     "section": "Visual Atlas",
     "width": "0.88\\textwidth"
   },
   "fig:visibility_matrix": {
-    "caption": "Binary visibility matrix: each row is a partial camera frame; completeness appears only in the union across rows.",
+    "caption": "[FORMAL] Binary visibility matrix: each row is a partial camera frame; completeness appears only in the union across rows.",
     "figure_id": "figure_002",
     "filename": "visibility_matrix.png",
     "generated_by": "scripts/build_figures.py",
     "label": "fig:visibility_matrix",
     "metadata": {
-      "accessibility_note": "Binary visibility matrix: each row is a partial camera frame; completeness appears only in the union across rows.",
+      "accessibility_note": "[FORMAL] Binary visibility matrix: each row is a partial camera frame; completeness appears only in the union across rows.",
+      "alt_text": "[FORMAL] Binary visibility matrix: each row is a partial camera frame; completeness appears only in the union across rows.",
+      "atlas_coverage_cardinality": 4,
+      "cardinality": [
+        1,
+        2,
+        3
+      ],
+      "claim_ids": [
+        "atlas_completeness",
+        "visibility_cardinality"
+      ],
       "deterministic": true,
-      "epistemic_status": "formal_or_software",
-      "palette": "Wong-2011"
+      "epistemic_status": "formal",
+      "palette": "Wong-2011",
+      "rights_status": "public_safe",
+      "source_scope": "generated_geometry"
     },
     "placement": "h",
     "section": "Visual Atlas",
     "width": "0.88\\textwidth"
   },
   "fig:visibility_statistics": {
-    "caption": "Deterministic camera-space diagnostic: a finite Fibonacci-sphere sample classifies one, two, or three visible faces, never four; this is not a model of human visual probability.",
+    "caption": "[FORMAL] Exterior camera-space diagnostic: a finite Fibonacci-sphere sample classifies one, two, or three visible faces, never four; this is not a human-vision probability model.",
     "figure_id": "figure_003",
     "filename": "visibility_statistics.png",
     "generated_by": "scripts/build_figures.py",
     "label": "fig:visibility_statistics",
     "metadata": {
-      "accessibility_note": "Deterministic camera-space diagnostic: a finite Fibonacci-sphere sample classifies one, two, or three visible faces, never four; this is not a model of human visual probability.",
+      "accessibility_note": "[FORMAL] Exterior camera-space diagnostic: a finite Fibonacci-sphere sample classifies one, two, or three visible faces, never four; this is not a human-vision probability model.",
+      "alt_text": "[FORMAL] Exterior camera-space diagnostic: a finite Fibonacci-sphere sample classifies one, two, or three visible faces, never four; this is not a human-vision probability model.",
+      "camera_domain": "strictly_exterior_remote_sphere",
+      "cardinality": [
+        1,
+        2,
+        3
+      ],
+      "claim_ids": [
+        "camera_space_visibility_diagnostic",
+        "visibility_cardinality"
+      ],
       "deterministic": true,
-      "epistemic_status": "formal_or_software",
-      "palette": "Wong-2011"
+      "epistemic_status": "formal",
+      "palette": "Wong-2011",
+      "rights_status": "public_safe",
+      "source_scope": "generated_geometry"
     },
     "placement": "h",
     "section": "Visual Atlas",

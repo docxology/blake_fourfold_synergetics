@@ -8,7 +8,7 @@ cover:
   source_sha256: 47e95339881029ebbf68bd60d40ae2a3fd78d4991bc972e429c5a542368fa1f9
   rights_status: generated_project_asset
   release_posture: private_first_release_review
-  use: cover_only
+  use: cover_and_graphical_abstract
   typography: typeset_in_manuscript
   alt_text: >-
     A midnight-blue scholarly geometric composition: a luminous four-faced
@@ -20,3 +20,12 @@ cover:
     among Blakean fourfold vision, Fuller's relational geometry, Quadray
     coordinates, and atlas-level reconstruction. It is not historical Blake
     evidence and contains no reproduced Blake engraving.
+  display_role: canonical_pdf_cover_and_html_graphical_abstract
+  source_scope: generated_project_asset
+  visual_provenance: >-
+    BeCreative-generated original editorial artwork retained and versioned by
+    this project; not historical Blake evidence and not a reproduced Blake
+    engraving.
+  metadata_policy: >-
+    The title, author, ORCID, version, and forthcoming DOI are typeset by the
+    manuscript renderer rather than embedded in the raster artwork.

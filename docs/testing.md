@@ -8,10 +8,12 @@ integration, publication, and release-boundary checks.
 | --- | --- | --- |
 | exact-compatible coordinates | `geometry.py` | `test_geometry.py` |
 | typed state and partial frames | `models.py` | `test_models.py` |
-| no four-face perspective | `geometry.py` + `statistics.py` | `test_geometry.py`, `test_statistics.py` |
+| one/two/three-face exterior visibility | `geometry.py` + `models.py` + `statistics.py` | `test_geometry.py`, `test_models.py`, `test_statistics.py` |
 | deterministic figure registry | `figures.py` | `test_figures_and_viewer.py` |
 | source-backed golden thread | `argument_graph.py` | `test_argument_graph.py` |
 | citations, DOI audit, and rights | `evidence.py` | `test_evidence.py`, `test_publication_contracts.py` |
+| article ledger and title map | `evidence.py` | `test_evidence.py`, `test_publication_contracts.py`, `test_manuscript.py` |
+| cover, ORCID, and forthcoming DOI | `config.yaml` + `cover_manifest.yaml` | `test_evidence.py`, template PDF QA |
 | public upstream adapter execution | `upstream_analysis.py` | `test_upstreams.py` |
 | token and bibliography resolution | `manuscript_variables.py` | `test_manuscript.py` |
 | end-to-end project command | `cli.py` | `test_cli.py` |
@@ -19,7 +21,16 @@ integration, publication, and release-boundary checks.
 The camera-space statistic is tested for deterministic direction generation,
 unit-vector quality, complete count accounting, and a zero-four-face negative
 control. Its status is `formal_diagnostic_only`; no test interprets it as a
-psychophysical result.
+psychophysical result. The canonical visibility fixtures separately test a
+straight-on one-face camera, a two-face edge view, a three-face vertex view,
+interior-camera rejection, custom translated tetrahedra, and atlas-level
+four-face reconstruction.
+
+The publication gate must also confirm that the rendered title page contains
+the cover image, ORCID, and “DOI: forthcoming”, while containing no
+`doi.org/None` or fabricated DOI. Figure registry metadata must include an
+epistemic label, claim IDs, source scope, rights status, alt text, and—where
+relevant—the camera domain and allowed cardinalities.
 
 For a fresh public checkout:
 

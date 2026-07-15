@@ -5,63 +5,110 @@ claims:
     source_keys: [blakefuller2023, mathartblake2024, fullerconjecture2026, blake1802butts, groves1986fourfold]
     status: interpretive
     rights_status: source_citation_only
+    warrant_type: interpretive_synthesis
+    locators: [thesis_boundary, atlas_analogy, no_anticipation]
+    source_role: comparative_argument
   - id: fourfold_textual_anchor
     statement: Blake's fourfold vision is directly anchored in the 22 November 1802 letter to Thomas Butts, where it is opposed to single vision and Newton's sleep; that anchor is historical evidence, not a tetrahedral theorem.
-    source_keys: [blake1802butts, groves1986fourfold]
+    source_keys: [blake1802butts, groves1986fourfold, ault1974visionaryphysics, davies2024singlevision, erdman1988completeblake]
     status: historical
     rights_status: source_citation_only
+    warrant_type: primary_text_with_editorial_context
+    locators: [butts_letter_1802, groves_fourfold, ault_newton_response, davies_single_vision, erdman_editorial_text]
+    source_role: Blake_primary_and_critical_edition
   - id: blake_partial_view_reconstruction
     statement: Luisa Calè's account connects Blake's fourfold vision to artisanal practices of shifting viewpoints and reconstructive work across partial appearances; this strengthens the visual analogy without making it geometric identity.
     source_keys: [cale2022fourfold, blake1802butts, blake1797fourzoas, blake1794milton]
     status: interpretive
     rights_status: source_citation_only
+    warrant_type: secondary_scholarship_synthesis
+    locators: [cale_changing_viewpoints, reconstruction_across_appearances]
+    source_role: artisanal_and_visual_context
   - id: perspective_partiality
     statement: Every ordinary perspective frame in the model exposes at most three of four tetrahedral faces.
     source_keys: [quadmath2025, quadcraft2026]
     status: formal
     rights_status: generated_geometry
+    warrant_type: geometric_definition_and_classifier
+    locators: [strictly_exterior_domain, outward_face_normals, cardinality_bound]
+    source_role: formal_model
   - id: atlas_completeness
     statement: A finite atlas can preserve all four indexed faces while each constituent view remains partial.
     source_keys: [quadmath2025, symergetics2025, quadcraft2026]
     status: software
     rights_status: generated_geometry
+    warrant_type: executable_union_and_invariant_test
+    locators: [atlas_union, four_face_reconstruction, frame_partiality]
+    source_role: software_demonstration
   - id: synchronous_omnirational_form
     statement: Synchronous omni-rational form is an operational representation that retains aspects, relations, and a sequential interface together.
     source_keys: [fullerconjecture2026, fuller1975synergetics, systemsprocesses2025]
     status: interpretive
     rights_status: project_construct
+    warrant_type: operational_definition
+    locators: [aspect_relation_sequence, synchronous_representation, non_omniscience]
+    source_role: paper_defined_term
   - id: corpus_rights_boundary
     statement: The private Fuller corpus can contribute section metadata and aggregates without exporting private text or raw scraped records.
     source_keys: [mappingblake2026, blakecorpus2026, fuller1975synergetics]
-    status: software
+    status: rights-related
     rights_status: metadata_only_private
+    warrant_type: rights_policy_and_manifest
+    locators: [private_section_identifiers, aggregate_statistics, public_exclusion_gate]
+    source_role: rights_boundary
   - id: upstream_reproducibility
     statement: Pinned upstream revisions, selected-surface checksums, and executable adapter checks make the formal bridge reproducible.
     source_keys: [quadmath2025, symergetics2025, quadcraft2026, reproducibleresearch2026]
     status: software
     rights_status: public_code_and_metadata
+    warrant_type: reproducibility_gate
+    locators: [upstream_sha, surface_checksum, adapter_tests]
+    source_role: software_and_provenance
   - id: fuller_conjecture_multiple_routes
     statement: The Fuller Conjecture frames system-building as a conjectural, multi-route passage through radiating centres; this paper selects a structural and operational route rather than claiming a unique solution.
     source_keys: [fullerconjecture2026, fuller1975synergetics, synu_history2025]
     status: interpretive
     rights_status: source_citation_only
+    warrant_type: reception_source_interpretation
+    locators: [conjecture_formulation, kenner_linearity, radiating_centres]
+    source_role: Synergetics_University_anchor
   - id: fuller_system_context
     statement: The Buckminster Fuller Institute presents Synergetics as a two-volume philosophical exploration whose genre is deliberately difficult to classify; this is institutional context for the Fuller Conjecture, not an independent proof of the conjecture.
-    source_keys: [bfi2022synergetics, fullerconjecture2026, fuller1975synergetics]
+    source_keys: [bfi2022synergetics, fullerconjecture2026, fuller1975synergetics, edmondson1987fuller]
     status: historical
     rights_status: source_citation_only
+    warrant_type: institutional_and_secondary_context
+    locators: [bfi_genre_context, fuller_system, edmondson_explanatory_translation]
+    source_role: Fuller_context
   - id: urner_quadray_provenance
     statement: Kirby Urner's technical essays document a formative Quadray practice of tetrahedral rays, explicit scale and orientation conventions, relational shape tables, and volume calculation; the present adapters extend that lineage without claiming exclusive authorship.
     source_keys: [urner1997intro, urner1997xyz, urner1997shapes, urner1997volume, urner2000pascal]
     status: historical
     rights_status: source_citation_only
+    warrant_type: technical_source_history
+    locators: [four_rays, xyz_conversion, concentric_hierarchy, volume, pascal_combinatorics]
+    source_role: Urner_technical_lineage
   - id: media_figure_ground_bridge
     statement: Synergetics University's Spelling Synergetics essays treat diagrams as conceptual technologies whose figures index hidden grounds and motion; this paper uses that as an interpretive bridge to the visual atlas, not as historical proof about Blake.
     source_keys: [synu_spelling1_2026, synu_spelling2_2026, synu_spelling3_2026, synu_openletter2026, blake1794jerusalem]
     status: interpretive
     rights_status: source_citation_only
+    warrant_type: contemporary_reception_synthesis
+    locators: [abacus, figure_ground, media_ecology, diagram_as_medium]
+    source_role: Synergetics_University_reception_cluster
   - id: camera_space_visibility_diagnostic
     statement: A deterministic remote-camera sample can summarize the tetrahedral classifier's visible-face distribution while remaining a formal diagnostic rather than a model of human visual probability.
     source_keys: [quadmath2025, quadcraft2026]
     status: formal
     rights_status: generated_geometry
+    warrant_type: deterministic_sampling_diagnostic
+    locators: [fibonacci_720, negative_control_zero, negative_control_four, valid_domain_one_two_three]
+    source_role: classifier_diagnostic
+  - id: visibility_cardinality
+    statement: For a non-degenerate convex tetrahedron and a strictly exterior camera, visible-face cardinality is exactly 1, 2, or 3; it is never 4, while four-face completeness is possible only as atlas-level coverage.
+    source_keys: [quadmath2025, quadcraft2026]
+    status: formal
+    rights_status: generated_geometry
+    warrant_type: exact_face_normal_classifier_with_canonical_fixtures
+    locators: [face_on_one, edge_oriented_two, vertex_oriented_three, strict_exterior_rejection, atlas_only_four]
+    source_role: visibility_cardinality_theorem

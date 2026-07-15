@@ -113,6 +113,31 @@ citations:
     year: 2022
     doi: 10.1086/720423
     url: https://eprints.bbk.ac.uk/id/eprint/47535/3/47535.pdf
+  - key: ault1974visionaryphysics
+    title: "Visionary Physics: Blake's Response to Newton"
+    kind: secondary_scholarship
+    author: "Donald D. Ault"
+    year: 1974
+    url: https://catalog.library.tamu.edu/Record/in00000158527/TOC
+  - key: edmondson1987fuller
+    title: "A Fuller Explanation: The Synergetic Geometry of R. Buckminster Fuller"
+    kind: secondary_scholarship
+    author: "Amy C. Edmondson"
+    year: 1987
+    doi: 10.1007/978-1-4684-7485-5
+    url: https://link.springer.com/book/10.1007/978-1-4684-7485-5
+  - key: davies2024singlevision
+    title: "William Blake, the Single Vision, and Newton's Sleep: A History of Science, Poetry, and Progress"
+    kind: secondary_scholarship
+    author: "Keith G. Davies"
+    year: 2024
+    url: https://www.routledge.com/William-Blake-the-Single-Vision-and-Newtons-Sleep-A-History-of-Science-Poetry-and-Progress/Davies/p/book/9781032459202
+  - key: erdman1988completeblake
+    title: "The Complete Poetry and Prose of William Blake"
+    kind: primary_edition
+    author: "David V. Erdman, editor"
+    year: 1988
+    url: https://bq.blakearchive.org/18.1.erdman
   - key: bfi2022synergetics
     title: "Synergetics"
     kind: institutional_context

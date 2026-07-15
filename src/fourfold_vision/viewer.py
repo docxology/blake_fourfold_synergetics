@@ -48,12 +48,16 @@ VIEWER_TEMPLATE = r'''<!doctype html>
     <label><input id="show-axes" type="checkbox" checked> show Quadray axes</label>
     <label><input id="show-atlas" type="checkbox"> show atlas frames</label>
     <button id="reset" type="button">reset camera</button>
+    <button id="preset-face-on" type="button">face-on · 1</button>
+    <button id="preset-edge" type="button">edge-oriented · 2</button>
+    <button id="preset-vertex" type="button">vertex-oriented · 3</button>
     <span id="status" aria-live="polite"></span>
   </div>
   <div class="layout">
     <canvas id="canvas" width="900" height="620" aria-label="Interactive Quadray tetrahedron"></canvas>
     <aside>
       <h2>Observation state</h2>
+      <p><strong>Valid exterior cardinality: 1, 2, or 3.</strong> A fourth face is atlas-only coverage.</p>
       <ul id="face-state"></ul>
       <p id="atlas-summary"></p>
       <h2>Face coordinates</h2>
@@ -67,7 +71,7 @@ VIEWER_TEMPLATE = r'''<!doctype html>
     <span><i class="swatch" style="background:#CC79A7"></i>face 4</span>
   </div>
   <div id="atlas" aria-label="deterministic atlas frames"></div>
-  <p><strong>Interpretive guardrail:</strong> a single camera is partial. The complete atlas is a derived integration of several views, not literal simultaneous human visibility of all four faces.</p>
+  <p><strong>Formal guardrail:</strong> a single exterior frame exposes exactly 1, 2, or 3 faces; 4 is never a frame-level visibility result. The complete atlas is a derived integration of several views, not literal simultaneous human visibility of all four faces.</p>
 </main>
 <script>
 const vertices = [[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]];
@@ -145,7 +149,9 @@ function draw() {
   });
   projected.forEach((point,index)=>{ ctx.beginPath(); ctx.arc(point[0],point[1],6,0,2*Math.PI); ctx.fillStyle='#1f2933'; ctx.fill(); ctx.font='13px monospace'; ctx.fillText('q'+(index+1),point[0]+8,point[1]-8); });
   const latent=[0,1,2,3].filter(index=>!visible.includes(index));
-  status.textContent=`visible faces: ${visible.map(i=>i+1).join(', ')||'none'} · latent faces: ${latent.map(i=>i+1).join(', ')} · observability: ${Math.round(visible.length/4*100)}%`;
+  const cardinality = visible.length;
+  const cardinalityLabel = cardinality===1?'one face (face-on)':cardinality===2?'two faces (edge-oriented)':cardinality===3?'three faces (vertex-oriented)':'outside preset domain';
+  status.textContent=`visible cardinality: ${cardinality} (${cardinalityLabel}) · visible faces: ${visible.map(i=>i+1).join(', ')||'none'} · latent faces: ${latent.map(i=>i+1).join(', ')} · observability: ${Math.round(visible.length/4*100)}%`;
   faceState.innerHTML=[0,1,2,3].map(index=>`<li class="${visible.includes(index)?'visible':'latent'}" style="border-color:${colors[index]}"><strong>face ${index+1}</strong>: ${visible.includes(index)?'visible':'latent'}</li>`).join('');
   coordinates.textContent=quadrayCoordinates.map((q,index)=>`q${index+1} = (${q.join(', ')})  →  (${vertices[index].map(value=>value.toFixed(1)).join(', ')})`).join('\n');
   const atlasFaces=new Set(); atlasCameras.forEach(camera=>{ const [cameraAz,cameraEl]=anglesForCamera(camera); visibleForAngles(cameraAz,cameraEl).forEach(index=>atlasFaces.add(index)); });
@@ -159,6 +165,12 @@ function renderAtlasCards() {
 }
 azimuth.addEventListener('input',draw); elevation.addEventListener('input',draw); showAxes.addEventListener('change',draw); showAtlas.addEventListener('change',draw);
 document.getElementById('reset').addEventListener('click',()=>{azimuth.value=35;elevation.value=22;draw();});
+const presets = {
+  'preset-face-on': [135,-80],
+  'preset-edge': [0,89],
+  'preset-vertex': [45,-80]
+};
+Object.entries(presets).forEach(([id,[presetAz,presetEl]])=>document.getElementById(id).addEventListener('click',()=>{azimuth.value=presetAz;elevation.value=presetEl;draw();}));
 draw();
 </script>
 </body>

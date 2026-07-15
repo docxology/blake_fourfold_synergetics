@@ -1,11 +1,11 @@
-\frametitle{A finite camera-space statistic}
-\protect\phantomsection\label{a-finite-camera-space-statistic}
+\frametitle{Sampling the Exterior: A Diagnostic, Not a Psychology}
+\protect\phantomsection\label{sampling-the-exterior-a-diagnostic-not-a-psychology}
 The atlas is a constructive existence result: these selected frames
 cover all four faces. It does not by itself describe the distribution of
 face counts over directions. To make that distinction measurable, the
 build samples 720 midpoints of a deterministic Fibonacci sphere and
 places the camera on a remote exterior sphere. If
-\(k_i=|V(mathbf{c}_i)|\), the diagnostic reports:
+\(k_i=|V(\mathbf{c}_i)|\), the diagnostic reports:
 
 \[
 \bar{k}=\frac{1}{N}\sum_{i=1}^{N}k_i,
@@ -25,18 +25,20 @@ camera sphere intersects the tetrahedron itself.
 
 \begin{figure}
 \centering
-\includegraphics[width=0.88\linewidth,height=0.46\textheight,keepaspectratio,alt={Deterministic camera-space diagnostic over 720 remote Fibonacci-sphere directions. One, two, and three visible faces occur; zero and four are absent. The finite sample describes the classifier, not human visual probability.}]{../figures/visibility_statistics.png}
-\caption{Deterministic camera-space diagnostic over 720 remote
-Fibonacci-sphere directions. One, two, and three visible faces occur;
-zero and four are absent. The finite sample describes the classifier,
-not human visual probability.}\label{fig:visibility_statistics}
+\includegraphics[width=0.88\linewidth,height=0.46\textheight,keepaspectratio,alt={FORMAL --- Deterministic camera-space diagnostic over 720 remote Fibonacci-sphere directions. One, two, and three visible faces occur; zero and four are absent. The finite sample describes the classifier, not human visual probability.}]{../figures/visibility_statistics.png}
+\caption{FORMAL --- Deterministic camera-space diagnostic over 720
+remote Fibonacci-sphere directions. One, two, and three visible faces
+occur; zero and four are absent. The finite sample describes the
+classifier, not human visual
+probability.}\label{fig:visibility_statistics}
 \end{figure}
 
 \begin{figure}
 \centering
-\includegraphics[width=0.92\linewidth,height=0.46\textheight,keepaspectratio,alt={Project-level interpretive channels---Vision, Imagination, Relation, and Totality---mapped to formal indices while remaining separate from the tetrahedral implementation and from any historical claim that Blake used a coordinate system.}]{../figures/fourfold_channels.png}
-\caption{Project-level interpretive channels---Vision, Imagination,
-Relation, and Totality---mapped to formal indices while remaining
-separate from the tetrahedral implementation and from any historical
-claim that Blake used a coordinate system.}\label{fig:fourfold_channels}
+\includegraphics[width=0.92\linewidth,height=0.46\textheight,keepaspectratio,alt={INTERPRETIVE --- Project-level interpretive channels---Vision, Imagination, Relation, and Totality---mapped to formal indices while remaining separate from the tetrahedral implementation and from any historical claim that Blake used a coordinate system.}]{../figures/fourfold_channels.png}
+\caption{INTERPRETIVE --- Project-level interpretive channels---Vision,
+Imagination, Relation, and Totality---mapped to formal indices while
+remaining separate from the tetrahedral implementation and from any
+historical claim that Blake used a coordinate
+system.}\label{fig:fourfold_channels}
 \end{figure}

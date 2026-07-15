@@ -74,6 +74,9 @@ def load_evidence_claims(path: str | Path) -> tuple[EvidenceClaim, ...]:
             source_keys=tuple(record.get("source_keys", [])),
             status=EpistemicStatus(record["status"]),
             rights_status=record["rights_status"],
+            warrant_type=str(record.get("warrant_type", "")),
+            locators=tuple(record.get("locators", [])),
+            source_role=str(record.get("source_role", "")),
         )
         for record in load_yaml(path).get("claims", [])
     )
@@ -95,7 +98,7 @@ def validate_claim_ledger(path: str | Path, citation_keys: Iterable[str] = ()) -
         if claim_id in seen:
             errors.append(f"duplicate claim id: {claim_id}")
         seen.add(claim_id)
-        for field in ("statement", "status", "rights_status"):
+        for field in ("statement", "status", "rights_status", "warrant_type", "source_role"):
             if not record.get(field):
                 errors.append(f"{claim_id} missing {field}")
         try:
@@ -104,6 +107,9 @@ def validate_claim_ledger(path: str | Path, citation_keys: Iterable[str] = ()) -
             errors.append(f"{claim_id} has invalid epistemic status")
         if not record.get("source_keys"):
             errors.append(f"{claim_id} has no source keys")
+        locators = record.get("locators")
+        if not isinstance(locators, list) or not locators or any(not str(locator).strip() for locator in locators):
+            errors.append(f"{claim_id} must have non-empty locators")
         for source_key in record.get("source_keys", []):
             if known_citations and source_key not in known_citations:
                 errors.append(f"{claim_id} cites unknown source: {source_key}")
@@ -232,12 +238,15 @@ def validate_cover_manifest(path: str | Path) -> tuple[str, ...]:
         "rights_status",
         "release_posture",
         "alt_text",
+        "visual_provenance",
     )
     errors.extend(f"cover missing {field}" for field in required if not cover.get(field))
     if cover.get("rights_status") != "generated_project_asset":
         errors.append("cover must be marked generated_project_asset")
-    if cover.get("use") != "cover_only":
-        errors.append("cover must be marked cover_only")
+    if cover.get("use") != "cover_and_graphical_abstract":
+        errors.append("cover must be marked cover_and_graphical_abstract")
+    if not cover.get("display_role"):
+        errors.append("cover missing display_role")
     expected_sha = str(cover.get("source_sha256", ""))
     if not re.fullmatch(r"[0-9a-f]{64}", expected_sha):
         errors.append("cover has invalid SHA-256")
@@ -251,6 +260,122 @@ def validate_cover_manifest(path: str | Path) -> tuple[str, ...]:
         errors.append("cover source checksum does not match manifest")
     if source.is_file() and output.is_file() and sha256_file(source) != sha256_file(output):
         errors.append("cover source and output assets differ")
+    return tuple(errors)
+
+
+def validate_synergetics_university_ledger(
+    path: str | Path, citation_keys: Iterable[str] = ()
+) -> tuple[str, ...]:
+    """Validate article-level roles and citation-only boundaries."""
+
+    document = load_yaml(path)
+    known = set(citation_keys)
+    errors: list[str] = []
+    if document.get("schema_version") != 1:
+        errors.append("Synergetics University ledger must use schema_version 1")
+    records = document.get("records", [])
+    if not isinstance(records, list) or not records:
+        return ("Synergetics University ledger has no records",)
+    seen: set[str] = set()
+    for index, record in enumerate(records):
+        if not isinstance(record, dict):
+            errors.append(f"Synergetics University record {index} is not a mapping")
+            continue
+        key = str(record.get("citation_key", ""))
+        if not key:
+            errors.append(f"Synergetics University record {index} has no citation_key")
+            continue
+        if key in seen:
+            errors.append(f"duplicate Synergetics University citation key: {key}")
+        seen.add(key)
+        if known and key not in known:
+            errors.append(f"Synergetics University ledger cites unknown source: {key}")
+        for field in ("short_label", "url", "author", "year", "accessed", "role", "manuscript_sections", "claim_ids", "quote_locators"):
+            if not record.get(field):
+                errors.append(f"{key} missing {field}")
+        if record.get("rights_status") != "citation_only":
+            errors.append(f"{key} must be citation_only")
+        if not URL_RE.fullmatch(str(record.get("url", ""))):
+            errors.append(f"{key} has invalid URL")
+        if not DATE_RE.fullmatch(str(record.get("accessed", ""))):
+            errors.append(f"{key} has invalid accessed date")
+    if document.get("anchor_key") != "fullerconjecture2026":
+        errors.append("Synergetics University ledger anchor must be fullerconjecture2026")
+    return tuple(errors)
+
+
+def validate_title_map(path: str | Path, manuscript_dir: str | Path) -> tuple[str, ...]:
+    """Ensure the title map exactly describes manuscript headings."""
+
+    document = load_yaml(path)
+    errors: list[str] = []
+    entries = document.get("titles", [])
+    expected: list[tuple[str, int, str, str | None]] = []
+    for index, entry in enumerate(entries):
+        if not isinstance(entry, dict):
+            errors.append(f"title map entry {index} is not a mapping")
+            continue
+        file_name = str(entry.get("file", ""))
+        level = entry.get("level")
+        title = str(entry.get("title", ""))
+        anchor = entry.get("anchor")
+        if not file_name or level not in (1, 2) or not title:
+            errors.append(f"title map entry {index} is incomplete")
+            continue
+        if level == 1 and not anchor:
+            errors.append(f"title map H1 entry {index} has no preserved anchor")
+        file_path = Path(manuscript_dir) / file_name
+        if not file_path.is_file():
+            errors.append(f"title map file missing: {file_name}")
+            continue
+        expected.append((file_name, int(level), title, str(anchor) if anchor else None))
+    actual: list[tuple[str, int, str, str | None]] = []
+    for file_path in sorted(Path(manuscript_dir).glob("*.md")):
+        if file_path.name in {"AGENTS.md", "README.md", "SYNTAX.md"}:
+            continue
+        for line in file_path.read_text(encoding="utf-8").splitlines():
+            match = re.match(r"^(#{1,2})\s+(.+?)(?:\s+\{#([^}]+)\})?$", line)
+            if match:
+                actual.append((file_path.name, len(match.group(1)), match.group(2).strip(), match.group(3)))
+    if expected != actual:
+        errors.append("title map does not exactly match manuscript H1/H2 order")
+    return tuple(errors)
+
+
+def validate_publication_config(path: str | Path) -> tuple[str, ...]:
+    """Validate forthcoming DOI, ORCID, and configured cover metadata."""
+
+    document = load_yaml(path)
+    errors: list[str] = []
+    paper = document.get("paper", {})
+    authors = document.get("authors", [])
+    publication = document.get("publication", {})
+    if not isinstance(paper, dict) or not isinstance(paper.get("cover"), dict):
+        errors.append("paper.cover metadata is missing")
+    else:
+        image = str(paper["cover"].get("image", ""))
+        if image != "../output/figures/fourfold_vision_cover.png":
+            errors.append("paper.cover.image must point to the canonical output cover")
+        if paper["cover"].get("role") != "cover_and_graphical_abstract":
+            errors.append("paper.cover.role must be cover_and_graphical_abstract")
+    if not isinstance(authors, list) or not authors:
+        errors.append("publication config has no authors")
+    else:
+        for author in authors:
+            orcid = str(author.get("orcid", "")) if isinstance(author, dict) else ""
+            if not re.fullmatch(r"\d{4}-\d{4}-\d{4}-\d{4}", orcid):
+                errors.append("author ORCID must be a bare 16-digit ORCID identifier")
+    if not isinstance(publication, dict):
+        errors.append("publication config is not a mapping")
+    else:
+        if str(publication.get("doi", "")) != "":
+            errors.append("forthcoming publication DOI must remain empty until minted")
+        if publication.get("doi_status") != "forthcoming":
+            errors.append("publication DOI status must be forthcoming")
+        if not publication.get("repository_url"):
+            errors.append("publication repository_url is missing")
+        if not publication.get("doi_migration"):
+            errors.append("publication DOI migration instructions are missing")
     return tuple(errors)
 
 

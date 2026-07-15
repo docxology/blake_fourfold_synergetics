@@ -138,11 +138,12 @@
 
 \begin{document}
 
-\section{Computational atlas and visual
-system}\label{sec:computational_atlas}
+\section{The Executable Atlas: Geometry, Evidence, and the Golden
+Thread}\label{sec:computational_atlas}
 
-\begin{frame}[fragile,allowframebreaks]{Software layers}
-\protect\phantomsection\label{software-layers}
+\begin{frame}[fragile,allowframebreaks]{Pinned Surfaces and Local
+Adapters}
+\protect\phantomsection\label{pinned-surfaces-and-local-adapters}
 The project has four layers. \texttt{geometry.py} contains pure
 exact/rational geometry and float projection. \texttt{models.py} defines
 the public data contracts. \texttt{evidence.py} validates citations,
@@ -176,29 +177,32 @@ selected-file checksums and reports 0 missing selected symbols, so a
 passing geometry figure cannot conceal a changed adapter surface.
 \end{frame}
 
-\begin{frame}[allowframebreaks]{Invariants before interpretation}
-\protect\phantomsection\label{invariants-before-interpretation}
+\begin{frame}[allowframebreaks]{A Verification Gate Before
+Interpretation}
+\protect\phantomsection\label{a-verification-gate-before-interpretation}
 The generated invariant figure reports the checks that must pass before
 the interpretive figures are trusted: four vertices, four faces,
-positive volume, no more than three faces exposed in an orthographic
-camera frame, and four faces covered by the atlas. The results are shown
-in \breakseq{[@fig:quadray\_invariants]}.
+positive volume, exactly one, two, or three faces exposed in every
+accepted orthographic camera frame, and four faces covered by the atlas.
+The results are shown in \breakseq{[@fig:quadray\_invariants]}.
 
 \begin{figure}
 \centering
-\includegraphics[width=0.88\linewidth,height=0.46\textheight,keepaspectratio,alt={Computational gate for the formal bridge: tetrahedral structure, exact volume, Quadray/Cartesian round-trip normalization, atlas coverage, and the partial-view negative control. These checks certify the implementation, not a Blakean ontology.}]{../figures/quadray_invariants.png}
-\caption{Computational gate for the formal bridge: tetrahedral
-structure, exact volume, Quadray/Cartesian round-trip normalization,
-atlas coverage, and the partial-view negative control. These checks
-certify the implementation, not a Blakean
+\includegraphics[width=0.88\linewidth,height=0.46\textheight,keepaspectratio,alt={FORMAL --- Computational gate for the formal bridge: tetrahedral structure, exact volume, Quadray/Cartesian round-trip normalization, atlas coverage, and the partial-view negative control. These checks certify the implementation, not a Blakean ontology.}]{../figures/quadray_invariants.png}
+\caption{FORMAL --- Computational gate for the formal bridge:
+tetrahedral structure, exact volume, Quadray/Cartesian round-trip
+normalization, atlas coverage, and the partial-view negative control.
+These checks certify the implementation, not a Blakean
 ontology.}\label{fig:quadray_invariants}
 \end{figure}
 
 The browser viewer makes the same distinction interactively. It exposes
-camera azimuth and elevation, highlights visible faces, and labels
-latent faces. It is an interface for inspecting the model, not a
-replacement for the reproducible static figures. The viewer uses the
-same four basis vertices and face ordering as the Python implementation.
+camera azimuth and elevation, highlights visible faces, labels latent
+faces, and provides face-on/edge-oriented/vertex-oriented presets for
+cardinalities 1, 2, and 3. It is an interface for inspecting the model,
+not a replacement for the reproducible static figures. The viewer uses
+the same four basis vertices and face ordering as the Python
+implementation.
 
 The static atlas and the viewer have complementary epistemic roles. The
 static figures are versioned publication artifacts with captions and
@@ -209,8 +213,9 @@ statistic makes the same restriction machine-readable for downstream
 audits.
 \end{frame}
 
-\begin{frame}[allowframebreaks]{The golden-thread graph}
-\protect\phantomsection\label{the-golden-thread-graph}
+\begin{frame}[allowframebreaks]{A Readable Path Through a Radiating
+Graph}
+\protect\phantomsection\label{a-readable-path-through-a-radiating-graph}
 The argument graph is a second atlas. Its nodes are claims or
 transitions and its edges record relations such as comparative response,
 formal analogy, computational test, integration, and qualification. The
@@ -221,11 +226,12 @@ the historical limitation.
 
 \begin{figure}
 \centering
-\includegraphics[width=0.95\linewidth,height=0.46\textheight,keepaspectratio,alt={The selected golden-thread path is a readable traversal through a larger source-backed argument graph. Radiating alternatives, formal tests, tensions, and qualifications remain in the graph even when the manuscript presents one ordered route.}]{../figures/golden_thread_graph.png}
-\caption{The selected golden-thread path is a readable traversal through
-a larger source-backed argument graph. Radiating alternatives, formal
-tests, tensions, and qualifications remain in the graph even when the
-manuscript presents one ordered route.}\label{fig:golden_thread}
+\includegraphics[width=0.95\linewidth,height=0.46\textheight,keepaspectratio,alt={INTERPRETIVE --- The selected golden-thread path is a readable traversal through a larger source-backed argument graph. Radiating alternatives, formal tests, tensions, and qualifications remain in the graph even when the manuscript presents one ordered route.}]{../figures/golden_thread_graph.png}
+\caption{INTERPRETIVE --- The selected golden-thread path is a readable
+traversal through a larger source-backed argument graph. Radiating
+alternatives, formal tests, tensions, and qualifications remain in the
+graph even when the manuscript presents one ordered
+route.}\label{fig:golden_thread}
 \end{figure}
 
 This graph structure formalizes the Fuller Conjecture's presentational

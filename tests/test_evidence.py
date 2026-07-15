@@ -11,9 +11,12 @@ from fourfold_vision.evidence import (
     validate_cover_manifest,
     validate_fonds_manifest,
     validate_private_section_manifest,
+    validate_publication_config,
     validate_rights_gate,
     validate_source_ledger,
     validate_surface_manifest,
+    validate_synergetics_university_ledger,
+    validate_title_map,
     validate_upstream_metadata_audit,
     validate_upstream_manifest,
     write_provenance_manifest,
@@ -41,7 +44,10 @@ def test_project_ledgers_pass_private_build_validation() -> None:
     assert validate_claim_ledger(ROOT / "data/claim_ledger.yaml", citation_keys) == ()
     assert validate_cover_manifest(ROOT / "data/cover_manifest.yaml") == ()
     assert validate_bibliography(ROOT / "data/citation_ledger.yaml", ROOT / "manuscript/references.bib", ROOT / "manuscript") == ()
-    assert len(load_evidence_claims(ROOT / "data/claim_ledger.yaml")) == 13
+    assert validate_synergetics_university_ledger(ROOT / "data/synergetics_university_ledger.yaml", citation_keys) == ()
+    assert validate_title_map(ROOT / "data/title_map.yaml", ROOT / "manuscript") == ()
+    assert validate_publication_config(ROOT / "manuscript/config.yaml") == ()
+    assert len(load_evidence_claims(ROOT / "data/claim_ledger.yaml")) == 14
 
 
 def test_public_rights_gate_rejects_private_payloads() -> None:
@@ -54,7 +60,7 @@ def test_provenance_manifest_is_deterministic(tmp_path: Path) -> None:
     first = write_provenance_manifest(ROOT / "data/upstream_manifest.yaml", ROOT / "data/citation_ledger.yaml", tmp_path / "one.json")
     second = write_provenance_manifest(ROOT / "data/upstream_manifest.yaml", ROOT / "data/citation_ledger.yaml", tmp_path / "two.json")
     assert json.loads(first.read_text()) == json.loads(second.read_text())
-    assert json.loads(first.read_text())["citation_count"] == 46
+    assert json.loads(first.read_text())["citation_count"] == 50
 
 
 def test_provenance_manifest_can_include_project_ledgers(tmp_path: Path) -> None:
@@ -68,7 +74,7 @@ def test_provenance_manifest_can_include_project_ledgers(tmp_path: Path) -> None
     assert "data/claim_ledger.yaml" in document["ledger_checksums"]
     assert "data/cover_manifest.yaml" in document["ledger_checksums"]
     assert document["cover_artifact"]["sha256"] == "47e95339881029ebbf68bd60d40ae2a3fd78d4991bc972e429c5a542368fa1f9"
-    assert document["claim_ids"][-1] == "camera_space_visibility_diagnostic"
+    assert document["claim_ids"][-1] == "visibility_cardinality"
 
 
 def test_invalid_ledgers_report_missing_fields(tmp_path: Path) -> None:

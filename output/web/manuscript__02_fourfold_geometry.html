@@ -203,8 +203,10 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 id="sec:geometry">Four-fold vision and tetrahedral geometry</h1>
-<h2 id="a-qualified-analogy">A qualified analogy</h2>
+<h1 id="sec:geometry">The Tetrahedral Atlas: Quadray, Partiality, and
+Fourfold Form</h1>
+<h2 id="four-faces-four-aspects-one-qualified-analogy">Four Faces, Four
+Aspects, One Qualified Analogy</h2>
 <p>The tetrahedron is the smallest regular polyhedron with four faces
 and four vertices. In the implementation, the four vertices are the four
 Quadray basis vectors; the four <em>faces</em> are indexed opposite
@@ -220,7 +222,8 @@ Vision, Imagination, Relation, and Totality. They are deliberately not
 hard-coded into the geometry class. The geometry knows four indexed
 faces; the evidence layer records why a particular Blake or Fuller
 concept has been associated with a channel.</p>
-<h2 id="quadray-coordinates">Quadray coordinates</h2>
+<h2 id="four-rays-one-cartesian-space">Four Rays, One Cartesian
+Space</h2>
 <p>Let <span
 class="math inline">\(\mathbf{b}_1,\ldots,\mathbf{b}_4\)</span> be the
 tetrahedral basis. A Quadray point is represented as:</p>
@@ -241,8 +244,9 @@ precedents are documented by QuadMath and Symergetics [quadmath2025;
 symergetics2025]. These invariants establish that the model is
 internally coherent; they do not establish that tetrahedral geometry is
 Blake’s intended ontology.</p>
-<h2 id="unit-conventions-and-scale-discipline">Unit conventions and
-scale discipline</h2>
+<h2 id="units-first-why-83-is-not-1">Units First: Why <span
+class="math inline">\(8/3\)</span> Is Not <span
+class="math inline">\(1\)</span></h2>
 <p>The project’s local basis is deliberately simple rather than silently
 interchangeable with every upstream unit convention. Its four vectors
 are the even-parity sign combinations of unit Cartesian components, so
@@ -273,18 +277,22 @@ distinction is essential: without it, numerical agreement could be
 produced by unit drift rather than by a genuine invariant.</p>
 <figure id="fig:coordinate_conventions">
 <img src="../figures/coordinate_conventions.png" style="width:94.0%"
-alt="Declared coordinate and volume conventions across the local exact model, Symergetics, and the QuadCraft browser reference." />
-<figcaption>Declared coordinate and volume
+alt="FORMAL — Declared coordinate and volume conventions across the local exact model, Symergetics, and the QuadCraft browser reference." />
+<figcaption>FORMAL — Declared coordinate and volume
 conventions across the local exact model, Symergetics, and the QuadCraft
 browser reference. The table makes the scale boundary visible before any
 ratio or identity is compared.</figcaption>
 </figure>
-<h2 id="partial-view-and-total-atlas">Partial view and total atlas</h2>
+<h2 id="the-cardinality-of-a-view-one-two-or-three">The Cardinality of a
+View: One, Two, or Three</h2>
 <p>For a camera at position <span
 class="math inline">\(\mathbf{c}\)</span>, a face is visible when its
 outward normal has positive dot product with the direction from the face
-centroid to <span class="math inline">\(\mathbf{c}\)</span>. Each frame
-is therefore a partial observation. Four deterministic camera positions
+centroid to <span class="math inline">\(\mathbf{c}\)</span>. The
+admissible domain is the strictly exterior region of the tetrahedron:
+interior points, the centroid, and points on the closed hull are
+rejected by <code>TetrahedronModel.is_exterior_camera</code>. Each
+accepted frame is therefore partial. Four deterministic camera positions
 produce the atlas in [fig:observation_atlas]. The maximum number of
 visible faces in a frame is 3, while the atlas contains all 4 faces.</p>
 <p>The strict inequality is intentional. A camera lying exactly on a
@@ -305,35 +313,59 @@ V(\mathbf{c})=\{f\in
 F:\mathbf{n}_f\cdot(\mathbf{c}-\mathbf{g}_f)&gt;0\},\qquad
 L(\mathbf{c})=F\setminus V(\mathbf{c}).
 \]</span> {#eq:visibility_rule}</p>
+<p>For an exterior camera of a convex tetrahedron, the cardinality
+theorem used by the project is:</p>
+<p><span class="math display">\[
+1\leq |V(\mathbf{c})|\leq 3,\qquad \mathbf{c}\in\operatorname{Ext}(M).
+\]</span> {#eq:visibility_cardinality}</p>
+<p>The three canonical fixtures make the bound constructive. A face-on
+camera placed along one face normal exposes exactly one face; a camera
+oriented toward an edge exposes exactly two; and a camera directed
+toward a vertex exposes exactly three. A fourth exposed face is not a
+perspective possibility in this model. The sequence is shown in
+[fig:visibility_cardinality]. It matters that the one-face case is
+included: looking straight at one face is not an error or an exception,
+but the minimal valid exterior observation.</p>
 <p>For an atlas <span
 class="math inline">\(A=\{\mathbf{c}_1,\ldots,\mathbf{c}_m\}\)</span>,
 completeness is a coverage condition, not a claim of four-face
 visibility in any one frame:</p>
 <p><span class="math display">\[
 \bigcup_{i=1}^{m}V(\mathbf{c}_i)=F,\qquad
-\max_i|V(\mathbf{c}_i)|\leq 3.
+1\leq |V(\mathbf{c}_i)|\leq 3\quad\text{for every accepted }i.
 \]</span> {#eq:atlas_coverage}</p>
 <figure id="fig:fourfold_tetrahedron">
 <img src="../figures/fourfold_tetrahedron.png" style="width:78.0%"
-alt="Formal tetrahedral model: four indexed faces, with color used as a computational identifier rather than a Blakean category." />
-<figcaption>Formal tetrahedral model: four indexed
-faces, with color used as a computational identifier rather than a
-Blakean category. The model preserves the distinction between a
+alt="FORMAL — Formal tetrahedral model: four indexed faces, with color used as a computational identifier rather than a Blakean category." />
+<figcaption>FORMAL — Formal tetrahedral model: four
+indexed faces, with color used as a computational identifier rather than
+a Blakean category. The model preserves the distinction between a
 four-part state and any single perspective on it.</figcaption>
 </figure>
 <figure id="fig:observation_atlas">
 <img src="../figures/observation_atlas.png" style="width:92.0%"
-alt="Four deterministic orthographic camera frames." />
-<figcaption>Four deterministic orthographic camera
-frames. Saturated faces are classified as visible and pale faces are
-latent in each selected frame; the coordinated union, rather than any
-one view, covers all four faces.</figcaption>
+alt="FORMAL — Four deterministic orthographic camera frames." />
+<figcaption>FORMAL — Four deterministic orthographic
+camera frames. Saturated faces are classified as visible and pale faces
+are latent in each selected frame; the coordinated union, rather than
+any one view, covers all four faces.</figcaption>
+</figure>
+<figure id="fig:visibility_cardinality">
+<img src="../figures/visibility_cardinality_sequence.png"
+style="width:98.0%"
+alt="FORMAL — Canonical visibility sequence for the formal exterior classifier: face-on = one visible face, edge-oriented = two, and vertex-oriented = three." />
+<figcaption>FORMAL — Canonical visibility sequence
+for the formal exterior classifier: face-on = one visible face,
+edge-oriented = two, and vertex-oriented = three. Four-face coverage is
+reserved for the atlas-level union.</figcaption>
 </figure>
 <p>The atlas is the crucial qualification. It does not make every face
 visible at once. It preserves the object across coordinated
 observations, much as a systematic account can preserve relations that
 no single proposition contains. That is the precise sense in which the
-project uses “seeing all four sides.”</p>
+project uses “seeing all four sides.” The phrase refers to an atlas,
+invariant representation, or synchronous model; it never labels a single
+camera frame as four-face visibility.</p>
 <p>The visibility matrix makes the negative control explicit:
 <code>1</code> means visible in a particular frame and <code>0</code>
 means latent. The column-wise union is complete, but no row is allowed
@@ -342,21 +374,21 @@ the project’s four interpretive labels—Vision, Imagination, Relation,
 and Totality—without collapsing them into the face indices.</p>
 <figure id="fig:visibility_matrix">
 <img src="../figures/visibility_matrix.png" style="width:88.0%"
-alt="Binary visibility matrix for the formal observability rule: rows are camera frames, columns are indexed faces, and the column-wise union is the atlas coverage state." />
-<figcaption>Binary visibility matrix for the formal
-observability rule: rows are camera frames, columns are indexed faces,
-and the column-wise union is the atlas coverage state. A row of four
-visible faces is intentionally absent as a negative
+alt="FORMAL — Binary visibility matrix for the formal observability rule: rows are camera frames, columns are indexed faces, and the column-wise union is the atlas coverage state." />
+<figcaption>FORMAL — Binary visibility matrix for the
+formal observability rule: rows are camera frames, columns are indexed
+faces, and the column-wise union is the atlas coverage state. A row of
+four visible faces is intentionally absent as a negative
 control.</figcaption>
 </figure>
-<h2 id="a-finite-camera-space-statistic">A finite camera-space
-statistic</h2>
+<h2 id="sampling-the-exterior-a-diagnostic-not-a-psychology">Sampling
+the Exterior: A Diagnostic, Not a Psychology</h2>
 <p>The atlas is a constructive existence result: these selected frames
 cover all four faces. It does not by itself describe the distribution of
 face counts over directions. To make that distinction measurable, the
 build samples 720 midpoints of a deterministic Fibonacci sphere and
 places the camera on a remote exterior sphere. If <span
-class="math inline">\(k_i=|V(mathbf{c}_i)|\)</span>, the diagnostic
+class="math inline">\(k_i=|V(\mathbf{c}_i)|\)</span>, the diagnostic
 reports:</p>
 <p><span class="math display">\[
 \bar{k}=\frac{1}{N}\sum_{i=1}^{N}k_i,
@@ -374,16 +406,16 @@ remote-camera choice removes the otherwise confounding case in which a
 camera sphere intersects the tetrahedron itself.</p>
 <figure id="fig:visibility_statistics">
 <img src="../figures/visibility_statistics.png" style="width:88.0%"
-alt="Deterministic camera-space diagnostic over 720 remote Fibonacci-sphere directions." />
-<figcaption>Deterministic camera-space diagnostic
-over 720 remote Fibonacci-sphere directions. One, two, and three visible
-faces occur; zero and four are absent. The finite sample describes the
-classifier, not human visual probability.</figcaption>
+alt="FORMAL — Deterministic camera-space diagnostic over 720 remote Fibonacci-sphere directions." />
+<figcaption>FORMAL — Deterministic camera-space
+diagnostic over 720 remote Fibonacci-sphere directions. One, two, and
+three visible faces occur; zero and four are absent. The finite sample
+describes the classifier, not human visual probability.</figcaption>
 </figure>
 <figure id="fig:fourfold_channels">
 <img src="../figures/fourfold_channels.png" style="width:92.0%"
-alt="Project-level interpretive channels—Vision, Imagination, Relation, and Totality—mapped to formal indices while remaining separate from the tetrahedral implementation and from any historical claim that Blake used a coordinate system." />
-<figcaption>Project-level interpretive
+alt="INTERPRETIVE — Project-level interpretive channels—Vision, Imagination, Relation, and Totality—mapped to formal indices while remaining separate from the tetrahedral implementation and from any historical claim that Blake used a…" />
+<figcaption>INTERPRETIVE — Project-level interpretive
 channels—Vision, Imagination, Relation, and Totality—mapped to formal
 indices while remaining separate from the tetrahedral implementation and
 from any historical claim that Blake used a coordinate

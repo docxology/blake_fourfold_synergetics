@@ -1,6 +1,6 @@
-# Computational atlas and visual system {#sec:computational_atlas}
+# The Executable Atlas: Geometry, Evidence, and the Golden Thread {#sec:computational_atlas}
 
-## Software layers
+## Pinned Surfaces and Local Adapters
 
 The project has four layers. `geometry.py` contains pure exact/rational
 geometry and float projection. `models.py` defines the public data contracts.
@@ -33,20 +33,22 @@ analysis records {{SURFACE_CHECKSUMS}} selected-file checksums and reports
 {{MISSING_SURFACE_SYMBOLS}} missing selected symbols, so a passing geometry
 figure cannot conceal a changed adapter surface.
 
-## Invariants before interpretation
+## A Verification Gate Before Interpretation
 
 The generated invariant figure reports the checks that must pass before the
 interpretive figures are trusted: four vertices, four faces, positive volume,
-no more than three faces exposed in an orthographic camera frame, and four
-faces covered by the atlas. The results are shown in [@fig:quadray_invariants].
+exactly one, two, or three faces exposed in every accepted orthographic camera
+frame, and four faces covered by the atlas. The results are shown in
+[@fig:quadray_invariants].
 
-![Computational gate for the formal bridge: tetrahedral structure, exact volume, Quadray/Cartesian round-trip normalization, atlas coverage, and the partial-view negative control. These checks certify the implementation, not a Blakean ontology.](../output/figures/quadray_invariants.png){#fig:quadray_invariants width=88%}
+![FORMAL — Computational gate for the formal bridge: tetrahedral structure, exact volume, Quadray/Cartesian round-trip normalization, atlas coverage, and the partial-view negative control. These checks certify the implementation, not a Blakean ontology.](../output/figures/quadray_invariants.png){#fig:quadray_invariants width=88%}
 
 The browser viewer makes the same distinction interactively. It exposes camera
-azimuth and elevation, highlights visible faces, and labels latent faces. It is
-an interface for inspecting the model, not a replacement for the reproducible
-static figures. The viewer uses the same four basis vertices and face ordering
-as the Python implementation.
+azimuth and elevation, highlights visible faces, labels latent faces, and
+provides face-on/edge-oriented/vertex-oriented presets for cardinalities 1, 2,
+and 3. It is an interface for inspecting the model, not a replacement for the
+reproducible static figures. The viewer uses the same four basis vertices and
+face ordering as the Python implementation.
 
 The static atlas and the viewer have complementary epistemic roles. The static
 figures are versioned publication artifacts with captions and registry metadata;
@@ -55,7 +57,7 @@ is allowed to imply that rotating a model produces simultaneous optical access
 to four faces. The generated JSON statistic makes the same restriction
 machine-readable for downstream audits.
 
-## The golden-thread graph
+## A Readable Path Through a Radiating Graph
 
 The argument graph is a second atlas. Its nodes are claims or transitions and
 its edges record relations such as comparative response, formal analogy,
@@ -64,7 +66,7 @@ one path: the presentation problem leads to Blake’s fourfold critique, then to
 the tetrahedral grammar, the partial-observation atlas, the philosophical-system
 claim, and finally the historical limitation.
 
-![The selected golden-thread path is a readable traversal through a larger source-backed argument graph. Radiating alternatives, formal tests, tensions, and qualifications remain in the graph even when the manuscript presents one ordered route.](../output/figures/golden_thread_graph.png){#fig:golden_thread width=95%}
+![INTERPRETIVE — The selected golden-thread path is a readable traversal through a larger source-backed argument graph. Radiating alternatives, formal tests, tensions, and qualifications remain in the graph even when the manuscript presents one ordered route.](../output/figures/golden_thread_graph.png){#fig:golden_thread width=95%}
 
 This graph structure formalizes the Fuller Conjecture’s presentational problem.
 The path is sequential because a reader needs an order; the graph remains

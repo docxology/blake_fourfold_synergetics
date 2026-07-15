@@ -1,5 +1,5 @@
-\frametitle{Software layers}
-\protect\phantomsection\label{software-layers}
+\frametitle{Pinned Surfaces and Local Adapters}
+\protect\phantomsection\label{pinned-surfaces-and-local-adapters}
 The project has four layers. \texttt{geometry.py} contains pure
 exact/rational geometry and float projection. \texttt{models.py} defines
 the public data contracts. \texttt{evidence.py} validates citations,

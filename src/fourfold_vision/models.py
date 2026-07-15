@@ -16,6 +16,7 @@ class EpistemicStatus(str, Enum):
     FORMAL = "formal"
     INTERPRETIVE = "interpretive"
     SOFTWARE = "software"
+    RIGHTS_RELATED = "rights-related"
 
 
 @dataclass(frozen=True)
@@ -72,6 +73,8 @@ class ObservationFrame:
         latent = tuple(self.latent_faces)
         if any(face not in range(4) for face in (*visible, *latent)):
             raise ValueError("face indices must be in the range 0..3")
+        if not 1 <= len(visible) <= 3:
+            raise ValueError("an exterior observation must expose one, two, or three faces")
         if tuple(sorted(set(visible))) != visible or tuple(sorted(set(latent))) != latent:
             raise ValueError("visible and latent faces must be sorted and duplicate-free")
         if set(visible) & set(latent):
@@ -91,6 +94,12 @@ class ObservationFrame:
     @property
     def observability(self) -> float:
         return len(self.visible_faces) / 4.0
+
+    @property
+    def cardinality(self) -> int:
+        """Return the number of faces exposed by this partial observation."""
+
+        return len(self.visible_faces)
 
 
 @dataclass(frozen=True)
@@ -165,6 +174,9 @@ class EvidenceClaim:
     source_keys: tuple[str, ...]
     status: EpistemicStatus
     rights_status: str
+    warrant_type: str = ""
+    locators: tuple[str, ...] = ()
+    source_role: str = ""
 
 
 @dataclass(frozen=True)

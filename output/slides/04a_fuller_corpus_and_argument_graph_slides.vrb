@@ -1,5 +1,5 @@
-\frametitle{A private corpus as a rights-aware evidence surface}
-\protect\phantomsection\label{a-private-corpus-as-a-rights-aware-evidence-surface}
+\frametitle{Metadata Without Leakage}
+\protect\phantomsection\label{metadata-without-leakage}
 The private \breaktt{docxology/synergetics} repository is used as a
 corpus of section identifiers and provenance metadata, not as an
 unbounded text source. The project records fourteen section manifests at

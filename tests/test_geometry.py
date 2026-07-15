@@ -3,10 +3,12 @@ from fractions import Fraction
 import pytest
 
 from fourfold_vision.geometry import (
+    BASIS,
     FACE_VERTICES,
     QuadrayPoint,
     TetrahedronModel,
     build_fourfold_atlas,
+    canonical_visibility_cases,
     compute_observability,
     project_tetrahedron,
     tetrahedron_edges,
@@ -44,6 +46,28 @@ def test_tetrahedron_geometry_and_visibility() -> None:
         model.face_normal(4)
     with pytest.raises(ValueError):
         TetrahedronModel(vertices=((0, 0, 0),) * 4)
+
+
+def test_canonical_visibility_cases_cover_one_two_three_faces() -> None:
+    model = TetrahedronModel()
+    cases = canonical_visibility_cases(model)
+    assert tuple(cases) == ("face-on (1)", "edge-oriented (2)", "vertex-oriented (3)")
+    assert tuple(frame.cardinality for frame in cases.values()) == (1, 2, 3)
+    assert all(model.is_exterior_camera(frame.camera) for frame in cases.values())
+    assert model.is_exterior_camera((0.0, 0.0, 0.0)) is False
+    with pytest.raises(ValueError):
+        model.visible_faces((0.0, 0.0, 0.0))
+
+
+def test_visibility_and_projection_are_centroid_aware_for_translated_tetrahedron() -> None:
+    offset = (Fraction(17), Fraction(-9), Fraction(23))
+    vertices = tuple(tuple(vertex[index] + offset[index] for index in range(3)) for vertex in BASIS)
+    model = TetrahedronModel(vertices=vertices)
+    camera = tuple(float(value) + 100.0 for value in model.centroid)
+    frame = project_tetrahedron(model, camera)
+    assert 1 <= frame.cardinality <= 3
+    assert model.is_exterior_camera(camera)
+    assert len(frame.projected_vertices) == 4
 
 
 def test_projection_and_complete_atlas() -> None:

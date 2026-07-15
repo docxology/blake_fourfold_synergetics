@@ -1,4 +1,4 @@
-\frametitle{Adapters instead of vendored engines}
+\frametitle{Adapters Instead of Vendored Engines}
 \protect\phantomsection\label{adapters-instead-of-vendored-engines}
 The project's software architecture follows a private-first, public-safe
 posture. Public repositories are acquired at pinned commits and narrowed

@@ -1,6 +1,6 @@
-# Blake corpus, Fuller corpus, and provenance {#sec:evidence}
+# Fonds, Sources, and Warrants: A Rights-Aware Blake–Fuller Corpus {#sec:evidence}
 
-## Prior Blake work as an evidence network
+## Seven Blake Studies, Seven Jobs in the Argument
 
 The project treats previous work as a connected evidence network.
 The matrix in [@fig:blake_evidence_matrix] records each paper’s substantive
@@ -12,7 +12,7 @@ discipline [@mappingblake2026], and the agent–niche relation
 [@agentandniche2025]. The eighth Blake-related fond is therefore present in the
 matrix and ledger rather than silently omitted.
 
-## Evidence hierarchy and non-transferable warrants
+## Warrants That Do Not Transfer
 
 The paper’s central discipline is not simply “more citations.” It is a rule
 about what each kind of evidence is allowed to warrant:
@@ -30,12 +30,12 @@ This hierarchy prevents a common category error: a formal diagram can clarify a
 comparison without becoming evidence for the historical proposition that
 motivated it. `claim_ledger.yaml` and the argument graph encode that boundary.
 
-![Blake portfolio evidence matrix: each prior work has a substantive role in the present argument, while primary texts, interpretive scholarship, software diagnostics, and release status remain distinct evidence layers.](../output/figures/blake_evidence_matrix.png){#fig:blake_evidence_matrix width=88%}
+![HISTORICAL — Blake portfolio evidence matrix: each prior work has a substantive role in the present argument, while primary texts, interpretive scholarship, software diagnostics, and release status remain distinct evidence layers.](../output/figures/blake_evidence_matrix.png){#fig:blake_evidence_matrix width=88%}
 
 The public `blake` ledger and diagnostics support reproducible corpus claims
 without granting permission to redistribute provider materials.
 
-## Fuller’s Synergetics corpus
+## The Fuller Corpus: Primary Text, Private Metadata, Public Limits
 
 The private Synergetics repository contributes fourteen section identifiers,
 blob hashes, byte sizes, figure provenance, and derived metadata aggregates.
@@ -46,9 +46,9 @@ metadata-derived aggregate rather than a transcription or facsimile of a
 private source. The public boundary is tested by the rights matrix and the
 private manifest’s explicit `metadata_only` release posture.
 
-![Rights-safe aggregate of private Fuller section identifiers: the plot uses manifest metadata such as byte size and section identity, contains no private text or raw figure payload, and therefore supports provenance rather than substantive quotation.](../output/figures/fuller_section_aggregate.png){#fig:fuller_section_aggregate width=90%}
+![RIGHTS — Rights-safe aggregate of private Fuller section identifiers: the plot uses manifest metadata such as byte size and section identity, contains no private text or raw figure payload, and therefore supports provenance rather than substantive quotation.](../output/figures/fuller_section_aggregate.png){#fig:fuller_section_aggregate width=90%}
 
-## DOI drift as evidence, not clerical noise
+## DOI Drift as Scholarly Evidence
 
 The upstream audit found two families of identifiers in the QuadMath and
 Symergetics surfaces. Each family contains a paper-level record and a
@@ -73,7 +73,7 @@ This is a small but important instance of the paper’s thesis: a trustworthy
 whole is not one that erases local disagreement, but one that keeps the
 relations among records inspectable.
 
-## Rights as part of the scholarly argument
+## Rights Are Part of the Argument
 
 The rights matrix distinguishes project code, provider-supplied Blake payloads,
 private Fuller records, and generated geometry. Public preflight rejects raw

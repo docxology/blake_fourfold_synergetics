@@ -1,5 +1,5 @@
-\frametitle{Against single closure}
-\protect\phantomsection\label{against-single-closure}
+\frametitle{Newton's Sleep and the Problem of Closure}
+\protect\phantomsection\label{newtons-sleep-and-the-problem-of-closure}
 Blake's four-fold vocabulary is not imported as a hidden coordinate
 system. It is treated as a problem of perceptual closure. The MathArt
 Blake work makes the association between four-fold vision, tetrahedral
@@ -7,7 +7,15 @@ mnemonic form, and the limits of Newtonian single vision explicit
 \breakseq{[@mathartblake2024]}. \emph{The Doors of Perception are the Threshold
 of Prediction} extends this into a hierarchical account of seeing in
 which an aperture is also a model-dependent threshold
-\breakseq{[@doorsperception2026]}.
+\breakseq{[@doorsperception2026]}. Ault's \emph{Visionary Physics} is a useful
+scholarly counterweight to a simplistic Blake-versus-science story: its
+chapter architecture treats Blake's response as an active reworking of
+Newtonian coherence, identity, universality, and optics
+\breakseq{[@ault1974visionaryphysics]}. Davies similarly frames ``Newton's
+sleep'' as a question about science, poetry, imagination, and progress
+rather than as an invitation to discard science
+\breakseq{[@davies2024singlevision]}. The project therefore reads single vision
+as a closure mechanism, not as a synonym for empirical method.
 
 The present paper formalizes only the relation among partiality, latent
 structure, and reconstruction. Its \texttt{FourfoldState} keeps four

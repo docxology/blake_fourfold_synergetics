@@ -5,13 +5,17 @@ Conjecture: a line of reasoning can present Buckminster Fuller’s Synergetics a
 a philosophical system. It places William Blake’s four-fold vision in a
 qualified structural analogy with tetrahedral totality, Quadray coordinates,
 and the distinction between partial observation and synchronous integration.
+The exact formal guardrail is: for a non-degenerate convex tetrahedron and a
+strictly exterior camera, one frame exposes exactly 1, 2, or 3 faces—never 4.
+Four-face completeness is atlas-level coverage only.
 
 The project is private-first. Public code dependencies are pinned by commit;
 the private `docxology/synergetics` corpus is represented only through
 rights-cleared metadata and derived aggregates.
 
-The manuscript now includes a dedicated Kirby Urner/Quadray lineage chapter
-and a related-scholarship cluster around the Fuller Conjecture. Urner’s
+The manuscript now includes a dedicated Kirby Urner/Quadray lineage chapter,
+an article-level `data/synergetics_university_ledger.yaml`, and a title-map
+contract that keeps headings and anchors synchronized. Urner’s
 technical essays are used for coordinate, relational-shape, volume, and
 combinatorial background; the Synergetics University articles are used for
 the Conjecture’s close reading, media ecology, figure/ground, historical
@@ -35,11 +39,21 @@ uv run pytest tests/ --cov=src/fourfold_vision --cov-fail-under=90
 
 The manuscript is under `manuscript/`, generated figures are under
 `output/figures/`, and the browser viewer is written to `output/web/`.
-The build currently generates ten deterministic registry figures, a versioned
-comprehensive cover image, a machine-readable visibility diagnostic, and the interactive viewer, with
+The build currently generates twelve deterministic registry figures plus a
+versioned comprehensive cover image, a one/two/three-face cardinality sequence,
+a Synergetics University role matrix, a machine-readable visibility diagnostic,
+and the interactive viewer, with
 `data/claim_ledger.yaml`, `data/cover_manifest.yaml`, and
 `data/upstream_metadata_audit.yaml`, and `output/data/provenance_manifest.json`
 providing the claim-to-source and ledger-checksum surfaces.
+
+Publication metadata is renderer-safe: the author ORCID is propagated as the
+bare identifier `0000-0001-6232-9096`, while the DOI remains an empty field with
+`doi_status: forthcoming` until a DOI is minted. The configured cover at
+`paper.cover.image` is the canonical PDF title-page artwork; the Markdown image
+is retained for source and HTML readability. Its BeCreative provenance is
+recorded in `data/cover_manifest.yaml`, and the artwork is explicitly editorial,
+not historical Blake evidence.
 
 ## Upstream surfaces
 
@@ -67,7 +81,15 @@ workflow runs the public-upstream acquisition and the same no-mock test gate;
 private corpus access is never required for CI.
 
 The new `output/data/visibility_statistics.json` is a finite diagnostic over
-720 deterministic Fibonacci-sphere directions. It reports the distribution of
-one, two, and three visible faces for remote camera directions. It is a formal
-classifier diagnostic—not a probability model of human vision—and the
+720 deterministic Fibonacci-sphere directions. It retains zero and four as
+negative-control bins but declares the valid exterior domain `{1, 2, 3}`. It is
+a formal classifier diagnostic—not a probability model of human vision—and the
 manuscript labels it accordingly.
+
+Render through the sibling template checkout after linking this project:
+
+```bash
+cd ../../../template
+uv run python -m infrastructure.orchestration link-projects
+uv run python scripts/03_render_pdf.py --project working/blake_fourfold_synergetics
+```

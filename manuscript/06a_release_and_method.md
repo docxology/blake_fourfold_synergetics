@@ -1,6 +1,6 @@
-# Software architecture, release boundaries, and accessible form {#sec:release}
+# Release and Method: Adapters, Interfaces, and the Ethics of Access {#sec:release}
 
-## Adapters instead of vendored engines
+## Adapters Instead of Vendored Engines
 
 The project’s software architecture follows a private-first, public-safe
 posture. Public repositories are acquired at pinned commits and narrowed by
@@ -16,7 +16,7 @@ generated variables, resolved Markdown, figures, and rendered PDF are
 successive states with validation gates, an approach consonant with the
 Markdown Decision Process [@markdowndecisionprocess2025].
 
-## The visual interface as a research instrument
+## The Visual Interface as a Research Instrument
 
 QuadCraft’s JavaScript coordinate and projection logic is used as a declared
 reference surface for a dependency-free browser viewer. The viewer’s small
@@ -41,7 +41,7 @@ typeset in the manuscript. The image can therefore carry atmosphere and
 conceptual compression without becoming a rasterized source citation or a
 barrier to text extraction.
 
-## What public means here
+## What Public Means Here
 
 Public-safe does not mean source-free. It means that the public artifact can
 reconstruct the project’s code, pins, ledgers, generated geometry, and

@@ -15,6 +15,11 @@ results, the QuadCraft identity-suite outcome, local HEAD/pin comparisons, and
 selected-symbol availability. This makes the adapter boundary inspectable
 without importing a complete upstream engine into the project.
 
+`data/synergetics_university_ledger.yaml` adds article-level reception roles,
+manuscript reach, claim IDs, and quote/argument locators; the Fuller Conjecture
+is the anchor and its canonical Substack URL is tested. `data/title_map.yaml`
+controls the revised manuscript headings without changing explicit anchors.
+
 DOI identity is a separate provenance layer. `data/upstream_metadata_audit.yaml`
 records the manuscript-facing paper DOI, the companion software-release DOI,
 the earlier version identifier where present, the repository locations in which
@@ -24,7 +29,10 @@ ledger. A paper citation therefore does not silently stand in for a code
 release, and a repository README does not silently override a versioned paper
 record.
 
-The scholarly provenance is intentionally layered. Kirby Urner’s public
+The scholarly provenance is intentionally layered. Donald Ault, Amy Edmondson,
+Keith Davies, Luisa Calè, David Groves, and David Erdman are used as identified
+scholarly controls for Blake/Newton, Fullerian geometry, changing viewpoints,
+fourfold vocabulary, and the critical edition. Kirby Urner’s public
 Quadray essays are cited as a technical/pedagogical lineage for tetrahedral
 coordinates, relational shape records, volume, and combinatorial paths. The
 Synergetics University Substack cluster is cited as contemporary interpretive
@@ -41,6 +49,14 @@ it records the image checksum, alt text, generator, and private-first release
 posture. The validator confirms that the versioned source asset and generated
 output copy are identical. The cover is editorial compression, never evidence
 for a historical or mathematical claim.
+
+The cover workflow uses the retained BeCreative-generated composition as the
+canonical graphical abstract. `paper.cover.image` points to the generated
+output so the template title page displays it; the Markdown image remains a
+source-readable duplicate. The forthcoming DOI is represented by an empty
+renderer-safe `publication.doi` and explicit `publication.doi_status`, never by
+`None`, a placeholder, or an invented DOI. The ORCID is bare in YAML for the
+renderer and canonicalized as a URL in `CITATION.cff`.
 
 The implementation does not vendor complete upstream repositories. A future
 adapter may acquire a pinned revision locally, but generated output must retain

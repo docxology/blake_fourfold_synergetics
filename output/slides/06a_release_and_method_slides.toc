@@ -1,1 +1,1 @@
-\beamer@sectionintoc {1}{Software architecture, release boundaries, and accessible form}{1}{0}{1}
+\beamer@sectionintoc {1}{Release and Method: Adapters, Interfaces, and the Ethics of Access}{1}{0}{1}

@@ -1,4 +1,4 @@
-# Software, data, and reproducibility {#sec:reproducibility}
+# Reproducibility: From Pinned Surfaces to a Public Artifact {#sec:reproducibility}
 
 The project contains {{CITATION_COUNT}} ledger entries and a golden thread of
 {{GOLDEN_THREAD_NODES}} nodes. Its fonds register contains {{LOCAL_FONDS}}

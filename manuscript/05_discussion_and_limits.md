@@ -1,6 +1,6 @@
-# Discussion, implications, and limits {#sec:discussion}
+# Discussion: Synchronous Form, Historical Limits, and Consequences {#sec:discussion}
 
-## Synchronous omni-rational form
+## Synchronous Form Without Omniscience
 
 This paper uses “synchronous omni-rational form” for a representation that:
 
@@ -34,7 +34,7 @@ route through *Synergetics*. Its value is negative as much as positive: a form
 is more comprehensive when it can display what it excludes, what it leaves
 latent, and which normalization it has chosen.
 
-## Blake, Fuller, and Active Inference
+## Perception, Prediction, and Ecological Constraint
 
 The earlier Doors of Perception paper and Active Inference make it possible to
 describe perception as inference under a generative model
@@ -50,7 +50,7 @@ places it within process philosophy [@systemsprocesses2025]. These are
 interpretive supports, not evidence that Blake or Fuller used contemporary
 Active Inference terminology.
 
-## Objections and replies
+## Objections That Strengthen the Model
 
 The comparison is most useful when its strongest objections remain inside the
 model:
@@ -64,7 +64,7 @@ model:
 | Exact arithmetic may give the analogy a false aura of proof. | The tests certify implementation invariants only. They constrain interpretation; they do not decide literary meaning or philosophical truth. |
 | A frequency plot may be read as a theory of seeing. | The statistic samples a formal classifier over remote directions; its caption, JSON status, and manuscript prose explicitly deny psychophysical scope. |
 
-## A stronger alternative reading
+## The Strongest Alternative: Do We Need the Tetrahedron?
 
 A skeptical reader might argue that Calè’s reconstructive account already
 supplies the relevant visual theory, making the tetrahedron unnecessary. That
@@ -87,7 +87,7 @@ its precision comes from and where that precision stops.
 These replies are negative controls: they prevent a formal or visual result from
 silently expanding the claim’s scope.
 
-## What the analogy does not prove
+## The Negative Knowledge of the Analogy
 
 The project does not prove that Blake possessed a tetrahedral ontology, that
 Fuller derived his system from Blake, or that Quadray is the uniquely correct
@@ -99,7 +99,7 @@ represent blind spots, disputed sources, and unlicensed payloads. Bimetalism
 and BlakeJiang show how single vision can become valuation or cognitive capture
 [@bimetalism2026; @blakejiang2026].
 
-## The Fuller Conjecture revisited
+## Returning to the Conjecture
 
 The golden thread has a concrete form. Fuller’s vision can be presented as a
 philosophical system when presentation means a coupled graph and path, geometry

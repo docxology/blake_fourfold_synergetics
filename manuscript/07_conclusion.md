@@ -1,4 +1,4 @@
-# Conclusion {#sec:conclusion}
+# Conclusion: Seeing One, Two, or Three—and Keeping Four in View {#sec:conclusion}
 
 The paper’s central claim is deliberately qualified: Blake’s fourfold vision,
 anchored in the 1802 Butts letter, is structurally analogous to a tetrahedral
@@ -9,8 +9,10 @@ they do not prove a historical identity between Blake and Fuller.
 The Fuller Conjecture becomes tractable when presentation is a coupled graph,
 atlas, and golden thread: the graph preserves branches, the atlas preserves
 four faces across partial views, and the thread provides a route through the
-state. Exact arithmetic, upstream execution, citation ledgers, and rights gates
-keep the metaphor checkable.
+state. Formally, an accepted exterior frame exposes one, two, or three faces;
+the number four belongs to the atlas-level union, never to a single view.
+Exact arithmetic, upstream execution, citation ledgers, and rights gates keep
+the metaphor checkable.
 
 Synchronous omni-rational form is therefore a state that retains mutually
 conditioning aspects, relations, and evidentiary limits while permitting

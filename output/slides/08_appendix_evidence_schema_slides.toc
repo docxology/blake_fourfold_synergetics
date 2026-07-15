@@ -1,1 +1,1 @@
-\beamer@sectionintoc {1}{Appendix: claim types, evidence obligations, and release states}{1}{0}{1}
+\beamer@sectionintoc {1}{Appendix: Evidence Obligations, Claim Types, and Release States}{1}{0}{1}

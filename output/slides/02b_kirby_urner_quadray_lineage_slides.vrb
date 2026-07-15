@@ -1,5 +1,5 @@
-\frametitle{From points to relational objects}
-\protect\phantomsection\label{from-points-to-relational-objects}
+\frametitle{Shapes as Relations, Not Inventories}
+\protect\phantomsection\label{shapes-as-relations-not-inventories}
 Urner's \emph{Quadrays and the Concentric Hierarchy} treats polyhedra as
 relational data: points are stored as four-tuples and shapes as
 collections of edges \breakseq{[@urner1997shapes]}. This is a direct antecedent

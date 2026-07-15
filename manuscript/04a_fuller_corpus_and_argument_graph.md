@@ -1,6 +1,6 @@
-# Fuller’s corpus, metadata, and the argument graph {#sec:fuller_corpus}
+# The Fuller Fonds as Graph: Metadata, Tensions, and Traversal {#sec:fuller_corpus}
 
-## A private corpus as a rights-aware evidence surface
+## Metadata Without Leakage
 
 The private `docxology/synergetics` repository is used as a corpus of section
 identifiers and provenance metadata, not as an unbounded text source. The
@@ -25,7 +25,7 @@ the private corpus contributes provenance, partitioning, and release
 discipline. This is a deliberately weaker claim, but it is the claim the
 available rights surface can honestly support.
 
-## A graph of claims, sources, and tensions
+## The Graph Behind the Golden Thread
 
 The argument graph joins the Fuller Conjecture, Blake’s perceptual plurality,
 formal tetrahedral geometry, the computational atlas, fonds and ledgers, the

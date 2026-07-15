@@ -20,6 +20,8 @@ def test_camera_sampling_and_visibility_statistics_are_deterministic(tmp_path) -
     assert sum(statistics.distribution.values()) == 120
     assert statistics.distribution[4] == 0
     assert statistics.distribution[0] == 0
+    assert statistics.allowed_cardinalities == (1, 2, 3)
+    assert statistics.camera_domain == "strictly_exterior_remote_sphere"
     assert 1.9 < float(statistics.mean_visible_faces) < 2.1
     assert 0.475 < float(statistics.mean_observability) < 0.525
     output = write_visibility_statistics(tmp_path / "visibility.json", samples=120)

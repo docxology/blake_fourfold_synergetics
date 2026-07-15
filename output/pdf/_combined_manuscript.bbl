@@ -1,9 +1,15 @@
-\begin{thebibliography}{45}
+\begin{thebibliography}{49}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Ault(1974)]{ault1974visionaryphysics}
+Donald~D. Ault.
+\newblock \emph{Visionary Physics: Blake's Response to Newton}.
+\newblock University of Chicago Press, 1974.
+\newblock URL \url{https://catalog.library.tamu.edu/Record/in00000158527/TOC}.
 
 \bibitem[Blake(1793)]{blake1793marriage}
 William Blake.
@@ -54,6 +60,14 @@ Luisa Calè.
 \newblock \doi{10.1086/720423}.
 \newblock URL \url{https://eprints.bbk.ac.uk/id/eprint/47535/3/47535.pdf}.
 
+\bibitem[Davies(2024)]{davies2024singlevision}
+Keith~G. Davies.
+\newblock \emph{William Blake, the Single Vision, and Newton's Sleep: A History
+  of Science, Poetry, and Progress}.
+\newblock Routledge, 2024.
+\newblock URL
+  \url{https://www.routledge.com/William-Blake-the-Single-Vision-and-Newtons-Sleep-A-History-of-Science-Poetry-and-Progress/Davies/p/book/9781032459202}.
+
 \bibitem[Diotallevi(2026{\natexlab{a}})]{synu_openletter2026}
 Dante Diotallevi.
 \newblock An open letter to daniel ari friedman, 2026{\natexlab{a}}.
@@ -83,6 +97,20 @@ Andrew Djuwidja and Daniel Friedman.
 \newblock Graphspeak: of language and handshake, 2025.
 \newblock URL
   \url{https://github.com/docxology/docxology/tree/main/papers/2025_Graphspeak}.
+
+\bibitem[Edmondson(1987)]{edmondson1987fuller}
+Amy~C. Edmondson.
+\newblock \emph{A Fuller Explanation: The Synergetic Geometry of R. Buckminster
+  Fuller}.
+\newblock Birkhäuser, 1987.
+\newblock \doi{10.1007/978-1-4684-7485-5}.
+\newblock URL \url{https://link.springer.com/book/10.1007/978-1-4684-7485-5}.
+
+\bibitem[Erdman(1988)]{erdman1988completeblake}
+editor Erdman, David~V.
+\newblock \emph{The Complete Poetry and Prose of William Blake}.
+\newblock Anchor Books, 1988.
+\newblock URL \url{https://bq.blakearchive.org/18.1.erdman}.
 
 \bibitem[Friedman and Smékal(2023)]{generativeresearchteams2023}
 Daniel Friedman and Jakub Smékal.

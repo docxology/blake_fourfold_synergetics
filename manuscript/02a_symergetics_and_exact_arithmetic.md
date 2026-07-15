@@ -1,6 +1,6 @@
-# Symergetics, exact arithmetic, and invariant form {#sec:symergetics}
+# Symergetics as Discipline: Exact Arithmetic and Invariant Form {#sec:symergetics}
 
-## Why exactness matters to an analogy
+## Exactness as a Constraint on Metaphor
 
 An analogy becomes intellectually useful when it has a failure condition. In
 this project, exact arithmetic supplies that condition. The local geometry
@@ -21,7 +21,7 @@ QuadCraft’s JavaScript identity suite [@quadcraft2026]. Agreement across the
 Python and JavaScript surfaces is not a proof of Fuller’s philosophy, but it
 is a reproducibility check on the formal bridge.
 
-## Invariants and interpretive restraint
+## What the Invariants Do—and Do Not—Warrant
 
 The invariant report tests positive tetrahedral volume, four faces, exact
 coordinate normalization, Cartesian round trips, and the observability

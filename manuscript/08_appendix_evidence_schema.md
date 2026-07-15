@@ -1,4 +1,4 @@
-# Appendix: claim types, evidence obligations, and release states {#sec:appendix_schema}
+# Appendix: Evidence Obligations, Claim Types, and Release States {#sec:appendix_schema}
 
 The paper’s central analogy is easiest to audit when its obligations are
 written as a small schema. The following table is the interpretive contract

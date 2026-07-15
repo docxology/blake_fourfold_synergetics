@@ -1,4 +1,4 @@
-# Abstract {#sec:abstract}
+# Abstract: A Whole Preserved Across Partial Views {#sec:abstract}
 
 This paper places William Blake’s fourfold vision beside Buckminster Fuller’s
 Synergetics without turning either into an anachronistic version of the other.
@@ -12,12 +12,13 @@ a reproducible model of relational aspects, partial views, and reconstruction.
 
 The paper contributes a source-backed argument graph, exact rational geometry,
 a deterministic visual atlas, a rights-aware corpus ledger, and a dependency-
-free browser viewer. The formal result is narrow: each ordinary camera frame
-is partial, while a finite atlas can cover all four tetrahedral faces. The
-interpretive result is that “synchronous omni-rational form” names a modeled
-configuration preserved for inspection while remaining readable in sequence.
-No historical anticipation, conceptual identity, or literal four-face
-perspective is claimed.
+free browser viewer. The formal result is narrow and exact: for a non-degenerate
+convex tetrahedron and a strictly exterior camera, a frame exposes exactly one,
+two, or three faces—never four. A finite atlas can nevertheless cover all four
+faces. The interpretive result is that “synchronous omni-rational form” names a
+modeled configuration preserved for inspection while remaining readable in
+sequence. No historical anticipation, conceptual identity, or literal
+four-face perspective is claimed.
 
 The build currently contains 4 deterministic frames, observes
 4 faces across the atlas, and passes the geometry
@@ -35,16 +36,16 @@ and rights claims remain separate in the ledgers.
 ```
 
 
-# Cover {#sec:cover}
+# Graphical Abstract: The Golden Thread Around a Tetrahedral Whole {#sec:cover}
 
-![Original cover artwork: a complete luminous tetrahedron connected to four partial perspective views by a continuous gold thread.](../figures/fourfold_vision_cover.png){width=65%}
+![RIGHTS — Original cover artwork: a complete luminous tetrahedron connected to four partial perspective views by a continuous gold thread. It is editorial artwork, not historical Blake evidence.](../figures/fourfold_vision_cover.png){width=65%}
 
 *Fourfold Vision: William Blake, Buckminster Fuller, and the Geometry of
 Omnirational Seeing*
 
-Daniel Ari Friedman · private-first research edition · 2026
+Daniel Ari Friedman · ORCID: [0000-0001-6232-9096](https://orcid.org/0000-0001-6232-9096) · DOI forthcoming · private-first research edition · 2026
 
-The cover is an original editorial visualization, not a Blake source image.
+The cover is an original editorial graphical abstract, not a Blake source image.
 It stages the paper’s central distinction: a local view can be partial while a
 versioned atlas can preserve the relations among four aspects. Typography is
 typeset here rather than embedded in the generated artwork so that the title,
@@ -59,9 +60,9 @@ metadata, and accessibility text remain searchable and revisable.
 ```
 
 
-# Introduction and golden thread {#sec:introduction}
+# Introduction: How to Present a Whole Without Closing It {#sec:introduction}
 
-## The technical problem of presenting a whole
+## The Presentational Problem: How a Whole Becomes a Sequence
 
 The Fuller Conjecture begins from a presentational difficulty. Fuller’s
 Synergetics radiates, recurs, and acquires meaning through relations among
@@ -70,7 +71,7 @@ can therefore make a relational system look like a list of independent
 propositions. This paper treats exposition as an epistemic operation: every
 sequence foregrounds some relations and leaves others latent.
 
-## Research question and contribution
+## Question, Contribution, and Boundary
 
 The question is not whether Blake secretly possessed a twentieth-century
 coordinate system, but whether a constrained model can make a shared problem
@@ -84,7 +85,7 @@ interface among literary evidence, formal invariants, executable software, and
 rights-aware publication—not a new Blake edition, a complete Synergetics
 reconstruction, or a theorem about imagination.
 
-## Related scholarship and genealogy of the problem
+## Lineages of the Problem: Blake, Fuller, Urner, and Reproducibility
 
 The paper’s comparative wager sits between several traditions that should not
 be collapsed. Blake scholarship supplies the historical problem of vision as a
@@ -100,13 +101,15 @@ for Blake than any symmetry in the present figures.
 Fuller scholarship and reception provide a different problem: how to present a
 relational system whose concepts move among geometry, design, cosmology,
 education, and rhetoric. The *Fuller Conjecture* names that presentational
-problem; the Buckminster Fuller Institute supplies institutional context; and
-Fuller’s *Synergetics* remains the primary corpus against which any modern
+problem; the Buckminster Fuller Institute supplies institutional context;
+Edmondson supplies a mathematically literate translation of Fuller’s geometry;
+and Fuller’s *Synergetics* remains the primary corpus against which any modern
 reconstruction must be checked [@fullerconjecture2026; @bfi2022synergetics;
-@fuller1975synergetics]. The related Synergetics University articles extend the
-reception history through figure/ground, media ecology, historical context,
-great circles, tension/integrity, and material afterlife. They are treated here
-as contemporary interpretive scholarship, not as unmediated Fuller evidence.
+@edmondson1987fuller; @fuller1975synergetics]. The related Synergetics
+University articles extend the reception history through figure/ground, media
+ecology, historical context, great circles, tension/integrity, and material
+afterlife. They are treated here as contemporary interpretive scholarship, not
+as unmediated Fuller evidence.
 
 Kirby Urner supplies the most direct technical genealogy for the computational
 side. His early essays move from four tetrahedral rays to coordinate addresses,
@@ -119,6 +122,16 @@ supports the atlas as a computational continuation of a Fullerian educational
 practice, while its explicit scale/orientation conventions also warn against
 claiming that all tetrahedral representations share one unit system.
 
+The Blake background is likewise triangulated rather than represented by a
+single quotation. Ault reads Blake’s response to Newton as an active, systemic
+reversal rather than a simple rejection [@ault1974visionaryphysics]; Davies
+reopens the relation among science, poetry, imagination, and progress
+[@davies2024singlevision]. Erdman’s edited corpus is the manuscript-facing
+textual control for poems, letters, and prose, with edition and line/page
+locators retained where available [@erdman1988completeblake]. These works
+support historical interpretation; they do not turn the later formal model
+into a Blakean discovery.
+
 The present project adds a fourth literature: reproducible and rights-aware
 research infrastructure. The Blake corpus ledger, source diagnostics, and
 Mapping William Blake make provenance part of interpretation
@@ -127,7 +140,7 @@ model, and a release gate are not ancillary engineering. They are the conditions
 under which a claim about comprehensivity can be criticized without becoming
 another unexamined totality.
 
-## Scope and unit of comparison
+## What Is Being Compared—and What Is Not
 
 The unit of comparison is the relation between a partial view and a maintained
 relational state, not a shared vocabulary or historical influence. The scope is
@@ -158,7 +171,7 @@ edges. The path gives a reader a stable route from problem to formal model to
 qualified conclusion. The distinction matters because the linear path is an
 interface to the system, not the system’s exhaustive ontology.
 
-## Blake as a prior theory of perceptual plurality
+## Blake’s Anti-Closure Vocabulary
 
 The prior Blake portfolio supplies the argument’s working vocabulary. The
 Blake–Fuller paper establishes the comprehensivity problem
@@ -184,14 +197,16 @@ four channels in the same terms as Fuller or Quadray. The mapping is useful only
 if each interpretive link remains inspectable and if formal computation is not
 mistaken for historical proof.
 
-## Claims and epistemic types
+## Four Kinds of Warrant
 
 Four statement types are kept separate:
 
 1. historical claims about Blake, Fuller, and their texts;
 2. formal claims proved or checked by the geometry implementation;
 3. interpretive analogies connecting the two domains;
-4. software claims about reproducibility, provenance, and visualization.
+4. software claims about reproducibility, provenance, and visualization;
+5. rights-related claims about what can be redistributed and what must remain
+   metadata-only.
 
 This is the paper’s first defense against single vision: a diagram does not
 become historical evidence through symmetry, and resonance does not become a
@@ -209,15 +224,19 @@ every relation is sequential.
 ```
 
 
-# The Fuller Conjecture and the philosophical-system problem {#sec:fuller_conjecture}
+# The Fuller Conjecture: From Radiating Centres to a Philosophical System {#sec:fuller_conjecture}
 
-## From omnidirectional centres to a readable system
+## Radiating Centres, Sequential Pages
 
 The Fuller Conjecture names a technical problem of exposition: there exists a
 line of reasoning that presents Fuller’s synergetic vision as a philosophical
-system [@fullerconjecture2026]. “Presents” is the operative word: a formal and
-rhetorical architecture can make relations inspectable without replacing
-*Synergetics*.
+system [@fullerconjecture2026]. The paper takes its golden-thread source to be
+the article itself: [*The Fuller Conjecture*](https://synergeticsuniversity.substack.com/p/the-fuller-conjecture).
+“Presents” is the operative word: a formal and rhetorical architecture can make
+relations inspectable without replacing *Synergetics*. The article is cited as
+contemporary reception scholarship and a conjectural prompt; Fuller’s 1975
+book remains the primary Fullerian warrant, and the private Synergetics fonds
+are used only through rights-cleared metadata [@fuller1975synergetics].
 
 Fuller’s geometry repeatedly asks the reader to reason from relations,
 transformations, and scale rather than isolated objects
@@ -233,7 +252,7 @@ latent structure, and releases disclose what cannot be redistributed. A source
 warrants history; a test warrants software; neither silently warrants the
 other.
 
-## The Conjecture in its own terms
+## What the Conjecture Actually Claims
 
 The source text deserves closer treatment than a single epigraph. It opens with
 Hugh Kenner’s diagnosis that “The vision that possesses [Fuller] eludes
@@ -258,7 +277,10 @@ project’s separation of evidence and formalism. Primary texts and article
 claims supply facts with provenance; equations, graph edges, and rights rules
 supply connective constraints. The resulting system is criticizable because a
 reader can challenge a source, a relation, a normalization choice, or a release
-decision without having to reject the whole structure at once.
+decision without having to reject the whole structure at once. In other words,
+the paper does not confuse a rich inventory with an explanatory system: a
+fact becomes operational only when the rule that connects it to another fact is
+declared, testable, and open to revision.
 
 The article also introduces a productive tension around contradiction. Fuller’s
 claim that “No generalization ever contradicts another generalization” and that
@@ -286,7 +308,7 @@ conditions of its own seeing. The paper’s source, geometry, and rights gates
 are practical answers to those questions, not evidence that the two authors
 shared a doctrine.
 
-## Candidate routes through Fuller’s system
+## Three Routes Through a Synergetic System
 
 The Fuller Conjecture’s three proposed routes—naturalism, structural realism,
 and psychohistoricism—should be read as candidate paths, not settled labels.
@@ -300,17 +322,20 @@ situated, and its visual atlas is a psychological/epistemic model of what a
 frame can and cannot disclose. None of these routes is allowed to stand in for
 the others.
 
-## Why “philosophical system” is a live question
+## Why “Philosophical System” Remains a Question
 
 The institutional Fuller literature gives the Conjecture a useful external
 check. The Buckminster Fuller Institute describes *Synergetics* as the name
 Fuller gave to lifelong philosophical explorations, published in two volumes
 with E. J. Applewhite, while also noting that the work’s genre is difficult to
-classify [@bfi2022synergetics]. That description does not prove that Fuller’s
-system is philosophically adequate, nor does it resolve the article’s
-conjectural problem. It does show why the phrase “philosophical system” is not
-an arbitrary label invented by this paper: it is a historically situated
-description that still requires a defensible presentation.
+classify [@bfi2022synergetics]. Edmondson’s *A Fuller Explanation* is a useful
+secondary control because it translates Synergetic geometry into conventional
+mathematics while preserving the design-science ambition of a non-linear image
+language [@edmondson1987fuller]. Neither source proves that Fuller’s system is
+philosophically adequate, nor does either resolve the article’s conjectural
+problem. They do show why “philosophical system” is not an arbitrary label
+invented by this paper: it is a historically situated description that still
+requires a defensible presentation.
 
 The distinction between *being* a system and *being presentable as* a system
 is central. Fuller’s own claims may be broad, recursive, and heterogeneous;
@@ -320,7 +345,7 @@ not proposed as a reconstruction of all of *Synergetics*. They are a test case
 for one presentation criterion: a route must make its sources, transformations,
 invariants, and exclusions inspectable.
 
-## The wider Synergetics University conversation
+## The Substack Conversation as Reception History
 
 The surrounding Synergetics University articles make the Conjecture a living
 research conversation rather than a solitary prompt. The following articles
@@ -335,6 +360,30 @@ are used as related scholarship and explicitly assigned roles:
 | *Tension and Integrity* | Keeps Snelson, Johansons, and the ethics of attribution inside the Synergetics story rather than treating Fuller as an isolated inventor [@synu_tension2026]. |
 | *Buckminsterfullerene (C60)* | Shows how later material science became a reception surface for Fuller’s geodesic claims, without making the later discovery a retroactive proof [@synu_c60_2026]. |
 
+The matrix is not decorative bibliography. *An Open Letter* supplies a
+reception-level account of self-experiment, knowledge blindness, and the
+return of “Newton’s sleep”; it is therefore used to connect the Fullerian
+problem to the Blake chapter, not to establish a Blake fact. *Spelling
+Synergetics I* treats the abacus as an operational inscription: the paper uses
+that idea when it makes the ledger and coordinate state executable. Part II
+turns figure/ground into a reading problem, which motivates visible versus
+latent faces. Part III makes media ecology explicit, which motivates the
+browser viewer as part of the argument rather than a transparent window onto
+it. *Synergetics and its Historical Context* supplies attributional friction:
+Fuller’s system has precedents and collaborators, so the graph must retain
+lineages rather than narrate a lone inventor. *Great Circles in Synergetics*
+offers an economy-of-paths reading that helps explain why a golden thread can
+be selective without being arbitrary. *Tension and Integrity* keeps structural
+achievement and attributional tension together. Finally,
+*Buckminsterfullerene (C60)* is a material afterlife: a later object may
+refract a Fullerian vocabulary without retroactively validating every claim.
+
+The article-role matrix in Figure [@fig:synergetics_university_matrix] records
+these jobs, their manuscript reach, and their claim locators. It is a citation
+ledger, not a private corpus export.
+
+![HISTORICAL — Article-role matrix for the Synergetics University reception cluster. The Fuller Conjecture is the anchor; the surrounding articles are citation-only related scholarship assigned distinct interpretive, technical, historical, and material-afterlife roles.](../figures/synergetics_university_matrix.png){#fig:synergetics_university_matrix width=96%}
+
 The Open Letter’s claim that “knowledge produces its own blindness” offers a
 particularly sharp bridge to Blake: Blake’s closed perceptive organs and the
 article’s media-induced closure describe related risks, but not the same
@@ -346,7 +395,7 @@ what the current frame does not expose. The figure is therefore a prompt to
 inspect hidden relations, not evidence that the historical authors shared one
 semiotic vocabulary.
 
-## The line is an interface, not an ontology
+## The Golden Thread Is an Interface
 
 The graph has two outputs. `extract_golden_thread` returns the ordered path;
 `validate_argument_graph` checks source-backed transitions and declared edges.
@@ -367,9 +416,9 @@ traced, not merely in a node that can be quoted [@graphspeak2025].
 ```
 
 
-# Blake, Newton’s sleep, and four-fold perception {#sec:blake_perception}
+# Blake’s Fourfold Vision: Against Newton’s Sleep {#sec:blake_perception}
 
-## Against single closure
+## Newton’s Sleep and the Problem of Closure
 
 Blake’s four-fold vocabulary is not imported as a hidden coordinate system.
 It is treated as a problem of perceptual closure. The MathArt Blake work makes
@@ -377,7 +426,14 @@ the association between four-fold vision, tetrahedral mnemonic form, and the
 limits of Newtonian single vision explicit [@mathartblake2024]. *The Doors of
 Perception are the Threshold of Prediction* extends this into a hierarchical
 account of seeing in which an aperture is also a model-dependent threshold
-[@doorsperception2026].
+[@doorsperception2026]. Ault’s *Visionary Physics* is a useful scholarly
+counterweight to a simplistic Blake-versus-science story: its chapter
+architecture treats Blake’s response as an active reworking of Newtonian
+coherence, identity, universality, and optics [@ault1974visionaryphysics].
+Davies similarly frames “Newton’s sleep” as a question about science, poetry,
+imagination, and progress rather than as an invitation to discard science
+[@davies2024singlevision]. The project therefore reads single vision as a
+closure mechanism, not as a synonym for empirical method.
 
 The present paper formalizes only the relation among partiality, latent
 structure, and reconstruction. Its `FourfoldState` keeps four labeled
@@ -386,7 +442,7 @@ keys and epistemic status. The labels are a project construct. They do not
 assert that Blake’s poems, images, or *Four Zoas* are reducible to four
 numerical components.
 
-## The primary textual anchor
+## The Butts Letter: A Primary Anchor
 
 The strongest historical anchor is not a geometric passage in *Jerusalem* but
 Blake’s letter-poem to Thomas Butts from November 1802. In the closing lines,
@@ -398,15 +454,18 @@ Blake writes:
 
 The passage establishes a graded vocabulary of vision and a rhetorical
 opposition to “single vision”; it does not specify four Cartesian coordinates,
-four tetrahedral faces, or a general theory of observation. David Groves’s
-scholarly discussion places the letter within Blake’s recurring use of
+four tetrahedral faces, or a general theory of observation. The manuscript
+text is cited through Erdman’s edited corpus, while the letter’s historical
+argument is triangulated with Groves and the Newton scholarship rather than
+treated as a freestanding epigraph [@erdman1988completeblake;
+@groves1986fourfold; @ault1974visionaryphysics; @davies2024singlevision].
+Groves’s discussion places the letter within Blake’s recurring use of
 “fourfold,” while also warning against treating the phrase as a free-floating
-technical term [@blake1802butts; @groves1986fourfold]. This distinction is
-decisive for the paper’s method: the quotation supplies historical evidence,
-the tetrahedron supplies a formal analogy, and the bridge between them remains
-interpretive.
+technical term. This distinction is decisive for the paper’s method: the
+quotation supplies historical evidence, the tetrahedron supplies a formal
+analogy, and the bridge between them remains interpretive.
 
-## Partial views as an artisanal and reconstructive problem
+## Changing Viewpoints, Reconstructing Appearances
 
 Luisa Calè adds a crucial dimension that a purely verbal reading would miss.
 Her account connects Blake’s apprenticeship as a draftsman and engraver with
@@ -427,12 +486,13 @@ imagery, and poetic transformation intact. The analogy becomes more precise
 by becoming smaller: it concerns reconstructive plurality, not the meaning of
 Blake’s vision as a whole.
 
-## Textual and visual plurality
+## Poems, Images, and Plural Seeing
 
 The primary Blake records in this project include *The Marriage of Heaven and
 Hell*, *Vala, or The Four Zoas*, *Jerusalem*, *Milton*, and the prose account of
 *A Vision of the Last Judgment* [@blake1793marriage; @blake1797fourzoas;
-@blake1794jerusalem; @blake1794milton; @blake1818visions]. They are used as
+@blake1794jerusalem; @blake1794milton; @blake1818visions;
+@erdman1988completeblake]. They are used as
 historical and literary evidence for a vocabulary of vision, imagination,
 contraries, and perceptual transformation, not as proof of a modern
 mathematical anticipation. The *Four Zoas* is especially important as an
@@ -460,9 +520,9 @@ claim of influence.
 ```
 
 
-# Four-fold vision and tetrahedral geometry {#sec:geometry}
+# The Tetrahedral Atlas: Quadray, Partiality, and Fourfold Form {#sec:geometry}
 
-## A qualified analogy
+## Four Faces, Four Aspects, One Qualified Analogy
 
 The tetrahedron is the smallest regular polyhedron with four faces and four
 vertices. In the implementation, the four vertices are the four Quadray basis
@@ -479,7 +539,7 @@ Relation, and Totality. They are deliberately not hard-coded into the geometry
 class. The geometry knows four indexed faces; the evidence layer records why a
 particular Blake or Fuller concept has been associated with a channel.
 
-## Quadray coordinates
+## Four Rays, One Cartesian Space
 
 Let $\mathbf{b}_1,\ldots,\mathbf{b}_4$ be the tetrahedral basis. A Quadray
 point is represented as:
@@ -503,7 +563,7 @@ documented by QuadMath and Symergetics [@quadmath2025; @symergetics2025]. These
 invariants establish that the model is internally coherent; they do not
 establish that tetrahedral geometry is Blake’s intended ontology.
 
-## Unit conventions and scale discipline
+## Units First: Why $8/3$ Is Not $1$
 
 The project’s local basis is deliberately simple rather than silently
 interchangeable with every upstream unit convention. Its four vectors are the
@@ -530,16 +590,19 @@ boundary, not an assertion that $8/3$ and $1$ are the same volume. This small
 distinction is essential: without it, numerical agreement could be produced by
 unit drift rather than by a genuine invariant.
 
-![Declared coordinate and volume conventions across the local exact model, Symergetics, and the QuadCraft browser reference. The table makes the scale boundary visible before any ratio or identity is compared.](../figures/coordinate_conventions.png){#fig:coordinate_conventions width=94%}
+![FORMAL — Declared coordinate and volume conventions across the local exact model, Symergetics, and the QuadCraft browser reference. The table makes the scale boundary visible before any ratio or identity is compared.](../figures/coordinate_conventions.png){#fig:coordinate_conventions width=94%}
 
-## Partial view and total atlas
+## The Cardinality of a View: One, Two, or Three
 
 For a camera at position $\mathbf{c}$, a face is visible when its outward normal
 has positive dot product with the direction from the face centroid to
-$\mathbf{c}$. Each frame is therefore a partial observation. Four deterministic
-camera positions produce the atlas in [@fig:observation_atlas]. The maximum
-number of visible faces in a frame is 3, while the atlas
-contains all 4 faces.
+$\mathbf{c}$. The admissible domain is the strictly exterior region of the
+tetrahedron: interior points, the centroid, and points on the closed hull are
+rejected by `TetrahedronModel.is_exterior_camera`. Each accepted frame is
+therefore partial. Four deterministic camera positions produce the atlas in
+[@fig:observation_atlas]. The maximum number of visible faces in a frame is
+3, while the atlas contains all 4
+faces.
 
 The strict inequality is intentional. A camera lying exactly on a face’s
 supporting plane produces a tangent or degenerate boundary case; that face is
@@ -557,22 +620,41 @@ V(\mathbf{c})=\{f\in F:\mathbf{n}_f\cdot(\mathbf{c}-\mathbf{g}_f)>0\},\qquad
 L(\mathbf{c})=F\setminus V(\mathbf{c}).
 $$ {#eq:visibility_rule}
 
+For an exterior camera of a convex tetrahedron, the cardinality theorem used by
+the project is:
+
+$$
+1\leq |V(\mathbf{c})|\leq 3,\qquad \mathbf{c}\in\operatorname{Ext}(M).
+$$ {#eq:visibility_cardinality}
+
+The three canonical fixtures make the bound constructive. A face-on camera
+placed along one face normal exposes exactly one face; a camera oriented toward
+an edge exposes exactly two; and a camera directed toward a vertex exposes
+exactly three. A fourth exposed face is not a perspective possibility in this
+model. The sequence is shown in [@fig:visibility_cardinality]. It matters that
+the one-face case is included: looking straight at one face is not an error or
+an exception, but the minimal valid exterior observation.
+
 For an atlas $A=\{\mathbf{c}_1,\ldots,\mathbf{c}_m\}$, completeness is a
 coverage condition, not a claim of four-face visibility in any one frame:
 
 $$
 \bigcup_{i=1}^{m}V(\mathbf{c}_i)=F,\qquad
-\max_i|V(\mathbf{c}_i)|\leq 3.
+1\leq |V(\mathbf{c}_i)|\leq 3\quad\text{for every accepted }i.
 $$ {#eq:atlas_coverage}
 
-![Formal tetrahedral model: four indexed faces, with color used as a computational identifier rather than a Blakean category. The model preserves the distinction between a four-part state and any single perspective on it.](../figures/fourfold_tetrahedron.png){#fig:fourfold_tetrahedron width=78%}
+![FORMAL — Formal tetrahedral model: four indexed faces, with color used as a computational identifier rather than a Blakean category. The model preserves the distinction between a four-part state and any single perspective on it.](../figures/fourfold_tetrahedron.png){#fig:fourfold_tetrahedron width=78%}
 
-![Four deterministic orthographic camera frames. Saturated faces are classified as visible and pale faces are latent in each selected frame; the coordinated union, rather than any one view, covers all four faces.](../figures/observation_atlas.png){#fig:observation_atlas width=92%}
+![FORMAL — Four deterministic orthographic camera frames. Saturated faces are classified as visible and pale faces are latent in each selected frame; the coordinated union, rather than any one view, covers all four faces.](../figures/observation_atlas.png){#fig:observation_atlas width=92%}
+
+![FORMAL — Canonical visibility sequence for the formal exterior classifier: face-on = one visible face, edge-oriented = two, and vertex-oriented = three. Four-face coverage is reserved for the atlas-level union.](../figures/visibility_cardinality_sequence.png){#fig:visibility_cardinality width=98%}
 
 The atlas is the crucial qualification. It does not make every face visible at
 once. It preserves the object across coordinated observations, much as a
 systematic account can preserve relations that no single proposition contains.
 That is the precise sense in which the project uses “seeing all four sides.”
+The phrase refers to an atlas, invariant representation, or synchronous model;
+it never labels a single camera frame as four-face visibility.
 
 The visibility matrix makes the negative control explicit: `1` means visible
 in a particular frame and `0` means latent. The column-wise union is complete,
@@ -580,15 +662,15 @@ but no row is allowed to become a four-face perspective. The companion channel
 figure shows the project’s four interpretive labels—Vision, Imagination,
 Relation, and Totality—without collapsing them into the face indices.
 
-![Binary visibility matrix for the formal observability rule: rows are camera frames, columns are indexed faces, and the column-wise union is the atlas coverage state. A row of four visible faces is intentionally absent as a negative control.](../figures/visibility_matrix.png){#fig:visibility_matrix width=88%}
+![FORMAL — Binary visibility matrix for the formal observability rule: rows are camera frames, columns are indexed faces, and the column-wise union is the atlas coverage state. A row of four visible faces is intentionally absent as a negative control.](../figures/visibility_matrix.png){#fig:visibility_matrix width=88%}
 
-## A finite camera-space statistic
+## Sampling the Exterior: A Diagnostic, Not a Psychology
 
 The atlas is a constructive existence result: these selected frames cover all
 four faces. It does not by itself describe the distribution of face counts over
 directions. To make that distinction measurable, the build samples 720
 midpoints of a deterministic Fibonacci sphere and places the camera on a remote
-exterior sphere. If $k_i=|V(mathbf{c}_i)|$, the diagnostic reports:
+exterior sphere. If $k_i=|V(\mathbf{c}_i)|$, the diagnostic reports:
 
 $$
 \bar{k}=\frac{1}{N}\sum_{i=1}^{N}k_i,
@@ -605,9 +687,9 @@ vision, a psychophysical estimate, or a claim that any face count has a natural
 probability in Blake’s poetry. The remote-camera choice removes the otherwise
 confounding case in which a camera sphere intersects the tetrahedron itself.
 
-![Deterministic camera-space diagnostic over 720 remote Fibonacci-sphere directions. One, two, and three visible faces occur; zero and four are absent. The finite sample describes the classifier, not human visual probability.](../figures/visibility_statistics.png){#fig:visibility_statistics width=88%}
+![FORMAL — Deterministic camera-space diagnostic over 720 remote Fibonacci-sphere directions. One, two, and three visible faces occur; zero and four are absent. The finite sample describes the classifier, not human visual probability.](../figures/visibility_statistics.png){#fig:visibility_statistics width=88%}
 
-![Project-level interpretive channels—Vision, Imagination, Relation, and Totality—mapped to formal indices while remaining separate from the tetrahedral implementation and from any historical claim that Blake used a coordinate system.](../figures/fourfold_channels.png){#fig:fourfold_channels width=92%}
+![INTERPRETIVE — Project-level interpretive channels—Vision, Imagination, Relation, and Totality—mapped to formal indices while remaining separate from the tetrahedral implementation and from any historical claim that Blake used a coordinate system.](../figures/fourfold_channels.png){#fig:fourfold_channels width=92%}
 
 
 
@@ -616,9 +698,9 @@ confounding case in which a camera sphere intersects the tetrahedron itself.
 ```
 
 
-# Symergetics, exact arithmetic, and invariant form {#sec:symergetics}
+# Symergetics as Discipline: Exact Arithmetic and Invariant Form {#sec:symergetics}
 
-## Why exactness matters to an analogy
+## Exactness as a Constraint on Metaphor
 
 An analogy becomes intellectually useful when it has a failure condition. In
 this project, exact arithmetic supplies that condition. The local geometry
@@ -639,7 +721,7 @@ QuadCraft’s JavaScript identity suite [@quadcraft2026]. Agreement across the
 Python and JavaScript surfaces is not a proof of Fuller’s philosophy, but it
 is a reproducibility check on the formal bridge.
 
-## Invariants and interpretive restraint
+## What the Invariants Do—and Do Not—Warrant
 
 The invariant report tests positive tetrahedral volume, four faces, exact
 coordinate normalization, Cartesian round trips, and the observability
@@ -662,9 +744,9 @@ the interpretation; they do not determine it.
 ```
 
 
-# Kirby Urner, Quadray, and the technical lineage of the atlas {#sec:urner}
+# Kirby Urner’s Quadray Lineage: Computation as Synergetic Pedagogy {#sec:urner}
 
-## An early bridge between Synergetics and computation
+## From Four Rays to a Computable Language
 
 Kirby Urner’s Quadray essays provide an important technical and pedagogical
 lineage for this project. They are not peer-reviewed historical scholarship on
@@ -682,7 +764,7 @@ follow. This is close to the present paper’s operational move: fourfold vision
 is not assigned four meanings by fiat, but modeled as a state whose aspects,
 views, and relations can be inspected.
 
-## Coordinates are conventions, not revelations
+## Coordinate Systems Are Choices, Not Revelations
 
 Urner’s *Quadrays and XYZ* is especially useful because it refuses to hide the
 choices that make a coordinate system usable. The relation between Quadray and
@@ -709,7 +791,7 @@ from the more defensible claim that Fuller helped popularize a geometry nature
 already uses [@urner2021context]. The same restraint governs this paper’s
 historical claims.
 
-## From points to relational objects
+## Shapes as Relations, Not Inventories
 
 Urner’s *Quadrays and the Concentric Hierarchy* treats polyhedra as relational
 data: points are stored as four-tuples and shapes as collections of edges
@@ -736,7 +818,7 @@ The visual atlas is consequently not a claim to have found the “true” view o
 tetrahedron. It is a controlled experiment in how several partial views can be
 registered against one relational object.
 
-## Urner, Fuller, and Blake
+## Three Lineages, No Historical Shortcut
 
 Urner’s technical work clarifies how Fuller’s geometry can become a curriculum:
 four rays become addresses, addresses become points, points become edges and
@@ -757,7 +839,7 @@ which faces are visible, latent, or reconstructed. The model makes the
 relation inspectable without collapsing Blake’s theological and poetic
 argument into geometry.
 
-## Attribution and extension
+## What This Project Adds
 
 This project therefore cites Urner as a formative technical interlocutor, not
 as a token name in a bibliography. The adapter boundary preserves that
@@ -775,9 +857,9 @@ mapping each remain identifiable.
 ```
 
 
-# Computational atlas and visual system {#sec:computational_atlas}
+# The Executable Atlas: Geometry, Evidence, and the Golden Thread {#sec:computational_atlas}
 
-## Software layers
+## Pinned Surfaces and Local Adapters
 
 The project has four layers. `geometry.py` contains pure exact/rational
 geometry and float projection. `models.py` defines the public data contracts.
@@ -810,20 +892,22 @@ analysis records 11 selected-file checksums and reports
 0 missing selected symbols, so a passing geometry
 figure cannot conceal a changed adapter surface.
 
-## Invariants before interpretation
+## A Verification Gate Before Interpretation
 
 The generated invariant figure reports the checks that must pass before the
 interpretive figures are trusted: four vertices, four faces, positive volume,
-no more than three faces exposed in an orthographic camera frame, and four
-faces covered by the atlas. The results are shown in [@fig:quadray_invariants].
+exactly one, two, or three faces exposed in every accepted orthographic camera
+frame, and four faces covered by the atlas. The results are shown in
+[@fig:quadray_invariants].
 
-![Computational gate for the formal bridge: tetrahedral structure, exact volume, Quadray/Cartesian round-trip normalization, atlas coverage, and the partial-view negative control. These checks certify the implementation, not a Blakean ontology.](../figures/quadray_invariants.png){#fig:quadray_invariants width=88%}
+![FORMAL — Computational gate for the formal bridge: tetrahedral structure, exact volume, Quadray/Cartesian round-trip normalization, atlas coverage, and the partial-view negative control. These checks certify the implementation, not a Blakean ontology.](../figures/quadray_invariants.png){#fig:quadray_invariants width=88%}
 
 The browser viewer makes the same distinction interactively. It exposes camera
-azimuth and elevation, highlights visible faces, and labels latent faces. It is
-an interface for inspecting the model, not a replacement for the reproducible
-static figures. The viewer uses the same four basis vertices and face ordering
-as the Python implementation.
+azimuth and elevation, highlights visible faces, labels latent faces, and
+provides face-on/edge-oriented/vertex-oriented presets for cardinalities 1, 2,
+and 3. It is an interface for inspecting the model, not a replacement for the
+reproducible static figures. The viewer uses the same four basis vertices and
+face ordering as the Python implementation.
 
 The static atlas and the viewer have complementary epistemic roles. The static
 figures are versioned publication artifacts with captions and registry metadata;
@@ -832,7 +916,7 @@ is allowed to imply that rotating a model produces simultaneous optical access
 to four faces. The generated JSON statistic makes the same restriction
 machine-readable for downstream audits.
 
-## The golden-thread graph
+## A Readable Path Through a Radiating Graph
 
 The argument graph is a second atlas. Its nodes are claims or transitions and
 its edges record relations such as comparative response, formal analogy,
@@ -841,7 +925,7 @@ one path: the presentation problem leads to Blake’s fourfold critique, then to
 the tetrahedral grammar, the partial-observation atlas, the philosophical-system
 claim, and finally the historical limitation.
 
-![The selected golden-thread path is a readable traversal through a larger source-backed argument graph. Radiating alternatives, formal tests, tensions, and qualifications remain in the graph even when the manuscript presents one ordered route.](../figures/golden_thread_graph.png){#fig:golden_thread width=95%}
+![INTERPRETIVE — The selected golden-thread path is a readable traversal through a larger source-backed argument graph. Radiating alternatives, formal tests, tensions, and qualifications remain in the graph even when the manuscript presents one ordered route.](../figures/golden_thread_graph.png){#fig:golden_thread width=95%}
 
 This graph structure formalizes the Fuller Conjecture’s presentational problem.
 The path is sequential because a reader needs an order; the graph remains
@@ -857,9 +941,9 @@ and handshake intuition of *Graphspeak* [@graphspeak2025].
 ```
 
 
-# Blake corpus, Fuller corpus, and provenance {#sec:evidence}
+# Fonds, Sources, and Warrants: A Rights-Aware Blake–Fuller Corpus {#sec:evidence}
 
-## Prior Blake work as an evidence network
+## Seven Blake Studies, Seven Jobs in the Argument
 
 The project treats previous work as a connected evidence network.
 The matrix in [@fig:blake_evidence_matrix] records each paper’s substantive
@@ -871,7 +955,7 @@ discipline [@mappingblake2026], and the agent–niche relation
 [@agentandniche2025]. The eighth Blake-related fond is therefore present in the
 matrix and ledger rather than silently omitted.
 
-## Evidence hierarchy and non-transferable warrants
+## Warrants That Do Not Transfer
 
 The paper’s central discipline is not simply “more citations.” It is a rule
 about what each kind of evidence is allowed to warrant:
@@ -889,12 +973,12 @@ This hierarchy prevents a common category error: a formal diagram can clarify a
 comparison without becoming evidence for the historical proposition that
 motivated it. `claim_ledger.yaml` and the argument graph encode that boundary.
 
-![Blake portfolio evidence matrix: each prior work has a substantive role in the present argument, while primary texts, interpretive scholarship, software diagnostics, and release status remain distinct evidence layers.](../figures/blake_evidence_matrix.png){#fig:blake_evidence_matrix width=88%}
+![HISTORICAL — Blake portfolio evidence matrix: each prior work has a substantive role in the present argument, while primary texts, interpretive scholarship, software diagnostics, and release status remain distinct evidence layers.](../figures/blake_evidence_matrix.png){#fig:blake_evidence_matrix width=88%}
 
 The public `blake` ledger and diagnostics support reproducible corpus claims
 without granting permission to redistribute provider materials.
 
-## Fuller’s Synergetics corpus
+## The Fuller Corpus: Primary Text, Private Metadata, Public Limits
 
 The private Synergetics repository contributes fourteen section identifiers,
 blob hashes, byte sizes, figure provenance, and derived metadata aggregates.
@@ -905,9 +989,9 @@ metadata-derived aggregate rather than a transcription or facsimile of a
 private source. The public boundary is tested by the rights matrix and the
 private manifest’s explicit `metadata_only` release posture.
 
-![Rights-safe aggregate of private Fuller section identifiers: the plot uses manifest metadata such as byte size and section identity, contains no private text or raw figure payload, and therefore supports provenance rather than substantive quotation.](../figures/fuller_section_aggregate.png){#fig:fuller_section_aggregate width=90%}
+![RIGHTS — Rights-safe aggregate of private Fuller section identifiers: the plot uses manifest metadata such as byte size and section identity, contains no private text or raw figure payload, and therefore supports provenance rather than substantive quotation.](../figures/fuller_section_aggregate.png){#fig:fuller_section_aggregate width=90%}
 
-## DOI drift as evidence, not clerical noise
+## DOI Drift as Scholarly Evidence
 
 The upstream audit found two families of identifiers in the QuadMath and
 Symergetics surfaces. Each family contains a paper-level record and a
@@ -932,7 +1016,7 @@ This is a small but important instance of the paper’s thesis: a trustworthy
 whole is not one that erases local disagreement, but one that keeps the
 relations among records inspectable.
 
-## Rights as part of the scholarly argument
+## Rights Are Part of the Argument
 
 The rights matrix distinguishes project code, provider-supplied Blake payloads,
 private Fuller records, and generated geometry. Public preflight rejects raw
@@ -946,9 +1030,9 @@ checksums, source URLs, aggregates, and rights decisions only.
 ```
 
 
-# Fuller’s corpus, metadata, and the argument graph {#sec:fuller_corpus}
+# The Fuller Fonds as Graph: Metadata, Tensions, and Traversal {#sec:fuller_corpus}
 
-## A private corpus as a rights-aware evidence surface
+## Metadata Without Leakage
 
 The private `docxology/synergetics` repository is used as a corpus of section
 identifiers and provenance metadata, not as an unbounded text source. The
@@ -973,7 +1057,7 @@ the private corpus contributes provenance, partitioning, and release
 discipline. This is a deliberately weaker claim, but it is the claim the
 available rights surface can honestly support.
 
-## A graph of claims, sources, and tensions
+## The Graph Behind the Golden Thread
 
 The argument graph joins the Fuller Conjecture, Blake’s perceptual plurality,
 formal tetrahedral geometry, the computational atlas, fonds and ledgers, the
@@ -997,9 +1081,9 @@ small executable answer to the Conjecture’s presentation problem.
 ```
 
 
-# Discussion, implications, and limits {#sec:discussion}
+# Discussion: Synchronous Form, Historical Limits, and Consequences {#sec:discussion}
 
-## Synchronous omni-rational form
+## Synchronous Form Without Omniscience
 
 This paper uses “synchronous omni-rational form” for a representation that:
 
@@ -1033,7 +1117,7 @@ route through *Synergetics*. Its value is negative as much as positive: a form
 is more comprehensive when it can display what it excludes, what it leaves
 latent, and which normalization it has chosen.
 
-## Blake, Fuller, and Active Inference
+## Perception, Prediction, and Ecological Constraint
 
 The earlier Doors of Perception paper and Active Inference make it possible to
 describe perception as inference under a generative model
@@ -1049,7 +1133,7 @@ places it within process philosophy [@systemsprocesses2025]. These are
 interpretive supports, not evidence that Blake or Fuller used contemporary
 Active Inference terminology.
 
-## Objections and replies
+## Objections That Strengthen the Model
 
 The comparison is most useful when its strongest objections remain inside the
 model:
@@ -1063,7 +1147,7 @@ model:
 | Exact arithmetic may give the analogy a false aura of proof. | The tests certify implementation invariants only. They constrain interpretation; they do not decide literary meaning or philosophical truth. |
 | A frequency plot may be read as a theory of seeing. | The statistic samples a formal classifier over remote directions; its caption, JSON status, and manuscript prose explicitly deny psychophysical scope. |
 
-## A stronger alternative reading
+## The Strongest Alternative: Do We Need the Tetrahedron?
 
 A skeptical reader might argue that Calè’s reconstructive account already
 supplies the relevant visual theory, making the tetrahedron unnecessary. That
@@ -1086,7 +1170,7 @@ its precision comes from and where that precision stops.
 These replies are negative controls: they prevent a formal or visual result from
 silently expanding the claim’s scope.
 
-## What the analogy does not prove
+## The Negative Knowledge of the Analogy
 
 The project does not prove that Blake possessed a tetrahedral ontology, that
 Fuller derived his system from Blake, or that Quadray is the uniquely correct
@@ -1098,7 +1182,7 @@ represent blind spots, disputed sources, and unlicensed payloads. Bimetalism
 and BlakeJiang show how single vision can become valuation or cognitive capture
 [@bimetalism2026; @blakejiang2026].
 
-## The Fuller Conjecture revisited
+## Returning to the Conjecture
 
 The golden thread has a concrete form. Fuller’s vision can be presented as a
 philosophical system when presentation means a coupled graph and path, geometry
@@ -1113,9 +1197,9 @@ that a view not be mistaken for the whole.
 ```
 
 
-# Software, data, and reproducibility {#sec:reproducibility}
+# Reproducibility: From Pinned Surfaces to a Public Artifact {#sec:reproducibility}
 
-The project contains 46 ledger entries and a golden thread of
+The project contains 50 ledger entries and a golden thread of
 9 nodes. Its fonds register contains 19
 available local records, while the private Fuller manifest contributes
 14 metadata-only section records. The current build
@@ -1169,9 +1253,9 @@ generation as a stateful decision surface [@markdowndecisionprocess2025].
 ```
 
 
-# Software architecture, release boundaries, and accessible form {#sec:release}
+# Release and Method: Adapters, Interfaces, and the Ethics of Access {#sec:release}
 
-## Adapters instead of vendored engines
+## Adapters Instead of Vendored Engines
 
 The project’s software architecture follows a private-first, public-safe
 posture. Public repositories are acquired at pinned commits and narrowed by
@@ -1187,7 +1271,7 @@ generated variables, resolved Markdown, figures, and rendered PDF are
 successive states with validation gates, an approach consonant with the
 Markdown Decision Process [@markdowndecisionprocess2025].
 
-## The visual interface as a research instrument
+## The Visual Interface as a Research Instrument
 
 QuadCraft’s JavaScript coordinate and projection logic is used as a declared
 reference surface for a dependency-free browser viewer. The viewer’s small
@@ -1212,7 +1296,7 @@ typeset in the manuscript. The image can therefore carry atmosphere and
 conceptual compression without becoming a rasterized source citation or a
 barrier to text extraction.
 
-## What public means here
+## What Public Means Here
 
 Public-safe does not mean source-free. It means that the public artifact can
 reconstruct the project’s code, pins, ledgers, generated geometry, and
@@ -1227,7 +1311,7 @@ as data and checked as code.
 ```
 
 
-# Conclusion {#sec:conclusion}
+# Conclusion: Seeing One, Two, or Three—and Keeping Four in View {#sec:conclusion}
 
 The paper’s central claim is deliberately qualified: Blake’s fourfold vision,
 anchored in the 1802 Butts letter, is structurally analogous to a tetrahedral
@@ -1238,8 +1322,10 @@ they do not prove a historical identity between Blake and Fuller.
 The Fuller Conjecture becomes tractable when presentation is a coupled graph,
 atlas, and golden thread: the graph preserves branches, the atlas preserves
 four faces across partial views, and the thread provides a route through the
-state. Exact arithmetic, upstream execution, citation ledgers, and rights gates
-keep the metaphor checkable.
+state. Formally, an accepted exterior frame exposes one, two, or three faces;
+the number four belongs to the atlas-level union, never to a single view.
+Exact arithmetic, upstream execution, citation ledgers, and rights gates keep
+the metaphor checkable.
 
 Synchronous omni-rational form is therefore a state that retains mutually
 conditioning aspects, relations, and evidentiary limits while permitting
@@ -1255,7 +1341,7 @@ histories, and Fuller passages under the same claim-type discipline.
 ```
 
 
-# Appendix: claim types, evidence obligations, and release states {#sec:appendix_schema}
+# Appendix: Evidence Obligations, Claim Types, and Release States {#sec:appendix_schema}
 
 The paper’s central analogy is easiest to audit when its obligations are
 written as a small schema. The following table is the interpretive contract
@@ -1291,7 +1377,7 @@ it.
 ```
 
 
-# References {#sec:references}
+# References: The Sources Behind the Golden Thread {#sec:references}
 
 The bibliography is stored in `manuscript/references.bib` and rendered by
 Pandoc with the project citation ledger.

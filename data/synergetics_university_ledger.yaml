@@ -1,0 +1,104 @@
+schema_version: 1
+publication: Synergetics University
+anchor_key: fullerconjecture2026
+release: citation_only_public_related_scholarship
+records:
+  - citation_key: fullerconjecture2026
+    short_label: The Fuller Conjecture
+    url: https://synergeticsuniversity.substack.com/p/the-fuller-conjecture
+    author: Daniel Ari Friedman
+    year: 2026
+    accessed: 2026-07-15
+    role: anchor
+    manuscript_sections: [fuller_conjecture, introduction, discussion]
+    claim_ids: [fuller_conjecture_multiple_routes, synchronous_omnirational_form]
+    quote_locators: [opening_conjecture, kenner_linearity, radiating_patterns, facts_and_rules, inter_accommodating]
+    rights_status: citation_only
+  - citation_key: synu_openletter2026
+    short_label: An Open Letter
+    url: https://synergeticsuniversity.substack.com/p/an-open-letter-to-daniel-ari-friedman
+    author: Dante Diotallevi
+    year: 2026
+    accessed: 2026-07-15
+    role: reception scholarship
+    manuscript_sections: [introduction, fuller_conjecture, blake_perception, discussion]
+    claim_ids: [qualified_structural_analogy, media_figure_ground_bridge]
+    quote_locators: [self_experiment, knowledge_blindness, newtons_sleep]
+    rights_status: citation_only
+  - citation_key: synu_spelling1_2026
+    short_label: Spelling Synergetics I
+    url: https://synergeticsuniversity.substack.com/p/spelling-synergetics-part-1-the-abacus
+    author: Dante Diotallevi
+    year: 2026
+    accessed: 2026-07-15
+    role: technical interpretation
+    manuscript_sections: [fuller_conjecture, computational_atlas]
+    claim_ids: [media_figure_ground_bridge]
+    quote_locators: [abacus, inscription, operational_notation]
+    rights_status: citation_only
+  - citation_key: synu_spelling2_2026
+    short_label: Spelling Synergetics II
+    url: https://synergeticsuniversity.substack.com/p/spelling-synergetics-part-2-figure-and-ground
+    author: Dante Diotallevi
+    year: 2026
+    accessed: 2026-07-15
+    role: technical interpretation
+    manuscript_sections: [fuller_conjecture, computational_atlas, discussion]
+    claim_ids: [media_figure_ground_bridge]
+    quote_locators: [figure_and_ground, indexes_into_ground]
+    rights_status: citation_only
+  - citation_key: synu_spelling3_2026
+    short_label: Spelling Synergetics III
+    url: https://synergeticsuniversity.substack.com/p/spelling-synergetics-part-3-media
+    author: Dante Diotallevi
+    year: 2026
+    accessed: 2026-07-15
+    role: reception scholarship
+    manuscript_sections: [fuller_conjecture, computational_atlas, release]
+    claim_ids: [media_figure_ground_bridge]
+    quote_locators: [media_ecology, diagram_as_medium]
+    rights_status: citation_only
+  - citation_key: synu_history2025
+    short_label: Historical Context
+    url: https://synergeticsuniversity.substack.com/p/synergetics-and-its-historical-context
+    author: Synergetics University
+    year: 2025
+    accessed: 2026-07-15
+    role: historical context
+    manuscript_sections: [introduction, fuller_conjecture, urner]
+    claim_ids: [fuller_conjecture_multiple_routes, urner_quadray_provenance]
+    quote_locators: [precedents, historical_context]
+    rights_status: citation_only
+  - citation_key: synu_greatcircles2026
+    short_label: Great Circles
+    url: https://synergeticsuniversity.substack.com/p/great-circles-in-synergetics
+    author: Synergetics University
+    year: 2026
+    accessed: 2026-07-15
+    role: technical interpretation
+    manuscript_sections: [fuller_conjecture, fuller_corpus, discussion]
+    claim_ids: [fuller_conjecture_multiple_routes]
+    quote_locators: [finite_events, economical_paths]
+    rights_status: citation_only
+  - citation_key: synu_tension2026
+    short_label: Tension and Integrity
+    url: https://synergeticsuniversity.substack.com/p/tension-and-integrity-d68
+    author: Synergetics University
+    year: 2026
+    accessed: 2026-07-15
+    role: historical context
+    manuscript_sections: [fuller_conjecture, fuller_corpus, discussion]
+    claim_ids: [fuller_conjecture_multiple_routes]
+    quote_locators: [snell_snelson, johansons, attribution]
+    rights_status: citation_only
+  - citation_key: synu_c60_2026
+    short_label: Buckminsterfullerene
+    url: https://synergeticsuniversity.substack.com/p/buckminsterfullerene-c60
+    author: Synergetics University
+    year: 2026
+    accessed: 2026-07-15
+    role: material afterlife
+    manuscript_sections: [fuller_corpus, discussion]
+    claim_ids: [fuller_conjecture_multiple_routes]
+    quote_locators: [c60_reception, material_afterlife]
+    rights_status: citation_only

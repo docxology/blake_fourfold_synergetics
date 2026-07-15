@@ -12,9 +12,12 @@ from .evidence import (
     validate_cover_manifest,
     validate_fonds_manifest,
     validate_private_section_manifest,
+    validate_publication_config,
     validate_rights_gate,
     validate_source_ledger,
+    validate_synergetics_university_ledger,
     validate_surface_manifest,
+    validate_title_map,
     validate_upstream_metadata_audit,
     validate_upstream_manifest,
     write_provenance_manifest,
@@ -58,6 +61,9 @@ def validate_command() -> None:
     errors.extend(validate_surface_manifest(root / "data/upstream_surface_manifest.yaml", citation_keys))
     errors.extend(validate_private_section_manifest(root / "data/fuller_section_manifest.yaml"))
     errors.extend(validate_cover_manifest(root / "data/cover_manifest.yaml"))
+    errors.extend(validate_publication_config(root / "manuscript/config.yaml"))
+    errors.extend(validate_synergetics_university_ledger(root / "data/synergetics_university_ledger.yaml", citation_keys))
+    errors.extend(validate_title_map(root / "data/title_map.yaml", root / "manuscript"))
     errors.extend(validate_claim_ledger(root / "data/claim_ledger.yaml", citation_keys))
     errors.extend(validate_bibliography(root / "data/citation_ledger.yaml", root / "manuscript/references.bib", root / "manuscript"))
     errors.extend(validate_argument_graph(load_argument_graph(root / "data/argument_graph.yaml"), citation_keys))

@@ -1,4 +1,4 @@
-# Abstract {#sec:abstract}
+# Abstract: A Whole Preserved Across Partial Views {#sec:abstract}
 
 This paper places William Blake’s fourfold vision beside Buckminster Fuller’s
 Synergetics without turning either into an anachronistic version of the other.
@@ -12,12 +12,13 @@ a reproducible model of relational aspects, partial views, and reconstruction.
 
 The paper contributes a source-backed argument graph, exact rational geometry,
 a deterministic visual atlas, a rights-aware corpus ledger, and a dependency-
-free browser viewer. The formal result is narrow: each ordinary camera frame
-is partial, while a finite atlas can cover all four tetrahedral faces. The
-interpretive result is that “synchronous omni-rational form” names a modeled
-configuration preserved for inspection while remaining readable in sequence.
-No historical anticipation, conceptual identity, or literal four-face
-perspective is claimed.
+free browser viewer. The formal result is narrow and exact: for a non-degenerate
+convex tetrahedron and a strictly exterior camera, a frame exposes exactly one,
+two, or three faces—never four. A finite atlas can nevertheless cover all four
+faces. The interpretive result is that “synchronous omni-rational form” names a
+modeled configuration preserved for inspection while remaining readable in
+sequence. No historical anticipation, conceptual identity, or literal
+four-face perspective is claimed.
 
 The build currently contains {{ATLAS_FRAMES}} deterministic frames, observes
 {{ATLAS_OBSERVED_FACES}} faces across the atlas, and passes the geometry

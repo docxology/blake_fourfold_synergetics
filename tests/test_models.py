@@ -21,12 +21,15 @@ def test_fourfold_state_requires_exact_mapping_and_sources() -> None:
 def test_observation_contracts_partition_faces() -> None:
     frame = ObservationFrame((1.0, 2.0, 3.0), ((0.0, 0.0),) * 4, (0, 2), (1, 3))
     assert frame.observability == 0.5
+    assert frame.cardinality == 2
     with pytest.raises(ValueError):
         ObservationFrame((1.0, 2.0, 3.0), ((0.0, 0.0),) * 3, (0,), (1, 2, 3))
     with pytest.raises(ValueError):
         ObservationFrame((1.0, 2.0, 3.0), ((0.0, 0.0),) * 4, (0,), (0, 1, 2))
     with pytest.raises(ValueError):
         ObservationFrame((1.0, 2.0, 3.0), ((0.0, 0.0),) * 4, (0, 0), (1, 2, 3))
+    with pytest.raises(ValueError):
+        ObservationFrame((1.0, 2.0, 3.0), ((0.0, 0.0),) * 4, (0, 1, 2, 3), ())
     with pytest.raises(ValueError):
         ObservationFrame((1.0, 2.0), ((0.0, 0.0),) * 4, (0,), (1, 2, 3))  # type: ignore[arg-type]
     atlas = FourfoldAtlas((frame,), (0, 2))

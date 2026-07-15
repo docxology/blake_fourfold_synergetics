@@ -1,6 +1,6 @@
-# Kirby Urner, Quadray, and the technical lineage of the atlas {#sec:urner}
+# Kirby Urner’s Quadray Lineage: Computation as Synergetic Pedagogy {#sec:urner}
 
-## An early bridge between Synergetics and computation
+## From Four Rays to a Computable Language
 
 Kirby Urner’s Quadray essays provide an important technical and pedagogical
 lineage for this project. They are not peer-reviewed historical scholarship on
@@ -18,7 +18,7 @@ follow. This is close to the present paper’s operational move: fourfold vision
 is not assigned four meanings by fiat, but modeled as a state whose aspects,
 views, and relations can be inspected.
 
-## Coordinates are conventions, not revelations
+## Coordinate Systems Are Choices, Not Revelations
 
 Urner’s *Quadrays and XYZ* is especially useful because it refuses to hide the
 choices that make a coordinate system usable. The relation between Quadray and
@@ -45,7 +45,7 @@ from the more defensible claim that Fuller helped popularize a geometry nature
 already uses [@urner2021context]. The same restraint governs this paper’s
 historical claims.
 
-## From points to relational objects
+## Shapes as Relations, Not Inventories
 
 Urner’s *Quadrays and the Concentric Hierarchy* treats polyhedra as relational
 data: points are stored as four-tuples and shapes as collections of edges
@@ -72,7 +72,7 @@ The visual atlas is consequently not a claim to have found the “true” view o
 tetrahedron. It is a controlled experiment in how several partial views can be
 registered against one relational object.
 
-## Urner, Fuller, and Blake
+## Three Lineages, No Historical Shortcut
 
 Urner’s technical work clarifies how Fuller’s geometry can become a curriculum:
 four rays become addresses, addresses become points, points become edges and
@@ -93,7 +93,7 @@ which faces are visible, latent, or reconstructed. The model makes the
 relation inspectable without collapsing Blake’s theological and poetic
 argument into geometry.
 
-## Attribution and extension
+## What This Project Adds
 
 This project therefore cites Urner as a formative technical interlocutor, not
 as a token name in a bibliography. The adapter boundary preserves that

@@ -20,6 +20,8 @@ changing project files.
 - Use real deterministic fixtures and no mocks in tests.
 - Preserve the distinction between historical evidence, mathematical results,
   interpretive analogy, and software output.
+- Treat rights-related claims as a fifth explicit warrant class: metadata and
+  release policy do not become evidence for Blake or Fuller history.
 - Do not treat a passing validator as a historical warrant: every new claim
   must be assigned an epistemic status and linked to a ledger record.
 - Keep generated `output/data/` artifacts reproducible and ignored; generated
@@ -50,10 +52,13 @@ uv run python scripts/03_render_pdf.py --project working/blake_fourfold_synerget
 
 ## Conceptual guardrail
 
-The tetrahedron analogy means that a complete invariant or atlas can preserve
-four aspects while each ordinary perspective remains partial. It must not be
-written as the literal claim that a person can visually see four tetrahedral
-faces at once, or that Blake historically anticipated Quadray.
+For a non-degenerate convex tetrahedron observed by a strictly exterior camera,
+each accepted frame must expose exactly one, two, or three faces. The angle
+straight on to one face is the one-face case; edge-oriented and vertex-oriented
+fixtures provide the two- and three-face cases. Four-face coverage exists only
+as the union of an atlas or other invariant representation. It must not be
+written as literal simultaneous four-face human visibility, or as a claim that
+Blake historically anticipated Quadray.
 
 ## Review loop
 
