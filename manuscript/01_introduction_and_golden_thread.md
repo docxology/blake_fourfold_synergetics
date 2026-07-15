@@ -2,10 +2,12 @@
 
 ## The Presentational Problem: How a Whole Becomes a Sequence
 
-The Fuller Conjecture begins from a presentational difficulty. Fuller’s
-Synergetics radiates, recurs, and acquires meaning through relations among
-centres rather than through a straight line of exposition. A sequential paper
-can therefore make a relational system look like a list of independent
+The Fuller Conjecture, formulated by Synergetics University, begins from a
+presentational difficulty: whether “there exists a line of reasoning that
+presents Fuller’s synergetic vision as a philosophical system” [@fullerconjecture2026].
+Fuller’s *Synergetics* radiates, recurs, and acquires meaning through relations
+among centres rather than through a straight line of exposition. A sequential
+paper can therefore make a relational system look like a list of independent
 propositions. This paper treats exposition as an epistemic operation: every
 sequence foregrounds some relations and leaves others latent.
 

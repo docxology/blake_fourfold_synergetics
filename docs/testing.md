@@ -12,6 +12,7 @@ integration, publication, and release-boundary checks.
 | deterministic figure registry | `figures.py` | `test_figures_and_viewer.py` |
 | source-backed golden thread | `argument_graph.py` | `test_argument_graph.py` |
 | citations, DOI audit, and rights | `evidence.py` | `test_evidence.py`, `test_publication_contracts.py` |
+| Fuller Conjecture source authorship/date | `evidence.py` | `test_evidence.py`, `test_publication_contracts.py` |
 | article ledger and title map | `evidence.py` | `test_evidence.py`, `test_publication_contracts.py`, `test_manuscript.py` |
 | cover, ORCID, and forthcoming DOI | `config.yaml` + `cover_manifest.yaml` | `test_evidence.py`, template PDF QA |
 | public upstream adapter execution | `upstream_analysis.py` | `test_upstreams.py` |

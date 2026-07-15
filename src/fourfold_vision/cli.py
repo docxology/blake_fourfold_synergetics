@@ -10,6 +10,7 @@ from .evidence import (
     validate_citation_ledger,
     validate_claim_ledger,
     validate_cover_manifest,
+    validate_fuller_conjecture_metadata,
     validate_anchor_baseline,
     validate_fonds_manifest,
     validate_private_section_manifest,
@@ -80,6 +81,13 @@ def validate_command() -> None:
     )
     section_ids.update(section.removeprefix("sec:") for section in tuple(section_ids) if section.startswith("sec:"))
     errors.extend(validate_synergetics_university_ledger(root / "data/synergetics_university_ledger.yaml", citation_keys, claim_ids, section_ids))
+    errors.extend(
+        validate_fuller_conjecture_metadata(
+            root / "data/citation_ledger.yaml",
+            root / "data/synergetics_university_ledger.yaml",
+            root / "manuscript/references.bib",
+        )
+    )
     errors.extend(validate_locator_ledger(root / "data/locator_ledger.yaml", citation_keys, claim_ids, section_ids))
     errors.extend(validate_anchor_baseline(root / "data/anchor_baseline.yaml", root / "manuscript"))
     errors.extend(validate_title_map(root / "data/title_map.yaml", root / "manuscript"))

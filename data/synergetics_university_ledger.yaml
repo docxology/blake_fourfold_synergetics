@@ -6,13 +6,15 @@ records:
   - citation_key: fullerconjecture2026
     short_label: The Fuller Conjecture
     url: https://synergeticsuniversity.substack.com/p/the-fuller-conjecture
-    author: Daniel Ari Friedman
+    author: Synergetics University
+    publication_date: "2026-07-14"
     year: 2026
     accessed: 2026-07-15
     role: anchor
     manuscript_sections: [fuller_conjecture, introduction, discussion]
     claim_ids: [fuller_conjecture_multiple_routes, synchronous_omnirational_form]
-    quote_locators: [opening_conjecture, kenner_linearity, radiating_patterns, facts_and_rules, inter_accommodating]
+    quote_locators: [conjecture_formulation, opening_conjecture, kenner_linearity, radiating_patterns, radiating_centres, facts_and_rules, inter_accommodating]
+    retrieval_sha256: b2e0f9acd7abbcfc15d6ee4eb6157ff9a8dcab021db780b61370cfbc24cbd8b7
     rights_status: citation_only
   - citation_key: synu_openletter2026
     short_label: An Open Letter

@@ -1,4 +1,4 @@
-\begin{thebibliography}{49}
+\begin{thebibliography}{48}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -39,13 +39,6 @@ William Blake.
 William Blake.
 \newblock \emph{Jerusalem: The Emanation of the Giant Albion}.
 \newblock The Author, 1820.
-
-\bibitem[Blake(1968)]{blake1802butts}
-William Blake.
-\newblock Letter to thomas butts, 22 november 1802.
-\newblock In Geoffrey Keynes, editor, \emph{The Letters of William Blake},
-  pages 59--63. Cambridge University Press, 1968.
-\newblock URL \url{https://bq.blakearchive.org/19.4.groves}.
 
 \bibitem[{Buckminster Fuller Institute}(2022)]{bfi2022synergetics}
 {Buckminster Fuller Institute}.
@@ -205,28 +198,21 @@ Daniel~Ari Friedman.
 \newblock URL
   \url{https://github.com/docxology/docxology/tree/main/papers/2026_DoorsOfPerception}.
 
-\bibitem[Friedman(2026{\natexlab{f}})]{fullerconjecture2026}
+\bibitem[Friedman(2026{\natexlab{f}})]{mappingblake2026}
 Daniel~Ari Friedman.
-\newblock The fuller conjecture: Hugh kenner and the technical problem of
-  fuller's synergetic vision, 2026{\natexlab{f}}.
-\newblock URL
-  \url{https://synergeticsuniversity.substack.com/p/the-fuller-conjecture}.
-
-\bibitem[Friedman(2026{\natexlab{g}})]{mappingblake2026}
-Daniel~Ari Friedman.
-\newblock Mapping william blake's works, 2026{\natexlab{g}}.
+\newblock Mapping william blake's works, 2026{\natexlab{f}}.
 \newblock URL
   \url{https://github.com/docxology/docxology/tree/main/papers/2026_MappingWilliamBlake}.
 
-\bibitem[Friedman(2026{\natexlab{h}})]{quadcraft2026}
+\bibitem[Friedman(2026{\natexlab{g}})]{quadcraft2026}
 Daniel~Ari Friedman.
-\newblock Quadcraft: Minecraft with tetrahedra, 2026{\natexlab{h}}.
+\newblock Quadcraft: Minecraft with tetrahedra, 2026{\natexlab{g}}.
 \newblock URL \url{https://github.com/docxology/QuadCraft}.
 
-\bibitem[Friedman(2026{\natexlab{i}})]{reproducibleresearch2026}
+\bibitem[Friedman(2026{\natexlab{h}})]{reproducibleresearch2026}
 Daniel~Ari Friedman.
 \newblock A template/ approach to reproducible generative research,
-  2026{\natexlab{i}}.
+  2026{\natexlab{h}}.
 \newblock URL
   \url{https://github.com/docxology/docxology/tree/main/papers/2026_ReproducibleResearch}.
 
@@ -253,21 +239,28 @@ David Groves.
 \newblock URL
   \url{https://synergeticsuniversity.substack.com/p/synergetics-and-its-historical-context}.
 
-\bibitem[{Synergetics University}(2026{\natexlab{a}})]{synu_c60_2026}
+\bibitem[{Synergetics University}(2026{\natexlab{a}})]{fullerconjecture2026}
 {Synergetics University}.
-\newblock Buckminsterfullerene (c60), 2026{\natexlab{a}}.
+\newblock The fuller conjecture: Hugh kenner and the technical problem of
+  fuller's synergetic vision, July 2026{\natexlab{a}}.
+\newblock URL
+  \url{https://synergeticsuniversity.substack.com/p/the-fuller-conjecture}.
+
+\bibitem[{Synergetics University}(2026{\natexlab{b}})]{synu_c60_2026}
+{Synergetics University}.
+\newblock Buckminsterfullerene (c60), 2026{\natexlab{b}}.
 \newblock URL
   \url{https://synergeticsuniversity.substack.com/p/buckminsterfullerene-c60}.
 
-\bibitem[{Synergetics University}(2026{\natexlab{b}})]{synu_greatcircles2026}
+\bibitem[{Synergetics University}(2026{\natexlab{c}})]{synu_greatcircles2026}
 {Synergetics University}.
-\newblock Great circles in synergetics, 2026{\natexlab{b}}.
+\newblock Great circles in synergetics, 2026{\natexlab{c}}.
 \newblock URL
   \url{https://synergeticsuniversity.substack.com/p/great-circles-in-synergetics}.
 
-\bibitem[{Synergetics University}(2026{\natexlab{c}})]{synu_tension2026}
+\bibitem[{Synergetics University}(2026{\natexlab{d}})]{synu_tension2026}
 {Synergetics University}.
-\newblock Tension and integrity, 2026{\natexlab{c}}.
+\newblock Tension and integrity, 2026{\natexlab{d}}.
 \newblock URL
   \url{https://synergeticsuniversity.substack.com/p/tension-and-integrity-d68}.
 

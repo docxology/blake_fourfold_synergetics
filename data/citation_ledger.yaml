@@ -3,6 +3,9 @@ citations:
   - key: fullerconjecture2026
     title: "The Fuller Conjecture: Hugh Kenner and the Technical Problem of Fuller's Synergetic Vision"
     kind: conceptual_prompt
+    author: "Synergetics University"
+    publication_date: "2026-07-14"
+    year: 2026
     url: https://synergeticsuniversity.substack.com/p/the-fuller-conjecture
   - key: blakefuller2023
     title: "William Blake & Buckminster Fuller: Lives in Juxtaposition"

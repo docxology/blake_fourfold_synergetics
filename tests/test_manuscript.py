@@ -17,6 +17,17 @@ def test_all_manuscript_tokens_are_generated() -> None:
     assert variables["GEOMETRY_INVARIANTS"] == "passed"
 
 
+def test_abstract_is_one_citation_free_source_attributed_paragraph() -> None:
+    abstract = (ROOT / "manuscript/00_abstract.md").read_text(encoding="utf-8")
+    body = abstract.split("\n", 1)[1].strip()
+    paragraphs = [paragraph.strip() for paragraph in re.split(r"\n\s*\n", body) if paragraph.strip()]
+    assert len(paragraphs) == 1
+    assert "[@" not in body
+    assert "{{" not in body
+    assert "Synergetics University" in body
+    assert "there exists a line of reasoning that presents Fuller’s synergetic vision as a philosophical system" in body
+
+
 def test_token_map_is_string_valued_and_round_trips(tmp_path: Path) -> None:
     variables = generate_variables(ROOT)
     output = save_variables(variables, tmp_path / "manuscript_variables.json")

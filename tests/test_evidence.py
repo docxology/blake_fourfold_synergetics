@@ -9,6 +9,7 @@ from fourfold_vision.evidence import (
     validate_citation_ledger,
     validate_claim_ledger,
     validate_cover_manifest,
+    validate_fuller_conjecture_metadata,
     validate_anchor_baseline,
     validate_fonds_manifest,
     validate_private_section_manifest,
@@ -47,6 +48,11 @@ def test_project_ledgers_pass_private_build_validation() -> None:
     assert validate_cover_manifest(ROOT / "data/cover_manifest.yaml") == ()
     assert validate_bibliography(ROOT / "data/citation_ledger.yaml", ROOT / "manuscript/references.bib", ROOT / "manuscript") == ()
     assert validate_synergetics_university_ledger(ROOT / "data/synergetics_university_ledger.yaml", citation_keys) == ()
+    assert validate_fuller_conjecture_metadata(
+        ROOT / "data/citation_ledger.yaml",
+        ROOT / "data/synergetics_university_ledger.yaml",
+        ROOT / "manuscript/references.bib",
+    ) == ()
     assert validate_title_map(ROOT / "data/title_map.yaml", ROOT / "manuscript") == ()
     claim_ids = {record["id"] for record in load_yaml(ROOT / "data/claim_ledger.yaml")["claims"]}
     assert validate_locator_ledger(ROOT / "data/locator_ledger.yaml", citation_keys, claim_ids) == ()
@@ -118,6 +124,30 @@ def test_locator_validator_checks_status_roles_checksums_and_references(tmp_path
     assert any("invalid source_role" in error for error in errors)
     assert any("invalid retrieval checksum" in error for error in errors)
     assert any("missing required claim locator" in error for error in errors)
+
+
+def test_fuller_conjecture_metadata_validator_rejects_misattribution(tmp_path: Path) -> None:
+    citations = tmp_path / "citations.yaml"
+    citations.write_text(
+        "citations:\n  - key: fullerconjecture2026\n    author: Friedman\n"
+        "    publication_date: 2026-07-15\n    url: https://wrong.example/fuller\n",
+        encoding="utf-8",
+    )
+    syu = tmp_path / "syu.yaml"
+    syu.write_text(
+        "records:\n  - citation_key: fullerconjecture2026\n    author: Friedman\n"
+        "    publication_date: 2026-07-15\n    url: https://wrong.example/fuller\n",
+        encoding="utf-8",
+    )
+    bib = tmp_path / "references.bib"
+    bib.write_text(
+        "@misc{fullerconjecture2026,\n  author = {Friedman, Daniel},\n"
+        "  year = {2026},\n  url = {https://wrong.example/fuller}\n}\n",
+        encoding="utf-8",
+    )
+    errors = validate_fuller_conjecture_metadata(citations, syu, bib)
+    assert any("author must be Synergetics University" in error for error in errors)
+    assert any("date must be 2026-07-14" in error for error in errors)
 
 
 def test_provenance_manifest_is_deterministic(tmp_path: Path) -> None:

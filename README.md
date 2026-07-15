@@ -1,9 +1,10 @@
 # Fourfold Vision v0.3: William Blake, Buckminster Fuller, and the Geometry of Omnirational Seeing
 
-This project develops a technical-philosophical paper around the Fuller
-Conjecture: a line of reasoning can present Buckminster Fuller’s Synergetics as
-a philosophical system. It places William Blake’s four-fold vision in a
-qualified structural analogy with tetrahedral totality, Quadray coordinates,
+This project develops a technical-philosophical paper around Synergetics
+University’s Fuller Conjecture: whether a line of reasoning can present
+Buckminster Fuller’s Synergetics as a philosophical system. It places William
+Blake’s four-fold vision in a qualified structural analogy with tetrahedral totality,
+Quadray coordinates,
 and the distinction between partial observation and synchronous integration.
 The exact formal guardrail is: for a non-degenerate convex tetrahedron and a
 strictly exterior camera, one frame exposes exactly 1, 2, or 3 faces—never 4.
@@ -58,8 +59,9 @@ providing the claim-to-source and ledger-checksum surfaces.
 article/edition locators; `data/anchor_baseline.yaml` prevents silent heading
 anchor deletion; and `data/public_release_allowlist.yaml` defines the explicit
 public selection. The public gate excludes the private Fuller section manifest,
-private/raw/provider payloads, the rights-restricted aggregate figure, and the
-private upstream analysis while preserving a reproducible private build.
+private/raw/provider payloads, and the private upstream analysis; only
+registry-listed, rights-safe aggregate figures are allowed into the public
+selection.
 
 Publication metadata is renderer-safe: the author ORCID is propagated as the
 bare identifier `0000-0001-6232-9096`, while the DOI remains an empty field with

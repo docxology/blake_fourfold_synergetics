@@ -314,6 +314,58 @@ def validate_synergetics_university_ledger(
     return tuple(errors)
 
 
+def validate_fuller_conjecture_metadata(
+    citation_path: str | Path,
+    synergetics_university_path: str | Path,
+    bibliography_path: str | Path,
+) -> tuple[str, ...]:
+    """Fail closed if the golden-thread article is misattributed or undated."""
+
+    expected_key = "fullerconjecture2026"
+    expected_author = "Synergetics University"
+    expected_date = "2026-07-14"
+    expected_url = "https://synergeticsuniversity.substack.com/p/the-fuller-conjecture"
+    errors: list[str] = []
+
+    citations = load_yaml(citation_path).get("citations", [])
+    citation = next((record for record in citations if record.get("key") == expected_key), None)
+    if not isinstance(citation, dict):
+        errors.append("Fuller Conjecture citation record is missing")
+    else:
+        if citation.get("author") != expected_author:
+            errors.append("Fuller Conjecture citation author must be Synergetics University")
+        if str(citation.get("publication_date", "")) != expected_date:
+            errors.append("Fuller Conjecture citation date must be 2026-07-14")
+        if citation.get("url") != expected_url:
+            errors.append("Fuller Conjecture citation URL is not canonical")
+
+    syu = load_yaml(synergetics_university_path)
+    anchor = next((record for record in syu.get("records", []) if record.get("citation_key") == expected_key), None)
+    if not isinstance(anchor, dict):
+        errors.append("Fuller Conjecture Synergetics University record is missing")
+    else:
+        if anchor.get("author") != expected_author:
+            errors.append("Fuller Conjecture Synergetics University author must be Synergetics University")
+        if str(anchor.get("publication_date", "")) != expected_date:
+            errors.append("Fuller Conjecture Synergetics University date must be 2026-07-14")
+        if anchor.get("url") != expected_url:
+            errors.append("Fuller Conjecture Synergetics University URL is not canonical")
+
+    bibliography = Path(bibliography_path).read_text(encoding="utf-8")
+    match = re.search(r"@(?:article|book|incollection|misc)\{" + expected_key + r",(?P<body>.*?)(?:\n\})", bibliography, re.DOTALL)
+    if not match:
+        errors.append("Fuller Conjecture bibliography entry is missing")
+    else:
+        body = match.group("body")
+        if not re.search(r"author\s*=\s*\{\{Synergetics University\}\}", body):
+            errors.append("Fuller Conjecture bibliography author must be Synergetics University")
+        if not re.search(r"year\s*=\s*\{2026\}", body) or not re.search(r"day\s*=\s*\{14\}", body):
+            errors.append("Fuller Conjecture bibliography date must identify 14 July 2026")
+        if expected_url not in body:
+            errors.append("Fuller Conjecture bibliography URL is not canonical")
+    return tuple(errors)
+
+
 def validate_locator_ledger(
     path: str | Path,
     citation_keys: Iterable[str] = (),

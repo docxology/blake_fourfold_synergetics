@@ -2,15 +2,16 @@
 
 ## Radiating Centres, Sequential Pages
 
-The Fuller Conjecture names a technical problem of exposition: there exists a
-line of reasoning that presents Fuller’s synergetic vision as a philosophical
-system [@fullerconjecture2026]. The paper takes its golden-thread source to be
-the article itself: [*The Fuller Conjecture*](https://synergeticsuniversity.substack.com/p/the-fuller-conjecture).
-“Presents” is the operative word: a formal and rhetorical architecture can make
-relations inspectable without replacing *Synergetics*. The article is cited as
-contemporary reception scholarship and a conjectural prompt; Fuller’s 1975
-book remains the primary Fullerian warrant, and the private Synergetics fonds
-are used only through rights-cleared metadata [@fuller1975synergetics].
+Synergetics University’s *The Fuller Conjecture* states the problem precisely:
+“there exists a line of reasoning that presents Fuller’s synergetic vision as a
+philosophical system” [@fullerconjecture2026]. This is a conjecture about
+presentation, not a claim that the article or this paper has already proved the
+whole of *Synergetics*. “Presents” is the operative word: a formal and
+rhetorical architecture can make relations inspectable without replacing
+*Synergetics*. The article is contemporary reception scholarship and the
+golden-thread prompt; Fuller’s 1975 book remains the primary Fullerian warrant,
+and the private Synergetics fonds are used only through rights-cleared metadata
+[@fuller1975synergetics].
 
 Fuller’s geometry repeatedly asks the reader to reason from relations,
 transformations, and scale rather than isolated objects

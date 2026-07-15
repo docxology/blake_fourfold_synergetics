@@ -22,8 +22,9 @@ verification gate. The private Fuller section command is deliberately separate
 and requires an authorized checkout; public CI never acquires it.
 
 `data/synergetics_university_ledger.yaml` adds article-level reception roles,
-manuscript reach, claim IDs, and quote/argument locators; the Fuller Conjecture
-is the anchor and its canonical Substack URL is tested. `data/title_map.yaml`
+manuscript reach, claim IDs, and quote/argument locators; *The Fuller
+Conjecture* is the anchor, credited to Synergetics University and dated 14 July
+2026, and its canonical Substack URL is tested. `data/title_map.yaml`
 controls the revised manuscript headings without changing explicit anchors.
 `data/locator_ledger.yaml` records source role, stable locator, quote locator,
 retrieval checksum, rights status, claim IDs, and manuscript reach. Its

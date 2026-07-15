@@ -1,33 +1,6 @@
 # Abstract: A Whole Preserved Across Partial Views {#sec:abstract}
 
-This paper places William Blake’s fourfold vision beside Buckminster Fuller’s
-Synergetics without turning either into an anachronistic version of the other.
-Its organizing question is the Fuller Conjecture: whether “there exists a line
-of reasoning that presents Fuller’s synergetic vision as a philosophical
-system” [@fullerconjecture2026]. The answer is a qualified structural analogy.
-Blake’s 1802 opposition between “fourfold vision” and “Single vision &
-Newton’s sleep” supplies historical evidence about perceptual plurality
-[@blake1802butts; @groves1986fourfold]; Quadray and tetrahedral geometry supply
-a reproducible model of relational aspects, partial views, and reconstruction.
-
-The paper contributes a source-backed argument graph, exact rational geometry,
-a deterministic visual atlas, a rights-aware corpus ledger, and a dependency-
-free browser viewer. The formal result is narrow and exact: for a non-degenerate
-convex tetrahedron and a strictly exterior camera, a frame exposes exactly one,
-two, or three faces—never four. A finite atlas can nevertheless cover all four
-faces. The interpretive result is that “synchronous omni-rational form” names a
-modeled configuration preserved for inspection while remaining readable in
-sequence. No historical anticipation, conceptual identity, or literal
-four-face perspective is claimed.
-
-The build currently contains 4 deterministic frames, observes
-4 faces across the atlas, and passes the geometry
-invariant suite: passed.
-
-The evidence surface comprises 5 pinned upstream surfaces,
-104 versioned Blake targets across 12 categories,
-and 19 local fonds. Historical, formal, interpretive, software,
-and rights claims remain separate in the ledgers.
+Published by Synergetics University on 14 July 2026, *The Fuller Conjecture* asks whether “there exists a line of reasoning that presents Fuller’s synergetic vision as a philosophical system.” This paper tests one qualified route through that problem. It places William Blake’s fourfold vision beside Buckminster Fuller’s *Synergetics* without claiming shared vocabulary, historical influence, or Blakean anticipation of Quadray: Blake supplies a historically situated problem of plural seeing, while Quadray and tetrahedral geometry supply a reproducible model of relational aspects, partial views, and reconstruction. The formal result is exact: for any non-degenerate convex tetrahedron observed by a strictly exterior camera, one frame exposes one, two, or three faces, never four; an atlas can preserve all four across successive views. The project combines an argument graph, exact rational geometry, deterministic visualizations, a rights-aware corpus ledger, and a dependency-free viewer. “Synchronous omni-rational form” names this operational integration—a relational whole retained across partial views, sequences, source boundaries, and explicit limits—not a historical Blakean or Fullerian doctrine.
 
 
 
@@ -62,10 +35,12 @@ metadata, and accessibility text remain searchable and revisable.
 
 ## The Presentational Problem: How a Whole Becomes a Sequence
 
-The Fuller Conjecture begins from a presentational difficulty. Fuller’s
-Synergetics radiates, recurs, and acquires meaning through relations among
-centres rather than through a straight line of exposition. A sequential paper
-can therefore make a relational system look like a list of independent
+The Fuller Conjecture, formulated by Synergetics University, begins from a
+presentational difficulty: whether “there exists a line of reasoning that
+presents Fuller’s synergetic vision as a philosophical system” [@fullerconjecture2026].
+Fuller’s *Synergetics* radiates, recurs, and acquires meaning through relations
+among centres rather than through a straight line of exposition. A sequential
+paper can therefore make a relational system look like a list of independent
 propositions. This paper treats exposition as an epistemic operation: every
 sequence foregrounds some relations and leaves others latent.
 
@@ -225,15 +200,16 @@ every relation is sequential.
 
 ## Radiating Centres, Sequential Pages
 
-The Fuller Conjecture names a technical problem of exposition: there exists a
-line of reasoning that presents Fuller’s synergetic vision as a philosophical
-system [@fullerconjecture2026]. The paper takes its golden-thread source to be
-the article itself: [*The Fuller Conjecture*](https://synergeticsuniversity.substack.com/p/the-fuller-conjecture).
-“Presents” is the operative word: a formal and rhetorical architecture can make
-relations inspectable without replacing *Synergetics*. The article is cited as
-contemporary reception scholarship and a conjectural prompt; Fuller’s 1975
-book remains the primary Fullerian warrant, and the private Synergetics fonds
-are used only through rights-cleared metadata [@fuller1975synergetics].
+Synergetics University’s *The Fuller Conjecture* states the problem precisely:
+“there exists a line of reasoning that presents Fuller’s synergetic vision as a
+philosophical system” [@fullerconjecture2026]. This is a conjecture about
+presentation, not a claim that the article or this paper has already proved the
+whole of *Synergetics*. “Presents” is the operative word: a formal and
+rhetorical architecture can make relations inspectable without replacing
+*Synergetics*. The article is contemporary reception scholarship and the
+golden-thread prompt; Fuller’s 1975 book remains the primary Fullerian warrant,
+and the private Synergetics fonds are used only through rights-cleared metadata
+[@fuller1975synergetics].
 
 Fuller’s geometry repeatedly asks the reader to reason from relations,
 transformations, and scale rather than isolated objects

@@ -48,9 +48,11 @@ locators:
     source_role: reception
     source_status: verified
     canonical: https://synergeticsuniversity.substack.com/p/the-fuller-conjecture
-    stable_locator: "article body paragraphs 0, 3, 5, 8–9, and 15–17 (retrieved 2026-07-15); article title is the canonical heading"
+    author: "Synergetics University"
+    publication_date: "2026-07-14"
+    stable_locator: "article title and body paragraphs 0, 3, 5, 8–9, and 15–17 (published 2026-07-14; retrieved 2026-07-15)"
     quote_locator: "conjecture_formulation; opening_conjecture; kenner_linearity; radiating_patterns; radiating_centres; facts_and_rules; inter_accommodating"
-    retrieval_sha256: 8683d95f7dd5507ea23b4ac3cd7fa22cc5aad8eac342771a5b98f6b714f1d1d0
+    retrieval_sha256: b2e0f9acd7abbcfc15d6ee4eb6157ff9a8dcab021db780b61370cfbc24cbd8b7
     rights_status: citation_only
     claim_ids: [fuller_conjecture_multiple_routes, synchronous_omnirational_form]
     manuscript_sections: [fuller_conjecture, introduction, discussion]

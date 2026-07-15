@@ -110,3 +110,15 @@ camera-space diagnostic. The project must be
 regenerated and rendered after this record is changed; the release handoff
 should report the final test count, coverage, PDF dimensions, figure registry,
 and provenance checksum rather than relying on this document alone.
+
+## Attribution and abstract correction — 15 July 2026
+
+A focused RedTeam pass found that the citation and BibTeX validators checked the
+Fuller Conjecture URL and key but did not check its authorship or publication
+date. The anchor is now recorded consistently as *The Fuller Conjecture*, by
+Synergetics University, published 14 July 2026; the validator rejects a
+misattributed anchor in the citation ledger, Synergetics University ledger, or
+BibTeX entry. The abstract is now one citation-free paragraph that states the
+Conjecture verbatim, identifies its source, gives the one/two/three-face formal
+result, and names the paper’s contribution without presenting the paper as a
+solution to Fuller’s entire system.
