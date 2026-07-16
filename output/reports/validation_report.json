@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-07-15T20:09:34Z",
+  "timestamp": "2026-07-15T21:30:11Z",
   "checks": {
     "PDF validation": true,
     "Transmission bookends": true,
@@ -40,8 +40,8 @@
           },
           "web": {
             "exists": true,
-            "files": 21,
-            "size_mb": 0.42,
+            "files": 22,
+            "size_mb": 0.43,
             "readable": true,
             "optional": false
           },
@@ -102,8 +102,8 @@
         },
         "web": {
           "exists": true,
-          "file_count": 21,
-          "size_mb": "0.42",
+          "file_count": 22,
+          "size_mb": "0.43",
           "largest_file": "index.html"
         },
         "slides": {
@@ -148,13 +148,13 @@
       },
       "file_counts": {
         "pdf": 10,
-        "web": 21,
+        "web": 22,
         "slides": 130,
         "figures": 15,
         "data": 4,
         "reports": 5
       },
-      "total_size_mb": 18.0229549407959,
+      "total_size_mb": 18.03778839111328,
       "issues_by_severity": {
         "critical": [],
         "warning": [
@@ -168,7 +168,7 @@
     },
     "pdf": {
       "files": 10,
-      "size_mb": 5.458547592163086
+      "size_mb": 5.4595842361450195
     },
     "figures": {
       "files": 15,
@@ -176,7 +176,7 @@
     },
     "data": {
       "files": 4,
-      "size_mb": 0.028720855712890625
+      "size_mb": 0.028921127319335938
     }
   },
   "summary": {

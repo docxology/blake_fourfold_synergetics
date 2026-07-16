@@ -4,10 +4,10 @@
 
 This paper uses “synchronous omni-rational form” for a representation that:
 
-1. it retains several aspects at once as a structured state;
-2. it records the relation among those aspects rather than flattening them into
+1. retains several aspects at once as a structured state;
+2. records the relation among those aspects rather than flattening them into
    independent observations;
-3. it still offers a sequential interface for explanation and critique.
+3. still offers a sequential interface for explanation and critique.
 
 The tetrahedral atlas is a minimal instance: one camera remains partial, while
 the atlas preserves identity, relations, and coverage. The argument graph is
@@ -25,11 +25,10 @@ $$ {#eq:synchronous_form}
 “Synchronous” means co-present aspects and relations remain inspectable; it does
 not mean simultaneous optical visibility or escape from model bounds.
 
-For this paper the term has {{SYNCHRONOUS_OBLIGATION_COUNT}} measurable obligations: (i) an explicitly
-declared aspect set; (ii) typed relations among aspects; (iii) retained latent
-state rather than silently discarded views; (iv) a sequential traversal that
-can be regenerated; (v) source and rights boundaries attached to claims; and
-(vi) reproducible reconstruction from the pinned data and software surfaces.
+For this paper the term has {{SYNCHRONOUS_OBLIGATION_COUNT}} measurable obligations:
+
+{{SYNCHRONOUS_OBLIGATION_DETAILS}}
+
 The tetrahedral atlas satisfies these criteria within its small formal domain;
 it does not thereby become a complete model of perception or of *Synergetics*.
 
@@ -73,6 +72,14 @@ model:
 | A frequency plot may be read as a theory of seeing. | The statistic samples a formal classifier over remote directions; its caption, JSON status, and manuscript prose explicitly deny psychophysical scope. |
 
 ## The Strongest Alternative: Do We Need the Tetrahedron?
+
+The strongest alternative is to drop the tetrahedron and keep only a
+historical account of changing viewpoints, plural vision, and Blake’s critique
+of Newtonian closure. That version would be cleaner as Blake scholarship: it
+would lean on Calè, Groves, Ault, Davies, and Erdman, and it would avoid the
+risk that a later coordinate system appears to explain an earlier poetic
+practice. The cost is that the paper would lose its executable test case for
+the relation between a partial view and a reconstructed whole.
 
 ## Necessity Versus Usefulness: Why This Simplex
 

@@ -140,7 +140,7 @@ mistaken for historical proof.
 
 ## Five Kinds of Warrant
 
-The project keeps {{WARRANT_CLASS_COUNT}} statement types separate:
+The project keeps {{WARRANT_CLASS_COUNT}} warrant classes separate:
 {{WARRANT_CLASS_LIST}}.
 
 {{WARRANT_CLASS_DETAILS}}

@@ -81,7 +81,9 @@ def test_projection_and_complete_atlas() -> None:
     assert set(frame.visible_faces).isdisjoint(frame.latent_faces)
     assert frame.observability <= 0.75
     assert compute_observability(frame) == frame.observability
-    assert compute_observability((0, 0, 1)) == 0.5
+    assert compute_observability((0, 1)) == 0.5
+    with pytest.raises(ValueError):
+        compute_observability((0, 0, 1))
     with pytest.raises(ValueError):
         compute_observability((4,))
     atlas = build_fourfold_atlas(model)
@@ -156,3 +158,14 @@ def test_orthographic_and_perspective_classification_share_convex_visibility() -
     assert perspective.model_signature == model.signature
     with pytest.raises(ValueError):
         project_tetrahedron(model, (30.0, 20.0, 40.0), projection_type="perspective", focal_length=0)
+
+
+def test_frame_validation_rejects_tampered_camera_metadata() -> None:
+    model = TetrahedronModel()
+    frame = project_tetrahedron(model, (30.0, 20.0, 40.0))
+    parameters = tuple(
+        (name, 999.0 if name == "camera_x" else value)
+        for name, value in frame.projection_parameters
+    )
+    errors = validate_observation_frame(model, replace(frame, projection_parameters=parameters))
+    assert "frame camera_x does not match the stored camera" in errors

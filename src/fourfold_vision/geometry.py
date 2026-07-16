@@ -354,6 +354,10 @@ def validate_observation_frame(model: TetrahedronModel, frame: ObservationFrame)
     if frame.model_signature and frame.model_signature != model.signature:
         errors.append("frame model signature does not match model vertices")
     parameter_map = dict(frame.projection_parameters)
+    for name, expected_camera_value in zip(("camera_x", "camera_y", "camera_z"), frame.camera):
+        supplied_camera_value = parameter_map.get(name)
+        if supplied_camera_value is not None and abs(float(supplied_camera_value) - expected_camera_value) > 1e-12:
+            errors.append(f"frame {name} does not match the stored camera")
     expected_focal = float(parameter_map.get("focal_length", 1.0))
     try:
         expected_frame = project_tetrahedron(
@@ -381,9 +385,12 @@ def compute_frame_observability(frame_or_faces: ObservationFrame | Iterable[int]
 
     if isinstance(frame_or_faces, ObservationFrame):
         return frame_or_faces.observability
-    faces = tuple(sorted(set(frame_or_faces)))
+    supplied = tuple(frame_or_faces)
+    faces = tuple(sorted(supplied))
     for face in faces:
         _validate_face_index(face)
+    if len(set(faces)) != len(faces):
+        raise ValueError("a frame face list must be duplicate-free")
     if not 1 <= len(faces) <= 3:
         raise ValueError("a frame must represent one, two, or three faces")
     return len(faces) / 4.0

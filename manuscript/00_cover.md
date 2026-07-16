@@ -1,6 +1,6 @@
 # Graphical Abstract: The Golden Thread Around a Tetrahedral Whole {#sec:cover}
 
-![RIGHTS — Original cover artwork: a complete luminous tetrahedron connected to {{FACE_COUNT}} partial perspective views by a continuous gold thread. It is editorial artwork, not historical Blake evidence.](../output/figures/fourfold_vision_cover.png){width=65%}
+![RIGHTS — Original cover artwork: a complete luminous tetrahedron connected to {{FACE_COUNT}} partial orthographic-style views by a continuous gold thread. It is editorial artwork, not historical Blake evidence.](../output/figures/fourfold_vision_cover.png){width=65%}
 
 *Fourfold Vision: William Blake, Buckminster Fuller, and the Geometry of
 Omnirational Seeing*

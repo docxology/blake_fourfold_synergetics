@@ -11,7 +11,7 @@ Published by Synergetics University on 14 July 2026, *The Fuller Conjecture* ask
 
 # Graphical Abstract: The Golden Thread Around a Tetrahedral Whole {#sec:cover}
 
-![RIGHTS — Original cover artwork: a complete luminous tetrahedron connected to 4 partial perspective views by a continuous gold thread. It is editorial artwork, not historical Blake evidence.](../figures/fourfold_vision_cover.png){width=65%}
+![RIGHTS — Original cover artwork: a complete luminous tetrahedron connected to 4 partial orthographic-style views by a continuous gold thread. It is editorial artwork, not historical Blake evidence.](../figures/fourfold_vision_cover.png){width=65%}
 
 *Fourfold Vision: William Blake, Buckminster Fuller, and the Geometry of
 Omnirational Seeing*
@@ -175,7 +175,7 @@ mistaken for historical proof.
 
 ## Five Kinds of Warrant
 
-The project keeps 5 statement types separate:
+The project keeps 5 warrant classes separate:
 historical, formal, interpretive, software, and rights-related.
 
 1. claims about Blake, Fuller, and their texts
@@ -1235,10 +1235,10 @@ analogy stops at that functional relation. The code does not interpret
 
 This paper uses “synchronous omni-rational form” for a representation that:
 
-1. it retains several aspects at once as a structured state;
-2. it records the relation among those aspects rather than flattening them into
+1. retains several aspects at once as a structured state;
+2. records the relation among those aspects rather than flattening them into
    independent observations;
-3. it still offers a sequential interface for explanation and critique.
+3. still offers a sequential interface for explanation and critique.
 
 The tetrahedral atlas is a minimal instance: one camera remains partial, while
 the atlas preserves identity, relations, and coverage. The argument graph is
@@ -1256,11 +1256,15 @@ $$ {#eq:synchronous_form}
 “Synchronous” means co-present aspects and relations remain inspectable; it does
 not mean simultaneous optical visibility or escape from model bounds.
 
-For this paper the term has 6 measurable obligations: (i) an explicitly
-declared aspect set; (ii) typed relations among aspects; (iii) retained latent
-state rather than silently discarded views; (iv) a sequential traversal that
-can be regenerated; (v) source and rights boundaries attached to claims; and
-(vi) reproducible reconstruction from the pinned data and software surfaces.
+For this paper the term has 6 measurable obligations:
+
+1. declared aspect set
+2. typed relations
+3. retained latent state
+4. regenerable sequential traversal
+5. source and rights boundaries
+6. reproducible reconstruction
+
 The tetrahedral atlas satisfies these criteria within its small formal domain;
 it does not thereby become a complete model of perception or of *Synergetics*.
 
@@ -1304,6 +1308,14 @@ model:
 | A frequency plot may be read as a theory of seeing. | The statistic samples a formal classifier over remote directions; its caption, JSON status, and manuscript prose explicitly deny psychophysical scope. |
 
 ## The Strongest Alternative: Do We Need the Tetrahedron?
+
+The strongest alternative is to drop the tetrahedron and keep only a
+historical account of changing viewpoints, plural vision, and Blake’s critique
+of Newtonian closure. That version would be cleaner as Blake scholarship: it
+would lean on Calè, Groves, Ault, Davies, and Erdman, and it would avoid the
+risk that a later coordinate system appears to explain an earlier poetic
+practice. The cost is that the paper would lose its executable test case for
+the relation between a partial view and a reconstructed whole.
 
 ## Necessity Versus Usefulness: Why This Simplex
 

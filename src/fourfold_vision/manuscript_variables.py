@@ -90,6 +90,9 @@ def generate_variables(project_root: str | Path) -> dict[str, str]:
             for index, status in enumerate(warrant_classes, start=1)
         ),
         "SYNCHRONOUS_OBLIGATION_COUNT": str(len(SYNCHRONOUS_OBLIGATIONS)),
+        "SYNCHRONOUS_OBLIGATION_DETAILS": "\n".join(
+            f"{index}. {obligation}" for index, obligation in enumerate(SYNCHRONOUS_OBLIGATIONS, start=1)
+        ),
         "GRAPH_NODE_COUNT": str(len(graph.nodes)),
         "GRAPH_EDGE_COUNT": str(len(graph.edges)),
         "GOLDEN_THREAD_NODES": str(len(graph.golden_thread)),
