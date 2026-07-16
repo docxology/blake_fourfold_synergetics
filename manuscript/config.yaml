@@ -22,11 +22,12 @@ authors:
     affiliation: "Active Inference Institute"
     corresponding: true
 publication:
-  doi: ""
-  doi_status: "forthcoming"
+  doi: "10.5281/zenodo.21388457"
+  concept_doi: "10.5281/zenodo.21388456"
+  doi_status: "minted"
   github_repository: "docxology/blake_fourfold_synergetics"
   repository_url: "https://github.com/docxology/blake_fourfold_synergetics"
-  suggested_citation: "Friedman, Daniel Ari (2026). Fourfold Vision: William Blake, Buckminster Fuller, and the Geometry of Omnirational Seeing. Version 0.3.0. DOI forthcoming."
+  suggested_citation: "Friedman, Daniel Ari (2026). Fourfold Vision: William Blake, Buckminster Fuller, and the Geometry of Omnirational Seeing. Version 0.3.0. https://doi.org/10.5281/zenodo.21388457"
   doi_migration: "When minted, replace publication.doi, set doi_status to minted, update CITATION.cff and the suggested citation, then regenerate the provenance manifest and PDF."
   year: "2026"
   release_posture: "private_first_rights_safe_public"

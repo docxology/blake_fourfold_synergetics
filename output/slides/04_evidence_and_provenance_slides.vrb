@@ -2,8 +2,8 @@
 \protect\phantomsection\label{doi-drift-as-scholarly-evidence}
 The upstream audit found multiple families of identifiers in the
 QuadMath and Symergetics surfaces. Each family contains a paper-level
-record and a companion software-release record; in the remaining cases
-the paper-level record also has a preceding version. Treating these as
+record and a companion software-release record; in both families the
+paper-level record also has a preceding version. Treating these as
 interchangeable would make the paper appear more stable than its
 provenance actually is. The resolved policy is therefore explicit:
 

@@ -24,16 +24,10 @@ William Blake.
 \newblock URL
   \url{https://en.wikisource.org/wiki/Vala,_or_The_Four_Zoas/Night_the_First}.
 
-\bibitem[Blake(1810{\natexlab{a}})]{blake1794milton}
+\bibitem[Blake(1810)]{blake1794milton}
 William Blake.
 \newblock \emph{Milton a Poem}.
-\newblock The Author, 1810{\natexlab{a}}.
-
-\bibitem[Blake(1810{\natexlab{b}})]{blake1818visions}
-William Blake.
-\newblock A vision of the last judgment.
-\newblock In \emph{The Complete Poetry and Prose of William Blake}. Anchor
-  Books, 1810{\natexlab{b}}.
+\newblock The Author, 1810.
 
 \bibitem[Blake(1820)]{blake1794jerusalem}
 William Blake.
@@ -43,9 +37,20 @@ William Blake.
 \bibitem[Blake(1968)]{blake1802butts}
 William Blake.
 \newblock Letter to thomas butts, 22 november 1802.
-\newblock In Geoffrey Keynes, editor, \emph{The Letters of William Blake},
-  pages 59--63. Cambridge University Press, 1968.
+\newblock In Geoffrey Keynes, editor, \emph{The Letters of William Blake}.
+  Rupert Hart-Davis, London, 1968.
 \newblock URL \url{https://bq.blakearchive.org/19.4.groves}.
+\newblock Quoted via the Groves (1986) transcription in Blake/An Illustrated
+  Quarterly 19.4; see data/locator_ledger.yaml. The letter also appears in
+  Erdman, E720--722.
+
+\bibitem[Blake(1988)]{blake1818visions}
+William Blake.
+\newblock A vision of the last judgment.
+\newblock In David~V. Erdman, editor, \emph{The Complete Poetry and Prose of
+  William Blake}. Anchor Books, 1988.
+\newblock Composed c. 1810 (Blake's Notebook); cited from Erdman's newly
+  revised edition, E554--566.
 
 \bibitem[{Buckminster Fuller Institute}(2022)]{bfi2022synergetics}
 {Buckminster Fuller Institute}.
@@ -227,7 +232,7 @@ Daniel~Ari Friedman.
 Karl Friston.
 \newblock The free-energy principle: a unified brain theory?
 \newblock \emph{Nature Reviews Neuroscience}, 11:\penalty0 127--138, 2010.
-\newblock \doi{10.1016/j.tics.2009.11.009}.
+\newblock \doi{10.1038/nrn2787}.
 
 \bibitem[Fuller(1975)]{fuller1975synergetics}
 R.~Buckminster Fuller.

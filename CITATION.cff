@@ -8,6 +8,14 @@ authors:
     given-names: Daniel Ari
     orcid: https://orcid.org/0000-0001-6232-9096
 repository-code: https://github.com/docxology/blake_fourfold_synergetics
+doi: 10.5281/zenodo.21388457
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.21388457
+    description: This version (0.3.0)
+  - type: doi
+    value: 10.5281/zenodo.21388456
+    description: Concept DOI (all versions)
 keywords:
   - William Blake
   - Buckminster Fuller

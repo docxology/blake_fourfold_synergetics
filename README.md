@@ -1,5 +1,12 @@
 # Fourfold Vision v0.3: William Blake, Buckminster Fuller, and the Geometry of Omnirational Seeing
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21388457.svg)](https://doi.org/10.5281/zenodo.21388457)
+&nbsp;License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+**Cite as:** Friedman, Daniel Ari (2026). *Fourfold Vision: William Blake,
+Buckminster Fuller, and the Geometry of Omnirational Seeing.* Version 0.3.0.
+<https://doi.org/10.5281/zenodo.21388457>
+
 This project develops a technical-philosophical paper around Synergetics
 University’s Fuller Conjecture: whether a line of reasoning can present
 Buckminster Fuller’s Synergetics as a philosophical system. It places William
@@ -79,8 +86,9 @@ registry-listed, rights-safe aggregate figures are allowed into the public
 selection.
 
 Publication metadata is renderer-safe: the author ORCID is propagated as the
-bare identifier `0000-0001-6232-9096`, while the DOI remains an empty field with
-`doi_status: forthcoming` until a DOI is minted. The configured cover at
+bare identifier `0000-0001-6232-9096`, and the DOI is
+`10.5281/zenodo.21388457` (`doi_status: minted`; concept DOI
+`10.5281/zenodo.21388456` always resolves to the latest version). The configured cover at
 `paper.cover.image` is the canonical PDF title-page artwork; the Markdown image
 is retained for source and HTML readability. Its BeCreative provenance is
 recorded in `data/cover_manifest.yaml`, and the artwork is explicitly editorial,

@@ -531,10 +531,19 @@ def validate_publication_config(path: str | Path) -> tuple[str, ...]:
     if not isinstance(publication, dict):
         errors.append("publication config is not a mapping")
     else:
-        if str(publication.get("doi", "")) != "":
-            errors.append("forthcoming publication DOI must remain empty until minted")
-        if publication.get("doi_status") != "forthcoming":
-            errors.append("publication DOI status must be forthcoming")
+        doi = str(publication.get("doi", ""))
+        status = publication.get("doi_status")
+        if status == "forthcoming":
+            if doi != "":
+                errors.append("forthcoming publication DOI must remain empty until minted")
+        elif status == "minted":
+            if not re.fullmatch(r"10\.5281/zenodo\.\d+", doi):
+                errors.append("minted publication DOI must be a valid Zenodo DOI (10.5281/zenodo.<id>)")
+            concept = str(publication.get("concept_doi", ""))
+            if concept and not re.fullmatch(r"10\.5281/zenodo\.\d+", concept):
+                errors.append("publication concept_doi must be a valid Zenodo DOI when present")
+        else:
+            errors.append("publication DOI status must be 'forthcoming' or 'minted'")
         if not publication.get("repository_url"):
             errors.append("publication repository_url is missing")
         if not publication.get("doi_migration"):

@@ -14,7 +14,7 @@ thread for the wall or the city it helps disclose.
 This project adopts Blake's golden string as the qualified name for its
 selected path, and uses ``golden thread'' as the visual shorthand for
 that string. The Fuller Conjecture poses precisely the presentational
-problem the image helps articulate: Fuller's centres radiate rather than
+problem the image helps articulate: Fuller's centers radiate rather than
 arrange themselves as a single linear proof, while a paper still needs a
 route that a reader can inspect, challenge, and rewind. The string is
 therefore an interface between a non-linear argument graph and a
@@ -123,12 +123,14 @@ project's terms, the graph preserves what the string does not traverse.
 
 \begin{figure}
 \centering
-\includegraphics[width=0.98\linewidth,height=0.46\textheight,keepaspectratio,alt={INTERPRETIVE --- Blake's golden-string image is adapted as a qualified traversal metaphor. The golden line winds around a bounded tetrahedral model while the adjacent path remains a selected route through, not an exhaustive replacement for, the source-backed graph.}]{../figures/golden_thread_tetrahedron.png}
+\includegraphics[width=0.98\linewidth,height=0.46\textheight,keepaspectratio,alt={INTERPRETIVE --- Blake's golden-string image is adapted as a qualified traversal metaphor. The golden line winds around a bounded tetrahedral model while the adjacent path remains a selected route through, not an exhaustive replacement for, the source-backed graph. The panel is generated project artwork invoking Blake's golden-string metaphor; it incorporates no Blake primary imagery and is not historical Blake evidence.}]{../figures/golden_thread_tetrahedron.png}
 \caption{INTERPRETIVE --- Blake's golden-string image is adapted as a
 qualified traversal metaphor. The golden line winds around a bounded
 tetrahedral model while the adjacent path remains a selected route
-through, not an exhaustive replacement for, the source-backed
-graph.}\label{fig:golden_thread_tetrahedron}
+through, not an exhaustive replacement for, the source-backed graph. The
+panel is generated project artwork invoking Blake's golden-string
+metaphor; it incorporates no Blake primary imagery and is not historical
+Blake evidence.}\label{fig:golden_thread_tetrahedron}
 \end{figure}
 
 The graph/path distinction is compatible with the process orientation of

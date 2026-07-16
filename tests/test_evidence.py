@@ -61,6 +61,30 @@ def test_project_ledgers_pass_private_build_validation() -> None:
     assert len(load_evidence_claims(ROOT / "data/claim_ledger.yaml")) == 15
 
 
+def test_publication_config_rejects_minted_status_without_valid_doi(tmp_path: Path) -> None:
+    """A minted DOI status must carry a real Zenodo DOI, not an empty or malformed one."""
+    import yaml
+
+    document = yaml.safe_load((ROOT / "manuscript/config.yaml").read_text(encoding="utf-8"))
+    # Known-bad: claims minted but the DOI is empty (the pre-fix code accepted
+    # only forthcoming+empty and would have mis-flagged the real minted config).
+    document["publication"]["doi"] = ""
+    bad_empty = tmp_path / "minted_empty.yaml"
+    bad_empty.write_text(yaml.safe_dump(document), encoding="utf-8")
+    assert any("valid Zenodo DOI" in e for e in validate_publication_config(bad_empty))
+
+    document["publication"]["doi"] = "not-a-doi"
+    bad_malformed = tmp_path / "minted_malformed.yaml"
+    bad_malformed.write_text(yaml.safe_dump(document), encoding="utf-8")
+    assert any("valid Zenodo DOI" in e for e in validate_publication_config(bad_malformed))
+
+    document["publication"]["doi_status"] = "bogus"
+    document["publication"]["doi"] = "10.5281/zenodo.21388457"
+    bad_status = tmp_path / "bad_status.yaml"
+    bad_status.write_text(yaml.safe_dump(document), encoding="utf-8")
+    assert any("forthcoming' or 'minted" in e for e in validate_publication_config(bad_status))
+
+
 def test_public_rights_gate_rejects_private_payloads() -> None:
     errors = validate_rights_gate(ROOT / "data/rights_matrix.yaml", public_release=True)
     assert any("private_synergetics" in error for error in errors)
