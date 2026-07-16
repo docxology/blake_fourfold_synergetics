@@ -13,3 +13,10 @@ output/data/
 data/private/
 data/raw/
 *.log
+
+# Rights-restricted: private synergetics corpus metadata (release_only_after_separate_clearance)
+data/fuller_section_manifest.yaml
+output/figures/fuller_section_aggregate.png
+
+# Internal PAI system-of-record (contains local paths / private tooling refs); kept local-only
+ISA.md

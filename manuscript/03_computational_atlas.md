@@ -27,8 +27,7 @@ selected symbols in the analysis report [@quadmath2025]. The Symergetics
 adapter instantiates its unit tetrahedron, octahedron, and cuboctahedron and
 records the executed ratio {{SYNERGETICS_VOLUME_RATIO}} [@symergetics2025].
 Finally, a Node subprocess runs QuadCraft’s {{QUADCRAFT_CHECKS}}-check geometric identity
-suite; the selected surface reports {{QUADCRAFT_CHECKS}} checks before the
-browser viewer uses the related projection module [@quadcraft2026]. The
+suite before the browser viewer uses the related projection module [@quadcraft2026]. The
 analysis records {{SURFACE_CHECKSUMS}} selected-file checksums and reports
 {{MISSING_SURFACE_SYMBOLS}} missing selected symbols, so a passing geometry
 figure cannot conceal a changed adapter surface.

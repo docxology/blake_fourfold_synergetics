@@ -48,6 +48,7 @@ project_config:
   required_figure_directory: output/figures
 metadata:
   language: "en"
+  license: "CC-BY-4.0"
   geometry: "paperwidth=8.5in,paperheight=9.0in,top=0.30in,bottom=0.30in,left=0.32in,right=0.32in,headsep=0.08in"
 rendering:
   cover_height_fraction: 0.42

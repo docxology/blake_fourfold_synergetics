@@ -1,9 +1,18 @@
+Fourfold Vision — William Blake, Buckminster Fuller, and the Geometry of
+Omnirational Seeing
 Copyright (c) 2026 Daniel Ari Friedman.
 
-This repository is a private research artifact. No license is granted for
-redistribution, publication, or commercial use of the project code, manuscript,
-figures, or data except by written permission of the copyright holder.
+This work — the manuscript, figures, source code, and data authored by this
+project — is licensed under the Creative Commons Attribution 4.0 International
+License (CC BY 4.0). You are free to share and adapt the material for any
+purpose, even commercially, provided you give appropriate credit, link to the
+license, and indicate if changes were made.
+
+  SPDX-License-Identifier: CC-BY-4.0
+  Full legal code:        https://creativecommons.org/licenses/by/4.0/legalcode
+  Human-readable summary: https://creativecommons.org/licenses/by/4.0/
 
 Upstream repositories remain governed by their own licenses, which are recorded
-in data/upstream_manifest.yaml. Private corpus material is not included in this
-release and remains subject to its separate rights conditions.
+in data/upstream_manifest.yaml. Private corpus material (the docxology/synergetics
+Fuller corpus) is not included in this release and remains subject to its
+separate rights conditions.

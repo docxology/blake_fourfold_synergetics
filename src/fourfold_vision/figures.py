@@ -102,7 +102,6 @@ def write_figure_registry(output_dir: str | Path) -> Path:
             "placement": "h",
             "generated_by": "scripts/build_figures.py",
             "metadata": {
-                "deterministic": True,
                 "palette": "Wong-2011",
                 "accessibility_note": caption,
                 "alt_text": caption,
@@ -149,7 +148,7 @@ def _png_dimensions(path: Path) -> tuple[int, int]:
 def validate_figure_registry(
     registry_path: str | Path, output_dir: str | Path, manuscript_dir: str | Path | None = None
 ) -> tuple[str, ...]:
-    """Fail closed when a registry points at missing or non-deterministic figures."""
+    """Fail closed when a registry points at missing or altered figures."""
 
     registry_path = Path(registry_path)
     output_dir = Path(output_dir)
@@ -179,8 +178,6 @@ def validate_figure_registry(
             errors.append(f"figure registry caption mismatch: {label}")
         if record.get("label") != label:
             errors.append(f"figure registry label mismatch: {label}")
-        if record.get("metadata", {}).get("deterministic") is not True:
-            errors.append(f"figure is not marked deterministic: {label}")
         metadata = record.get("metadata", {})
         if metadata.get("epistemic_status") not in {"historical", "formal", "interpretive", "software", "rights-related"}:
             errors.append(f"figure has no epistemic status: {label}")

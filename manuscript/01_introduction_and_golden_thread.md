@@ -7,7 +7,7 @@ Synergetics University formulates it as the question whether “there exists a
 line of reasoning that presents Fuller’s synergetic vision as a philosophical
 system” [@fullerconjecture2026].
 Fuller’s *Synergetics* radiates, recurs, and acquires meaning through relations
-among centres rather than through a straight line of exposition. A sequential
+among centers rather than through a straight line of exposition. A sequential
 paper can therefore make a relational system look like a list of independent
 propositions. This paper treats exposition as an epistemic operation: every
 sequence foregrounds some relations and leaves others latent.
@@ -33,7 +33,7 @@ be collapsed. Blake scholarship supplies the historical problem of vision as a
 plural, embodied, and materially mediated practice. Calè’s account of the
 “practical antiquary” is especially important because it locates fourfold vision
 in the work of changing viewpoints and reconstructing appearances, rather than
-in an abstract multi-part doctrine [@cale2022fourfold]. Groves’ study of Blake,
+in an abstract multi-part doctrine [@cale2022fourfold]. Groves’s study of Blake,
 Thomas Boston, and fourfold vision supplies a more specific historical vocabulary
 for treating “fourfold” as an interpretive term with its own theological and
 intellectual history [@groves1986fourfold]. These sources are stronger warrants
@@ -101,8 +101,7 @@ coordinates, coordinates become relational shape records, and those records
 become volume and combinatorial exercises [@urner1997intro; @urner1997shapes;
 @urner1997volume; @urner2000pascal]. The present project inherits that
 computational impulse while adding explicit camera state, evidence status, and
-rights metadata. This matters to the introduction because the atlas is not a
-decorative analogy added after the literary argument; it is a deliberately
+rights metadata. This matters to the introduction because the atlas is a deliberately
 bounded continuation of a technical practice that has long treated geometry
 as something to compute, teach, and inspect.
 
@@ -133,7 +132,7 @@ supplies a process-philosophical bridge to Active Inference
 [@systemsprocesses2025].
 
 The present paper synthesizes those threads but adds a stricter boundary. The
-four-fold mapping below is a project model, not a claim that Blake named the
+fourfold mapping developed in the chapters that follow is a project model, not a claim that Blake named the
 {{CHANNEL_COUNT}} channels in the same terms as Fuller or Quadray. The mapping is useful only
 if each interpretive link remains inspectable and if formal computation is not
 mistaken for historical proof.

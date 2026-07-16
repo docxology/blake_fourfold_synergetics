@@ -2,9 +2,9 @@
 
 ## Newton’s Sleep and the Problem of Closure
 
-Blake’s four-fold vocabulary is not imported as a hidden coordinate system.
+Blake’s fourfold vocabulary is not imported as a hidden coordinate system.
 It is treated as a problem of perceptual closure. The MathArt Blake work makes
-the association between four-fold vision, tetrahedral mnemonic form, and the
+the association between fourfold vision, tetrahedral mnemonic form, and the
 limits of Newtonian single vision explicit [@mathartblake2024]. *The Doors of
 Perception are the Threshold of Prediction* extends this into a hierarchical
 account of seeing in which an aperture is also a model-dependent threshold
@@ -30,9 +30,9 @@ The strongest historical anchor is not a geometric passage in *Jerusalem* but
 Blake’s letter-poem to Thomas Butts from November 1802. In the closing lines,
 Blake writes:
 
-> Now I a fourfold vision see, / And a fourfold vision is given to me; / ’Tis
-> fourfold in my supreme delight / And threefold in soft Beulah’s night / And
-> twofold Always. May God us keep / From Single vision & Newton’s sleep!
+> Now I a fourfold vision see / And a fourfold vision is given to me / Tis
+> fourfold in my supreme delight / And three fold in soft Beulahs night / And
+> twofold Always. May God us keep / From Single vision & Newtons sleep
 
 The passage establishes a graded vocabulary of vision and a rhetorical
 opposition to “single vision”; it does not specify four Cartesian coordinates,
@@ -90,14 +90,14 @@ continuity through a difficult poetic and prophetic structure; this paper
 borrows that function for the argument graph while keeping the historical
 source, formal model, and interpretive bridge distinct.
 
-The missed eighth portfolio work, *Synthesis of Agent and Niche*, matters
+The eighth portfolio work, *Synthesis of Agent and Niche*, matters
 because it changes the unit of analysis. Seeing is not only an observer’s
 internal completion; it is a relation between an agent and the niche that
 affords or resists its predictions [@agentandniche2025]. This supports a
 qualified analogy to an atlas: each view is situated, and a broader state is
 constructed by retaining the relations among situated views.
 
-The analogy remains historically asymmetric. Blake’s “four-fold” language is
+The analogy remains historically asymmetric. Blake’s “fourfold” language is
 poetic, theological, and visual; Quadray’s four coordinates are formal and
 computational. Their structural resonance is a question for modeling, not a
 claim of influence.

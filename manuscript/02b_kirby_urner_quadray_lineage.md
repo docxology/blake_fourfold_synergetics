@@ -29,9 +29,9 @@ convention under which partiality, visibility, and reconstruction can be
 calculated.
 
 The present implementation makes the same convention explicit in a slightly
-different way. Its four basis vectors sum to zero, so adding a common scalar to
-all four coordinates leaves the Cartesian point unchanged. Subtracting the
-minimum component chooses a normalized representative. Urner’s work helps
+different way. As the geometry chapter derives, the four basis vectors sum to
+zero and subtracting the minimum component chooses a normalized representative.
+Urner’s work helps
 locate this operation historically as a practical coordinate problem; the
 current code treats it as a declared gauge choice. Neither normalization nor
 the four basis labels should be mistaken for an additional physical dimension
@@ -84,8 +84,8 @@ an educational practice; Fuller’s books are evidence for Fuller; Blake’s tex
 are evidence for Blake.
 
 The analogy to Blake enters at the level of perceptual organization. Blake’s
-*Jerusalem* states: “If the Perceptive Organs vary, Objects of Perception seem
-to vary: / If the Perceptive Organs close, their Objects seem to close also”
+*Jerusalem* states: “If Perceptive Organs vary: Objects of Perception seem
+to vary: / If the Perceptive Organs close: their Objects seem to close also”
 [@blake1794jerusalem]. Urner’s coordinate pedagogy does not prove this claim,
 but it gives the paper a precise model of what “closure” can mean in one
 restricted domain: a view is generated from a frame, and the frame determines

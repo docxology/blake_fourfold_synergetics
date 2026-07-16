@@ -1,12 +1,104 @@
+import importlib.util
 from pathlib import Path
 import subprocess
 
 from fourfold_vision.models import UpstreamPin
 from fourfold_vision.upstreams import load_upstream_catalog, verify_local_checkout
-from fourfold_vision.upstream_analysis import build_upstream_analysis, validate_upstream_analysis, write_upstream_analysis
+from fourfold_vision.upstream_analysis import (
+    _surface_report,
+    build_upstream_analysis,
+    validate_upstream_analysis,
+    write_upstream_analysis,
+)
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def _load_verify_pins_module():
+    spec = importlib.util.spec_from_file_location(
+        "verify_upstream_pins", ROOT / "scripts/verify_upstream_pins.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_surface_report_does_not_self_match_when_unpinned(tmp_path: Path) -> None:
+    checkout = tmp_path / "checkout"
+    (checkout / "src").mkdir(parents=True)
+    (checkout / "src/module.py").write_text("VALUE = 1\n", encoding="utf-8")
+    surface = {"source_paths": ["src/module.py"], "api_symbols": ["VALUE"]}
+
+    report = _surface_report(checkout, surface, revision=None)
+
+    record = report["source_paths"][0]
+    assert record["available"] is True
+    assert record["sha256"]
+    # Pre-fix regression: pinned_sha256 was set to the file's own sha256, making
+    # content_matches_pin trivially True. An unpinned surface has no pin.
+    assert record["pinned_sha256"] is None
+    assert record["content_matches_pin"] is None
+    assert report["selected_tree_hashes"]["src/module.py"]["matches"] is None
+
+
+def test_surface_report_binds_to_a_real_pin_when_pinned(tmp_path: Path) -> None:
+    checkout = tmp_path / "checkout"
+    checkout.mkdir()
+
+    def run(*args: str) -> None:
+        subprocess.run(["git", *args], cwd=checkout, check=True, capture_output=True, text=True)
+
+    run("init", "-q")
+    run("config", "user.email", "test@example.com")
+    run("config", "user.name", "Test")
+    (checkout / "surface.py").write_text("VALUE = 1\n", encoding="utf-8")
+    run("add", "surface.py")
+    run("commit", "-qm", "pinned")
+    commit = subprocess.run(
+        ["git", "rev-parse", "HEAD"], cwd=checkout, capture_output=True, text=True, check=True
+    ).stdout.strip()
+    surface = {"source_paths": ["surface.py"], "api_symbols": ["VALUE"]}
+
+    matched = _surface_report(checkout, surface, revision=commit)
+    assert matched["source_paths"][0]["content_matches_pin"] is True
+
+    (checkout / "surface.py").write_text("VALUE = 2\n", encoding="utf-8")
+    drifted = _surface_report(checkout, surface, revision=commit)
+    assert drifted["source_paths"][0]["content_matches_pin"] is False
+
+
+def test_verify_remote_pin_does_not_false_flag_a_reachable_non_tip_commit(tmp_path: Path) -> None:
+    module = _load_verify_pins_module()
+    remote = tmp_path / "remote"
+    remote.mkdir()
+
+    def run(*args: str) -> str:
+        return subprocess.run(
+            ["git", *args], cwd=remote, check=True, capture_output=True, text=True
+        ).stdout
+
+    run("init", "-q")
+    run("config", "user.email", "test@example.com")
+    run("config", "user.name", "Test")
+    (remote / "file.txt").write_text("one\n", encoding="utf-8")
+    run("add", "file.txt")
+    run("commit", "-qm", "one")
+    pinned = run("rev-parse", "HEAD").strip()
+    (remote / "file.txt").write_text("two\n", encoding="utf-8")
+    run("add", "file.txt")
+    run("commit", "-qm", "two")
+
+    # `pinned` is now reachable but no longer a ref tip. The previous
+    # ls-remote-substring check flagged this as "remote pin not found".
+    assert module.verify_remote_pin(str(remote), pinned) is None
+
+
+def test_verify_remote_pin_flags_an_unreachable_remote(tmp_path: Path) -> None:
+    module = _load_verify_pins_module()
+    error = module.verify_remote_pin(str(tmp_path / "nonexistent-repo"), "0" * 40)
+    assert error is not None
+    assert "unreachable" in error
 
 
 def test_upstream_catalog_has_public_and_private_pins() -> None:

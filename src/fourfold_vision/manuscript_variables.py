@@ -4,8 +4,9 @@ from __future__ import annotations
 
 from pathlib import Path
 import json
+import logging
 import re
-from typing import Mapping
+from typing import Any, Mapping
 
 from .argument_graph import ARGUMENT_GRAPH_OUTPUTS, load_argument_graph
 from .evidence import load_yaml
@@ -15,7 +16,64 @@ from .upstream_analysis import build_upstream_analysis
 from .statistics import DEFAULT_VISIBILITY_SAMPLES, compute_visibility_statistics
 
 
+logger = logging.getLogger(__name__)
+
 TOKEN_RE = re.compile(r"\{\{([A-Z][A-Z0-9_]*)\}\}")
+
+# The exact summary fields consumed below. A cached analysis artifact is only
+# trusted when its schema version matches the builder and every one of these
+# keys is present, so hydrated numbers can never silently diverge from — or
+# KeyError against — a partially written or stale artifact.
+UPSTREAM_SCHEMA_VERSION = 2
+REQUIRED_SUMMARY_KEYS = frozenset(
+    {
+        "upstream_surfaces",
+        "blake_targets",
+        "blake_categories",
+        "quadmath_api_surface",
+        "synergetics_volume_ratio",
+        "quadcraft_checks",
+        "local_fonds",
+        "fuller_sections",
+        "upstream_pin_mismatches",
+        "surface_checksums",
+        "missing_surface_symbols",
+        "private_metadata_matches",
+        "private_metadata_status",
+    }
+)
+
+
+def _load_cached_upstream(analysis_path: Path) -> dict[str, Any] | None:
+    """Return a schema-valid cached analysis document, or None if unusable.
+
+    A missing cache returns None quietly (the caller rebuilds). A cache that is
+    present but corrupt or shape-invalid returns None *and logs a warning*, so a
+    degraded artifact never silently masks a divergence between the tracked file
+    and the hydrated manuscript.
+    """
+
+    if not analysis_path.exists():
+        return None
+    try:
+        document = json.loads(analysis_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        logger.warning(
+            "Rebuilding upstream analysis: cached %s is unreadable (%s)", analysis_path, error
+        )
+        return None
+    if not isinstance(document, dict) or document.get("schema_version") != UPSTREAM_SCHEMA_VERSION:
+        logger.warning(
+            "Rebuilding upstream analysis: cached %s has an unexpected schema", analysis_path
+        )
+        return None
+    summary = document.get("summary")
+    if not isinstance(summary, dict) or not REQUIRED_SUMMARY_KEYS <= set(summary):
+        logger.warning(
+            "Rebuilding upstream analysis: cached %s summary is incomplete", analysis_path
+        )
+        return None
+    return document
 
 SYNCHRONOUS_OBLIGATIONS = (
     "declared aspect set",
@@ -61,12 +119,8 @@ def generate_variables(project_root: str | Path) -> dict[str, str]:
     warrant_classes = tuple(status.value for status in EpistemicStatus)
     off_thread_nodes = tuple(node_id for node_id in graph.nodes if node_id not in graph.golden_thread)
     analysis_path = root / "output/data/upstream_analysis.json"
-    if analysis_path.exists():
-        try:
-            upstream = json.loads(analysis_path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
-            upstream = build_upstream_analysis(root)
-    else:
+    upstream = _load_cached_upstream(analysis_path)
+    if upstream is None:
         upstream = build_upstream_analysis(root)
     summary = upstream["summary"]
     return {

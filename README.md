@@ -11,14 +11,16 @@ strictly exterior camera, one frame exposes exactly 1, 2, or 3 faces—never 4.
 Four-face completeness is atlas-level coverage only.
 
 Version 0.3 makes that guardrail adversarially checkable. The implementation
-recomputes every frame from the supplied model, proves the bound with the
-area-weighted face-plane identity, records orthographic/perspective metadata,
-and fingerprints generated camera statistics against the exact model that
-produced them.
+recomputes every frame from the supplied model, enforces the one-to-three-face
+bound from each frame's outward face-plane orientation (raising on any
+violation), covers the canonical one-, two-, and three-face observations,
+records orthographic/perspective metadata, and fingerprints generated camera
+statistics against the exact model that produced them.
 
-The project is private-first. Public code dependencies are pinned by commit;
-the private `docxology/synergetics` corpus is represented only through
-rights-cleared metadata and derived aggregates.
+The project is rights-partitioned. Public code dependencies are pinned by
+commit; the private `docxology/synergetics` corpus is never redistributed and is
+represented only through rights-cleared metadata and derived aggregates, which
+are excluded from the public release.
 
 The manuscript now includes a dedicated Kirby Urner/Quadray lineage chapter,
 an article-level `data/synergetics_university_ledger.yaml`, and a title-map

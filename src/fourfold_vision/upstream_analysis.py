@@ -205,8 +205,16 @@ def _surface_report(checkout: Path, surface: dict[str, Any], revision: str | Non
         if path.exists() and path.is_file():
             record["bytes"] = path.stat().st_size
             record["sha256"] = _sha256(path)
-            record["pinned_sha256"] = _git_content_sha256(checkout, relative, revision) if revision else record["sha256"]
-            record["content_matches_pin"] = record["sha256"] == record["pinned_sha256"]
+            if revision:
+                record["pinned_sha256"] = _git_content_sha256(checkout, relative, revision)
+                record["content_matches_pin"] = record["sha256"] == record["pinned_sha256"]
+            else:
+                # No commit pin is declared for this surface, so there is nothing
+                # to compare the working file against. Reporting the file's own
+                # sha256 as the "pin" would make content_matches_pin trivially
+                # True; instead we report the absence of a pin explicitly.
+                record["pinned_sha256"] = None
+                record["content_matches_pin"] = None
             checksums[relative] = record["sha256"]
         paths.append(record)
     symbol_status = {}
@@ -318,8 +326,13 @@ def _private_report(root: Path, checkout: Path, expected_commit: str | None) -> 
 def build_upstream_analysis(project_root: str | Path, cache_root: str | Path | None = None) -> dict[str, Any]:
     """Build a deterministic report from public checkouts and safe metadata."""
 
-    root = Path(project_root)
-    cache = Path(cache_root) if cache_root is not None else root / ".cache/upstreams"
+    # Resolve to an absolute path: the node/python adapters are invoked with an
+    # explicit ``cwd`` and receive the source path as an argument, so a relative
+    # checkout path would be resolved twice and the adapter would silently fail
+    # to execute (reporting zero checks). An absolute root keeps adapter
+    # execution independent of the caller's working directory.
+    root = Path(project_root).resolve()
+    cache = Path(cache_root).resolve() if cache_root is not None else root / ".cache/upstreams"
     surfaces = load_yaml(root / "data/upstream_surface_manifest.yaml").get("surfaces", [])
     pins = {record["name"]: record for record in load_yaml(root / "data/upstream_manifest.yaml").get("upstreams", [])}
     names = ("blake", "quadmath", "symergetics", "quadcraft")

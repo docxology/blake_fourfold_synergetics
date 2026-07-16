@@ -455,7 +455,9 @@ def validate_anchor_baseline(path: str | Path, manuscript_dir: str | Path) -> tu
         errors.append("manuscript anchors are not unique")
     if set(baseline) - set(actual):
         errors.append("a baseline manuscript anchor was deleted")
-    if tuple(document.get("current_anchors", actual)) != tuple(actual):
+    if "current_anchors" not in document:
+        errors.append("anchor baseline does not record current_anchors")
+    elif tuple(document.get("current_anchors") or ()) != tuple(actual):
         errors.append("anchor baseline current_anchors do not match manuscript")
     return tuple(errors)
 

@@ -33,6 +33,8 @@ include:
   - output/slides/**
 exclude:
   - data/fuller_section_manifest.yaml
+  - output/figures/fuller_section_aggregate.png
+  - ISA.md
   - data/public_release_allowlist.yaml
   - output/data/upstream_analysis.json
   - .cache/**

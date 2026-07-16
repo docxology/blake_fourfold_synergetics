@@ -14,7 +14,6 @@
         "qualified_structural_analogy",
         "corpus_rights_boundary"
       ],
-      "deterministic": true,
       "epistemic_status": "historical",
       "palette": "Wong-2011",
       "pixel_dimensions": [
@@ -43,7 +42,6 @@
         "urner_quadray_provenance",
         "upstream_reproducibility"
       ],
-      "deterministic": true,
       "epistemic_status": "formal",
       "palette": "Wong-2011",
       "pixel_dimensions": [
@@ -71,7 +69,6 @@
       "claim_ids": [
         "qualified_structural_analogy"
       ],
-      "deterministic": true,
       "epistemic_status": "interpretive",
       "palette": "Wong-2011",
       "pixel_dimensions": [
@@ -99,7 +96,6 @@
       "claim_ids": [
         "perspective_partiality"
       ],
-      "deterministic": true,
       "epistemic_status": "formal",
       "palette": "Wong-2011",
       "pixel_dimensions": [
@@ -127,7 +123,6 @@
       "claim_ids": [
         "corpus_rights_boundary"
       ],
-      "deterministic": true,
       "epistemic_status": "rights-related",
       "palette": "Wong-2011",
       "pixel_dimensions": [
@@ -156,7 +151,6 @@
         "fuller_conjecture_multiple_routes",
         "synchronous_omnirational_form"
       ],
-      "deterministic": true,
       "epistemic_status": "interpretive",
       "palette": "Wong-2011",
       "pixel_dimensions": [
@@ -192,7 +186,6 @@
         "fuller_conjecture_multiple_routes",
         "synchronous_omnirational_form"
       ],
-      "deterministic": true,
       "epistemic_status": "interpretive",
       "palette": "Wong-2011",
       "pixel_dimensions": [
@@ -227,7 +220,6 @@
         "atlas_completeness",
         "visibility_cardinality"
       ],
-      "deterministic": true,
       "epistemic_status": "formal",
       "palette": "Wong-2011",
       "pixel_dimensions": [
@@ -256,7 +248,6 @@
         "atlas_completeness",
         "upstream_reproducibility"
       ],
-      "deterministic": true,
       "epistemic_status": "formal",
       "palette": "Wong-2011",
       "pixel_dimensions": [
@@ -285,7 +276,6 @@
         "media_figure_ground_bridge",
         "fuller_conjecture_multiple_routes"
       ],
-      "deterministic": true,
       "epistemic_status": "historical",
       "palette": "Wong-2011",
       "pixel_dimensions": [
@@ -319,7 +309,6 @@
       "claim_ids": [
         "visibility_cardinality"
       ],
-      "deterministic": true,
       "epistemic_status": "formal",
       "palette": "Wong-2011",
       "pixel_dimensions": [
@@ -354,7 +343,6 @@
         "atlas_completeness",
         "visibility_cardinality"
       ],
-      "deterministic": true,
       "epistemic_status": "formal",
       "palette": "Wong-2011",
       "pixel_dimensions": [
@@ -389,7 +377,6 @@
         "camera_space_visibility_diagnostic",
         "visibility_cardinality"
       ],
-      "deterministic": true,
       "epistemic_status": "formal",
       "palette": "Wong-2011",
       "pixel_dimensions": [

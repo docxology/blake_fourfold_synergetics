@@ -10,8 +10,8 @@ instantiates standard polyhedra and their IVM volumes
 [@quadmath2025; @symergetics2025].
 
 The Symergetics surface reports a unit tetrahedron of volume 1, an octahedron
-of volume 4, and a cuboctahedron of volume 20. The ratio is therefore 1:4:20,
-not an illustrative number chosen for the figure. These are the normalized
+of volume 4, and a cuboctahedron of volume 20. The ratio is therefore
+{{SYNERGETICS_VOLUME_RATIO}}, not an illustrative number chosen for the figure. These are the normalized
 volumes used by the selected upstream surface; they should not be confused
 with the local model’s exact $8/3$ Cartesian volume or with a claim that every
 physical or historical object has been reduced to an integer lattice. The

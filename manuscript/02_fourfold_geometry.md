@@ -151,9 +151,10 @@ $$
 =-(3\operatorname{Vol}(M))<0.
 $$
 
-Because every $A_f$ is positive, all {{FACE_COUNT}} distances cannot be positive. An
-exterior camera has at least one positive distance, while the weighted identity
-forbids {{FACE_COUNT}}. Therefore
+Because every $A_f$ is positive, the {{FACE_COUNT}} distances cannot all be positive
+simultaneously. An exterior camera has at least one positive distance, and the
+weighted identity rules out all {{FACE_COUNT}} distances being positive at once — that
+is, all {{FACE_COUNT}} faces being visible. Therefore
 
 $$
 1\leq |V(\mathbf{c})|\leq {{MAX_VISIBLE_FACES}}.

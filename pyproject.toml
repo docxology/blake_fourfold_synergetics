@@ -4,6 +4,8 @@ version = "0.3.0"
 description = "Reproducible geometry, evidence, visualization, and manuscript for Blake's four-fold vision and Fuller's Synergetics"
 readme = "README.md"
 requires-python = ">=3.10"
+license = { text = "CC-BY-4.0" }
+authors = [{ name = "Daniel Ari Friedman" }]
 dependencies = [
     "matplotlib>=3.8",
     "pyyaml>=6.0",

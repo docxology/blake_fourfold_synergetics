@@ -33,14 +33,14 @@ The source text deserves closer treatment than a single epigraph. It opens with
 Hugh Kenner’s diagnosis that “The vision that possesses [Fuller] eludes
 linearity” [@fullerconjecture2026]. Kenner’s formulation makes linearity a
 technical problem rather than a mere stylistic preference: Fuller’s local
-centres shift scale, recur, and connect by “radiating instead of linear
+centers shift scale, recur, and connect by “radiating instead of linear
 patterns.” A successful presentation must therefore add a path without
 pretending that the path was already present as a conventional sequence.
 
 The article then deliberately calls its answer a *conjecture*. It does not
 claim a proved or unique reconstruction. A design manual, mythic poem, theory
 of cultural evolution, or philosophical system could each be a different path
-through Fuller’s radiating centres [@fullerconjecture2026]. This paper selects a
+through Fuller’s radiating centers [@fullerconjecture2026]. This paper selects a
 structural-operational path: it asks what can be made testable about partial
 views, retained relations, and a readable traversal. “Omni-rational” therefore
 names a design requirement for the representation, not a license to declare
@@ -58,9 +58,11 @@ fact becomes operational only when the rule that connects it to another fact is
 declared, testable, and open to revision.
 
 The article also introduces a productive tension around contradiction. Fuller’s
-claim that “No generalization ever contradicts another generalization” and that
-generalizations are “inter-accommodating” expresses a strong ideal of systemic
-coherence [@fullerconjecture2026; @fuller1975synergetics]. The article’s own
+claim that no generalized principle contradicts another, and that such
+principles are mutually inter-accommodating, expresses a strong ideal of systemic
+coherence; the phrasing here follows the Synergetics University reading of
+*Synergetics* rather than a verbatim transcription of Fuller’s text
+[@fullerconjecture2026; @fuller1975synergetics]. The article’s own
 discussion of paraconsistency complicates that ideal: a philosophical system
 may need to preserve tensions long enough for criticism and revision to operate.
 This is where the comparison with Blake becomes intellectually useful. Blake’s
@@ -70,9 +72,11 @@ historical-gap edge and a value-fracture branch for the same reason: a system
 that hides its conflicts is less comprehensive than one that can expose and
 qualify them.
 
-Blake’s own formulation of system-building adds a warning to this conjecture:
-“I must create a system, or be enslav’d by another man’s” [@blake1794jerusalem].
-The line does not make Blake a proto-Fuller, and it does not settle what a
+Blake’s own poetry adds a warning to this conjecture. In *Jerusalem*, the
+figure Los declares, “I must Create a System, or be enslav’d by another Mans”
+[@blake1794jerusalem]. The line is spoken by a character, not asserted in
+Blake’s own voice; it does not make Blake a proto-Fuller, and it does not
+settle what a
 philosophical system is. It does, however, name the political and perceptual
 stakes of the problem. A system can be an instrument for making relations
 visible, or it can become an imposed closure that dictates in advance what
@@ -135,7 +139,7 @@ are used as related scholarship and explicitly assigned roles:
 | *Tension and Integrity* | Keeps Snelson, Johansons, and the ethics of attribution inside the Synergetics story rather than treating Fuller as an isolated inventor [@synu_tension2026]. |
 | *Buckminsterfullerene (C60)* | Shows how later material science became a reception surface for Fuller’s geodesic claims, without making the later discovery a retroactive proof [@synu_c60_2026]. |
 
-The matrix is not decorative bibliography. *An Open Letter* supplies a
+Each entry in the matrix does argumentative work. *An Open Letter* supplies a
 reception-level account of self-experiment, knowledge blindness, and the
 return of “Newton’s sleep”; it is therefore used to connect the Fullerian
 problem to the Blake chapter, not to establish a Blake fact. *Spelling
@@ -153,7 +157,7 @@ achievement and attributional tension together. Finally,
 *Buckminsterfullerene (C60)* is a material afterlife: a later object may
 refract a Fullerian vocabulary without retroactively validating every claim.
 
-The article-role matrix in Figure [@fig:synergetics_university_matrix] records
+The article-role matrix in [@fig:synergetics_university_matrix] records
 these jobs, their manuscript reach, and their claim locators. It is a citation
 ledger, not a private corpus export.
 
@@ -185,7 +189,7 @@ city it helps disclose.
 This project adopts Blake’s golden string as the qualified name for its
 selected path, and uses “golden thread” as the visual shorthand for that
 string. The Fuller Conjecture poses precisely the presentational problem the
-image helps articulate: Fuller’s centres radiate rather than arrange
+image helps articulate: Fuller’s centers radiate rather than arrange
 themselves as a single linear proof, while a paper still needs a route that a
 reader can inspect, challenge, and rewind. The string is therefore an
 interface between a non-linear argument graph and a sequential manuscript. It
@@ -252,7 +256,7 @@ unwound remainder that prevents a readable path from masquerading as a total
 system. In Blake’s terms, the string guides entry; in the project’s terms, the
 graph preserves what the string does not traverse.
 
-![INTERPRETIVE — Blake’s golden-string image is adapted as a qualified traversal metaphor. The golden line winds around a bounded tetrahedral model while the adjacent path remains a selected route through, not an exhaustive replacement for, the source-backed graph.](../output/figures/golden_thread_tetrahedron.png){#fig:golden_thread_tetrahedron width=98%}
+![INTERPRETIVE — Blake’s golden-string image is adapted as a qualified traversal metaphor. The golden line winds around a bounded tetrahedral model while the adjacent path remains a selected route through, not an exhaustive replacement for, the source-backed graph. The panel is generated project artwork invoking Blake’s golden-string metaphor; it incorporates no Blake primary imagery and is not historical Blake evidence.](../output/figures/golden_thread_tetrahedron.png){#fig:golden_thread_tetrahedron width=98%}
 
 The graph/path distinction is compatible with the process orientation of
 *SystemsProcesses*, which treats systems as organized transformations rather

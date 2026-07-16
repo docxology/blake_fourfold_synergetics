@@ -112,6 +112,16 @@ def test_locator_and_anchor_validators_reject_drift(tmp_path: Path) -> None:
     assert any("baseline manuscript anchor" in error for error in validate_anchor_baseline(baseline, ROOT / "manuscript"))
 
 
+def test_anchor_baseline_requires_recorded_current_anchors(tmp_path: Path) -> None:
+    baseline = tmp_path / "baseline.yaml"
+    # A real existing manuscript anchor, valid schema, but NO current_anchors key.
+    # Pre-fix, `document.get("current_anchors", actual)` defaulted to the computed
+    # anchors and passed vacuously; a missing baseline must be an explicit failure.
+    baseline.write_text("schema_version: 1\nanchors: [sec:abstract]\n", encoding="utf-8")
+    errors = validate_anchor_baseline(baseline, ROOT / "manuscript")
+    assert any("current_anchors" in error for error in errors)
+
+
 def test_locator_validator_checks_status_roles_checksums_and_references(tmp_path: Path) -> None:
     locator = tmp_path / "locator.yaml"
     locator.write_text(

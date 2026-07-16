@@ -1,6 +1,6 @@
 # Fonds, Sources, and Warrants: A Rights-Aware Blake–Fuller Corpus {#sec:evidence}
 
-## Seven Blake Studies, Seven Jobs in the Argument
+## Eight Blake Studies, Eight Jobs in the Argument
 
 The project treats previous work as a connected evidence network.
 The matrix in [@fig:blake_evidence_matrix] records each paper’s substantive
@@ -69,7 +69,7 @@ private manifest’s explicit `metadata_only` release posture.
 
 The upstream audit found multiple families of identifiers in the QuadMath and
 Symergetics surfaces. Each family contains a paper-level record and a
-companion software-release record; in the remaining cases the paper-level record also
+companion software-release record; in both families the paper-level record also
 has a preceding version. Treating these as interchangeable would make the
 paper appear more stable than its provenance actually is. The resolved policy
 is therefore explicit:

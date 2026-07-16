@@ -13,6 +13,26 @@ sys.path.insert(0, str(PROJECT_ROOT))
 sys.path.insert(0, str(TEMPLATE_ROOT))
 
 
+def require_healthy_upstream(analysis_path: Path) -> None:
+    """Refuse to hydrate the manuscript from a degraded upstream analysis.
+
+    Without this gate a degraded environment (missing checkouts, unexecuted
+    adapters — surfacing as sentinels like QUADCRAFT_CHECKS=0 or
+    SYNERGETICS_VOLUME_RATIO='unavailable') would hydrate placeholder numbers
+    straight into published prose. We reuse the existing
+    ``validate_upstream_analysis`` contract and fail loudly on any error.
+    """
+
+    from fourfold_vision.upstream_analysis import validate_upstream_analysis
+
+    errors = validate_upstream_analysis(analysis_path)
+    if errors:
+        raise SystemExit(
+            "Refusing to hydrate manuscript: upstream analysis is degraded or "
+            "unavailable:\n  - " + "\n  - ".join(errors)
+        )
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Hydrate Fourfold Vision manuscript tokens")
     parser.add_argument("--allow-draft", action="store_true", help="accepted for template workflow compatibility")
@@ -29,7 +49,8 @@ def main() -> int:
     )
     from fourfold_vision.upstream_analysis import write_upstream_analysis
 
-    write_upstream_analysis(PROJECT_ROOT)
+    analysis_path = write_upstream_analysis(PROJECT_ROOT)
+    require_healthy_upstream(analysis_path)
     variables = generate_variables(PROJECT_ROOT)
     missing = manuscript_tokens(PROJECT_ROOT) - set(variables)
     if missing:

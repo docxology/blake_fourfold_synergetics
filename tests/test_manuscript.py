@@ -1,12 +1,115 @@
+import importlib.util
+import json
+import logging
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
-from fourfold_vision.manuscript_variables import generate_variables, manuscript_tokens, save_variables, unresolved_tokens
+import pytest
+
+from fourfold_vision.manuscript_variables import (
+    _load_cached_upstream,
+    generate_variables,
+    manuscript_tokens,
+    save_variables,
+    unresolved_tokens,
+)
+from fourfold_vision.upstream_analysis import write_upstream_analysis
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def _load_hydration_script():
+    spec = importlib.util.spec_from_file_location(
+        "z_generate_manuscript_variables", ROOT / "scripts/z_generate_manuscript_variables.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _complete_summary() -> dict[str, object]:
+    from fourfold_vision.manuscript_variables import REQUIRED_SUMMARY_KEYS
+
+    return {key: 0 for key in REQUIRED_SUMMARY_KEYS}
+
+
+def test_cached_upstream_loader_rejects_unusable_documents(tmp_path: Path) -> None:
+    missing = tmp_path / "missing.json"
+    assert _load_cached_upstream(missing) is None
+
+    corrupt = tmp_path / "corrupt.json"
+    corrupt.write_text("{not json", encoding="utf-8")
+    assert _load_cached_upstream(corrupt) is None
+
+    not_a_dict = tmp_path / "list.json"
+    not_a_dict.write_text("[1, 2, 3]", encoding="utf-8")
+    assert _load_cached_upstream(not_a_dict) is None
+
+    wrong_schema = tmp_path / "schema.json"
+    wrong_schema.write_text(json.dumps({"schema_version": 1, "summary": _complete_summary()}), encoding="utf-8")
+    assert _load_cached_upstream(wrong_schema) is None
+
+    incomplete = tmp_path / "incomplete.json"
+    incomplete.write_text(json.dumps({"schema_version": 2, "summary": {"upstream_surfaces": 5}}), encoding="utf-8")
+    assert _load_cached_upstream(incomplete) is None
+
+    valid = tmp_path / "valid.json"
+    valid.write_text(json.dumps({"schema_version": 2, "summary": _complete_summary()}), encoding="utf-8")
+    loaded = _load_cached_upstream(valid)
+    assert loaded is not None
+    assert set(loaded["summary"]) == set(_complete_summary())
+
+
+def test_generate_variables_rebuilds_on_schema_invalid_cache(tmp_path: Path, caplog) -> None:
+    project = tmp_path / "project"
+    shutil.copytree(ROOT / "data", project / "data")
+    fresh = generate_variables(project)
+
+    cache = project / "output/data/upstream_analysis.json"
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    # Schema-invalid cache: summary present but missing required keys. Pre-fix,
+    # this was trusted blindly and later KeyError'd (or diverged) instead of
+    # rebuilding.
+    cache.write_text(json.dumps({"schema_version": 2, "summary": {"upstream_surfaces": 999}}), encoding="utf-8")
+
+    with caplog.at_level(logging.WARNING):
+        hydrated = generate_variables(project)
+
+    assert hydrated["UPSTREAM_SURFACES"] == fresh["UPSTREAM_SURFACES"]
+    assert hydrated["UPSTREAM_SURFACES"] != "999"
+    assert any("upstream analysis" in record.message.lower() for record in caplog.records)
+
+
+def test_hydration_gate_rejects_degraded_upstream(tmp_path: Path) -> None:
+    module = _load_hydration_script()
+    degraded = tmp_path / "analysis.json"
+    degraded.write_text(
+        json.dumps(
+            {
+                "schema_version": 2,
+                "public_checkouts": {
+                    name: {"available": False}
+                    for name in ("blake", "quadmath", "symergetics", "quadcraft")
+                },
+                "summary": {"quadcraft_checks": 0, "synergetics_volume_ratio": "unavailable"},
+                "fuller_private_metadata": {"private": True, "release": "metadata_only"},
+            }
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(SystemExit):
+        module.require_healthy_upstream(degraded)
+
+
+def test_hydration_gate_accepts_a_healthy_upstream(tmp_path: Path) -> None:
+    module = _load_hydration_script()
+    healthy = write_upstream_analysis(ROOT, tmp_path / "analysis.json")
+    # Real, non-degraded analysis in this environment must pass the gate.
+    module.require_healthy_upstream(healthy)
 
 
 def test_all_manuscript_tokens_are_generated() -> None:

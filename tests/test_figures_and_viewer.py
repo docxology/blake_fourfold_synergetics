@@ -3,6 +3,8 @@ import json
 import shutil
 import subprocess
 
+import pytest
+
 from fourfold_vision.figures import generate_all_figures, validate_figure_registry
 from fourfold_vision.viewer import build_viewer
 
@@ -44,9 +46,20 @@ def test_figure_validator_rejects_a_non_png_payload(tmp_path: Path) -> None:
     assert any("not a valid PNG" in error for error in errors)
 
 
+def test_registry_carries_no_self_asserted_determinism_flag(tmp_path: Path) -> None:
+    generate_all_figures(tmp_path / "figures", ROOT / "data/argument_graph.yaml")
+    registry = json.loads((tmp_path / "figures/figure_registry.json").read_text(encoding="utf-8"))
+    # Pre-fix regression: every record carried metadata.deterministic = True, a
+    # circular flag the validator then "checked". It must be gone, and the
+    # validator must still pass without depending on it.
+    for record in registry.values():
+        assert "deterministic" not in record["metadata"]
+    assert validate_figure_registry(tmp_path / "figures/figure_registry.json", tmp_path / "figures") == ()
+
+
 def test_node_viewer_semantics_match_python_fixtures(tmp_path: Path) -> None:
     if shutil.which("node") is None:
-        return
+        pytest.skip("node not available")
     viewer = build_viewer(tmp_path / "web/index.html")
     script = (
         "const m=require(process.argv[1]); "

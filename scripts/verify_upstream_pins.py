@@ -11,6 +11,34 @@ from fourfold_vision.models import UpstreamPin
 from fourfold_vision.upstreams import verify_local_checkout
 
 
+def verify_remote_pin(repository: str, commit: str) -> str | None:
+    """Confirm a public pin against a remote without fetching objects.
+
+    ``git ls-remote`` only advertises ref *tips*, so a valid pinned commit that
+    is an ancestor of a branch legitimately does not appear in its output.
+    Flagging such a commit as "not found" (the previous behavior) is silently
+    wrong. We therefore only fail on an unreachable remote, and otherwise report
+    a non-tip pin as *unverified* — with an explicit note about the ls-remote
+    limitation — rather than as missing.
+
+    Returns an error string when the remote is unreachable, else None.
+    """
+
+    result = subprocess.run(
+        ["git", "ls-remote", repository], capture_output=True, text=True, check=False
+    )
+    if result.returncode != 0:
+        return f"remote repository is unreachable: {repository}"
+    advertised = {line.split("\t", 1)[0] for line in result.stdout.splitlines() if line.strip()}
+    if commit not in advertised:
+        print(
+            f"note: pin {commit[:12]} is not an advertised ref tip of {repository}; "
+            "git ls-remote can only confirm tips, so this pin is unverified "
+            "remotely (use --local to verify against an acquired checkout)"
+        )
+    return None
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--remote", action="store_true", help="also verify public commit pins with git ls-remote")
@@ -35,12 +63,9 @@ def main() -> None:
         for pin in pins:
             if pin["source_scope"] != "public":
                 continue
-            # Git's exact-object form only asks refs for that object and can
-            # return an empty result for a valid commit that is not itself a
-            # ref. Inspect the advertised refs instead.
-            result = subprocess.run(["git", "ls-remote", pin["repository"]], capture_output=True, text=True, check=False)
-            if result.returncode != 0 or pin["commit"] not in result.stdout:
-                errors.append(f"remote pin not found: {pin['name']}")
+            error = verify_remote_pin(pin["repository"], pin["commit"])
+            if error:
+                errors.append(f"{error} ({pin['name']})")
     if errors:
         raise SystemExit("\n".join(errors))
     print("upstream pins passed")
