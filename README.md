@@ -69,10 +69,10 @@ uv run pytest tests/ --cov=src/fourfold_vision --cov-fail-under=90
 
 The manuscript is under `manuscript/`, generated figures are under
 `output/figures/`, and the browser viewer is written to `output/web/`.
-The build currently generates thirteen deterministic registry figures plus a
-versioned comprehensive cover image, a one/two/three-face cardinality sequence,
-a Synergetics University role matrix, a machine-readable visibility diagnostic,
-and the interactive viewer, with
+The build currently generates thirteen deterministic registry figures—including
+the one/two/three-face cardinality sequence, the Synergetics University role
+matrix, and the machine-readable visibility diagnostic—plus a versioned
+comprehensive cover image and the interactive viewer, with
 `data/claim_ledger.yaml`, `data/cover_manifest.yaml`, and
 `data/upstream_metadata_audit.yaml`, and `output/data/provenance_manifest.json`
 providing the claim-to-source and ledger-checksum surfaces.

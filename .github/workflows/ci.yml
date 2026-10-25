@@ -12,9 +12,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out project
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Install uv
-        uses: astral-sh/setup-uv@v6
+        uses: astral-sh/setup-uv@v10
         with:
           enable-cache: true
       - name: Install locked dependencies
@@ -36,9 +36,9 @@ jobs:
     needs: verify
     steps:
       - name: Check out project
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Check out public template sibling
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: docxology/template
           path: template
@@ -48,7 +48,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y pandoc texlive-xetex texlive-latex-extra texlive-bibtex-extra nodejs
       - name: Install project dependencies
-        uses: astral-sh/setup-uv@v6
+        uses: astral-sh/setup-uv@v10
         with:
           enable-cache: true
       - name: Install locked project dependencies
@@ -82,7 +82,7 @@ jobs:
           uv run python scripts/03_render_pdf.py --project working/blake_fourfold_synergetics
           uv run python scripts/04_validate_output.py --project working/blake_fourfold_synergetics
       - name: Upload publication artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: fourfold-vision-publication
           path: |

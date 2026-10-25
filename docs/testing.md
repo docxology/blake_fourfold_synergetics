@@ -15,7 +15,7 @@ integration, publication, and release-boundary checks.
 | citations, DOI audit, and rights | `evidence.py` | `test_evidence.py`, `test_publication_contracts.py` |
 | Fuller Conjecture source authorship/date | `evidence.py` | `test_evidence.py`, `test_publication_contracts.py` |
 | article ledger and title map | `evidence.py` | `test_evidence.py`, `test_publication_contracts.py`, `test_manuscript.py` |
-| cover, ORCID, and forthcoming DOI | `config.yaml` + `cover_manifest.yaml` | `test_evidence.py`, template PDF QA |
+| cover, ORCID, and DOI state | `config.yaml` + `cover_manifest.yaml` | `test_evidence.py`, template PDF QA |
 | public upstream adapter execution | `upstream_analysis.py` | `test_upstreams.py` |
 | token and bibliography resolution | `manuscript_variables.py` | `test_manuscript.py` |
 | end-to-end project command | `cli.py` | `test_cli.py` |
@@ -39,10 +39,11 @@ interior-camera rejection, custom translated tetrahedra, and atlas-level
 four-face reconstruction.
 
 The publication gate must also confirm that the rendered title page contains
-the cover image, ORCID, and “DOI: forthcoming”, while containing no
-`doi.org/None` or fabricated DOI. Figure registry metadata must include an
-epistemic label, claim IDs, source scope, rights status, alt text, and—where
-relevant—the camera domain and allowed cardinalities.
+the cover image, the ORCID, and the configured DOI state (version DOI
+`10.5281/zenodo.21388457`, concept DOI `10.5281/zenodo.21388456`), while
+containing no `doi.org/None` or fabricated DOI. Figure registry metadata must
+include an epistemic label, claim IDs, source scope, rights status, alt text,
+and—where relevant—the camera domain and allowed cardinalities.
 
 For a fresh public checkout:
 
