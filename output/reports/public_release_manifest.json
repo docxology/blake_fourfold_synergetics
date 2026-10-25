@@ -3,7 +3,7 @@
     {
       "license": "project-rights-policy",
       "path": ".github/workflows/ci.yml",
-      "sha256": "f9628e1be5382252d7e1d90b6480573c9f0130ac2a604f109c71a9cc7db0d7f5"
+      "sha256": "1db3ce633bf23780dfcc41c84ed4952a057d1cd243712ac12c1626e5533118ad"
     },
     {
       "license": "project-rights-policy",
@@ -33,7 +33,7 @@
     {
       "license": "project-rights-policy",
       "path": "README.md",
-      "sha256": "f88e7303bba9e55c6411aa4282d79fb7d48168a18989f09e3331a5c5357fef38"
+      "sha256": "943128385eb7d1609d454f9094339e214fbf226342f4997b4c733f7869261a2b"
     },
     {
       "license": "project-rights-policy",
@@ -153,7 +153,7 @@
     {
       "license": "project-rights-policy",
       "path": "docs/testing.md",
-      "sha256": "0d2867008b193e0ab8de410524b8404f1dbd965928c8c9db3fc4de74a5e6713b"
+      "sha256": "4f60e1b5682cc6cc7645ccf89583d83c975c01f15e53a5bca7817db05b0389fb"
     },
     {
       "license": "project-rights-policy",
@@ -163,7 +163,7 @@
     {
       "license": "project-rights-policy",
       "path": "manuscript/00_cover.md",
-      "sha256": "8ba02b9d76aeb239cc4abcbebc56d577fc3292beef65c915ff5d1db1e7325d87"
+      "sha256": "00d89276d381c005655abbe941f758bf9ce802bfa3952fe68e8871e5865a9e28"
     },
     {
       "license": "project-rights-policy",
