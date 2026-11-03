@@ -10,9 +10,19 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    env:
+      # The sibling template checkout provides infrastructure.rendering for the
+      # manuscript hydration; declare it for every step so subprocesses inherit
+      # the same path the local sidecar layout would resolve by default.  It sits
+      # outside the project tree because the release gate audits every file the
+      # checkout can see, and a sibling inside it is not this repository's to
+      # publish.
+      FOURFOLD_TEMPLATE_ROOT: ${{ github.workspace }}/../template
     steps:
       - name: Check out project
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7.0.1
+      - name: Check out public template sibling
+        run: git clone --depth 1 https://github.com/docxology/template.git "$FOURFOLD_TEMPLATE_ROOT"
       - name: Install uv
         uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # astral-sh/setup-uv@v10.3.3
         with:
@@ -23,6 +33,8 @@ jobs:
         run: uv run python scripts/sync_upstreams.py
       - name: Build executable upstream report
         run: uv run python scripts/build_upstream_analysis.py
+      - name: Hydrate the manuscript from the template sibling
+        run: uv run python scripts/z_generate_manuscript_variables.py
       - name: Build deterministic publication surfaces
         run: uv run python scripts/build_figures.py
       - name: Run no-mock tests and coverage gate
@@ -34,15 +46,15 @@ jobs:
     name: Render and publication QA
     runs-on: ubuntu-latest
     needs: verify
+    env:
+      # Same declared sibling as the verify job, outside the project tree so the
+      # release gate never audits template files as this repository's content.
+      FOURFOLD_TEMPLATE_ROOT: ${{ github.workspace }}/../template
     steps:
       - name: Check out project
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7.0.1
       - name: Check out public template sibling
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7.0.1
-        with:
-          repository: docxology/template
-          path: template
-          fetch-depth: 1
+        run: git clone --depth 1 https://github.com/docxology/template.git "$FOURFOLD_TEMPLATE_ROOT"
       - name: Install publication tools
         run: |
           sudo apt-get update
@@ -70,17 +82,35 @@ jobs:
           node --check output/web/fourfold_viewer_model.js
       - name: Create ephemeral sidecar link
         run: |
-          mkdir -p ci-sidecar/working
-          ln -s "$GITHUB_WORKSPACE" ci-sidecar/working/blake_fourfold_synergetics
+          # The link root lives beside the project, never inside it.  The
+          # template fingerprints the project through its content-identity
+          # admission before it runs the project's own hydration script, and
+          # that walk refuses any symlink it meets.  A link root under
+          # $GITHUB_WORKSPACE made the project point at itself and the render
+          # stage died with "Content identity refuses symlink:
+          # /home/runner/work/blake_fourfold_synergetics/blake_fourfold_synergetics".
+          mkdir -p "${{ github.workspace }}/../ci-sidecar/working"
+          ln -s "$GITHUB_WORKSPACE" "${{ github.workspace }}/../ci-sidecar/working/blake_fourfold_synergetics"
       - name: Render through sibling template
-        working-directory: template
+        working-directory: ${{ github.workspace }}/../template
         env:
-          TEMPLATE_PRIVATE_PROJECTS_ROOT: ${{ github.workspace }}/ci-sidecar
+          TEMPLATE_PRIVATE_PROJECTS_ROOT: ${{ github.workspace }}/../ci-sidecar
         run: |
           uv sync --locked
           uv run python -m infrastructure.orchestration link-projects
-          uv run python scripts/03_render_pdf.py --project working/blake_fourfold_synergetics
-          uv run python scripts/04_validate_output.py --project working/blake_fourfold_synergetics
+          # The sibling template ships its renderer as a pipeline stage, not as
+          # scripts/03_render_pdf.py, which never existed in the checkout this
+          # job clones.  `--project working/<name>` is that renderer's qualified
+          # form for a sidecar project linked in the step above.
+          #
+          # Hydration stays the project's own step above.  The template would
+          # otherwise run the same script again through its analysis read
+          # custody, which admits only a project path under <repo>/projects that
+          # is not a symlink (analysis_read_custody.py:134), and a sidecar link
+          # can never satisfy that.  Skipping it here removes a redundant
+          # re-hydration, not any check of this project's manuscript.
+          uv run python scripts/pipeline/stage_03_render.py --project working/blake_fourfold_synergetics --skip-manuscript-hydration
+          uv run python scripts/pipeline/stage_04_validate.py --project working/blake_fourfold_synergetics
       - name: Upload publication artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # actions/upload-artifact@v7.0.2
         with:

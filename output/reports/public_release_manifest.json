@@ -2,13 +2,23 @@
   "allowed_files": [
     {
       "license": "project-rights-policy",
+      "path": ".github/dependabot.yml",
+      "sha256": "5c3fa444faf98052aa77a2cd21b02322b4c35d3c9ce9640f19b18d0632153011"
+    },
+    {
+      "license": "project-rights-policy",
       "path": ".github/workflows/ci.yml",
-      "sha256": "1db3ce633bf23780dfcc41c84ed4952a057d1cd243712ac12c1626e5533118ad"
+      "sha256": "8d1bf67b49c092bae9a9911606cebce2df22455da777635e15b92a0697774cca"
     },
     {
       "license": "project-rights-policy",
       "path": ".gitignore",
       "sha256": "cd83528965c68ded46601ac4ca00dc18b69948297747cc59540c4a1bf66aab88"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": ".python-version",
+      "sha256": "1253c91eccb2aac1c6ff2ac03fd69c1aaa0b221abd3d1bf5b563c12602452b4e"
     },
     {
       "license": "project-rights-policy",
@@ -69,6 +79,11 @@
       "license": "project-rights-policy",
       "path": "data/fonds_manifest.yaml",
       "sha256": "fd66c89ed72a0000e428dd2aa769785b54d1ea513581d447bf3ba5a7ace1a662"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "data/fuller_section_manifest.synthetic.yaml",
+      "sha256": "acbe60db76e42c25d08864678dc8362579173fc8403702dc38d8e1c61887a71b"
     },
     {
       "license": "project-rights-policy",
@@ -268,12 +283,12 @@
     {
       "license": "project-rights-policy",
       "path": "output/data/manuscript_variables.json",
-      "sha256": "c49a95d17628cf9d7482b6d479f2a01149cca3aac8e95e8ae8052c8c3dafc19d"
+      "sha256": "cc495b18ecc659d5cf99dceabbff01a4d587fe5ec746225d6f4b7cd69645e6b3"
     },
     {
       "license": "project-rights-policy",
       "path": "output/data/provenance_manifest.json",
-      "sha256": "8a37a4df6c6beb4ffe334258cd2f460005c8a892c33231698623db55ec45e300"
+      "sha256": "ea3e18419c93128e0a0f667f1d9985225ebb295708d069eef5669a715fd583ab"
     },
     {
       "license": "project-rights-policy",
@@ -283,27 +298,27 @@
     {
       "license": "project-rights-policy",
       "path": "output/figures/blake_evidence_matrix.png",
-      "sha256": "106a91a55d6f8fdc20b5fa950b6fd1c86049143115623fa08579bb8e8c04f4ae"
+      "sha256": "9d5c8718aa60e103457577a4c2316e3733708524ee3bfd181b7e5612ca7209df"
     },
     {
       "license": "project-rights-policy",
       "path": "output/figures/coordinate_conventions.png",
-      "sha256": "27348095f93226796eed7317fa9d83e34dc3a2e408dd30d5895aaab9977c668d"
+      "sha256": "38843828efac94953232680a19551426dbe35155277768116a45f2d444dae8c9"
     },
     {
       "license": "project-rights-policy",
       "path": "output/figures/figure_registry.json",
-      "sha256": "6e7fca5ab7b9af80dcdb739fad3f6e6bceb1c86c736a45f1aaddee3d750d6488"
+      "sha256": "b4987e8d2db3d713cb40e081543bc10df7a4bcb6b09a9e0487a05fa5da219590"
     },
     {
       "license": "project-rights-policy",
       "path": "output/figures/fourfold_channels.png",
-      "sha256": "0ad80587a5321b036815c742dad647e51fe25c7c91245d0fd0ba6f9e7a1d5bf0"
+      "sha256": "021e04bde84bfb0b899099a1f0aa051a72fc3871675b1d4d6fae5d15d7523ad5"
     },
     {
       "license": "project-rights-policy",
       "path": "output/figures/fourfold_tetrahedron.png",
-      "sha256": "f35c251a66e1bd351768173c103479c7869581bab61edba9b9718088109dc26e"
+      "sha256": "a9d3a704c4aaa0c15dd6bc521ebef4e3bf0f88cede59acf1e8010affc4b485fd"
     },
     {
       "license": "project-rights-policy",
@@ -313,42 +328,42 @@
     {
       "license": "project-rights-policy",
       "path": "output/figures/golden_thread_graph.png",
-      "sha256": "2446f93dcefd4ade4ac82921dfc13f6a3c2a9860ae5127d7f05d6cd30ae682b1"
+      "sha256": "1fb50a5d83b8d05730772342d79ef99c7db341d69e698d9693d024227be683ae"
     },
     {
       "license": "project-rights-policy",
       "path": "output/figures/golden_thread_tetrahedron.png",
-      "sha256": "68a3a9562f6373beaab7d9e3079bec0485cd9f7c4d96cec5b1c354dfa4d3045e"
+      "sha256": "fa781ce5136ae4b828fb79bee2d3ff516ffc5d1bf639f5176b5ea2ad7bcb4920"
     },
     {
       "license": "project-rights-policy",
       "path": "output/figures/observation_atlas.png",
-      "sha256": "3ddbcf2e650c8d7facd50a69701dfd63d561574f9ebe90c2569c901dd4a1d202"
+      "sha256": "74867f941c88573378421e60af7a752a4d6cf3e0630aa20f44d1abce10b94611"
     },
     {
       "license": "project-rights-policy",
       "path": "output/figures/quadray_invariants.png",
-      "sha256": "075fa4a68f6dc7b76d05e13ea9f4ed47d642cad5852ac1ac14fb0dd2eb8b33ff"
+      "sha256": "16efbd5670f637c6664013cfe80d5a503bc13016878ead5c39681db355ab8eab"
     },
     {
       "license": "project-rights-policy",
       "path": "output/figures/synergetics_university_matrix.png",
-      "sha256": "dccff73161dedbb4b02dc4df25c393d87ffcab11906b129f1c6634fdacf08ec5"
+      "sha256": "76b9ee783074afbb61c12ee88a65cf9156c6371643ddf407c22213505ac61ffe"
     },
     {
       "license": "project-rights-policy",
       "path": "output/figures/visibility_cardinality_sequence.png",
-      "sha256": "e7b1a3bf9e81595f4589c6bf13d798756effc21d7db1c2b694fe3d025799c2c9"
+      "sha256": "c8fb026b330f7cef0ef3e3a7445f1d489e7ec331c816b63eea7a0a07b358c68f"
     },
     {
       "license": "project-rights-policy",
       "path": "output/figures/visibility_matrix.png",
-      "sha256": "55b7d48d7544c8adb4c8ae4502d589ae759331ee3492ef3365df5f61ed31c0ce"
+      "sha256": "5e2782f328a3bc0e51295fa2a7fab0ae8292171dd3745de2904f35f7ce778fe3"
     },
     {
       "license": "project-rights-policy",
       "path": "output/figures/visibility_statistics.png",
-      "sha256": "ed54c34cafec24cb361ec2d55420407b8b9d49e0ba9feb671bb525319a2fdb8a"
+      "sha256": "f7af22578e70f811c2053cb49869ccf1c5e0f1e67bb1aa78c1b9203d58e03c78"
     },
     {
       "license": "project-rights-policy",
@@ -358,7 +373,7 @@
     {
       "license": "project-rights-policy",
       "path": "output/manuscript/00_cover.md",
-      "sha256": "03e1bfecd9371d5d6f3540bb06271f95b52e5ff21913e8c634ad00a33b4f5cff"
+      "sha256": "e715e10990b0bf50efd14faa87170a6019d00f03231f4f83b1662688fa36beb5"
     },
     {
       "license": "project-rights-policy",
@@ -413,7 +428,7 @@
     {
       "license": "project-rights-policy",
       "path": "output/manuscript/06_reproducibility.md",
-      "sha256": "47ceae53065741fb52f9d4358208d93140ca4cca163edcb027cc1fdb33919acd"
+      "sha256": "6b8a0a1cd5b6514695218f0a71aeae89d34baead5d53a546d9e7bc5617043481"
     },
     {
       "license": "project-rights-policy",
@@ -467,11 +482,6 @@
     },
     {
       "license": "project-rights-policy",
-      "path": "output/pdf/_combined_manuscript.log",
-      "sha256": "6eb9ebd2a2d67d025c3a71fdd91315ba3cc4602f0448d0f58d247b6fab792968"
-    },
-    {
-      "license": "project-rights-policy",
       "path": "output/pdf/_combined_manuscript.md",
       "sha256": "e89a20a3a0ef4b4d27b602323ece09fea218c6affa96c499909bebbacb890d1e"
     },
@@ -484,11 +494,6 @@
       "license": "project-rights-policy",
       "path": "output/pdf/_combined_manuscript.toc",
       "sha256": "4773c3a9ff805a58619fb60e498d2cc1c04c17b9c861483b3326c13da4c29371"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "output/pdf/_latex_stdout.log",
-      "sha256": "18b2da6151974dd7a0300467d73916b2bc27f092593db01c1fcaf8cd3f255385"
     },
     {
       "license": "project-rights-policy",
@@ -527,11 +532,6 @@
     },
     {
       "license": "project-rights-policy",
-      "path": "output/slides/00_abstract_slides.log",
-      "sha256": "6138c6c0b8f5b15e7d642164340b3d5a164c39f7fc8818e87149536d198336eb"
-    },
-    {
-      "license": "project-rights-policy",
       "path": "output/slides/00_abstract_slides.nav",
       "sha256": "667405af335de56fd2fff7f1580b7c6db1227a351af9e0ffbc5c7486ab6d209e"
     },
@@ -559,11 +559,6 @@
       "license": "project-rights-policy",
       "path": "output/slides/00_cover_slides.aux",
       "sha256": "c12dc7d7f3f61d36dcce753bd8771e9e1e4a3506e23265a6be55e61b164f03ec"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "output/slides/00_cover_slides.log",
-      "sha256": "f3186d04e2aa7383aab07b3a378eed6e88854481b4b7a31e016b1169a20ff5c8"
     },
     {
       "license": "project-rights-policy",
@@ -597,11 +592,6 @@
     },
     {
       "license": "project-rights-policy",
-      "path": "output/slides/01_introduction_and_golden_thread_slides.log",
-      "sha256": "dee3d35b52d131c1762d9ca68db4f734e6476466f4165c04a9558f707c164bb4"
-    },
-    {
-      "license": "project-rights-policy",
       "path": "output/slides/01_introduction_and_golden_thread_slides.nav",
       "sha256": "84e4762729fa03261c0b55f8494d2016a9a13eaa98fb63dfae69a744cacf19ae"
     },
@@ -629,11 +619,6 @@
       "license": "project-rights-policy",
       "path": "output/slides/01a_fuller_conjecture_slides.aux",
       "sha256": "a7098222801eb5e924eaa41301513fe3e3be9ecae5c088583f65ac8224bcadbc"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "output/slides/01a_fuller_conjecture_slides.log",
-      "sha256": "ab7047a001991a3533a3cab1210fd2b14c37422aba2a964ebd48e1a05ccc6f87"
     },
     {
       "license": "project-rights-policy",
@@ -672,11 +657,6 @@
     },
     {
       "license": "project-rights-policy",
-      "path": "output/slides/01b_blake_perception_slides.log",
-      "sha256": "b0b0da6dc99db9c56c9905a63a2f602fa93997d9b108661b92fcd3033b1a59a7"
-    },
-    {
-      "license": "project-rights-policy",
       "path": "output/slides/01b_blake_perception_slides.nav",
       "sha256": "c39b30ac9c0f1cb1188b872411ab5d132b9b0eda02653c5667ac3d43bd08b6f5"
     },
@@ -709,11 +689,6 @@
       "license": "project-rights-policy",
       "path": "output/slides/02_fourfold_geometry_slides.aux",
       "sha256": "827bdf5ab3d19c50b22e11de7f67cb9c8bfe3c6d1bab9d598f8c6e8cc11c1f44"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "output/slides/02_fourfold_geometry_slides.log",
-      "sha256": "16abe413552b76e9dfd06cb3ee70e83e27a98029ccf8ff3f399524db12d39637"
     },
     {
       "license": "project-rights-policy",
@@ -752,11 +727,6 @@
     },
     {
       "license": "project-rights-policy",
-      "path": "output/slides/02a_symergetics_and_exact_arithmetic_slides.log",
-      "sha256": "cc17db86e21c16172e079f256932530aae93ddbb808a5032d4b3ad632665f0a1"
-    },
-    {
-      "license": "project-rights-policy",
       "path": "output/slides/02a_symergetics_and_exact_arithmetic_slides.nav",
       "sha256": "f4f76b2892b96cb607dddbb9e9e5eb0e5dd0fd6b50f4a261c35468e1c201dc5c"
     },
@@ -784,11 +754,6 @@
       "license": "project-rights-policy",
       "path": "output/slides/02b_kirby_urner_quadray_lineage_slides.aux",
       "sha256": "8a7d5ae70d91d886592285d6cd7b89af0b55e33de696a62040beba703c37d2a5"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "output/slides/02b_kirby_urner_quadray_lineage_slides.log",
-      "sha256": "46d986ae6f950546dd2ae9f32998dd8451de4f34b2c6dd90e0e807fac9a7e0ea"
     },
     {
       "license": "project-rights-policy",
@@ -827,11 +792,6 @@
     },
     {
       "license": "project-rights-policy",
-      "path": "output/slides/03_computational_atlas_slides.log",
-      "sha256": "1034f8eba3f824a90a0d4af32c19fbe9b77626711feee3ee41fdb069f5ab502d"
-    },
-    {
-      "license": "project-rights-policy",
       "path": "output/slides/03_computational_atlas_slides.nav",
       "sha256": "303ead71085631e35d46681be1ddfb91d8bbdeb0a08c932682f5d17be2162575"
     },
@@ -864,11 +824,6 @@
       "license": "project-rights-policy",
       "path": "output/slides/04_evidence_and_provenance_slides.aux",
       "sha256": "a37e3974917ec82e3c90ee2f9f117feecfc416ba495879e2a2b146a9b1f08f13"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "output/slides/04_evidence_and_provenance_slides.log",
-      "sha256": "ba66ad9140c71edd518fc9ad5b9195f032707cf3cb45088a2edb68e1aaabcef9"
     },
     {
       "license": "project-rights-policy",
@@ -907,11 +862,6 @@
     },
     {
       "license": "project-rights-policy",
-      "path": "output/slides/04a_fuller_corpus_and_argument_graph_slides.log",
-      "sha256": "93baeba20ad4261d63048a9e1a7ab2ac3a6631f3af33344baa5ca9f8c171ca9c"
-    },
-    {
-      "license": "project-rights-policy",
       "path": "output/slides/04a_fuller_corpus_and_argument_graph_slides.nav",
       "sha256": "07c64c98a5cd24256c8cca9e9f7d901d9fb06212f5a3d6aa97f1f6915a5f4457"
     },
@@ -947,11 +897,6 @@
     },
     {
       "license": "project-rights-policy",
-      "path": "output/slides/05_discussion_and_limits_slides.log",
-      "sha256": "6b4db9d0e8eacbf3730243a6759a6e3cf47fc0b83cc9aed146a3747d944e66ef"
-    },
-    {
-      "license": "project-rights-policy",
       "path": "output/slides/05_discussion_and_limits_slides.nav",
       "sha256": "dd33258bf277c29f48004e6f9b9818b3a5d0c76307a3f05bf8fa588cc8bdfcbf"
     },
@@ -979,11 +924,6 @@
       "license": "project-rights-policy",
       "path": "output/slides/06_reproducibility_slides.aux",
       "sha256": "5d8dfe4228b1aad77970e4d7457e158de54d4a5921c64bead81f493eefaea84f"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "output/slides/06_reproducibility_slides.log",
-      "sha256": "080294caebd5f2750d882d012c16c03d77d3315c61a0a51f246013b8143562b2"
     },
     {
       "license": "project-rights-policy",
@@ -1022,11 +962,6 @@
     },
     {
       "license": "project-rights-policy",
-      "path": "output/slides/06a_release_and_method_slides.log",
-      "sha256": "57b67fd0ba56588bf8925eadb7363059a3a9c21a0c83372cc12250b71db07d2c"
-    },
-    {
-      "license": "project-rights-policy",
       "path": "output/slides/06a_release_and_method_slides.nav",
       "sha256": "8e2bae64ee87105787f2af32ea7a758c9601c024be8d62458fe1792057e3d970"
     },
@@ -1062,11 +997,6 @@
     },
     {
       "license": "project-rights-policy",
-      "path": "output/slides/07_conclusion_slides.log",
-      "sha256": "12b0176d3a446890966e1f9a4aa676ad8c5fe527738a52abcd1a36d19ac9b4a2"
-    },
-    {
-      "license": "project-rights-policy",
       "path": "output/slides/07_conclusion_slides.nav",
       "sha256": "7e5575ed1b86a5a4f9d2cdcda28abb24732f315ba283b0ce25b4f2f493b962b2"
     },
@@ -1097,11 +1027,6 @@
     },
     {
       "license": "project-rights-policy",
-      "path": "output/slides/08_appendix_evidence_schema_slides.log",
-      "sha256": "5cf14a8dd98a293c539b461b7fcffec683ed83af412949bf45b60528bda0d6b5"
-    },
-    {
-      "license": "project-rights-policy",
       "path": "output/slides/08_appendix_evidence_schema_slides.nav",
       "sha256": "2643adcb7964e5d244e7eff7c65c3002aee5eb61ecbdc513c86d9e13ffc0fb71"
     },
@@ -1129,11 +1054,6 @@
       "license": "project-rights-policy",
       "path": "output/slides/99_references_slides.aux",
       "sha256": "646a438b0e5a4575a9cd8469cbfd156ca91670c2a0ed957c48e73bf0a9b24fd9"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "output/slides/99_references_slides.log",
-      "sha256": "d5007d9bbdde866d780554c86ba90fa3560b8b5ccdc16e7c3ead62d85647a961"
     },
     {
       "license": "project-rights-policy",
@@ -1283,7 +1203,7 @@
     {
       "license": "project-rights-policy",
       "path": "pyproject.toml",
-      "sha256": "3e96458da4ac9495f67b0f4443cd73a31ec304a9ac5f9d0a67fee9c72ad78ac0"
+      "sha256": "205dba0cd74cc22566fb73dec5b788886935f434a48b4f01e06a3f032a1cf150"
     },
     {
       "license": "project-rights-policy",
@@ -1333,12 +1253,12 @@
     {
       "license": "project-rights-policy",
       "path": "scripts/z_generate_manuscript_variables.py",
-      "sha256": "a5b1e5dbe4d5d673909e5c8efc1d44425a4a5d26a4a0bfc64ecad9d3f9c1d9a2"
+      "sha256": "4f12189820a25fa1d7463bd5aafeca7f3b790400d5ce4d99b6e882edf9d03989"
     },
     {
       "license": "project-rights-policy",
       "path": "src/blake_fourfold_synergetics.egg-info/PKG-INFO",
-      "sha256": "27eb56b03fba9159d8f1bb11810fa1244d020249cd57b5ccb01d333661490e7e"
+      "sha256": "edfbba57e55958eebaab9eace24db904faf6b14be1540a96f87bf6ac578da90c"
     },
     {
       "license": "project-rights-policy",
@@ -1378,17 +1298,17 @@
     {
       "license": "project-rights-policy",
       "path": "src/fourfold_vision/cli.py",
-      "sha256": "941f5f3a433133d031e74eafb0ca0f74d6d344749451a520ae66f6d91167f208"
+      "sha256": "2429a21688a65f7d859f959a565c441136e555d47830f6994d8845dc350ba0ce"
     },
     {
       "license": "project-rights-policy",
       "path": "src/fourfold_vision/evidence.py",
-      "sha256": "226b0a8b1e58c2429e4c1346fe055b5953787edee619c7cffebf55f24fc4eff1"
+      "sha256": "677c6825515340022c80480a5adb6bc506a1f5af1880331c78858f1d8e97a5a8"
     },
     {
       "license": "project-rights-policy",
       "path": "src/fourfold_vision/figures.py",
-      "sha256": "9002c729b6fb1fdbc20670dda8190e4ecee7734779784364f52c0c0ed8148781"
+      "sha256": "a35f72a9fd5e3368b9da115029dd27021c1ed86ca5d04897f8743b5cde4f72fa"
     },
     {
       "license": "project-rights-policy",
@@ -1418,7 +1338,7 @@
     {
       "license": "project-rights-policy",
       "path": "src/fourfold_vision/upstream_analysis.py",
-      "sha256": "07bd9587d2f7d629419fe0e7fc752de35f3c5e64ab6e333881da9ef3d59880f4"
+      "sha256": "b8e6650ef633c024a9ca1ea8ea31aaa718c7135e00a27258ad132ca61cd3966a"
     },
     {
       "license": "project-rights-policy",
@@ -1458,7 +1378,7 @@
     {
       "license": "project-rights-policy",
       "path": "tests/test_evidence.py",
-      "sha256": "55e86a3974828ae4a533ddf0c9e9c13894e7f5852b9e4fd5dc9d378136b533eb"
+      "sha256": "187e892d4cf13630f8fb135ff4c99ca15def8c0f58b8d507c22885cebb16cd5f"
     },
     {
       "license": "project-rights-policy",
@@ -1493,19 +1413,17 @@
     {
       "license": "project-rights-policy",
       "path": "tests/test_upstreams.py",
-      "sha256": "9b2c1b3a48d600fde354b916d5b99776da50df6040a4183f882f766eee812a36"
+      "sha256": "3cf11c25f64a11812a3617d05ea188ac768d325d5fafebdeb83656e41ce0d495"
     },
     {
       "license": "project-rights-policy",
       "path": "uv.lock",
-      "sha256": "d0186d3f05bcb68fecda23f29d7b00ec9687e31849e8efbd0302540b43cb2eed"
+      "sha256": "2c94e4a7a53b92a7c313e5223ffbab040053cd601701ffb65322e6d08fb6baf1"
     }
   ],
   "audit_date": "2026-07-15",
   "errors": [],
   "excluded_files": [
-    "ISA.md",
-    "data/fuller_section_manifest.yaml",
     "data/public_release_allowlist.yaml",
     "output/data/upstream_analysis.json",
     "output/figures/fuller_section_aggregate.png",

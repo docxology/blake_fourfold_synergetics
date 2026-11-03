@@ -6,6 +6,7 @@ from pathlib import Path
 
 from .evidence import (
     load_yaml,
+    private_section_manifest_path,
     validate_bibliography,
     validate_citation_ledger,
     validate_claim_ledger,
@@ -62,7 +63,7 @@ def validate_command() -> None:
     errors.extend(validate_source_ledger(root / "data/source_ledger.yaml", citation_keys))
     errors.extend(validate_fonds_manifest(root / "data/fonds_manifest.yaml", citation_keys))
     errors.extend(validate_surface_manifest(root / "data/upstream_surface_manifest.yaml", citation_keys))
-    errors.extend(validate_private_section_manifest(root / "data/fuller_section_manifest.yaml"))
+    errors.extend(validate_private_section_manifest(private_section_manifest_path(root)))
     errors.extend(validate_cover_manifest(root / "data/cover_manifest.yaml"))
     errors.extend(validate_publication_config(root / "manuscript/config.yaml"))
     claim_ids = {record["id"] for record in load_yaml(root / "data/claim_ledger.yaml").get("claims", [])}
