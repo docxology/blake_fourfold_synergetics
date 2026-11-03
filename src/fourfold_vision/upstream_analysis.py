@@ -13,7 +13,7 @@ import subprocess
 import sys
 from typing import Any, Iterable
 
-from .evidence import load_yaml
+from .evidence import load_yaml, private_section_manifest_path
 
 
 def _sha256(path: Path) -> str:
@@ -285,8 +285,18 @@ def _fonds_report(root: Path) -> dict[str, Any]:
     return {"count": len(records), "available_count": sum(bool(record["available"]) for record in records), "records": records}
 
 
+def _manifest_source(root: Path, manifest_path: Path) -> str:
+    """Name the section manifest a report read, relative to the project root."""
+    return (
+        manifest_path.relative_to(root).as_posix()
+        if manifest_path.is_relative_to(root)
+        else str(manifest_path)
+    )
+
+
 def _private_report(root: Path, checkout: Path, expected_commit: str | None) -> dict[str, Any]:
-    document = load_yaml(root / "data/fuller_section_manifest.yaml")
+    manifest_path = private_section_manifest_path(root)
+    document = load_yaml(manifest_path)
     sections = document.get("sections", [])
     sizes = [int(section.get("size_bytes", 0)) for section in sections]
     checkout_available = checkout.exists() and (checkout / ".git").exists()
@@ -304,6 +314,8 @@ def _private_report(root: Path, checkout: Path, expected_commit: str | None) -> 
             if file_path.stat().st_size == int(section.get("size_bytes", 0)) and _git_blob_sha(checkout, relative) == section.get("blob_sha"):
                 hash_matches += 1
     return {
+        "manifest_path": _manifest_source(root, manifest_path),
+        "synthetic": bool(document.get("synthetic")),
         "private": bool(document.get("private")),
         "release": document.get("release"),
         "source_commit": document.get("source_commit"),
@@ -478,7 +490,7 @@ def verify_private_fuller_sections(project_root: str | Path, checkout: str | Pat
 
     root = Path(project_root)
     checkout = Path(checkout)
-    manifest = load_yaml(root / "data/fuller_section_manifest.yaml")
+    manifest = load_yaml(private_section_manifest_path(root))
     errors: list[str] = []
     if manifest.get("private") is not True or manifest.get("release") != "metadata_only":
         errors.append("private Fuller manifest is not metadata-only")

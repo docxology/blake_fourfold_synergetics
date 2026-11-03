@@ -1,3 +1,4 @@
+import hashlib
 import json
 from pathlib import Path
 
@@ -5,6 +6,9 @@ from fourfold_vision.evidence import (
     load_yaml,
     load_evidence_claims,
     pins_from_manifest,
+    private_section_manifest_path,
+    PRIVATE_SECTION_MANIFEST,
+    SYNTHETIC_SECTION_MANIFEST,
     validate_bibliography,
     validate_citation_ledger,
     validate_claim_ledger,
@@ -43,7 +47,7 @@ def test_project_ledgers_pass_private_build_validation() -> None:
     assert validate_source_ledger(ROOT / "data/source_ledger.yaml", citation_keys) == ()
     assert validate_fonds_manifest(ROOT / "data/fonds_manifest.yaml", citation_keys) == ()
     assert validate_surface_manifest(ROOT / "data/upstream_surface_manifest.yaml", citation_keys) == ()
-    assert validate_private_section_manifest(ROOT / "data/fuller_section_manifest.yaml") == ()
+    assert validate_private_section_manifest(private_section_manifest_path(ROOT)) == ()
     assert validate_claim_ledger(ROOT / "data/claim_ledger.yaml", citation_keys) == ()
     assert validate_cover_manifest(ROOT / "data/cover_manifest.yaml") == ()
     assert validate_bibliography(ROOT / "data/citation_ledger.yaml", ROOT / "manuscript/references.bib", ROOT / "manuscript") == ()
@@ -348,3 +352,51 @@ def test_metadata_and_cover_validators_report_structural_failures(tmp_path: Path
     bad_cover = cover_root / "data/cover.yaml"
     bad_cover.write_text("cover: {}\n", encoding="utf-8")
     assert validate_cover_manifest(bad_cover)
+
+
+def test_section_manifest_resolution_prefers_the_private_file_when_present(tmp_path: Path) -> None:
+    """A private build keeps its own manifest; the stand-in never displaces it."""
+    (tmp_path / "data").mkdir()
+    private = tmp_path / PRIVATE_SECTION_MANIFEST
+    private.write_text("private: true\nrelease: metadata_only\nsections: []\n", encoding="utf-8")
+    (tmp_path / SYNTHETIC_SECTION_MANIFEST).write_text(
+        (ROOT / SYNTHETIC_SECTION_MANIFEST).read_text(encoding="utf-8"), encoding="utf-8"
+    )
+    assert private_section_manifest_path(tmp_path) == private
+
+
+def test_section_manifest_resolution_does_not_require_the_private_file(tmp_path: Path) -> None:
+    """Without the private manifest the same schema resolves from the committed stand-in.
+
+    This is the public build's whole contract: the private corpus metadata is
+    gitignored and excluded from the release, so the report builder, the aggregate
+    figure and the validators run over a stand-in that declares itself synthetic
+    rather than crashing or being skipped.
+    """
+    (tmp_path / "data").mkdir()
+    stand_in = ROOT / SYNTHETIC_SECTION_MANIFEST
+    (tmp_path / SYNTHETIC_SECTION_MANIFEST).write_bytes(stand_in.read_bytes())
+    resolved = private_section_manifest_path(tmp_path)
+    assert resolved == tmp_path / SYNTHETIC_SECTION_MANIFEST
+    assert validate_private_section_manifest(resolved) == ()
+    document = load_yaml(resolved)
+    assert document["synthetic"] is True
+    assert document["private"] is True
+    assert document["release"] == "metadata_only"
+    assert len(document["sections"]) == 14
+
+
+def test_committed_stand_in_matches_its_own_claims() -> None:
+    """The stand-in resolves for this checkout and every blob sha is reproducible.
+
+    The shas are the SHA-1 of each section id, so the marker is checkable rather
+    than merely asserted: nothing here can be a private corpus hash by accident.
+    """
+    resolved = private_section_manifest_path(ROOT)
+    document = load_yaml(resolved)
+    if resolved.name == Path(SYNTHETIC_SECTION_MANIFEST).name:
+        assert document["synthetic"] is True
+        for section in document["sections"]:
+            identifier = str(section["id"])
+            assert hashlib.sha1(identifier.encode()).hexdigest() == section["blob_sha"]
+    assert validate_private_section_manifest(resolved) == ()

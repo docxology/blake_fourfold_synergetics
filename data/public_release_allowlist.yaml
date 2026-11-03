@@ -3,6 +3,8 @@ release_name: public_safe_artifact
 audit_date: 2026-07-15
 include:
   - .github/workflows/ci.yml
+  - .github/dependabot.yml
+  - .python-version
   - CITATION.cff
   - CONTRIBUTING.md
   - AGENTS.md
