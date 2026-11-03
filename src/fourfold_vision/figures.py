@@ -17,7 +17,7 @@ from matplotlib.patches import FancyBboxPatch, Polygon
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 
 from .argument_graph import load_argument_graph
-from .evidence import load_yaml
+from .evidence import load_yaml, private_section_manifest_path
 from .geometry import FACE_VERTICES, TetrahedronModel, build_fourfold_atlas, canonical_visibility_cases
 from .statistics import DEFAULT_VISIBILITY_SAMPLES, compute_visibility_statistics
 
@@ -557,7 +557,7 @@ def generate_evidence_matrix_figure(output_dir: Path) -> Path:
 
 def generate_private_aggregate_figure(output_dir: Path, manifest_path: Path | None = None) -> Path:
     if manifest_path is None:
-        manifest_path = output_dir.parents[1] / "data/fuller_section_manifest.yaml"
+        manifest_path = private_section_manifest_path(output_dir.parents[1])
     manifest = load_yaml(manifest_path)
     sections = manifest.get("sections", [])
     section_ids = [str(section["id"]).removeprefix("section_") for section in sections]
@@ -628,7 +628,7 @@ def generate_all_figures(output_dir: str | Path, graph_path: str | Path) -> tupl
         generate_argument_graph_figure(output_dir, graph_path),
         generate_golden_thread_tetrahedron_figure(output_dir, graph_path),
         generate_evidence_matrix_figure(output_dir),
-        generate_private_aggregate_figure(output_dir, graph_path.parent / "fuller_section_manifest.yaml"),
+        generate_private_aggregate_figure(output_dir, private_section_manifest_path(graph_path.parents[1])),
         generate_synergetics_university_matrix_figure(output_dir, graph_path.parent / "synergetics_university_ledger.yaml"),
     )
     write_figure_registry(output_dir)

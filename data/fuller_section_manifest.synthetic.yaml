@@ -1,0 +1,74 @@
+# Synthetic stand-in for the private Fuller section metadata manifest.
+#
+# The real data/fuller_section_manifest.yaml is gitignored and excluded from the
+# public release (data/public_release_allowlist.yaml, rights id
+# fuller_section_metadata_manifest), so a public build cannot read it and the
+# report builder, the aggregate figure and the validators would have no input.
+# This file carries the same schema with invented identifiers, blob shas and
+# sizes so those paths stay executable in a public build.  Nothing here
+# describes the private corpus: the identifiers are marked synthetic and each
+# blob sha is the SHA-1 of its own identifier string, so the marker is
+# reproducible rather than merely asserted.  The synthetic: true flag lets a
+# report record which manifest it read.
+schema_version: 1
+private: true
+release: metadata_only
+synthetic: true
+source_commit: synthetic-stand-in
+sections:
+  - id: section_synthetic_01
+    path: synthetic/01_section.md
+    blob_sha: d1a7010fe53bb4fa6cc53921500bde41607d32e0
+    size_bytes: 11734
+  - id: section_synthetic_02
+    path: synthetic/02_section.md
+    blob_sha: 0488f833e01d8d744d4a3700d743595339c5e865
+    size_bytes: 8421
+  - id: section_synthetic_03
+    path: synthetic/03_section.md
+    blob_sha: a47f2b2a0d550fdb942886c3458d0c155162203e
+    size_bytes: 15009
+  - id: section_synthetic_04
+    path: synthetic/04_section.md
+    blob_sha: 7e56202dc4d995b7a548f6eeac9b3428169a019a
+    size_bytes: 6233
+  - id: section_synthetic_05
+    path: synthetic/05_section.md
+    blob_sha: aec4b42c959c3034872760c6bb0a7a26f98098aa
+    size_bytes: 20452
+  - id: section_synthetic_06
+    path: synthetic/06_section.md
+    blob_sha: 0eec50ea3abb9a8168baf1e30a45e187565daf57
+    size_bytes: 9871
+  - id: section_synthetic_07
+    path: synthetic/07_section.md
+    blob_sha: 8b239b86ae166cdc4a24246bbf92921cfa10b25c
+    size_bytes: 13118
+  - id: section_synthetic_08
+    path: synthetic/08_section.md
+    blob_sha: 5b4181d26428f4eeaa0d0d3cf9181a8b508fbdec
+    size_bytes: 7456
+  - id: section_synthetic_09
+    path: synthetic/09_section.md
+    blob_sha: 7d9f3a42b51b1573a766165b02596efbd46c82be
+    size_bytes: 17640
+  - id: section_synthetic_10
+    path: synthetic/10_section.md
+    blob_sha: b4e98017eb6b2798bdd1ea96a4c96b984eb68e81
+    size_bytes: 5130
+  - id: section_synthetic_11
+    path: synthetic/11_section.md
+    blob_sha: d90f98ce26f339a6081ec58458f4b9fa44326b2f
+    size_bytes: 11227
+  - id: section_synthetic_12
+    path: synthetic/12_section.md
+    blob_sha: 54f9a77d7519914e9ab59e06af4cc0893e398ab2
+    size_bytes: 19885
+  - id: section_synthetic_13
+    path: synthetic/13_section.md
+    blob_sha: f8f916c21517122b32706d37bc010ae4e96122bf
+    size_bytes: 6690
+  - id: section_synthetic_14
+    path: synthetic/14_section.md
+    blob_sha: 170cd78e8b89f7166235f4a7ba4d4c609b5d0a22
+    size_bytes: 14395

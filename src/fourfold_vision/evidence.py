@@ -193,6 +193,29 @@ def validate_surface_manifest(path: str | Path, citation_keys: Iterable[str] = (
     return tuple(errors)
 
 
+#: The private corpus's section metadata manifest, and the committed stand-in a
+#: public build resolves instead.  The private file is gitignored and excluded
+#: from the public release (``data/public_release_allowlist.yaml``, rights id
+#: ``fuller_section_metadata_manifest``), so no public checkout can have it; the
+#: stand-in carries the same schema, invents every identifier, size and blob sha,
+#: and marks itself ``synthetic: true``.  Nothing writes either file.
+PRIVATE_SECTION_MANIFEST = "data/fuller_section_manifest.yaml"
+SYNTHETIC_SECTION_MANIFEST = "data/fuller_section_manifest.synthetic.yaml"
+
+
+def private_section_manifest_path(project_root: str | Path) -> Path:
+    """Resolve the section manifest: the private one when present, else the stand-in.
+
+    Every caller resolves through here rather than naming either path, so there is
+    one place where the substitution happens and a report can record which
+    manifest it actually read.  A private build keeps the private file; a public
+    build runs the same code over the committed stand-in.
+    """
+    root = Path(project_root)
+    private = root / PRIVATE_SECTION_MANIFEST
+    return private if private.is_file() else root / SYNTHETIC_SECTION_MANIFEST
+
+
 def validate_private_section_manifest(path: str | Path) -> tuple[str, ...]:
     document = load_yaml(path)
     errors: list[str] = []
@@ -724,6 +747,7 @@ def write_provenance_manifest(
             "data/argument_graph.yaml",
             "data/fonds_manifest.yaml",
             "data/fuller_section_manifest.yaml",
+            "data/fuller_section_manifest.synthetic.yaml",
             "data/upstream_surface_manifest.yaml",
             "data/claim_ledger.yaml",
             "data/cover_manifest.yaml",
