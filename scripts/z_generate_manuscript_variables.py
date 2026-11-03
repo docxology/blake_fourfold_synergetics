@@ -4,11 +4,18 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-TEMPLATE_ROOT = PROJECT_ROOT.parents[2] / "template"
+#: The sibling template checkout.  Local checkouts keep the sidecar layout; an
+#: environment that checks the template out elsewhere (CI checks it out beside
+#: the project) declares it through ``FOURFOLD_TEMPLATE_ROOT``, so the
+#: declaration lives in one place and the default stays unchanged.
+TEMPLATE_ROOT = Path(
+    os.environ.get("FOURFOLD_TEMPLATE_ROOT", PROJECT_ROOT.parents[2] / "template")
+)
 sys.path.insert(0, str(PROJECT_ROOT))
 sys.path.insert(0, str(TEMPLATE_ROOT))
 
@@ -38,6 +45,12 @@ def main() -> int:
     parser.add_argument("--allow-draft", action="store_true", help="accepted for template workflow compatibility")
     args = parser.parse_args()
     del args
+
+    if not TEMPLATE_ROOT.is_dir():
+        raise SystemExit(
+            f"template sibling not found at {TEMPLATE_ROOT}; "
+            "check it out there or declare FOURFOLD_TEMPLATE_ROOT"
+        )
 
     from infrastructure.rendering.manuscript_injection import write_resolved_manuscript_tree
 
