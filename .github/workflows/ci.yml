@@ -91,8 +91,12 @@ jobs:
         run: |
           uv sync --locked
           uv run python -m infrastructure.orchestration link-projects
-          uv run python scripts/03_render_pdf.py --project working/blake_fourfold_synergetics
-          uv run python scripts/04_validate_output.py --project working/blake_fourfold_synergetics
+          # The sibling template ships its renderer as a pipeline stage, not as
+          # scripts/03_render_pdf.py, which never existed in the checkout this
+          # job clones.  `--project working/<name>` is that renderer's qualified
+          # form for a sidecar project linked in the step above.
+          uv run python scripts/pipeline/stage_03_render.py --project working/blake_fourfold_synergetics
+          uv run python scripts/pipeline/stage_04_validate.py --project working/blake_fourfold_synergetics
       - name: Upload publication artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # actions/upload-artifact@v7.0.2
         with:
