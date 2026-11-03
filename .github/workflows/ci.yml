@@ -10,9 +10,20 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    env:
+      # The sibling template checkout provides infrastructure.rendering for the
+      # manuscript hydration; declare it for every step so subprocesses inherit
+      # the same path the local sidecar layout would resolve by default.
+      FOURFOLD_TEMPLATE_ROOT: ${{ github.workspace }}/template
     steps:
       - name: Check out project
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7.0.1
+      - name: Check out public template sibling
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7.0.1
+        with:
+          repository: docxology/template
+          path: template
+          fetch-depth: 1
       - name: Install uv
         uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # astral-sh/setup-uv@v10.3.3
         with:
@@ -23,6 +34,8 @@ jobs:
         run: uv run python scripts/sync_upstreams.py
       - name: Build executable upstream report
         run: uv run python scripts/build_upstream_analysis.py
+      - name: Hydrate the manuscript from the template sibling
+        run: uv run python scripts/z_generate_manuscript_variables.py
       - name: Build deterministic publication surfaces
         run: uv run python scripts/build_figures.py
       - name: Run no-mock tests and coverage gate
@@ -34,6 +47,10 @@ jobs:
     name: Render and publication QA
     runs-on: ubuntu-latest
     needs: verify
+    env:
+      # Same declared sibling as the verify job, so the hydration step below
+      # resolves infrastructure.rendering through one path in both jobs.
+      FOURFOLD_TEMPLATE_ROOT: ${{ github.workspace }}/template
     steps:
       - name: Check out project
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7.0.1
