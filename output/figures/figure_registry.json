@@ -9,7 +9,7 @@
       "accessibility_note": "[HISTORICAL] Substantive roles of the prior Blake portfolio, showing how comparison, perception, closure, value, and provenance enter the present argument.",
       "alt_text": "[HISTORICAL] Substantive roles of the prior Blake portfolio, showing how comparison, perception, closure, value, and provenance enter the present argument.",
       "artifact_bytes": 108705,
-      "artifact_sha256": "106a91a55d6f8fdc20b5fa950b6fd1c86049143115623fa08579bb8e8c04f4ae",
+      "artifact_sha256": "9d5c8718aa60e103457577a4c2316e3733708524ee3bfd181b7e5612ca7209df",
       "claim_ids": [
         "qualified_structural_analogy",
         "corpus_rights_boundary"
@@ -36,8 +36,8 @@
     "metadata": {
       "accessibility_note": "[FORMAL] Declared coordinate and volume conventions: the local rational model, Symergetics IVM units, and the QuadCraft browser reference are related but not silently equated.",
       "alt_text": "[FORMAL] Declared coordinate and volume conventions: the local rational model, Symergetics IVM units, and the QuadCraft browser reference are related but not silently equated.",
-      "artifact_bytes": 188611,
-      "artifact_sha256": "27348095f93226796eed7317fa9d83e34dc3a2e408dd30d5895aaab9977c668d",
+      "artifact_bytes": 188627,
+      "artifact_sha256": "38843828efac94953232680a19551426dbe35155277768116a45f2d444dae8c9",
       "claim_ids": [
         "urner_quadray_provenance",
         "upstream_reproducibility"
@@ -45,7 +45,7 @@
       "epistemic_status": "formal",
       "palette": "Wong-2011",
       "pixel_dimensions": [
-        2895,
+        2896,
         1241
       ],
       "rights_status": "public_safe",
@@ -65,7 +65,7 @@
       "accessibility_note": "[INTERPRETIVE] Project-level channels\u2014Vision, Imagination, Relation, and Totality\u2014kept distinct from formal face indices.",
       "alt_text": "[INTERPRETIVE] Project-level channels\u2014Vision, Imagination, Relation, and Totality\u2014kept distinct from formal face indices.",
       "artifact_bytes": 152467,
-      "artifact_sha256": "0ad80587a5321b036815c742dad647e51fe25c7c91245d0fd0ba6f9e7a1d5bf0",
+      "artifact_sha256": "021e04bde84bfb0b899099a1f0aa051a72fc3871675b1d4d6fae5d15d7523ad5",
       "claim_ids": [
         "qualified_structural_analogy"
       ],
@@ -91,15 +91,15 @@
     "metadata": {
       "accessibility_note": "[FORMAL] Tetrahedral model with four indexed faces; color is a computational identifier, not a Blakean category.",
       "alt_text": "[FORMAL] Tetrahedral model with four indexed faces; color is a computational identifier, not a Blakean category.",
-      "artifact_bytes": 342734,
-      "artifact_sha256": "f35c251a66e1bd351768173c103479c7869581bab61edba9b9718088109dc26e",
+      "artifact_bytes": 345528,
+      "artifact_sha256": "a9d3a704c4aaa0c15dd6bc521ebef4e3bf0f88cede59acf1e8010affc4b485fd",
       "claim_ids": [
         "perspective_partiality"
       ],
       "epistemic_status": "formal",
       "palette": "Wong-2011",
       "pixel_dimensions": [
-        1525,
+        1574,
         1574
       ],
       "rights_status": "public_safe",
@@ -118,16 +118,16 @@
     "metadata": {
       "accessibility_note": "[RIGHTS] Rights-safe aggregate of private Fuller section metadata; byte-size traces identify records but disclose no private text.",
       "alt_text": "[RIGHTS] Rights-safe aggregate of private Fuller section metadata; byte-size traces identify records but disclose no private text.",
-      "artifact_bytes": 150417,
-      "artifact_sha256": "afad2d94a10633423a80dabd5040725279532a550795b1f2e16109a708553a1e",
+      "artifact_bytes": 174363,
+      "artifact_sha256": "fab22b9edba6bd1463d8ffaeb3ac38f3c726b4661d58e73725ae2792546355cc",
       "claim_ids": [
         "corpus_rights_boundary"
       ],
       "epistemic_status": "rights-related",
       "palette": "Wong-2011",
       "pixel_dimensions": [
-        2369,
-        1168
+        2361,
+        1167
       ],
       "rights_status": "metadata_only_private",
       "source_scope": "private_metadata_only"
@@ -146,7 +146,7 @@
       "accessibility_note": "[INTERPRETIVE] Selected golden-thread path through a larger source-backed graph of claims, tensions, formalizations, and release limits.",
       "alt_text": "[INTERPRETIVE] Selected golden-thread path through a larger source-backed graph of claims, tensions, formalizations, and release limits.",
       "artifact_bytes": 182391,
-      "artifact_sha256": "2446f93dcefd4ade4ac82921dfc13f6a3c2a9860ae5127d7f05d6cd30ae682b1",
+      "artifact_sha256": "1fb50a5d83b8d05730772342d79ef99c7db341d69e698d9693d024227be683ae",
       "claim_ids": [
         "fuller_conjecture_multiple_routes",
         "synchronous_omnirational_form"
@@ -173,8 +173,8 @@
     "metadata": {
       "accessibility_note": "[INTERPRETIVE] Blake\u2019s golden-string image is used as a qualified traversal metaphor: a continuous thread winds around a tetrahedral model while a source-backed path remains distinct from the whole graph.",
       "alt_text": "[INTERPRETIVE] Blake\u2019s golden-string image is used as a qualified traversal metaphor: a continuous thread winds around a tetrahedral model while a source-backed path remains distinct from the whole graph.",
-      "artifact_bytes": 550534,
-      "artifact_sha256": "68a3a9562f6373beaab7d9e3079bec0485cd9f7c4d96cec5b1c354dfa4d3045e",
+      "artifact_bytes": 550515,
+      "artifact_sha256": "fa781ce5136ae4b828fb79bee2d3ff516ffc5d1bf639f5176b5ea2ad7bcb4920",
       "camera_domain": "illustrative_model_not_observation",
       "cardinality": [
         1,
@@ -189,7 +189,7 @@
       "epistemic_status": "interpretive",
       "palette": "Wong-2011",
       "pixel_dimensions": [
-        3439,
+        3472,
         1724
       ],
       "rights_status": "public_safe",
@@ -209,7 +209,7 @@
       "accessibility_note": "[FORMAL] Four partial orthographic camera frames whose union covers the four indexed faces without making any one frame complete.",
       "alt_text": "[FORMAL] Four partial orthographic camera frames whose union covers the four indexed faces without making any one frame complete.",
       "artifact_bytes": 291903,
-      "artifact_sha256": "3ddbcf2e650c8d7facd50a69701dfd63d561574f9ebe90c2569c901dd4a1d202",
+      "artifact_sha256": "74867f941c88573378421e60af7a752a4d6cf3e0630aa20f44d1abce10b94611",
       "camera_domain": "strictly_exterior_atlas_fixtures",
       "cardinality": [
         1,
@@ -243,7 +243,7 @@
       "accessibility_note": "[FORMAL] Verification gate for the bridge: tetrahedral structure, exact volume, round-trip normalization, and partial-view cardinality.",
       "alt_text": "[FORMAL] Verification gate for the bridge: tetrahedral structure, exact volume, round-trip normalization, and partial-view cardinality.",
       "artifact_bytes": 66766,
-      "artifact_sha256": "075fa4a68f6dc7b76d05e13ea9f4ed47d642cad5852ac1ac14fb0dd2eb8b33ff",
+      "artifact_sha256": "16efbd5670f637c6664013cfe80d5a503bc13016878ead5c39681db355ab8eab",
       "claim_ids": [
         "atlas_completeness",
         "upstream_reproducibility"
@@ -271,7 +271,7 @@
       "accessibility_note": "[HISTORICAL] Article-role matrix for the Synergetics University reception cluster; these sources are citation-only related scholarship, not private Fuller text.",
       "alt_text": "[HISTORICAL] Article-role matrix for the Synergetics University reception cluster; these sources are citation-only related scholarship, not private Fuller text.",
       "artifact_bytes": 175699,
-      "artifact_sha256": "dccff73161dedbb4b02dc4df25c393d87ffcab11906b129f1c6634fdacf08ec5",
+      "artifact_sha256": "76b9ee783074afbb61c12ee88a65cf9156c6371643ddf407c22213505ac61ffe",
       "claim_ids": [
         "media_figure_ground_bridge",
         "fuller_conjecture_multiple_routes"
@@ -299,7 +299,7 @@
       "accessibility_note": "[FORMAL] Canonical exterior observations: face-on exposes one face, edge-oriented exposes two, and vertex-oriented exposes three; four-face visibility belongs only to the atlas.",
       "alt_text": "[FORMAL] Canonical exterior observations: face-on exposes one face, edge-oriented exposes two, and vertex-oriented exposes three; four-face visibility belongs only to the atlas.",
       "artifact_bytes": 113926,
-      "artifact_sha256": "e7b1a3bf9e81595f4589c6bf13d798756effc21d7db1c2b694fe3d025799c2c9",
+      "artifact_sha256": "c8fb026b330f7cef0ef3e3a7445f1d489e7ec331c816b63eea7a0a07b358c68f",
       "camera_domain": "strictly_exterior_canonical_cases",
       "cardinality": [
         1,
@@ -332,7 +332,7 @@
       "accessibility_note": "[FORMAL] Binary visibility matrix: each row is a partial camera frame; completeness appears only in the union across rows.",
       "alt_text": "[FORMAL] Binary visibility matrix: each row is a partial camera frame; completeness appears only in the union across rows.",
       "artifact_bytes": 99590,
-      "artifact_sha256": "55b7d48d7544c8adb4c8ae4502d589ae759331ee3492ef3365df5f61ed31c0ce",
+      "artifact_sha256": "5e2782f328a3bc0e51295fa2a7fab0ae8292171dd3745de2904f35f7ce778fe3",
       "atlas_coverage_cardinality": 4,
       "cardinality": [
         1,
@@ -366,7 +366,7 @@
       "accessibility_note": "[FORMAL] Exterior camera-space diagnostic: a finite Fibonacci-sphere sample classifies one, two, or three visible faces, never four; this is not a human-vision probability model.",
       "alt_text": "[FORMAL] Exterior camera-space diagnostic: a finite Fibonacci-sphere sample classifies one, two, or three visible faces, never four; this is not a human-vision probability model.",
       "artifact_bytes": 108407,
-      "artifact_sha256": "ed54c34cafec24cb361ec2d55420407b8b9d49e0ba9feb671bb525319a2fdb8a",
+      "artifact_sha256": "f7af22578e70f811c2053cb49869ccf1c5e0f1e67bb1aa78c1b9203d58e03c78",
       "camera_domain": "strictly_exterior_remote_sphere",
       "cardinality": [
         1,
