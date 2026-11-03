@@ -169,3 +169,14 @@ def test_private_section_verifier_fails_closed_without_authorized_checkout(tmp_p
 
     errors = verify_private_fuller_sections(ROOT, tmp_path / "private")
     assert "private Fuller checkout is unavailable" in errors
+
+
+def test_upstream_report_names_the_section_manifest_it_read(tmp_path: Path) -> None:
+    """A report says which manifest produced its private metadata, so a public build cannot
+    present the committed stand-in's numbers as private corpus metadata."""
+    from fourfold_vision.evidence import PRIVATE_SECTION_MANIFEST, SYNTHETIC_SECTION_MANIFEST
+
+    report = build_upstream_analysis(ROOT, tmp_path / "empty-cache")
+    metadata = report["fuller_private_metadata"]
+    assert metadata["manifest_path"] in {PRIVATE_SECTION_MANIFEST, SYNTHETIC_SECTION_MANIFEST}
+    assert metadata["synthetic"] is (metadata["manifest_path"] == SYNTHETIC_SECTION_MANIFEST)
