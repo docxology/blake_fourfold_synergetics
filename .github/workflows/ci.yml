@@ -82,12 +82,19 @@ jobs:
           node --check output/web/fourfold_viewer_model.js
       - name: Create ephemeral sidecar link
         run: |
-          mkdir -p ci-sidecar/working
-          ln -s "$GITHUB_WORKSPACE" ci-sidecar/working/blake_fourfold_synergetics
+          # The link root lives beside the project, never inside it.  The
+          # template fingerprints the project through its content-identity
+          # admission before it runs the project's own hydration script, and
+          # that walk refuses any symlink it meets.  A link root under
+          # $GITHUB_WORKSPACE made the project point at itself and the render
+          # stage died with "Content identity refuses symlink:
+          # /home/runner/work/blake_fourfold_synergetics/blake_fourfold_synergetics".
+          mkdir -p "${{ github.workspace }}/../ci-sidecar/working"
+          ln -s "$GITHUB_WORKSPACE" "${{ github.workspace }}/../ci-sidecar/working/blake_fourfold_synergetics"
       - name: Render through sibling template
         working-directory: ${{ github.workspace }}/../template
         env:
-          TEMPLATE_PRIVATE_PROJECTS_ROOT: ${{ github.workspace }}/ci-sidecar
+          TEMPLATE_PRIVATE_PROJECTS_ROOT: ${{ github.workspace }}/../ci-sidecar
         run: |
           uv sync --locked
           uv run python -m infrastructure.orchestration link-projects
