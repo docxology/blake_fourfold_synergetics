@@ -26,7 +26,7 @@ without making a claim about human visual probability.
 canonical URL, role, manuscript reach, claim IDs, and quote/argument locators.
 The Fuller Conjecture is its anchor and its URL is a publication contract.
 `data/title_map.yaml` is the source of truth for manuscript H1/H2 titles while
-preserving explicit anchors. `manuscript/config.yaml` is the renderer-facing
+preserving explicit anchors. `docs/manuscript/config.yaml` is the renderer-facing
 source for the cover path, ORCID, and empty forthcoming DOI state.
 `manuscript_variables.py` derives project counts, cardinalities, graph paths,
 warrant labels, and negative-control bins from those contracts; the manuscript

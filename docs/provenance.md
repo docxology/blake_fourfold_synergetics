@@ -3,7 +3,7 @@
 `data/upstream_manifest.yaml` pins the public Blake, QuadMath, Symergetics, and
 QuadCraft revisions by commit. It also records the private Synergetics revision
 and marks its selected surface as private. `data/citation_ledger.yaml` is the
-claim-facing bibliography inventory; `manuscript/references.bib` is its Pandoc
+claim-facing bibliography inventory; `docs/manuscript/references.bib` is its Pandoc
 rendering counterpart; `data/claim_ledger.yaml` is the typed claim surface
 linking statements to citations, epistemic status, and rights posture.
 

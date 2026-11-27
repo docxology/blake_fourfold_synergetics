@@ -18,8 +18,8 @@ include:
   - scripts/**
   - tests/**
   - docs/**
-  - manuscript/**
   - data/*.yaml
+  - data/AGENTS.md
   - data/mappings/*.yaml
   - output/figures/*.png
   - output/figures/figure_registry.json
@@ -39,6 +39,7 @@ exclude:
   - ISA.md
   - data/public_release_allowlist.yaml
   - output/data/upstream_analysis.json
+  - output/data/fourfold_render_claim_ledger.json
   - .cache/**
   - data/private/**
   - data/raw/**

@@ -15,7 +15,7 @@ changing project files.
   provenance. Never publish the private Synergetics corpus or unlicensed source
   payloads.
 - Write generated figures to `output/figures/`; manuscript paths must use
-  `../output/figures/<name>.png`.
+  `../../output/figures/<name>.png`.
 - Use Pandoc citations (`[@key]`) and labeled cross-references in Markdown.
 - Use real deterministic fixtures and no mocks in tests.
 - Preserve the distinction between historical evidence, mathematical results,
@@ -49,13 +49,7 @@ uv run python scripts/validate_public_release.py
 uv run python scripts/verify_private_fuller_sections.py --checkout <authorized-checkout>
 ```
 
-Render through the sibling template checkout, not from this repository's root:
-
-```bash
-cd ../../../template
-uv run python -m infrastructure.orchestration link-projects
-uv run python scripts/03_render_pdf.py --project working/blake_fourfold_synergetics
-```
+Follow the [reproducibility guide](docs/reproducibility.md) to stage the project and run the sibling Template renderer.
 
 ## Conceptual guardrail
 

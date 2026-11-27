@@ -112,9 +112,27 @@ def test_hydration_gate_accepts_a_healthy_upstream(tmp_path: Path) -> None:
     module.require_healthy_upstream(healthy)
 
 
+def test_fixture_count_uses_current_manifest_even_with_stale_cache(tmp_path: Path) -> None:
+    project = tmp_path / "project"
+    shutil.copytree(ROOT / "data", project / "data")
+    analysis = project / "output/data/upstream_analysis.json"
+    analysis.parent.mkdir(parents=True)
+    summary = _complete_summary()
+    summary.update(fuller_sections=999, private_metadata_matches=999, private_metadata_status="verified")
+    analysis.write_text(json.dumps({"schema_version": 2, "summary": summary}), encoding="utf-8")
+
+    variables = generate_variables(project)
+
+    assert variables["FULLER_SECTION_INPUT"].startswith("14 synthetic fixture records")
+    assert "999" not in variables["FULLER_SECTION_VERIFICATION"]
+    assert "Synthetic fixture preview" in variables["FULLER_PREVIEW_NOTE"]
+    assert variables["FULLER_EDITION_LABEL"] == "Unpublished synthetic fixture preview"
+    assert "invented section identifiers" in variables["FULLER_SECTION_CAPTION"]
+
+
 def test_all_manuscript_tokens_are_generated() -> None:
     variables = generate_variables(ROOT)
-    source = "\n".join(path.read_text(encoding="utf-8") for path in (ROOT / "manuscript").glob("*.md"))
+    source = "\n".join(path.read_text(encoding="utf-8") for path in (ROOT / "docs/manuscript").glob("*.md"))
     tokens = set(re.findall(r"\{\{([A-Z0-9_]+)\}\}", source))
     assert tokens <= set(variables)
     assert variables["GEOMETRY_INVARIANTS"] == "passed"
@@ -125,7 +143,7 @@ def test_all_manuscript_tokens_are_generated() -> None:
 
 def test_abstract_is_one_citation_free_source_attributed_paragraph() -> None:
     abstract_path = ROOT / "output/manuscript/00_abstract.md"
-    abstract = (abstract_path if abstract_path.exists() else ROOT / "manuscript/00_abstract.md").read_text(encoding="utf-8")
+    abstract = (abstract_path if abstract_path.exists() else ROOT / "docs/manuscript/00_abstract.md").read_text(encoding="utf-8")
     body = abstract.split("\n", 1)[1].strip()
     paragraphs = [paragraph.strip() for paragraph in re.split(r"\n\s*\n", body) if paragraph.strip()]
     assert len(paragraphs) == 1
@@ -138,7 +156,7 @@ def test_abstract_is_one_citation_free_source_attributed_paragraph() -> None:
 def test_runtime_counts_are_not_frozen_in_the_manuscript_source() -> None:
     source = "\n".join(
         path.read_text(encoding="utf-8")
-        for path in (ROOT / "manuscript").glob("*.md")
+        for path in (ROOT / "docs/manuscript").glob("*.md")
         if path.name not in {"AGENTS.md", "README.md", "SYNTAX.md"}
     )
     assert "Four statement types are kept separate" not in source
@@ -166,12 +184,55 @@ def test_token_hydration_script_writes_resolved_tree() -> None:
     )
     assert result.returncode == 0, result.stderr + result.stdout
     assert unresolved_tokens(ROOT / "output/manuscript") == set()
+    manifest = ROOT / "data/fuller_section_manifest.yaml"
+    if not manifest.exists():
+        from fourfold_vision.evidence import load_yaml
+
+        preview = load_yaml(ROOT / "output/manuscript/config.yaml")
+        assert "Synthetic Fixture Preview" in preview["paper"]["title"]
+        assert "doi" not in preview["publication"]
+        assert "doi" in load_yaml(ROOT / "docs/manuscript/config.yaml")["publication"]
 
 
 def test_all_citation_keys_used_by_manuscript_exist_in_bib() -> None:
-    source = "\n".join(path.read_text(encoding="utf-8") for path in (ROOT / "manuscript").glob("0*.md"))
+    source = "\n".join(path.read_text(encoding="utf-8") for path in (ROOT / "docs/manuscript").glob("0*.md"))
     used = set(re.findall(r"@([a-z][a-z0-9_]+)", source))
     used -= {"fig", "sec", "eq", "tbl"}
-    bib = (ROOT / "manuscript/references.bib").read_text(encoding="utf-8")
+    bib = (ROOT / "docs/manuscript/references.bib").read_text(encoding="utf-8")
     defined = set(re.findall(r"@(?:article|book|incollection|misc)\{([a-z][a-z0-9_]+)", bib))
     assert used <= defined
+
+
+def test_render_evidence_binds_synthetic_counts_and_citations(tmp_path: Path) -> None:
+    from fourfold_vision.evidence import load_yaml
+    from fourfold_vision.render_evidence import write_render_evidence
+
+    citations = Path("data/citation_ledger.yaml")
+    upstream_audit = Path("data/upstream_metadata_audit.yaml")
+    locators = Path("data/locator_ledger.yaml")
+    geometry = Path("src/fourfold_vision/geometry.py")
+    manifest = Path("data/fuller_section_manifest.synthetic.yaml")
+    for relative in (citations, upstream_audit, locators, geometry, manifest):
+        target = tmp_path / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / relative, target)
+
+    output = write_render_evidence(tmp_path)
+    assert output == tmp_path / "output/data/fourfold_render_claim_ledger.json"
+    rows = json.loads(output.read_text(encoding="utf-8"))["claims"]
+    claims = {row["id"]: row for row in rows}
+    expected_bindings = {
+        "fuller-conjecture-publication-day": citations,
+        "upstream-doi-audit-day": upstream_audit,
+        "jerusalem-plate": locators,
+        "jerusalem-erdman-page": locators,
+        "cartesian-volume-numerator": geometry,
+        "cartesian-volume-denominator": geometry,
+        "synthetic-fuller-section-record-count": manifest,
+    }
+    assert len(rows) == len(claims) == len(expected_bindings)
+    assert {key: Path(row["source_path"]) for key, row in claims.items()} == expected_bindings
+    assert all(row["kind"] == "number" and row["value"].isdecimal() for row in rows)
+    count = claims["synthetic-fuller-section-record-count"]
+    assert count["value"] == str(len(load_yaml(tmp_path / manifest)["sections"]))
+    assert "invented" in count["source"]

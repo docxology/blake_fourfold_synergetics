@@ -1,3 +1,5 @@
+manuscript_dir: "docs/manuscript"
+
 paper:
   title: "Fourfold Vision: William Blake, Buckminster Fuller, and the Geometry of Omnirational Seeing"
   subtitle: "A qualified structural analogy among Blakean perception, Fullerian Synergetics, Quadray geometry, and executable provenance"
@@ -5,7 +7,7 @@ paper:
   version: "0.3.0"
   date: "2026-07-15"
   cover:
-    image: "../output/figures/fourfold_vision_cover.png"
+    image: "../../output/figures/fourfold_vision_cover.png"
     role: "cover_and_graphical_abstract"
     alt_text: "Original editorial geometric composition: a luminous tetrahedron, partial one-, two-, and three-face views, Quadray-like rays, and a continuous golden thread connecting local observations to an atlas-level whole."
     visual_provenance: "BeCreative-generated original editorial artwork, retained and versioned by this project; not historical Blake evidence."

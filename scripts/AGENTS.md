@@ -16,6 +16,5 @@ private-only section checker, and the `z_` generator.
 - **`verify_private_fuller_sections.py` is private-only** and never runs in public CI.
 - **The `z_` generators run last.** `z_generate_manuscript_variables.py` runs after the
   builders whose artifacts it reads.
-- Render through the sibling template checkout, not from this repository's root:
-  `cd ../../../template && uv run python -m infrastructure.orchestration link-projects`, then
-  `uv run python scripts/03_render_pdf.py --project working/blake_fourfold_synergetics`.
+- Follow the [reproducibility guide](../docs/reproducibility.md) for the
+  pinned Template stages after project hydration.

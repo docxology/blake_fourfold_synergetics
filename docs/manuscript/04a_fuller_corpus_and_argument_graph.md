@@ -2,20 +2,15 @@
 
 ## Metadata Without Leakage
 
-The private `docxology/synergetics` repository is used as a corpus of section
-identifiers and provenance metadata, not as an unbounded text source. The
-project records {{FULLER_PRIVATE_SECTIONS}} section manifests at the pinned revision, each with
-a path, Git blob SHA, and byte size. The resulting aggregate is plotted in
-[@fig:fuller_section_aggregate]. No private section text is read into the
-public manuscript, and no raw scraped JSON or provider-supplied PDF is copied
-into this sidecar’s release surface.
+This build uses {{FULLER_SECTION_INPUT}}. {{FULLER_SECTION_VERIFICATION}}
+Each selected record has a path, Git blob SHA, and byte size. The aggregate
+appears in [@fig:fuller_section_aggregate]. The release policy excludes private
+section text, raw scraped JSON, and provider-supplied PDFs.
 
-This boundary is analytically productive. The section inventory lets the
-project ask how a corpus is partitioned, how a figure or claim might be
-located, and how a private source can participate in a reproducible argument
-without being redistributed. It also makes the corpus’s incompleteness
-visible: metadata can establish that a section exists and has a stable blob,
-but cannot stand in for the section’s argument.
+A source-bound metadata inventory can describe the partition of a private
+corpus and locate a section at a pinned revision. Fixture records illustrate
+that workflow. Claims about a section’s argument require evidence from the
+authorized text.
 
 The distinction also limits the paper’s Fuller scholarship. The private
 section inventory is not treated as direct evidence for a proposition about

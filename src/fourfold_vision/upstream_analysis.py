@@ -13,7 +13,7 @@ import subprocess
 import sys
 from typing import Any, Iterable
 
-from .evidence import load_yaml, private_section_manifest_path
+from .evidence import fuller_manifest_is_synthetic, load_yaml, private_section_manifest_path
 
 
 def _sha256(path: Path) -> str:
@@ -315,7 +315,8 @@ def _private_report(root: Path, checkout: Path, expected_commit: str | None) -> 
                 hash_matches += 1
     return {
         "manifest_path": _manifest_source(root, manifest_path),
-        "synthetic": bool(document.get("synthetic")),
+        "synthetic": fuller_manifest_is_synthetic(manifest_path, document),
+        "manifest_sha256": _sha256(manifest_path),
         "private": bool(document.get("private")),
         "release": document.get("release"),
         "source_commit": document.get("source_commit"),
@@ -433,8 +434,12 @@ def build_upstream_analysis(project_root: str | Path, cache_root: str | Path | N
         "missing_surface_symbols": missing_symbols,
         "private_metadata_matches": int(private.get("metadata_matches", 0)),
         "private_metadata_status": (
-            "verified"
-            if private.get("checkout_available") and private.get("checkout_clean") is True and private.get("metadata_checked") == private.get("metadata_matches") == private.get("section_count")
+            "synthetic_fixture"
+            if private["synthetic"]
+            else "verified"
+            if private.get("checkout_clean") is True
+            and private.get("pin_matches") is True
+            and private.get("metadata_checked") == private.get("metadata_matches") == private.get("section_count")
             else "not_checked_private_checkout_absent"
             if not private.get("checkout_available")
             else "mismatch"
