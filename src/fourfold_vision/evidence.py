@@ -216,6 +216,17 @@ def private_section_manifest_path(project_root: str | Path) -> Path:
     return private if private.is_file() else root / SYNTHETIC_SECTION_MANIFEST
 
 
+def fuller_manifest_is_synthetic(path: Path, document: dict[str, Any]) -> bool:
+    """Classify the selected input without letting a fixture claim private provenance."""
+    return path.name == Path(SYNTHETIC_SECTION_MANIFEST).name or document.get("synthetic") is True
+
+
+def fuller_aggregate_caption(synthetic: bool) -> str:
+    if synthetic:
+        return "RIGHTS — Synthetic fixture of invented section identifiers and byte sizes. It demonstrates aggregate rendering without describing the private Fuller corpus."
+    return "RIGHTS — Aggregate of section identifiers and byte sizes from the local metadata-only Fuller manifest. The figure contains no section text or raw source figures."
+
+
 def validate_private_section_manifest(path: str | Path) -> tuple[str, ...]:
     document = load_yaml(path)
     errors: list[str] = []
@@ -540,7 +551,7 @@ def validate_publication_config(path: str | Path) -> tuple[str, ...]:
         errors.append("paper.cover metadata is missing")
     else:
         image = str(paper["cover"].get("image", ""))
-        if image != "../output/figures/fourfold_vision_cover.png":
+        if image != "../../output/figures/fourfold_vision_cover.png":
             errors.append("paper.cover.image must point to the canonical output cover")
         if paper["cover"].get("role") != "cover_and_graphical_abstract":
             errors.append("paper.cover.role must be cover_and_graphical_abstract")

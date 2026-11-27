@@ -21,6 +21,12 @@ def test_figures_and_viewer_are_generated(tmp_path: Path) -> None:
     assert (tmp_path / "figures/visibility_cardinality_sequence.png").exists()
     assert (tmp_path / "figures/synergetics_university_matrix.png").exists()
     assert (tmp_path / "figures/golden_thread_tetrahedron.png").exists()
+    registry = json.loads((tmp_path / "figures/figure_registry.json").read_text(encoding="utf-8"))
+    aggregate = registry["fig:fuller_section_aggregate"]
+    if not (ROOT / "data/fuller_section_manifest.yaml").is_file():
+        assert aggregate["metadata"]["synthetic"] is True
+        assert aggregate["metadata"]["source_scope"] == "synthetic_fixture"
+        assert "Synthetic fixture" in aggregate["metadata"]["alt_text"]
     assert validate_figure_registry(tmp_path / "figures/figure_registry.json", tmp_path / "figures") == ()
     viewer = build_viewer(tmp_path / "web/index.html")
     content = viewer.read_text(encoding="utf-8")

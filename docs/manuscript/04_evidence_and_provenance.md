@@ -47,23 +47,19 @@ historically meant, and a successful geometric test can constrain the analogy
 without proving it. The locator ledger records this distinction at source and
 claim level.
 
-![HISTORICAL — Blake portfolio evidence matrix: each prior work has a substantive role in the present argument, while primary texts, interpretive scholarship, software diagnostics, and release status remain distinct evidence layers.](../output/figures/blake_evidence_matrix.png){#fig:blake_evidence_matrix width=88%}
+![HISTORICAL — Blake portfolio evidence matrix: each prior work has a substantive role in the present argument, while primary texts, interpretive scholarship, software diagnostics, and release status remain distinct evidence layers.](../../output/figures/blake_evidence_matrix.png){#fig:blake_evidence_matrix width=88%}
 
 The public `blake` ledger and diagnostics support reproducible corpus claims
 without granting permission to redistribute provider materials.
 
 ## The Fuller Corpus: Primary Text, Private Metadata, Public Limits
 
-The private Synergetics repository contributes {{FULLER_PRIVATE_SECTIONS}} section identifiers,
-blob hashes, byte sizes, figure provenance, and derived metadata aggregates.
-It does not become a second publication channel for the private PDF or scraped
-records. The visual shown in [@fig:fuller_section_aggregate] plots the
-manifested byte sizes of those section records; it is intentionally a
-metadata-derived aggregate rather than a transcription or facsimile of a
-private source. The public boundary is tested by the rights matrix and the
-private manifest’s explicit `metadata_only` release posture.
+This build uses {{FULLER_SECTION_INPUT}}. {{FULLER_SECTION_VERIFICATION}}
+The visual in [@fig:fuller_section_aggregate] plots the selected manifest’s
+byte sizes. The rights matrix and the manifest’s `metadata_only` release
+posture govern section text and raw source figures.
 
-![RIGHTS — Rights-safe aggregate of private Fuller section identifiers: the plot uses manifest metadata such as byte size and section identity, contains no private text or raw figure payload, and therefore supports provenance rather than substantive quotation.](../output/figures/fuller_section_aggregate.png){#fig:fuller_section_aggregate width=90%}
+![{{FULLER_SECTION_CAPTION}}](../../output/figures/fuller_section_aggregate.png){#fig:fuller_section_aggregate width=90%}
 
 ## DOI Drift as Scholarly Evidence
 

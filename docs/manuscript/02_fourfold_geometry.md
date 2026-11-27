@@ -69,7 +69,7 @@ boundary, not an assertion that $8/3$ and $1$ are the same volume. This small
 distinction is essential: without it, numerical agreement could be produced by
 unit drift rather than by a genuine invariant.
 
-![FORMAL — Declared coordinate and volume conventions across the local exact model, Symergetics, and the QuadCraft browser reference. The table makes the scale boundary visible before any ratio or identity is compared.](../output/figures/coordinate_conventions.png){#fig:coordinate_conventions width=94%}
+![FORMAL — Declared coordinate and volume conventions across the local exact model, Symergetics, and the QuadCraft browser reference. The table makes the scale boundary visible before any ratio or identity is compared.](../../output/figures/coordinate_conventions.png){#fig:coordinate_conventions width=94%}
 
 ## The Cardinality of a View: One, Two, or Three
 
@@ -178,11 +178,11 @@ $$
 1\leq |V(\mathbf{c}_i)|\leq {{MAX_VISIBLE_FACES}}\quad\text{for every accepted }i.
 $$ {#eq:atlas_coverage}
 
-![FORMAL — Formal tetrahedral model: {{FACE_COUNT}} indexed faces, with color used as a computational identifier rather than a Blakean category. The model preserves the distinction between a {{CHANNEL_COUNT}}-part state and any single perspective on it.](../output/figures/fourfold_tetrahedron.png){#fig:fourfold_tetrahedron width=78%}
+![FORMAL — Formal tetrahedral model: {{FACE_COUNT}} indexed faces, with color used as a computational identifier rather than a Blakean category. The model preserves the distinction between a {{CHANNEL_COUNT}}-part state and any single perspective on it.](../../output/figures/fourfold_tetrahedron.png){#fig:fourfold_tetrahedron width=78%}
 
-![FORMAL — {{ATLAS_FRAMES}} deterministic orthographic projection frames. Saturated faces are classified as visible and pale faces are latent in each selected frame; the coordinated union, rather than any one view, covers all {{ATLAS_OBSERVED_FACES}} faces.](../output/figures/observation_atlas.png){#fig:observation_atlas width=92%}
+![FORMAL — {{ATLAS_FRAMES}} deterministic orthographic projection frames. Saturated faces are classified as visible and pale faces are latent in each selected frame; the coordinated union, rather than any one view, covers all {{ATLAS_OBSERVED_FACES}} faces.](../../output/figures/observation_atlas.png){#fig:observation_atlas width=92%}
 
-![FORMAL — Canonical visibility sequence for the formal exterior classifier: face-on, edge-oriented, and vertex-oriented cases realize the valid cardinalities {{VALID_FRAME_CARDINALITIES}}. {{FACE_COUNT}}-face coverage is reserved for the atlas-level union.](../output/figures/visibility_cardinality_sequence.png){#fig:visibility_cardinality width=98%}
+![FORMAL — Canonical visibility sequence for the formal exterior classifier: face-on, edge-oriented, and vertex-oriented cases realize the valid cardinalities {{VALID_FRAME_CARDINALITIES}}. {{FACE_COUNT}}-face coverage is reserved for the atlas-level union.](../../output/figures/visibility_cardinality_sequence.png){#fig:visibility_cardinality width=98%}
 
 The atlas is the crucial qualification. It does not make every face visible at
 once. It preserves the object across coordinated observations, much as a
@@ -197,7 +197,7 @@ but no row is allowed to become a {{FACE_COUNT}}-face perspective. The companion
 figure shows the project’s {{CHANNEL_COUNT}} interpretive labels—Vision, Imagination,
 Relation, and Totality—without collapsing them into the face indices.
 
-![FORMAL — Binary visibility matrix for the formal observability rule: rows are camera frames, columns are indexed faces, and the column-wise union is the atlas coverage state. A row of {{FACE_COUNT}} visible faces is intentionally absent as a negative control.](../output/figures/visibility_matrix.png){#fig:visibility_matrix width=88%}
+![FORMAL — Binary visibility matrix for the formal observability rule: rows are camera frames, columns are indexed faces, and the column-wise union is the atlas coverage state. A row of {{FACE_COUNT}} visible faces is intentionally absent as a negative control.](../../output/figures/visibility_matrix.png){#fig:visibility_matrix width=88%}
 
 ## Sampling the Exterior: A Diagnostic, Not a Psychology
 
@@ -222,6 +222,6 @@ vision, a psychophysical estimate, or a claim that any face count has a natural
 probability in Blake’s poetry. The remote-camera choice removes the otherwise
 confounding case in which a camera sphere intersects the tetrahedron itself.
 
-![FORMAL — Deterministic camera-space diagnostic over {{VISIBILITY_SAMPLES}} remote Fibonacci-sphere directions. The valid cardinalities are {{VALID_FRAME_CARDINALITIES}}; the negative-control bins {{VISIBILITY_NEGATIVE_CONTROL_BINS}} are absent. The finite sample describes the classifier, not human visual probability.](../output/figures/visibility_statistics.png){#fig:visibility_statistics width=88%}
+![FORMAL — Deterministic camera-space diagnostic over {{VISIBILITY_SAMPLES}} remote Fibonacci-sphere directions. The valid cardinalities are {{VALID_FRAME_CARDINALITIES}}; the negative-control bins {{VISIBILITY_NEGATIVE_CONTROL_BINS}} are absent. The finite sample describes the classifier, not human visual probability.](../../output/figures/visibility_statistics.png){#fig:visibility_statistics width=88%}
 
-![INTERPRETIVE — Project-level interpretive channels—Vision, Imagination, Relation, and Totality—mapped to formal indices while remaining separate from the tetrahedral implementation and from any historical claim that Blake used a coordinate system.](../output/figures/fourfold_channels.png){#fig:fourfold_channels width=92%}
+![INTERPRETIVE — Project-level interpretive channels—Vision, Imagination, Relation, and Totality—mapped to formal indices while remaining separate from the tetrahedral implementation and from any historical claim that Blake used a coordinate system.](../../output/figures/fourfold_channels.png){#fig:fourfold_channels width=92%}

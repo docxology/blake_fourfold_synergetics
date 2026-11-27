@@ -2,11 +2,9 @@
 
 The project contains {{CITATION_COUNT}} ledger entries and a golden thread of
 {{GOLDEN_THREAD_NODES}} nodes. Its fonds register contains {{LOCAL_FONDS}}
-available local records, while the private Fuller manifest contributes
-{{FULLER_PRIVATE_SECTIONS}} metadata-only section records. The current build
-reports {{UPSTREAM_PIN_MISMATCHES}} upstream pin mismatches and
-{{PRIVATE_METADATA_MATCHES}} private metadata hash matches
-({{PRIVATE_METADATA_STATUS}}). The source tree is organized so that pure
+available local records. This build uses {{FULLER_SECTION_INPUT}} and reports
+{{UPSTREAM_PIN_MISMATCHES}} upstream pin mismatches. {{FULLER_SECTION_VERIFICATION}}
+The source tree is organized so that pure
 geometry can be tested without network access, figures can be regenerated from
 the local data manifests, and upstream revisions can be checked separately.
 

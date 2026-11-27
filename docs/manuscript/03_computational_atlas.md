@@ -41,7 +41,7 @@ faces exposed in every accepted orthographic camera frame, and {{ATLAS_OBSERVED_
 faces covered by the atlas. The results are shown in
 [@fig:quadray_invariants].
 
-![FORMAL — Computational gate for the formal bridge: tetrahedral structure, exact volume, Quadray/Cartesian round-trip normalization, atlas coverage, and the partial-view negative control. These checks certify the implementation, not a Blakean ontology.](../output/figures/quadray_invariants.png){#fig:quadray_invariants width=88%}
+![FORMAL — Computational gate for the formal bridge: tetrahedral structure, exact volume, Quadray/Cartesian round-trip normalization, atlas coverage, and the partial-view negative control. These checks certify the implementation, not a Blakean ontology.](../../output/figures/quadray_invariants.png){#fig:quadray_invariants width=88%}
 
 The browser viewer makes the same distinction interactively. It exposes camera
 azimuth and elevation, highlights visible faces, labels latent faces, and
@@ -66,7 +66,7 @@ one path: the presentation problem leads to Blake’s fourfold critique, then to
 the tetrahedral grammar, the partial-observation atlas, the philosophical-system
 claim, and finally the historical limitation.
 
-![INTERPRETIVE — The selected golden-thread path is a readable traversal through a larger source-backed argument graph. Radiating alternatives, formal tests, tensions, and qualifications remain in the graph even when the manuscript presents one ordered route.](../output/figures/golden_thread_graph.png){#fig:golden_thread width=95%}
+![INTERPRETIVE — The selected golden-thread path is a readable traversal through a larger source-backed argument graph. Radiating alternatives, formal tests, tensions, and qualifications remain in the graph even when the manuscript presents one ordered route.](../../output/figures/golden_thread_graph.png){#fig:golden_thread width=95%}
 
 This graph structure formalizes the Fuller Conjecture’s presentational problem.
 The path is sequential because a reader needs an order; the graph remains
