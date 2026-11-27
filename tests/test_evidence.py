@@ -50,18 +50,18 @@ def test_project_ledgers_pass_private_build_validation() -> None:
     assert validate_private_section_manifest(private_section_manifest_path(ROOT)) == ()
     assert validate_claim_ledger(ROOT / "data/claim_ledger.yaml", citation_keys) == ()
     assert validate_cover_manifest(ROOT / "data/cover_manifest.yaml") == ()
-    assert validate_bibliography(ROOT / "data/citation_ledger.yaml", ROOT / "manuscript/references.bib", ROOT / "manuscript") == ()
+    assert validate_bibliography(ROOT / "data/citation_ledger.yaml", ROOT / "docs/manuscript/references.bib", ROOT / "docs/manuscript") == ()
     assert validate_synergetics_university_ledger(ROOT / "data/synergetics_university_ledger.yaml", citation_keys) == ()
     assert validate_fuller_conjecture_metadata(
         ROOT / "data/citation_ledger.yaml",
         ROOT / "data/synergetics_university_ledger.yaml",
-        ROOT / "manuscript/references.bib",
+        ROOT / "docs/manuscript/references.bib",
     ) == ()
-    assert validate_title_map(ROOT / "data/title_map.yaml", ROOT / "manuscript") == ()
+    assert validate_title_map(ROOT / "data/title_map.yaml", ROOT / "docs/manuscript") == ()
     claim_ids = {record["id"] for record in load_yaml(ROOT / "data/claim_ledger.yaml")["claims"]}
     assert validate_locator_ledger(ROOT / "data/locator_ledger.yaml", citation_keys, claim_ids) == ()
-    assert validate_anchor_baseline(ROOT / "data/anchor_baseline.yaml", ROOT / "manuscript") == ()
-    assert validate_publication_config(ROOT / "manuscript/config.yaml") == ()
+    assert validate_anchor_baseline(ROOT / "data/anchor_baseline.yaml", ROOT / "docs/manuscript") == ()
+    assert validate_publication_config(ROOT / "docs/manuscript/config.yaml") == ()
     assert len(load_evidence_claims(ROOT / "data/claim_ledger.yaml")) == 15
 
 
@@ -69,7 +69,7 @@ def test_publication_config_rejects_minted_status_without_valid_doi(tmp_path: Pa
     """A minted DOI status must carry a real Zenodo DOI, not an empty or malformed one."""
     import yaml
 
-    document = yaml.safe_load((ROOT / "manuscript/config.yaml").read_text(encoding="utf-8"))
+    document = yaml.safe_load((ROOT / "docs/manuscript/config.yaml").read_text(encoding="utf-8"))
     # Known-bad: claims minted but the DOI is empty (the pre-fix code accepted
     # only forthcoming+empty and would have mis-flagged the real minted config).
     document["publication"]["doi"] = ""
@@ -137,7 +137,7 @@ def test_locator_and_anchor_validators_reject_drift(tmp_path: Path) -> None:
     assert any("missing required source locator" in error for error in validate_locator_ledger(locator))
     baseline = tmp_path / "baseline.yaml"
     baseline.write_text("schema_version: 1\nanchors: [sec:gone]\ncurrent_anchors: [sec:gone]\n", encoding="utf-8")
-    assert any("baseline manuscript anchor" in error for error in validate_anchor_baseline(baseline, ROOT / "manuscript"))
+    assert any("baseline manuscript anchor" in error for error in validate_anchor_baseline(baseline, ROOT / "docs/manuscript"))
 
 
 def test_anchor_baseline_requires_recorded_current_anchors(tmp_path: Path) -> None:
@@ -146,7 +146,7 @@ def test_anchor_baseline_requires_recorded_current_anchors(tmp_path: Path) -> No
     # Pre-fix, `document.get("current_anchors", actual)` defaulted to the computed
     # anchors and passed vacuously; a missing baseline must be an explicit failure.
     baseline.write_text("schema_version: 1\nanchors: [sec:abstract]\n", encoding="utf-8")
-    errors = validate_anchor_baseline(baseline, ROOT / "manuscript")
+    errors = validate_anchor_baseline(baseline, ROOT / "docs/manuscript")
     assert any("current_anchors" in error for error in errors)
 
 

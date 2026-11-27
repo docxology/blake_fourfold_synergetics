@@ -161,7 +161,7 @@ The article-role matrix in [@fig:synergetics_university_matrix] records
 these jobs, their manuscript reach, and their claim locators. It is a citation
 ledger, not a private corpus export.
 
-![HISTORICAL — Article-role matrix for the Synergetics University reception cluster. The Fuller Conjecture is the anchor; the surrounding articles are citation-only related scholarship assigned distinct interpretive, technical, historical, and material-afterlife roles.](../output/figures/synergetics_university_matrix.png){#fig:synergetics_university_matrix width=96%}
+![HISTORICAL — Article-role matrix for the Synergetics University reception cluster. The Fuller Conjecture is the anchor; the surrounding articles are citation-only related scholarship assigned distinct interpretive, technical, historical, and material-afterlife roles.](../../output/figures/synergetics_university_matrix.png){#fig:synergetics_university_matrix width=96%}
 
 The Open Letter’s claim that “knowledge produces its own blindness” offers a
 particularly sharp bridge to Blake: Blake’s closed perceptive organs and the
@@ -256,7 +256,7 @@ unwound remainder that prevents a readable path from masquerading as a total
 system. In Blake’s terms, the string guides entry; in the project’s terms, the
 graph preserves what the string does not traverse.
 
-![INTERPRETIVE — Blake’s golden-string image is adapted as a qualified traversal metaphor. The golden line winds around a bounded tetrahedral model while the adjacent path remains a selected route through, not an exhaustive replacement for, the source-backed graph. The panel is generated project artwork invoking Blake’s golden-string metaphor; it incorporates no Blake primary imagery and is not historical Blake evidence.](../output/figures/golden_thread_tetrahedron.png){#fig:golden_thread_tetrahedron width=98%}
+![INTERPRETIVE — Blake’s golden-string image is adapted as a qualified traversal metaphor. The golden line winds around a bounded tetrahedral model while the adjacent path remains a selected route through, not an exhaustive replacement for, the source-backed graph. The panel is generated project artwork invoking Blake’s golden-string metaphor; it incorporates no Blake primary imagery and is not historical Blake evidence.](../../output/figures/golden_thread_tetrahedron.png){#fig:golden_thread_tetrahedron width=98%}
 
 The graph/path distinction is compatible with the process orientation of
 *SystemsProcesses*, which treats systems as organized transformations rather

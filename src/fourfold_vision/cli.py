@@ -49,6 +49,7 @@ def build_figures_command() -> None:
 
 def validate_command() -> None:
     root = _root()
+    manuscript = root / "docs/manuscript"
     citation_keys = {record["key"] for record in load_yaml(root / "data/citation_ledger.yaml").get("citations", [])}
     errors = list(validate_citation_ledger(root / "data/citation_ledger.yaml"))
     errors.extend(validate_upstream_manifest(root / "data/upstream_manifest.yaml"))
@@ -65,7 +66,7 @@ def validate_command() -> None:
     errors.extend(validate_surface_manifest(root / "data/upstream_surface_manifest.yaml", citation_keys))
     errors.extend(validate_private_section_manifest(private_section_manifest_path(root)))
     errors.extend(validate_cover_manifest(root / "data/cover_manifest.yaml"))
-    errors.extend(validate_publication_config(root / "manuscript/config.yaml"))
+    errors.extend(validate_publication_config(manuscript / "config.yaml"))
     claim_ids = {record["id"] for record in load_yaml(root / "data/claim_ledger.yaml").get("claims", [])}
     syu = load_yaml(root / "data/synergetics_university_ledger.yaml")
     section_ids = {
@@ -73,10 +74,10 @@ def validate_command() -> None:
         for record in syu.get("records", [])
         for section in record.get("manuscript_sections", [])
     }
-    section_ids.update(path.stem for path in (root / "manuscript").glob("*.md"))
+    section_ids.update(path.stem for path in (manuscript).glob("*.md"))
     section_ids.update(
         line.split("{#", 1)[1].split("}", 1)[0]
-        for path in (root / "manuscript").glob("*.md")
+        for path in (manuscript).glob("*.md")
         for line in path.read_text(encoding="utf-8").splitlines()
         if line.startswith("#") and "{#" in line
     )
@@ -86,16 +87,18 @@ def validate_command() -> None:
         validate_fuller_conjecture_metadata(
             root / "data/citation_ledger.yaml",
             root / "data/synergetics_university_ledger.yaml",
-            root / "manuscript/references.bib",
+            manuscript / "references.bib",
         )
     )
     errors.extend(validate_locator_ledger(root / "data/locator_ledger.yaml", citation_keys, claim_ids, section_ids))
-    errors.extend(validate_anchor_baseline(root / "data/anchor_baseline.yaml", root / "manuscript"))
-    errors.extend(validate_title_map(root / "data/title_map.yaml", root / "manuscript"))
+    errors.extend(validate_anchor_baseline(root / "data/anchor_baseline.yaml", manuscript))
+    errors.extend(validate_title_map(root / "data/title_map.yaml", manuscript))
     errors.extend(validate_claim_ledger(root / "data/claim_ledger.yaml", citation_keys))
-    errors.extend(validate_bibliography(root / "data/citation_ledger.yaml", root / "manuscript/references.bib", root / "manuscript"))
+    errors.extend(validate_bibliography(root / "data/citation_ledger.yaml", manuscript / "references.bib", manuscript))
     errors.extend(validate_argument_graph(load_argument_graph(root / "data/argument_graph.yaml"), citation_keys))
-    errors.extend(validate_figure_registry(root / "output/figures/figure_registry.json", root / "output/figures", root / "manuscript"))
+    errors.extend(validate_figure_registry(
+        root / "output/figures/figure_registry.json", root / "output/figures", manuscript, project_root=root
+    ))
     statistics_path = root / "output/data/visibility_statistics.json"
     if statistics_path.exists():
         errors.extend(validate_visibility_statistics(statistics_path))

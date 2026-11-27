@@ -17,7 +17,7 @@ from matplotlib.patches import FancyBboxPatch, Polygon
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 
 from .argument_graph import load_argument_graph
-from .evidence import load_yaml, private_section_manifest_path
+from .evidence import fuller_aggregate_caption, fuller_manifest_is_synthetic, load_yaml, private_section_manifest_path
 from .geometry import FACE_VERTICES, TetrahedronModel, build_fourfold_atlas, canonical_visibility_cases
 from .statistics import DEFAULT_VISIBILITY_SAMPLES, compute_visibility_statistics
 
@@ -44,7 +44,7 @@ FIGURE_SPECS = (
     ("fig:golden_thread", "golden_thread_graph.png", "[INTERPRETIVE] Selected golden-thread path through a larger source-backed graph of claims, tensions, formalizations, and release limits."),
     ("fig:golden_thread_tetrahedron", "golden_thread_tetrahedron.png", "[INTERPRETIVE] Blake’s golden-string image is used as a qualified traversal metaphor: a continuous thread winds around a tetrahedral model while a source-backed path remains distinct from the whole graph."),
     ("fig:blake_evidence_matrix", "blake_evidence_matrix.png", "[HISTORICAL] Substantive roles of the prior Blake portfolio, showing how comparison, perception, closure, value, and provenance enter the present argument."),
-    ("fig:fuller_section_aggregate", "fuller_section_aggregate.png", "[RIGHTS] Rights-safe aggregate of private Fuller section metadata; byte-size traces identify records but disclose no private text."),
+    ("fig:fuller_section_aggregate", "fuller_section_aggregate.png", fuller_aggregate_caption(False)),
     ("fig:synergetics_university_matrix", "synergetics_university_matrix.png", "[HISTORICAL] Article-role matrix for the Synergetics University reception cluster; these sources are citation-only related scholarship, not private Fuller text."),
 )
 
@@ -86,7 +86,7 @@ def install_cover_asset(output_dir: str | Path, source_path: str | Path) -> Path
     return destination
 
 
-def write_figure_registry(output_dir: str | Path) -> Path:
+def write_figure_registry(output_dir: str | Path, manifest_path: Path) -> Path:
     """Write the template validator's fail-closed figure registry."""
 
     output_dir = Path(output_dir)
@@ -110,6 +110,17 @@ def write_figure_registry(output_dir: str | Path) -> Path:
         }
         for index, (label, filename, caption) in enumerate(FIGURE_SPECS)
     }
+    aggregate = registry["fig:fuller_section_aggregate"]
+    synthetic = fuller_manifest_is_synthetic(manifest_path, load_yaml(manifest_path))
+    caption = fuller_aggregate_caption(synthetic)
+    aggregate["caption"] = caption
+    aggregate["metadata"].update(
+        synthetic=synthetic,
+        source_scope="synthetic_fixture" if synthetic else "private_metadata_only",
+        manifest_sha256=_file_sha256(manifest_path),
+        accessibility_note=caption,
+        alt_text=caption,
+    )
     for record in registry.values():
         artifact = output_dir / record["filename"]
         if artifact.is_file():
@@ -146,7 +157,11 @@ def _png_dimensions(path: Path) -> tuple[int, int]:
 
 
 def validate_figure_registry(
-    registry_path: str | Path, output_dir: str | Path, manuscript_dir: str | Path | None = None
+    registry_path: str | Path,
+    output_dir: str | Path,
+    manuscript_dir: str | Path | None = None,
+    *,
+    project_root: str | Path | None = None,
 ) -> tuple[str, ...]:
     """Fail closed when a registry points at missing or altered figures."""
 
@@ -174,11 +189,29 @@ def validate_figure_registry(
             continue
         if record.get("filename") != filename:
             errors.append(f"figure registry filename mismatch: {label}")
+        metadata = record.get("metadata", {})
+        if label == "fig:fuller_section_aggregate":
+            synthetic = metadata.get("synthetic")
+            if type(synthetic) is not bool:
+                errors.append(f"aggregate fixture flag missing: {label}")
+            else:
+                caption = fuller_aggregate_caption(synthetic)
+                expected_scope = "synthetic_fixture" if synthetic else "private_metadata_only"
+                if metadata.get("source_scope") != expected_scope or metadata.get("alt_text") != caption:
+                    errors.append(f"aggregate input scope mismatch: {label}")
+            if manuscript_dir is not None:
+                source_root = Path(project_root) if project_root is not None else Path(manuscript_dir).parent
+                manifest_path = private_section_manifest_path(source_root)
+                if (
+                    not manifest_path.is_file()
+                    or metadata.get("manifest_sha256") != _file_sha256(manifest_path)
+                    or synthetic is not fuller_manifest_is_synthetic(manifest_path, load_yaml(manifest_path))
+                ):
+                    errors.append(f"aggregate input manifest mismatch: {label}")
         if record.get("caption") != caption:
             errors.append(f"figure registry caption mismatch: {label}")
         if record.get("label") != label:
             errors.append(f"figure registry label mismatch: {label}")
-        metadata = record.get("metadata", {})
         if metadata.get("epistemic_status") not in {"historical", "formal", "interpretive", "software", "rights-related"}:
             errors.append(f"figure has no epistemic status: {label}")
         if not metadata.get("claim_ids"):
@@ -560,13 +593,20 @@ def generate_private_aggregate_figure(output_dir: Path, manifest_path: Path | No
         manifest_path = private_section_manifest_path(output_dir.parents[1])
     manifest = load_yaml(manifest_path)
     sections = manifest.get("sections", [])
+    synthetic = fuller_manifest_is_synthetic(manifest_path, manifest)
     section_ids = [str(section["id"]).removeprefix("section_") for section in sections]
     values = [float(section.get("size_bytes", 0)) / 1000.0 for section in sections]
+    positions = range(1, len(values) + 1)
     fig, axis = plt.subplots(figsize=(8, 4))
-    axis.plot(section_ids, values, marker="o", color=PALETTE["green"], linewidth=2)
-    axis.fill_between(range(len(values)), values, color=PALETTE["green"], alpha=0.15)
-    axis.set_title("Rights-safe Fuller section metadata aggregate")
-    axis.set_xlabel("section identifier")
+    axis.plot(positions, values, marker="o", color=PALETTE["green"], linewidth=2)
+    axis.fill_between(positions, values, color=PALETTE["green"], alpha=0.15)
+    if synthetic:
+        axis.set_xticks(positions)
+        axis.set_xlabel("fixture record number")
+    else:
+        axis.set_xticks(positions, section_ids, rotation=45, ha="right", fontsize=8)
+        axis.set_xlabel("section identifier")
+    axis.set_title("Synthetic fixture: invented section sizes" if synthetic else "Fuller metadata-only section sizes")
     axis.set_ylabel("manifested blob size (kB)")
     axis.grid(axis="y", alpha=0.25)
     fig.tight_layout()
@@ -616,6 +656,7 @@ def generate_synergetics_university_matrix_figure(output_dir: Path, ledger_path:
 def generate_all_figures(output_dir: str | Path, graph_path: str | Path) -> tuple[Path, ...]:
     output_dir = Path(output_dir)
     graph_path = Path(graph_path)
+    manifest_path = private_section_manifest_path(graph_path.parents[1])
     figures = (
         generate_tetrahedron_figure(output_dir),
         generate_observation_atlas_figure(output_dir),
@@ -628,9 +669,9 @@ def generate_all_figures(output_dir: str | Path, graph_path: str | Path) -> tupl
         generate_argument_graph_figure(output_dir, graph_path),
         generate_golden_thread_tetrahedron_figure(output_dir, graph_path),
         generate_evidence_matrix_figure(output_dir),
-        generate_private_aggregate_figure(output_dir, private_section_manifest_path(graph_path.parents[1])),
+        generate_private_aggregate_figure(output_dir, manifest_path),
         generate_synergetics_university_matrix_figure(output_dir, graph_path.parent / "synergetics_university_ledger.yaml"),
     )
-    write_figure_registry(output_dir)
+    write_figure_registry(output_dir, manifest_path)
     cover = install_cover_asset(output_dir, graph_path.parents[1] / "assets/fourfold_vision_cover.png")
     return (*figures, cover)

@@ -7,6 +7,9 @@ on:
 permissions:
   contents: read
 
+env:
+  FOURFOLD_TEMPLATE_REVISION: 87704feae0a4490ef7dad9c931d268e8c30273c2
+
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -22,7 +25,11 @@ jobs:
       - name: Check out project
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7.0.1
       - name: Check out public template sibling
-        run: git clone --depth 1 https://github.com/docxology/template.git "$FOURFOLD_TEMPLATE_ROOT"
+        run: |
+          git init -q "$FOURFOLD_TEMPLATE_ROOT"
+          git -C "$FOURFOLD_TEMPLATE_ROOT" fetch --depth 1 https://github.com/docxology/template.git "$FOURFOLD_TEMPLATE_REVISION"
+          git -C "$FOURFOLD_TEMPLATE_ROOT" checkout --detach FETCH_HEAD
+          test "$(git -C "$FOURFOLD_TEMPLATE_ROOT" rev-parse HEAD)" = "$FOURFOLD_TEMPLATE_REVISION"
       - name: Install uv
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # astral-sh/setup-uv@v10.4.0
         with:
@@ -54,7 +61,11 @@ jobs:
       - name: Check out project
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7.0.1
       - name: Check out public template sibling
-        run: git clone --depth 1 https://github.com/docxology/template.git "$FOURFOLD_TEMPLATE_ROOT"
+        run: |
+          git init -q "$FOURFOLD_TEMPLATE_ROOT"
+          git -C "$FOURFOLD_TEMPLATE_ROOT" fetch --depth 1 https://github.com/docxology/template.git "$FOURFOLD_TEMPLATE_REVISION"
+          git -C "$FOURFOLD_TEMPLATE_ROOT" checkout --detach FETCH_HEAD
+          test "$(git -C "$FOURFOLD_TEMPLATE_ROOT" rev-parse HEAD)" = "$FOURFOLD_TEMPLATE_REVISION"
       - name: Install publication tools
         run: |
           sudo apt-get update
@@ -111,10 +122,10 @@ jobs:
           # re-hydration, not any check of this project's manuscript.
           uv run python scripts/pipeline/stage_03_render.py --project working/blake_fourfold_synergetics --skip-manuscript-hydration
           uv run python scripts/pipeline/stage_04_validate.py --project working/blake_fourfold_synergetics
-      - name: Upload publication artifacts
+      - name: Upload synthetic preview artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # actions/upload-artifact@v7.0.2
         with:
-          name: fourfold-vision-publication
+          name: fourfold-vision-synthetic-preview
           path: |
             output/pdf/blake_fourfold_synergetics_combined.pdf
             output/figures/figure_registry.json

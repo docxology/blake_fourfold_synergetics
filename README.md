@@ -17,6 +17,8 @@ The exact formal guardrail is: for a non-degenerate convex tetrahedron and a
 strictly exterior camera, one frame exposes exactly 1, 2, or 3 faces—never 4.
 Four-face completeness is atlas-level coverage only.
 
+[Documentation and manuscript build](docs/README.md)
+
 Version 0.3 makes that guardrail adversarially checkable. The implementation
 recomputes every frame from the supplied model, enforces the one-to-three-face
 bound from each frame's outward face-plane orientation (raising on any
@@ -54,6 +56,8 @@ from the ledgers and executable model before rendering.
 
 ## Quick start
 
+See the [pinned Template runbook](docs/reproducibility.md) for staging, rendering, and the synthetic preview scope.
+
 ```bash
 uv sync
 uv run python scripts/sync_upstreams.py
@@ -67,7 +71,7 @@ uv run python scripts/sync_upstreams.py --dry-run
 uv run pytest tests/ --cov=src/fourfold_vision --cov-fail-under=90
 ```
 
-The manuscript is under `manuscript/`, generated figures are under
+The manuscript is under `docs/manuscript/`, generated figures are under
 `output/figures/`, and the browser viewer is written to `output/web/`.
 The build currently generates thirteen deterministic registry figures—including
 the one/two/three-face cardinality sequence, the Synergetics University role

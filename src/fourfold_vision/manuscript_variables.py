@@ -3,13 +3,16 @@
 from __future__ import annotations
 
 from pathlib import Path
+import hashlib
 import json
 import logging
 import re
 from typing import Any, Mapping
 
+import yaml
+
 from .argument_graph import ARGUMENT_GRAPH_OUTPUTS, load_argument_graph
-from .evidence import load_yaml
+from .evidence import fuller_aggregate_caption, fuller_manifest_is_synthetic, load_yaml, private_section_manifest_path
 from .geometry import BASIS, FACE_VERTICES, build_fourfold_atlas, canonical_visibility_cases, verify_geometry_invariants
 from .models import EpistemicStatus
 from .upstream_analysis import build_upstream_analysis
@@ -105,6 +108,47 @@ def _natural_list(values: tuple[str, ...], conjunction: str = "or") -> str:
     return ", ".join(values[:-1]) + f", {conjunction} {values[-1]}"
 
 
+def _fuller_section_variables(root: Path, upstream: dict[str, Any]) -> dict[str, str]:
+    manifest_path = private_section_manifest_path(root)
+    manifest = load_yaml(manifest_path)
+    synthetic = fuller_manifest_is_synthetic(manifest_path, manifest)
+    count = len(manifest.get("sections", []))
+    report = upstream.get("fuller_private_metadata", {})
+    verified = (
+        not synthetic
+        and report.get("synthetic") is False
+        and report.get("manifest_path") == manifest_path.relative_to(root).as_posix()
+        and report.get("manifest_sha256") == hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+        and upstream["summary"].get("private_metadata_status") == "verified"
+        and report.get("pin_matches") is True
+        and report.get("metadata_matches") == count
+    )
+    if synthetic:
+        source = f"{count} synthetic fixture records with invented section identifiers and byte sizes"
+        verification = "This synthetic preview contains no private section metadata or private checkout verification."
+        preview = "**Synthetic fixture preview.** The Fuller section counts and byte sizes come from invented fixture records."
+        edition_label = "Unpublished synthetic fixture preview"
+    else:
+        source = f"{count} section records from the local metadata-only Fuller manifest"
+        verification = (
+            "The generated report records matching metadata at the pinned private checkout."
+            if verified else "Private checkout verification is unavailable for this manifest."
+        )
+        preview = ""
+        publication = load_yaml(root / "docs/manuscript/config.yaml")["publication"]
+        doi = publication.get("doi")
+        edition_label = "Private metadata build"
+        if doi and publication.get("doi_status") == "minted":
+            edition_label += f" · [Archived edition DOI](https://doi.org/{doi})"
+    return {
+        "FULLER_EDITION_LABEL": edition_label,
+        "FULLER_SECTION_INPUT": source,
+        "FULLER_SECTION_CAPTION": fuller_aggregate_caption(synthetic),
+        "FULLER_SECTION_VERIFICATION": verification,
+        "FULLER_PREVIEW_NOTE": preview,
+    }
+
+
 def generate_variables(project_root: str | Path) -> dict[str, str]:
     root = Path(project_root)
     atlas = build_fourfold_atlas()
@@ -161,12 +205,10 @@ def generate_variables(project_root: str | Path) -> dict[str, str]:
         "SYNERGETICS_VOLUME_RATIO": str(summary["synergetics_volume_ratio"]),
         "QUADCRAFT_CHECKS": str(summary["quadcraft_checks"]),
         "LOCAL_FONDS": str(summary["local_fonds"]),
-        "FULLER_PRIVATE_SECTIONS": str(summary["fuller_sections"]),
+        **_fuller_section_variables(root, upstream),
         "UPSTREAM_PIN_MISMATCHES": str(summary["upstream_pin_mismatches"]),
         "SURFACE_CHECKSUMS": str(summary["surface_checksums"]),
         "MISSING_SURFACE_SYMBOLS": str(summary["missing_surface_symbols"]),
-        "PRIVATE_METADATA_MATCHES": str(summary["private_metadata_matches"]),
-        "PRIVATE_METADATA_STATUS": str(summary["private_metadata_status"]),
         "VISIBILITY_SAMPLES": str(visibility.samples),
         "VISIBILITY_NEGATIVE_CONTROL_BINS": " and ".join(str(value) for value in (0, len(FACE_VERTICES))),
         "MEAN_VISIBLE_FACES": f"{float(visibility.mean_visible_faces):.3f}",
@@ -175,6 +217,19 @@ def generate_variables(project_root: str | Path) -> dict[str, str]:
             f"{face_count}:{count}" for face_count, count in visibility.distribution.items()
         ),
     }
+
+
+def mark_fixture_preview(config_path: Path) -> None:
+    """Mark staged fixture exports without altering the archived publication metadata."""
+    config = load_yaml(config_path)
+    config["paper"]["title"] += " — Synthetic Fixture Preview"
+    config["paper"]["short_title"] = "Fourfold Vision — Synthetic Fixture Preview"
+    for field in ("doi", "concept_doi", "doi_status", "suggested_citation"):
+        config["publication"].pop(field, None)
+    config_path.write_text(
+        "# Project-resolved config\n" + yaml.safe_dump(config, sort_keys=False, allow_unicode=True),
+        encoding="utf-8",
+    )
 
 
 def save_variables(variables: Mapping[str, str], output_path: str | Path) -> Path:
@@ -189,7 +244,7 @@ def save_variables(variables: Mapping[str, str], output_path: str | Path) -> Pat
 def manuscript_tokens(project_root: str | Path) -> set[str]:
     """Return uppercase tokens in manuscript source, excluding guidance files."""
 
-    root = Path(project_root) / "manuscript"
+    root = Path(project_root) / "docs/manuscript"
     excluded = {"AGENTS.md", "README.md", "SYNTAX.md"}
     text = "\n".join(path.read_text(encoding="utf-8") for path in root.glob("*.md") if path.name not in excluded)
     return set(TOKEN_RE.findall(text))
