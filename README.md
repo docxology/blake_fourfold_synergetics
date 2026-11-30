@@ -7,6 +7,12 @@
 Buckminster Fuller, and the Geometry of Omnirational Seeing.* Version 0.3.0.
 <https://doi.org/10.5281/zenodo.21388457>
 
+All versions: [10.5281/zenodo.21388456](https://doi.org/10.5281/zenodo.21388456).
+Read the paper online at
+[danielarifriedman.com/papers/2026_FourfoldVision](https://danielarifriedman.com/papers/2026_FourfoldVision/).
+This repository holds the source that builds the paper; commits after
+2026-07-15 revise it beyond version 0.3.0.
+
 This project develops a technical-philosophical paper around Synergetics
 University’s Fuller Conjecture: whether a line of reasoning can present
 Buckminster Fuller’s Synergetics as a philosophical system. It places William
