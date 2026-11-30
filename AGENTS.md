@@ -1,6 +1,6 @@
 # AGENTS.md — Fourfold Vision
 
-This project is a private, publication-oriented computational manuscript about
+This project is a publication-oriented computational manuscript about
 William Blake, Buckminster Fuller, Quadray geometry, and partial observation.
 Read this file with `README.md`, `docs/architecture.md`,
 `docs/first_principles_reassessment.md`, and the manuscript guidance before
@@ -31,7 +31,7 @@ changing project files.
   figures remain in `output/figures/` because the publication pipeline requires
   them there.
 - Do not run `git add` or `git commit` from the parent sidecar while its
-  worktree contains unrelated changes. This project has its own private Git
+  worktree contains unrelated changes. This project has its own Git
   remote and is reconciled from this directory.
 
 ## Commands
