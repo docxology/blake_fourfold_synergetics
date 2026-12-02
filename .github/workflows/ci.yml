@@ -3,9 +3,14 @@ name: Fourfold Vision verification
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 env:
   FOURFOLD_TEMPLATE_REVISION: 87704feae0a4490ef7dad9c931d268e8c30273c2
