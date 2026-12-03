@@ -45,15 +45,12 @@ containing no `doi.org/None` or fabricated DOI. Figure registry metadata must
 include an epistemic label, claim IDs, source scope, rights status, alt text,
 and—where relevant—the camera domain and allowed cardinalities.
 
-For a fresh public checkout:
+Stage a fresh public checkout with the [pinned build guide](reproducibility.md#stage-the-project).
+To repeat the native suite from that checkout:
 
 ```bash
-uv sync --locked
-uv run python scripts/sync_upstreams.py
-uv run python scripts/build_upstream_analysis.py
-uv run python scripts/build_figures.py
-uv run pytest tests/ --cov=src/fourfold_vision --cov-report=term-missing --cov-fail-under=90
-uv run python scripts/validate_project.py
+uv run --locked pytest tests/ --cov=src/fourfold_vision --cov-report=term-missing --cov-fail-under=90
+uv run --locked python scripts/validate_project.py
 ```
 
 The formal proposition is tested against arbitrary translated, uniformly

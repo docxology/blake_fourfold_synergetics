@@ -7,7 +7,7 @@ Synergetics and executable tetrahedral observation.
 | Guide | Scope |
 | --- | --- |
 | [Manuscript and build](manuscript/README.md) | Authored source, hydration and the Template edition |
-| [Reproducibility](reproducibility.md) | Native validation, Template and public-release checks |
+| [Reproducibility](reproducibility.md) | Clean-checkout synthetic preview, pinned Template render, and release checks |
 | [Architecture](architecture.md) | Geometry, the evidence ledger and figure generation |
 | [Provenance](provenance.md) | Source locators, citation roles and record bindings |
 | [Rights](rights.md) | Private and public evidence boundaries |

@@ -62,20 +62,10 @@ from the ledgers and executable model before rendering.
 
 ## Quick start
 
-See the [pinned Template runbook](docs/reproducibility.md) for staging, rendering, and the synthetic preview scope.
-
-```bash
-uv sync
-uv run python scripts/sync_upstreams.py
-uv run python scripts/build_upstream_analysis.py
-uv run python scripts/z_generate_manuscript_variables.py
-uv run python scripts/build_figures.py
-uv run python scripts/build_viewer.py
-uv run python scripts/validate_project.py
-uv run python scripts/validate_public_release.py
-uv run python scripts/sync_upstreams.py --dry-run
-uv run pytest tests/ --cov=src/fourfold_vision --cov-fail-under=90
-```
+Follow the [pinned build guide](docs/reproducibility.md) to stage, test, and
+render the synthetic preview from a clean public checkout. The
+[manuscript guide](docs/manuscript/README.md) describes the maintained
+source and the scope of the published edition.
 
 The manuscript is under `docs/manuscript/`, generated figures are under
 `output/figures/`, and the browser viewer is written to `output/web/`.
@@ -142,18 +132,5 @@ return 1, 2, and 3, while their atlas union returns 4. The HTML viewer adds
 keyboard-native controls, live status text, face labels independent of color,
 and a static no-JavaScript fallback.
 
-For private corpus verification only, run the explicit section-hash command
-with a locally authorized checkout:
-
-```bash
-uv run python scripts/verify_private_fuller_sections.py \
-  --checkout .cache/upstreams/fuller_synergetics_corpus
-```
-
-Render through the sibling template checkout after linking this project:
-
-```bash
-cd ../../../template
-uv run python -m infrastructure.orchestration link-projects
-uv run python scripts/03_render_pdf.py --project working/blake_fourfold_synergetics
-```
+The [reproducibility guide](docs/reproducibility.md#evidence-and-release-scope)
+covers section-hash verification for a locally authorized checkout.
