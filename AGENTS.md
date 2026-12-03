@@ -34,22 +34,11 @@ changing project files.
   worktree contains unrelated changes. This project has its own Git
   remote and is reconciled from this directory.
 
-## Commands
+## Build and checks
 
-```bash
-uv sync
-uv run pytest tests/ --cov=src/fourfold_vision --cov-fail-under=90
-uv run python scripts/build_figures.py
-uv run python scripts/build_viewer.py
-uv run python scripts/validate_project.py
-uv run python scripts/verify_upstream_metadata.py
-uv run python scripts/validate_public_release.py
-
-# Private-only, never for public CI:
-uv run python scripts/verify_private_fuller_sections.py --checkout <authorized-checkout>
-```
-
-Follow the [reproducibility guide](docs/reproducibility.md) to stage the project and run the sibling Template renderer.
+Use the [pinned build guide](docs/reproducibility.md) for the synthetic
+preview, the scope of each validation gate, and the authorized section-hash
+workflow. See the [testing guide](docs/testing.md) for the native checks.
 
 ## Conceptual guardrail
 
