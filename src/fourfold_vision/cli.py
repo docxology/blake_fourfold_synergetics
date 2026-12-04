@@ -36,7 +36,13 @@ from .upstream_analysis import validate_upstream_analysis
 
 
 def _root() -> Path:
-    return Path(__file__).resolve().parents[2]
+    for start in (Path.cwd(), Path(__file__).resolve().parent):
+        for candidate in (start, *start.parents):
+            if (candidate / "data/argument_graph.yaml").is_file() and (
+                candidate / "data/citation_ledger.yaml"
+            ).is_file():
+                return candidate
+    raise SystemExit("Run this command from a prepared Fourfold project checkout.")
 
 
 def build_figures_command() -> None:
