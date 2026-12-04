@@ -2,6 +2,8 @@
 
 ## Stage the project
 
+Run the installed `fourfold-figures` and `fourfold-validate` commands from the prepared Fourfold checkout or a directory inside it. Their inputs and outputs are relative to that checkout.
+
 Start in a clean public Fourfold checkout. This selects the tracked
 `data/fuller_section_manifest.synthetic.yaml` for the preview. Install uv,
 Pandoc, XeLaTeX with the Beamer and BibTeX packages, and Node.js for the
