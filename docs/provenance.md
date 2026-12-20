@@ -64,10 +64,17 @@ for a historical or mathematical claim.
 The cover workflow uses the retained BeCreative-generated composition as the
 canonical graphical abstract. `paper.cover.image` points to the generated
 output so the template title page displays it; the Markdown image remains a
-source-readable duplicate. The forthcoming DOI is represented by an empty
-renderer-safe `publication.doi` and explicit `publication.doi_status`, never by
-`None`, a placeholder, or an invented DOI. The ORCID is bare in YAML for the
-renderer and canonicalized as a URL in `CITATION.cff`.
+source-readable duplicate. The tracked [manuscript configuration](manuscript/config.yaml)
+and [citation metadata](../CITATION.cff) retain the minted DOIs for the historical
+0.3.0 edition. The version DOI is `10.5281/zenodo.21388457`, and the concept DOI is
+`10.5281/zenodo.21388456`. A tracked configuration with `publication.doi_status`
+set to `forthcoming` must use an empty `publication.doi`.
+
+The public synthetic fixture preview identifies itself in the title. Its generated
+configuration omits the publication DOI, concept DOI, DOI status, and suggested
+edition citation. The tracked metadata remains the citation source for the
+historical edition. The ORCID is bare in YAML for the renderer and canonicalized
+as a URL in `CITATION.cff`.
 
 The implementation does not vendor complete upstream repositories. A future
 adapter may acquire a pinned revision locally, but generated output must retain

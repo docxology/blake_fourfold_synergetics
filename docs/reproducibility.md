@@ -2,7 +2,10 @@
 
 ## Stage the project
 
-Run the installed `fourfold-figures` and `fourfold-validate` commands from the prepared Fourfold checkout or a directory inside it. Their inputs and outputs are relative to that checkout.
+Follow the script sequence below to reproduce CI. For local use from a prepared
+Fourfold checkout, `fourfold-figures` combines the figure and viewer build steps,
+and `fourfold-validate` runs the same local checks as `scripts/validate_project.py`.
+See the [API reference](api/README.md) for command inputs and outputs.
 
 Start in a clean public Fourfold checkout. This selects the tracked
 `data/fuller_section_manifest.synthetic.yaml` for the preview. Install uv,
@@ -34,8 +37,12 @@ node --check output/web/fourfold_viewer_model.js
 
 `build_figures.py` also writes
 `output/data/visibility_statistics.json`, a deterministic 720-direction
-camera-space diagnostic. `validate_project.py` checks that artifact and the
-figure registry in addition to the evidence ledgers.
+camera-space diagnostic. The local validator requires that file and checks it
+alongside the figure registry and evidence ledgers. It checks
+`output/data/upstream_analysis.json` when present and can rewrite
+`output/data/provenance_manifest.json` before reporting validation errors. The
+hydration step requires a healthy upstream analysis. The
+[public export check](#evidence-and-release-scope) runs separately.
 
 The optional network check is:
 
@@ -43,9 +50,9 @@ The optional network check is:
 uv run --locked python scripts/verify_upstream_pins.py --remote
 ```
 
-The deterministic validator checks the versioned DOI resolution without
-network access. To refresh that resolution against live DataCite metadata, run
-the opt-in audit from the project root:
+The local validator checks that the recorded upstream DOI metadata agrees with
+the upstream manifest and citation ledger. Live DataCite resolution is an
+opt-in audit from the project root:
 
 ```bash
 uv run --locked python scripts/verify_upstream_metadata.py
@@ -70,10 +77,12 @@ uv run --locked python scripts/pipeline/stage_04_validate.py --project working/b
 
 Stage 03 consumes the already hydrated manuscript. Repeating hydration
 inside Template would invoke its analysis custody check on the external
-project link. Find the preview in the Fourfold checkout at
+project link. Template writes the manuscript preview to
 `output/pdf/blake_fourfold_synergetics_combined.pdf`, `output/web/index.html`,
-and `output/slides/`. Review the files with `output/reports/validation_report.json`
-and `output/reports/rendered_provenance.json`.
+and `output/slides/`. Open `output/web/fourfold_viewer.html` for the interactive
+viewer. The viewer build writes its companion `output/web/fourfold_viewer_model.js`.
+Review the render with `output/reports/validation_report.json` and
+`output/reports/rendered_provenance.json`.
 
 ## Evidence and release scope
 
