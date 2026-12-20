@@ -101,7 +101,18 @@ uv run --locked python scripts/verify_private_fuller_sections.py \
 An owner-bound release requires verification of the manifest and its rights
 and provenance. [Owner-edition qualification](https://github.com/docxology/blake_fourfold_synergetics/issues/9)
 
+The [public release allowlist](../data/public_release_allowlist.yaml) selects
+files for a separate export audit. It allows the visibility statistics JSON
+and its registered figure. Its explicit exclusions include the private
+section manifest, the section-aggregate PNG, the upstream analysis JSON,
+the render claim ledger, and raw or private data directories. A synthetic
+preview can display the labeled fixture aggregate even though the release
+allowlist excludes that PNG.
+
 Run `uv run --locked python scripts/validate_public_release.py` from the
-project root when auditing an export selection. The allowlist excludes the private manifest,
-the aggregate PNG and the upstream analysis. Keep synthetic previews labeled
-as such when inspecting the combined exports.
+project root to inventory the files present at that point. The
+[CI workflow](../.github/workflows/ci.yml) runs this audit before Template
+renders the preview. The release manifest records the checksums observed
+during that audit. Use the Stage 04 rendered provenance for the new preview
+and run the release audit again after rendering if you need an inventory of a
+final export selection.
