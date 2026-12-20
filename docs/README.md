@@ -8,6 +8,7 @@ Synergetics and executable tetrahedral observation.
 | --- | --- |
 | [Manuscript and build](manuscript/README.md) | Authored source, hydration and the Template edition |
 | [Reproducibility](reproducibility.md) | Clean-checkout synthetic preview, pinned Template render, and release checks |
+| [API reference](api/README.md) | Installed commands and Python interfaces |
 | [Architecture](architecture.md) | Geometry, the evidence ledger and figure generation |
 | [Provenance](provenance.md) | Source locators, citation roles and record bindings |
 | [Rights](rights.md) | Private and public evidence boundaries |
