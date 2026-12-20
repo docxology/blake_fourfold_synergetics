@@ -68,7 +68,10 @@ source-readable duplicate. The tracked [manuscript configuration](manuscript/con
 and [citation metadata](../CITATION.cff) retain the minted DOIs for the historical
 0.3.0 edition. The version DOI is `10.5281/zenodo.21388457`, and the concept DOI is
 `10.5281/zenodo.21388456`. A tracked configuration with `publication.doi_status`
-set to `forthcoming` must use an empty `publication.doi`.
+set to `forthcoming` must use an empty `publication.doi`. The validator
+also requires a nonempty `publication.doi_migration` note. The note describes
+the migration procedure, while `publication.doi_status` records the edition's
+current status.
 
 The public synthetic fixture preview identifies itself in the title. Its generated
 configuration omits the publication DOI, concept DOI, DOI status, and suggested
