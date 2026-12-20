@@ -88,7 +88,10 @@ the public template checkout or a public release package. The Fuller section
 manifest retains only section IDs, blob hashes, and byte sizes; the analysis
 report never reads private section text.
 
-The public selection is separately defined by
-`data/public_release_allowlist.yaml`. Its manifest records allowed-file
-checksums and explicit exclusions. The private build remains the default local
-research mode; a public artifact is not inferred from a clean private build.
+The public selection is separately defined by the
+[release allowlist](../data/public_release_allowlist.yaml). Its manifest records
+allowed-file checksums and explicit exclusions. A clean public checkout selects
+the [tracked synthetic section manifest](../data/fuller_section_manifest.synthetic.yaml).
+An authorized local metadata manifest takes precedence when present. The
+[synthetic preview](reproducibility.md#evidence-and-release-scope) and the
+owner-bound build each have evidence separate from the public export audit.
