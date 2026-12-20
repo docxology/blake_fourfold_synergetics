@@ -2,6 +2,7 @@
 
 `architecture.md`, `first_principles_reassessment.md`, `provenance.md`, `reassessment.md`,
 `reproducibility.md`, `rights.md` and `testing.md`.
+See [API maintenance](api/AGENTS.md) for the command and Python reference.
 
 ## Rules
 
