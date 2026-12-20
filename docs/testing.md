@@ -38,10 +38,10 @@ straight-on one-face camera, a two-face edge view, a three-face vertex view,
 interior-camera rejection, custom translated tetrahedra, and atlas-level
 four-face reconstruction.
 
-The publication gate must also confirm that the rendered title page contains
-the cover image, the ORCID, and the configured DOI state (version DOI
-`10.5281/zenodo.21388457`, concept DOI `10.5281/zenodo.21388456`), while
-containing no `doi.org/None` or fabricated DOI. Figure registry metadata must
+Check the tracked edition’s DOI metadata separately using the
+[provenance guide](provenance.md). The public synthetic preview title page
+should show its fixture label, cover image, and ORCID. Its staged publication
+metadata omits the edition DOI and suggested citation. Figure registry metadata must
 include an epistemic label, claim IDs, source scope, rights status, alt text,
 and—where relevant—the camera domain and allowed cardinalities.
 

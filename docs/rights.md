@@ -1,14 +1,19 @@
 # Rights boundary
 
-The private-first build may use local rights-reviewed corpus material, but the
-public-safe artifact may contain only project code, licenses, source URLs,
-commit pins, manifests, aggregate diagnostics, and generated geometry figures.
+The [public release allowlist](../data/public_release_allowlist.yaml) defines
+the export selection. It includes project source, metadata, manuscript
+sources, and specified generated outputs such as the visibility statistics
+and registered figures. The labeled synthetic preview has its own render
+provenance. It can include the fixture section aggregate, whose PNG is
+explicitly excluded from the public release selection.
 
-The rights gate rejects records marked `private` or `raw_payload: true` during a
-public preflight. The public-release command supplies an explicit exclusion list
-for the private/restricted records and then scans the selected files; a payload
-outside that allowlist fails loudly. The current matrix therefore documents the
-private build while the release manifest proves what was actually selected.
+The public-release command applies the allowlist's file exclusions and rights
+record exclusions. The rights check rejects remaining records marked
+`private` or `raw_payload: true`. Files encountered by the release scan that
+match neither an inclusion nor an explicit exclusion cause errors. The
+release manifest records checksums from that scan. See the
+[render workflow](reproducibility.md#evidence-and-release-scope) for when CI
+generates that manifest and when to audit a final export.
 
 Rights status is not merely a packaging label. It limits what counts as an
 inspectable warrant in the paper: private section identifiers can support
