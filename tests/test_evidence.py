@@ -101,33 +101,6 @@ def test_public_release_gate_passes_by_explicitly_excluding_private_inputs() -> 
     assert validate_public_release(ROOT, write_manifest=False) == ()
 
 
-def test_committed_public_release_manifest_matches_tracked_checkout() -> None:
-    import hashlib
-    import subprocess
-
-    from fourfold_vision.release import _matches
-
-    manifest = json.loads((ROOT / "output/reports/public_release_manifest.json").read_text(encoding="utf-8"))
-    assert manifest["status"] == "pass"
-    assert manifest["errors"] == []
-    recorded = {record["path"]: record["sha256"] for record in manifest["allowed_files"]}
-    config = load_yaml(ROOT / "data/public_release_allowlist.yaml")
-    tracked = subprocess.run(
-        ["git", "-C", str(ROOT), "ls-files"],
-        capture_output=True,
-        text=True,
-        check=True,
-    ).stdout.splitlines()
-    expected = {
-        relative: hashlib.sha256((ROOT / relative).read_bytes()).hexdigest()
-        for relative in tracked
-        if relative != "output/reports/public_release_manifest.json"
-        and not _matches(relative, config["exclude"])
-        and _matches(relative, config["include"])
-    }
-    assert recorded == expected
-
-
 def test_public_release_gate_rejects_symlinks_and_unallowlisted_files(tmp_path: Path) -> None:
     from fourfold_vision.release import validate_public_release
 

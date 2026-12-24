@@ -8,7 +8,7 @@
     {
       "license": "project-rights-policy",
       "path": ".github/workflows/ci.yml",
-      "sha256": "0f877976d266149558d825b89ac35754b2090775faef40eb0ed4e15b26ec9731"
+      "sha256": "7e43731052dff39db3b6221541231a3dfe0301094d7416a98011688b67ebc6b4"
     },
     {
       "license": "project-rights-policy",
@@ -308,7 +308,7 @@
     {
       "license": "project-rights-policy",
       "path": "docs/reproducibility.md",
-      "sha256": "e622d0a23435769970d3df636149067c2e0cac41703050f53c008fba307c5e0b"
+      "sha256": "101bb177d19d13bc4f77168f4d13bdffe9d78cf1eab48b80874ecae2d82075be"
     },
     {
       "license": "project-rights-policy",
@@ -1147,6 +1147,11 @@
     },
     {
       "license": "project-rights-policy",
+      "path": "scripts/check_manifest_freshness.py",
+      "sha256": "feef85c49bf5d4af2dbf9a00e09388a07b04dba9b2c87f48ea01aef7ca80fead"
+    },
+    {
+      "license": "project-rights-policy",
       "path": "scripts/sync_upstreams.py",
       "sha256": "fd5cc6f5235d331164ef420ee6d8b9fd65bce11cbe90050838487c272928fa43"
     },
@@ -1283,12 +1288,12 @@
     {
       "license": "project-rights-policy",
       "path": "tests/test_evidence.py",
-      "sha256": "c188c9cb9928fdca91842e9aba74c26ef26bdf80dec2afb630286b20a3489ac5"
+      "sha256": "fdc6ccf52b2a97b1236f1d2824398cb050c6cb069d800f4373bc78a2b1b45bca"
     },
     {
       "license": "project-rights-policy",
       "path": "tests/test_figures_and_viewer.py",
-      "sha256": "33071347876b18bd133cca31d5e118702d84efc25a3f7da7b8f2d7bd8120707d"
+      "sha256": "00df8b0c70bd995754e08d12e25503377e218f5a312351eb2a24a4780e64f6f4"
     },
     {
       "license": "project-rights-policy",
@@ -1318,7 +1323,7 @@
     {
       "license": "project-rights-policy",
       "path": "tests/test_upstreams.py",
-      "sha256": "bc33a52ecc6ae6081a7b625e7bf60517c815c0f12b28ca9de027944de7e91f74"
+      "sha256": "ed252da994d3720bbfc1814bcab7db07923fba31ea69170b60a251e3f12c8742"
     },
     {
       "license": "project-rights-policy",

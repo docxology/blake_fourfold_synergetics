@@ -40,6 +40,16 @@ def test_figure_validator_rejects_unknown_claim_ids(tmp_path: Path) -> None:
         claim_ids={"perspective_partiality"},
     )
     assert any("fig:fourfold_tetrahedron -> does_not_exist_in_any_ledger" in error for error in errors)
+    registry["fig:fourfold_tetrahedron"]["metadata"]["claim_ids"] = "not-a-list"
+    registry_path.write_text(json.dumps(registry), encoding="utf-8")
+    errors = validate_figure_registry(registry_path, tmp_path / "figures", claim_ids={"perspective_partiality"})
+    assert any("claim ids are not a list: fig:fourfold_tetrahedron" in error for error in errors)
+
+
+def test_figure_validator_allows_absent_synthetic_aggregate_artifact(tmp_path: Path) -> None:
+    generate_all_figures(tmp_path / "figures", ROOT / "data/argument_graph.yaml")
+    (tmp_path / "figures/fuller_section_aggregate.png").unlink()
+    assert validate_figure_registry(tmp_path / "figures/figure_registry.json", tmp_path / "figures") == ()
 
 
 def test_figures_and_viewer_are_generated(tmp_path: Path) -> None:
