@@ -162,6 +162,7 @@ def validate_figure_registry(
     manuscript_dir: str | Path | None = None,
     *,
     project_root: str | Path | None = None,
+    claim_ids: Iterable[str] | None = None,
 ) -> tuple[str, ...]:
     """Fail closed when a registry points at missing or altered figures."""
 
@@ -216,12 +217,26 @@ def validate_figure_registry(
             errors.append(f"figure has no epistemic status: {label}")
         if not metadata.get("claim_ids"):
             errors.append(f"figure has no claim ids: {label}")
+        elif claim_ids is not None:
+            known_claim_ids = set(claim_ids)
+            figure_claim_ids = metadata.get("claim_ids")
+            if not isinstance(figure_claim_ids, list):
+                errors.append(f"figure claim ids are not a list: {label}")
+            else:
+                for claim_id in figure_claim_ids:
+                    if claim_id not in known_claim_ids:
+                        errors.append(f"figure claim id not in claim ledger: {label} -> {claim_id}")
         if not metadata.get("source_scope"):
             errors.append(f"figure has no source scope: {label}")
         if not metadata.get("rights_status"):
             errors.append(f"figure has no rights status: {label}")
         figure_path = output_dir / filename
         if not figure_path.is_file():
+            # The synthetic section-aggregate PNG is generated for the preview
+            # but excluded from the public release allowlist and gitignored, so
+            # a clean public checkout legitimately lacks it.
+            if label == "fig:fuller_section_aggregate" and metadata.get("synthetic") is True:
+                continue
             errors.append(f"figure artifact missing or too small: {filename}")
             continue
         try:

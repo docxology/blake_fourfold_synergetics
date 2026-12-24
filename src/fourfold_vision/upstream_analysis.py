@@ -459,12 +459,26 @@ def write_upstream_analysis(project_root: str | Path, output_path: str | Path | 
 def validate_upstream_analysis(path: str | Path) -> tuple[str, ...]:
     """Validate a generated analysis artifact without reacquiring sources."""
 
-    document = json.loads(Path(path).read_text(encoding="utf-8"))
+    try:
+        document = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        return (f"upstream analysis unreadable: {error}",)
+    if not isinstance(document, dict):
+        return ("upstream analysis must be a JSON mapping",)
     summary = document.get("summary", {})
     errors: list[str] = []
+    if not isinstance(summary, dict):
+        errors.append("upstream analysis summary must be a mapping")
+        summary = {}
     public_checkouts = document.get("public_checkouts", {})
+    if not isinstance(public_checkouts, dict):
+        errors.append("upstream analysis public checkouts must be a mapping")
+        public_checkouts = {}
     for name in ("blake", "quadmath", "symergetics", "quadcraft"):
         checkout = public_checkouts.get(name, {})
+        if not isinstance(checkout, dict):
+            errors.append(f"public upstream checkout entry is not a mapping: {name}")
+            continue
         if checkout.get("available") is not True:
             errors.append(f"public upstream checkout unavailable: {name}")
         elif checkout.get("pin_matches") is not True:
@@ -475,17 +489,24 @@ def validate_upstream_analysis(path: str | Path) -> tuple[str, ...]:
         if int(summary.get(field, 0)):
             errors.append(f"analysis reports {summary[field]} {field.replace('_', ' ')}")
     for name in ("blake", "quadmath", "symergetics", "quadcraft"):
-        surface = document.get(name, {}).get("surface", {})
-        if any(not item.get("matches", False) for item in surface.get("selected_tree_hashes", {}).values()):
+        entry = document.get(name, {})
+        surface = entry.get("surface", {}) if isinstance(entry, dict) else {}
+        hashes = surface.get("selected_tree_hashes", {}) if isinstance(surface, dict) else {}
+        if not isinstance(hashes, dict) or any(
+            not isinstance(item, dict) or not item.get("matches", False) for item in hashes.values()
+        ):
             errors.append(f"{name} selected surface does not match its pinned tree")
     for name in ("quadmath", "symergetics", "quadcraft"):
-        execution = document.get(name, {}).get("execution", {})
+        entry = document.get(name, {})
+        execution = entry.get("execution", {}) if isinstance(entry, dict) else {}
+        if not isinstance(execution, dict):
+            execution = {}
         if execution.get("available") and not execution.get("executed"):
             errors.append(f"{name} checkout was available but its adapter did not execute")
     private = document.get("fuller_private_metadata", {})
-    if private.get("private") is not True or private.get("release") != "metadata_only":
+    if not isinstance(private, dict) or private.get("private") is not True or private.get("release") != "metadata_only":
         errors.append("private Fuller analysis is not metadata-only")
-    if private.get("checkout_available") and private.get("checkout_clean") is not True:
+    elif private.get("checkout_available") and private.get("checkout_clean") is not True:
         errors.append("private Fuller checkout is not clean")
     return tuple(errors)
 

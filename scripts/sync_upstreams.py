@@ -34,6 +34,14 @@ def main() -> None:
         if not (checkout / ".git").exists():
             subprocess.run(["git", "clone", "--no-checkout", pin.repository, str(checkout)], check=True)
         subprocess.run(["git", "-C", str(checkout), "fetch", "--all", "--tags"], check=True)
+        present = subprocess.run(
+            ["git", "-C", str(checkout), "cat-file", "-e", f"{pin.commit}^{{commit}}"],
+            capture_output=True,
+        )
+        if present.returncode != 0:
+            # An upstream rewrite can leave a pinned commit unreachable from
+            # refs; GitHub still serves it by object id.
+            subprocess.run(["git", "-C", str(checkout), "fetch", "origin", pin.commit], check=True)
         subprocess.run(["git", "-C", str(checkout), "checkout", "--detach", pin.commit], check=True)
         if not verify_local_checkout(pin, checkout, surfaces.get(pin.name, ())):
             raise SystemExit(f"checkout verification failed: {pin.name}")

@@ -180,3 +180,39 @@ def test_upstream_report_names_the_section_manifest_it_read(tmp_path: Path) -> N
     metadata = report["fuller_private_metadata"]
     assert metadata["manifest_path"] in {PRIVATE_SECTION_MANIFEST, SYNTHETIC_SECTION_MANIFEST}
     assert metadata["synthetic"] is (metadata["manifest_path"] == SYNTHETIC_SECTION_MANIFEST)
+
+
+def test_upstream_analysis_validator_reports_malformed_payloads(tmp_path: Path) -> None:
+    artifact = tmp_path / "artifact.json"
+    artifact.write_text("not json", encoding="utf-8")
+    assert validate_upstream_analysis(artifact)
+    artifact.write_text("[1, 2]", encoding="utf-8")
+    assert validate_upstream_analysis(artifact)
+    assert validate_upstream_analysis(tmp_path / "missing.json")
+
+
+def test_upstream_analysis_validator_rejects_non_mapping_sections(tmp_path: Path) -> None:
+    import json
+
+    artifact = tmp_path / "artifact.json"
+    artifact.write_text(
+        json.dumps(
+            {
+                "summary": [],
+                "public_checkouts": [],
+                "blake": [],
+                "quadmath": {"surface": {"selected_tree_hashes": []}, "execution": []},
+                "symergetics": {"surface": {}, "execution": {}},
+                "quadcraft": {"surface": {}, "execution": {}},
+                "fuller_private_metadata": [],
+            }
+        ),
+        encoding="utf-8",
+    )
+    errors = validate_upstream_analysis(artifact)
+    assert any("summary must be a mapping" in error for error in errors)
+    assert any("public checkouts must be a mapping" in error for error in errors)
+    assert any("quadmath selected surface does not match" in error for error in errors)
+
+    artifact.write_text(json.dumps({"public_checkouts": {"blake": []}}), encoding="utf-8")
+    assert any("checkout entry is not a mapping: blake" in error for error in validate_upstream_analysis(artifact))

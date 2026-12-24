@@ -115,4 +115,8 @@ project root to inventory the files present at that point. The
 renders the preview. The release manifest records the checksums observed
 during that audit. Use the Stage 04 rendered provenance for the new preview
 and run the release audit again after rendering if you need an inventory of a
-final export selection.
+final export selection. `output/reports/artifact_manifest.json` is written by
+Template Stage 04 for a rendered build; it inventories generated output and is
+not tracked because the source checkout alone cannot reproduce it. CI runs
+`scripts/check_manifest_freshness.py` before rebuilding generated artifacts and
+fails if the tracked `public_release_manifest.json` drifts from the checkout.

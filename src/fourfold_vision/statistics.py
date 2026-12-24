@@ -195,9 +195,14 @@ def validate_visibility_statistics(path: str | Path) -> tuple[str, ...]:
         document = json.loads(Path(path).read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as error:
         return (f"visibility statistics unreadable: {error}",)
+    if not isinstance(document, dict):
+        return ("visibility statistics must be a JSON mapping",)
     errors: list[str] = []
     if document.get("schema_version") != 2:
         errors.append("visibility statistics must use schema_version 2")
+    if not isinstance(document.get("counts"), dict):
+        errors.append("visibility statistics counts must be a mapping")
+        return tuple(errors)
     try:
         counts = tuple(sorted((int(key), int(value)) for key, value in document["counts"].items()))
         vertices = tuple(tuple(Fraction(value) for value in vertex) for vertex in document["model_vertices"])
