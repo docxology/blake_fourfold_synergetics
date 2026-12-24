@@ -456,6 +456,16 @@ def write_upstream_analysis(project_root: str | Path, output_path: str | Path | 
     return output
 
 
+def _summary_counter(summary: dict[str, Any], field: str, errors: list[str]) -> int | None:
+    """Read an integer summary counter, recording a diagnostic instead of raising."""
+
+    value = summary.get(field)
+    if isinstance(value, bool) or not isinstance(value, int):
+        errors.append(f"upstream analysis summary field is not an integer: {field}")
+        return None
+    return value
+
+
 def validate_upstream_analysis(path: str | Path) -> tuple[str, ...]:
     """Validate a generated analysis artifact without reacquiring sources."""
 
@@ -465,8 +475,10 @@ def validate_upstream_analysis(path: str | Path) -> tuple[str, ...]:
         return (f"upstream analysis unreadable: {error}",)
     if not isinstance(document, dict):
         return ("upstream analysis must be a JSON mapping",)
-    summary = document.get("summary", {})
     errors: list[str] = []
+    if document.get("schema_version") != 2:
+        errors.append("upstream analysis schema_version must be 2")
+    summary = document.get("summary", {})
     if not isinstance(summary, dict):
         errors.append("upstream analysis summary must be a mapping")
         summary = {}
@@ -485,24 +497,61 @@ def validate_upstream_analysis(path: str | Path) -> tuple[str, ...]:
             errors.append(f"public upstream checkout is not at its pinned revision: {name}")
         elif checkout.get("clean") is not True:
             errors.append(f"public upstream checkout is not clean: {name}")
-    for field in ("upstream_pin_mismatches", "unclean_public_checkouts", "selected_surface_mismatches", "selected_surface_missing", "missing_surface_symbols"):
-        if int(summary.get(field, 0)):
-            errors.append(f"analysis reports {summary[field]} {field.replace('_', ' ')}")
     for name in ("blake", "quadmath", "symergetics", "quadcraft"):
         entry = document.get(name, {})
         surface = entry.get("surface", {}) if isinstance(entry, dict) else {}
-        hashes = surface.get("selected_tree_hashes", {}) if isinstance(surface, dict) else {}
-        if not isinstance(hashes, dict) or any(
-            not isinstance(item, dict) or not item.get("matches", False) for item in hashes.values()
+        if not isinstance(surface, dict):
+            surface = {}
+        source_paths = surface.get("source_paths")
+        if not isinstance(source_paths, list) or not source_paths:
+            errors.append(f"{name} surface has no selected source paths")
+        elif any(
+            not isinstance(record, dict) or record.get("available") is not True
+            for record in source_paths
+        ):
+            errors.append(f"{name} surface has unavailable source paths")
+        hashes = surface.get("selected_tree_hashes")
+        if not isinstance(hashes, dict):
+            errors.append(f"{name} selected surface does not match its pinned tree")
+        elif not hashes:
+            errors.append(f"{name} surface has no selected tree hashes")
+        elif any(
+            not isinstance(item, dict) or item.get("matches") is not True
+            for item in hashes.values()
         ):
             errors.append(f"{name} selected surface does not match its pinned tree")
     for name in ("quadmath", "symergetics", "quadcraft"):
         entry = document.get(name, {})
         execution = entry.get("execution", {}) if isinstance(entry, dict) else {}
-        if not isinstance(execution, dict):
-            execution = {}
-        if execution.get("available") and not execution.get("executed"):
-            errors.append(f"{name} checkout was available but its adapter did not execute")
+        if not isinstance(execution, dict) or execution.get("executed") is not True:
+            errors.append(f"{name} adapter did not execute")
+    ratio = summary.get("synergetics_volume_ratio")
+    if not isinstance(ratio, str) or not ratio.strip() or ratio == "unavailable":
+        errors.append("analysis reports an unavailable synergetics volume ratio")
+    for field in (
+        "upstream_pin_mismatches",
+        "unclean_public_checkouts",
+        "selected_surface_mismatches",
+        "selected_surface_missing",
+        "missing_surface_symbols",
+    ):
+        count = _summary_counter(summary, field, errors)
+        if count:
+            errors.append(f"analysis reports {count} {field.replace('_', ' ')}")
+    quadcraft_checks = _summary_counter(summary, "quadcraft_checks", errors)
+    if quadcraft_checks is not None and quadcraft_checks <= 0:
+        errors.append("analysis reports no executed quadcraft checks")
+    if "quadcraft_checks_passed" in summary:
+        quadcraft_passed = _summary_counter(summary, "quadcraft_checks_passed", errors)
+        if quadcraft_passed is not None and quadcraft_passed <= 0:
+            errors.append("analysis reports no passing quadcraft checks")
+        elif (
+            quadcraft_passed is not None
+            and quadcraft_checks is not None
+            and quadcraft_checks > 0
+            and quadcraft_passed < quadcraft_checks
+        ):
+            errors.append(f"analysis reports {quadcraft_passed} of {quadcraft_checks} quadcraft checks passing")
     private = document.get("fuller_private_metadata", {})
     if not isinstance(private, dict) or private.get("private") is not True or private.get("release") != "metadata_only":
         errors.append("private Fuller analysis is not metadata-only")

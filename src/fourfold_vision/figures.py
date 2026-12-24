@@ -230,6 +230,12 @@ def validate_figure_registry(
             errors.append(f"figure has no source scope: {label}")
         if not metadata.get("rights_status"):
             errors.append(f"figure has no rights status: {label}")
+        alt_text = metadata.get("alt_text")
+        if not isinstance(alt_text, str) or not alt_text.strip():
+            errors.append(f"figure has no alt text: {label}")
+        accessibility_note = metadata.get("accessibility_note")
+        if not isinstance(accessibility_note, str) or not accessibility_note.strip():
+            errors.append(f"figure has no accessibility note: {label}")
         figure_path = output_dir / filename
         if not figure_path.is_file():
             # The synthetic section-aggregate PNG is generated for the preview

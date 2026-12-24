@@ -216,3 +216,44 @@ def test_upstream_analysis_validator_rejects_non_mapping_sections(tmp_path: Path
 
     artifact.write_text(json.dumps({"public_checkouts": {"blake": []}}), encoding="utf-8")
     assert any("checkout entry is not a mapping: blake" in error for error in validate_upstream_analysis(artifact))
+
+
+def test_upstream_analysis_validator_rejects_degraded_reports(tmp_path: Path) -> None:
+    import json
+
+    from fourfold_vision.manuscript_variables import REQUIRED_SUMMARY_KEYS
+
+    summary = {key: 0 for key in REQUIRED_SUMMARY_KEYS}
+    summary["synergetics_volume_ratio"] = "unavailable"
+    document = {
+        "schema_version": 2,
+        "summary": summary,
+        "public_checkouts": {
+            name: {"available": True, "pin_matches": True, "clean": True}
+            for name in ("blake", "quadmath", "symergetics", "quadcraft")
+        },
+        "blake": {"surface": {"selected_tree_hashes": {}}},
+        "quadmath": {"surface": {}, "execution": {}},
+        "symergetics": {"surface": {}, "execution": {}},
+        "quadcraft": {"surface": {}, "execution": {}},
+        "fuller_private_metadata": {"private": True, "release": "metadata_only"},
+    }
+    artifact = tmp_path / "analysis.json"
+    artifact.write_text(json.dumps(document), encoding="utf-8")
+
+    errors = validate_upstream_analysis(artifact)
+    assert any("blake surface has no selected tree hashes" in error for error in errors)
+    assert any("quadmath surface has no selected source paths" in error for error in errors)
+    assert any("quadmath adapter did not execute" in error for error in errors)
+    assert any("unavailable synergetics volume ratio" in error for error in errors)
+    assert any("no executed quadcraft checks" in error for error in errors)
+
+    summary["upstream_pin_mismatches"] = "bad"
+    artifact.write_text(json.dumps(document), encoding="utf-8")
+    errors = validate_upstream_analysis(artifact)
+    assert any("not an integer: upstream_pin_mismatches" in error for error in errors)
+
+    document["schema_version"] = 1
+    artifact.write_text(json.dumps(document), encoding="utf-8")
+    errors = validate_upstream_analysis(artifact)
+    assert any("schema_version must be 2" in error for error in errors)
