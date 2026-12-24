@@ -180,3 +180,12 @@ def test_upstream_report_names_the_section_manifest_it_read(tmp_path: Path) -> N
     metadata = report["fuller_private_metadata"]
     assert metadata["manifest_path"] in {PRIVATE_SECTION_MANIFEST, SYNTHETIC_SECTION_MANIFEST}
     assert metadata["synthetic"] is (metadata["manifest_path"] == SYNTHETIC_SECTION_MANIFEST)
+
+
+def test_upstream_analysis_validator_reports_malformed_payloads(tmp_path: Path) -> None:
+    artifact = tmp_path / "artifact.json"
+    artifact.write_text("not json", encoding="utf-8")
+    assert validate_upstream_analysis(artifact)
+    artifact.write_text("[1, 2]", encoding="utf-8")
+    assert validate_upstream_analysis(artifact)
+    assert validate_upstream_analysis(tmp_path / "missing.json")

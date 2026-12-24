@@ -62,6 +62,10 @@ def test_statistics_validator_rejects_unreadable_and_semantically_stale_document
     invalid = tmp_path / "invalid.json"
     invalid.write_text("not json", encoding="utf-8")
     assert validate_visibility_statistics(invalid)
+    invalid.write_text("[1, 2]", encoding="utf-8")
+    assert validate_visibility_statistics(invalid)
+    invalid.write_text('{"schema_version": 2, "counts": ["bad"]}', encoding="utf-8")
+    assert validate_visibility_statistics(invalid)
     output = write_visibility_statistics(tmp_path / "valid.json", samples=30)
     document = json.loads(output.read_text())
     document["schema_version"] = 1

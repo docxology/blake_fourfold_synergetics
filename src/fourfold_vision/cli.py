@@ -103,7 +103,11 @@ def validate_command() -> None:
     errors.extend(validate_bibliography(root / "data/citation_ledger.yaml", manuscript / "references.bib", manuscript))
     errors.extend(validate_argument_graph(load_argument_graph(root / "data/argument_graph.yaml"), citation_keys))
     errors.extend(validate_figure_registry(
-        root / "output/figures/figure_registry.json", root / "output/figures", manuscript, project_root=root
+        root / "output/figures/figure_registry.json",
+        root / "output/figures",
+        manuscript,
+        project_root=root,
+        claim_ids=claim_ids,
     ))
     statistics_path = root / "output/data/visibility_statistics.json"
     if statistics_path.exists():

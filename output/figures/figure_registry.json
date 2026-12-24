@@ -110,27 +110,29 @@
     "width": "0.88\\textwidth"
   },
   "fig:fuller_section_aggregate": {
-    "caption": "[RIGHTS] Rights-safe aggregate of private Fuller section metadata; byte-size traces identify records but disclose no private text.",
+    "caption": "RIGHTS \u2014 Synthetic fixture of invented section identifiers and byte sizes. It demonstrates aggregate rendering without describing the private Fuller corpus.",
     "figure_id": "figure_011",
     "filename": "fuller_section_aggregate.png",
     "generated_by": "scripts/build_figures.py",
     "label": "fig:fuller_section_aggregate",
     "metadata": {
-      "accessibility_note": "[RIGHTS] Rights-safe aggregate of private Fuller section metadata; byte-size traces identify records but disclose no private text.",
-      "alt_text": "[RIGHTS] Rights-safe aggregate of private Fuller section metadata; byte-size traces identify records but disclose no private text.",
-      "artifact_bytes": 174363,
-      "artifact_sha256": "fab22b9edba6bd1463d8ffaeb3ac38f3c726b4661d58e73725ae2792546355cc",
+      "accessibility_note": "RIGHTS \u2014 Synthetic fixture of invented section identifiers and byte sizes. It demonstrates aggregate rendering without describing the private Fuller corpus.",
+      "alt_text": "RIGHTS \u2014 Synthetic fixture of invented section identifiers and byte sizes. It demonstrates aggregate rendering without describing the private Fuller corpus.",
+      "artifact_bytes": 149648,
+      "artifact_sha256": "3ef1eff4b44e03069194407a7576baf1827c397ea0a322dd36db70fc60cbba26",
       "claim_ids": [
         "corpus_rights_boundary"
       ],
       "epistemic_status": "rights-related",
+      "manifest_sha256": "acbe60db76e42c25d08864678dc8362579173fc8403702dc38d8e1c61887a71b",
       "palette": "Wong-2011",
       "pixel_dimensions": [
-        2361,
-        1167
+        2370,
+        1168
       ],
       "rights_status": "metadata_only_private",
-      "source_scope": "private_metadata_only"
+      "source_scope": "synthetic_fixture",
+      "synthetic": true
     },
     "placement": "h",
     "section": "Visual Atlas",

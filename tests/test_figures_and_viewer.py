@@ -12,6 +12,36 @@ from fourfold_vision.viewer import build_viewer
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def test_committed_figure_registry_matches_checkout() -> None:
+    from fourfold_vision.evidence import load_yaml
+
+    claim_ids = {record["id"] for record in load_yaml(ROOT / "data/claim_ledger.yaml").get("claims", [])}
+    assert (
+        validate_figure_registry(
+            ROOT / "output/figures/figure_registry.json",
+            ROOT / "output/figures",
+            ROOT / "docs/manuscript",
+            project_root=ROOT,
+            claim_ids=claim_ids,
+        )
+        == ()
+    )
+
+
+def test_figure_validator_rejects_unknown_claim_ids(tmp_path: Path) -> None:
+    generate_all_figures(tmp_path / "figures", ROOT / "data/argument_graph.yaml")
+    registry_path = tmp_path / "figures/figure_registry.json"
+    registry = json.loads(registry_path.read_text(encoding="utf-8"))
+    registry["fig:fourfold_tetrahedron"]["metadata"]["claim_ids"] = ["does_not_exist_in_any_ledger"]
+    registry_path.write_text(json.dumps(registry), encoding="utf-8")
+    errors = validate_figure_registry(
+        registry_path,
+        tmp_path / "figures",
+        claim_ids={"perspective_partiality"},
+    )
+    assert any("fig:fourfold_tetrahedron -> does_not_exist_in_any_ledger" in error for error in errors)
+
+
 def test_figures_and_viewer_are_generated(tmp_path: Path) -> None:
     figures = generate_all_figures(tmp_path / "figures", ROOT / "data/argument_graph.yaml")
     assert len(figures) == 14

@@ -3,12 +3,12 @@
     {
       "license": "project-rights-policy",
       "path": ".github/dependabot.yml",
-      "sha256": "5c3fa444faf98052aa77a2cd21b02322b4c35d3c9ce9640f19b18d0632153011"
+      "sha256": "7feec200cbb2174c66b37e19d761018485d25de8b8dcfbc24c1ee4f13cd008d7"
     },
     {
       "license": "project-rights-policy",
       "path": ".github/workflows/ci.yml",
-      "sha256": "8d1bf67b49c092bae9a9911606cebce2df22455da777635e15b92a0697774cca"
+      "sha256": "0f877976d266149558d825b89ac35754b2090775faef40eb0ed4e15b26ec9731"
     },
     {
       "license": "project-rights-policy",
@@ -23,12 +23,12 @@
     {
       "license": "project-rights-policy",
       "path": "AGENTS.md",
-      "sha256": "97243def7fda1af86765b7253dae282c705d61c23dbee608f19900b19d46ab4d"
+      "sha256": "491e965c4f851e48c83c846416f8ffe2589e254fc819a44360a7a26e5637c2c7"
     },
     {
       "license": "project-rights-policy",
       "path": "CITATION.cff",
-      "sha256": "e5656f2d6b6ee0cf604b0f4177f470d67d89b3603397f5de553a0bc63145f656"
+      "sha256": "2aa27c7c07a907aa725b4b7d1f6ca9588a888b607de4d7a3e7b6d6cf0ec8c130"
     },
     {
       "license": "project-rights-policy",
@@ -43,12 +43,17 @@
     {
       "license": "project-rights-policy",
       "path": "README.md",
-      "sha256": "943128385eb7d1609d454f9094339e214fbf226342f4997b4c733f7869261a2b"
+      "sha256": "5642f9fe961e2a6298cb58131a40d7a1f83c12163779bcc5d1d31971b06a9907"
     },
     {
       "license": "project-rights-policy",
       "path": "assets/fourfold_vision_cover.png",
       "sha256": "47e95339881029ebbf68bd60d40ae2a3fd78d4991bc972e429c5a542368fa1f9"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "data/AGENTS.md",
+      "sha256": "45e057b37a40486ed48d77cfed508fe9e0c57d7b1bb43242406bd4495f6d3ef7"
     },
     {
       "license": "project-rights-policy",
@@ -137,8 +142,38 @@
     },
     {
       "license": "project-rights-policy",
+      "path": "docs/AGENTS.md",
+      "sha256": "1b754d4708030cd0bd9fcca72b470bf7660776aa9322b0e21fd13a7ede277e00"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "docs/README.md",
+      "sha256": "0023a62db8277f2307d69e5d9268a3b9f39ee3c1435e45b0f716191c41147f83"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "docs/TODO.md",
+      "sha256": "b06133ed9f5f6dffa46dea7e770d2652ff789cd94d81d7962662b65cdf6f41ca"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "docs/api/AGENTS.md",
+      "sha256": "3626c1ec60d3df3bbec50ea9b5c5bc3138e122a80aecd171511aae28e37d91ae"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "docs/api/README.md",
+      "sha256": "22846496a12b4b6db73beee5bd17ee3ddeb6144e23d8640f95294c90cf1aa4a2"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "docs/api/python.md",
+      "sha256": "4dffba4d83c571b869c158d925826cc86c5716ff6e1024ec4584efa8bd701ad7"
+    },
+    {
+      "license": "project-rights-policy",
       "path": "docs/architecture.md",
-      "sha256": "50246f7f612f6b7309694eeb3eaad124f4ce6dda3f8d7ba0c4f0a9e86519cae7"
+      "sha256": "107e52af5c57c3554449a86989278cc4e641eaf85fb4d53ec7e65274260690c5"
     },
     {
       "license": "project-rights-policy",
@@ -147,8 +182,123 @@
     },
     {
       "license": "project-rights-policy",
+      "path": "docs/manuscript/00_abstract.md",
+      "sha256": "f8597052919493ef2d322f38c1eed658efcc4829c45917d2df77d471ebe839c2"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "docs/manuscript/00_cover.md",
+      "sha256": "e45b80e09e0edc9e23e3a09e622ad4979aacbc92f7a45226bd3ed69f5fb45395"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "docs/manuscript/01_introduction_and_golden_thread.md",
+      "sha256": "4e96d5d0372ec7958219799f8fdf3c49b8f7589a7173dc44eff44d44ae980386"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "docs/manuscript/01a_fuller_conjecture.md",
+      "sha256": "bf03b9c215175f30c1f714036e7e0a9c791b6b2ba68d51169a866e7197cc551d"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "docs/manuscript/01b_blake_perception.md",
+      "sha256": "0da0ea757df1b65c3d2c20b2b19d8861375dd2a6230f4b61d54e99b53c151300"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "docs/manuscript/02_fourfold_geometry.md",
+      "sha256": "5386bdf82075c72bede26c286f84fa7224f6bc63150bfda0943b1d663f340106"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "docs/manuscript/02a_symergetics_and_exact_arithmetic.md",
+      "sha256": "fa37525499cfe003408abb734b63071a9b496a79e3f527c8fc0d05768a4d3722"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "docs/manuscript/02b_kirby_urner_quadray_lineage.md",
+      "sha256": "227ec1d915e6f3e9b748b4e9813e4ad8b9dc8c51135b82e76e7fec46d4e722fc"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "docs/manuscript/03_computational_atlas.md",
+      "sha256": "f1a831427adac26ee3ddb365591416686155167f33d9f1ee939f0ea4774a20ad"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "docs/manuscript/04_evidence_and_provenance.md",
+      "sha256": "f5cbf786f7ea4d1c5330c1cb9cfdf94a14a9424c015612d4951bcdaa0990351d"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "docs/manuscript/04a_fuller_corpus_and_argument_graph.md",
+      "sha256": "46be845d2a425d0efc5a94cb389e655b51590d63130daec2d980bf38c2a635a8"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "docs/manuscript/05_discussion_and_limits.md",
+      "sha256": "b03652b58753e35d29f8ecf910f4cea8b0674e43829413980b3629383b810b10"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "docs/manuscript/06_reproducibility.md",
+      "sha256": "abb989be2ce059232e6af7a9e68202e3ed025cc240fac0b0ea1d7c770df46d1f"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "docs/manuscript/06a_release_and_method.md",
+      "sha256": "bba58a84c99a827db566a14f27291d69ea0943ba135b60fb0b7315c6eefb8267"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "docs/manuscript/07_conclusion.md",
+      "sha256": "66de12d693d3786851b48013c474e0f413c2da44b7c5889b77fedd878d0095e8"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "docs/manuscript/08_appendix_evidence_schema.md",
+      "sha256": "18a4f01289ddb05ed4faf050c2392945ac6236e5cfe55652538fb04854c7356e"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "docs/manuscript/99_references.md",
+      "sha256": "60387b24534bb63ad7756e820ef8e8d0e8a2dabdc3bfaae3ea0f1dd7dc753bab"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "docs/manuscript/AGENTS.md",
+      "sha256": "5ed2a151dd4fb0cc532ff96034fef97417642f5d5da0dacaeff34a69fa12362e"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "docs/manuscript/README.md",
+      "sha256": "88c4055e274fd14223f0cf6179189aae31b2f0bd11564b58c8aded8f611ac5b6"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "docs/manuscript/SYNTAX.md",
+      "sha256": "d12573f6a24918ff525bb0717e6decb2428426003d36097e085caf20a32898da"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "docs/manuscript/config.yaml",
+      "sha256": "1c1ddef33ebca534a6b1a7167244d57b91f9228426bacb686a426c483655985c"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "docs/manuscript/preamble.md",
+      "sha256": "15785aae255ef367c54d5ba213e7fea02b21482fa9e471f27c6c68fea47cee29"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "docs/manuscript/references.bib",
+      "sha256": "80ae4de0a9aaa6eab94a795cb0d0abfeb5db5cfe976388089a8902c2fe7acff6"
+    },
+    {
+      "license": "project-rights-policy",
       "path": "docs/provenance.md",
-      "sha256": "37afe52f9bbb8a7de3fb551a4642049657d64ffcf7b5c0288fb9aa70bff69c53"
+      "sha256": "2454e90e799ba1ddbff0bc93537f8db7cb44c807a61ab104b7b3610bc90981a6"
     },
     {
       "license": "project-rights-policy",
@@ -158,142 +308,17 @@
     {
       "license": "project-rights-policy",
       "path": "docs/reproducibility.md",
-      "sha256": "5fa513ee42ea28f7205bc05c0070b4a808b5c111f8734d2a54f4a5b3813f7379"
+      "sha256": "e622d0a23435769970d3df636149067c2e0cac41703050f53c008fba307c5e0b"
     },
     {
       "license": "project-rights-policy",
       "path": "docs/rights.md",
-      "sha256": "cbd9737bf9ad60e219c3b3a782069eb1e4f0a69479d337b48e417cd0d58a4541"
+      "sha256": "7d1ee6b3013f9449804a3b5a9099d2173fd60270f340843f290013d8c29a79a4"
     },
     {
       "license": "project-rights-policy",
       "path": "docs/testing.md",
-      "sha256": "4f60e1b5682cc6cc7645ccf89583d83c975c01f15e53a5bca7817db05b0389fb"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "manuscript/00_abstract.md",
-      "sha256": "2ce4e171e7abc2e55a9914a9c70888919f41e52642549d62b5b247ef9eb05a34"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "manuscript/00_cover.md",
-      "sha256": "00d89276d381c005655abbe941f758bf9ce802bfa3952fe68e8871e5865a9e28"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "manuscript/01_introduction_and_golden_thread.md",
-      "sha256": "4e96d5d0372ec7958219799f8fdf3c49b8f7589a7173dc44eff44d44ae980386"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "manuscript/01a_fuller_conjecture.md",
-      "sha256": "5e6e9dba7a4f46a0f66524604a9620b1d0ce5f34d4683f4057fe429020a8ead4"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "manuscript/01b_blake_perception.md",
-      "sha256": "0da0ea757df1b65c3d2c20b2b19d8861375dd2a6230f4b61d54e99b53c151300"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "manuscript/02_fourfold_geometry.md",
-      "sha256": "7fa66953ef3c8b1ee4bb3106ff28881d2f4dc121a72c9b44d88b0aa3f0664cd4"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "manuscript/02a_symergetics_and_exact_arithmetic.md",
-      "sha256": "fa37525499cfe003408abb734b63071a9b496a79e3f527c8fc0d05768a4d3722"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "manuscript/02b_kirby_urner_quadray_lineage.md",
-      "sha256": "227ec1d915e6f3e9b748b4e9813e4ad8b9dc8c51135b82e76e7fec46d4e722fc"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "manuscript/03_computational_atlas.md",
-      "sha256": "f6a79eb1f48a019d6d84869ccdaa5743cfc07f578290c9fe487943e926ef7f3b"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "manuscript/04_evidence_and_provenance.md",
-      "sha256": "9186140ac5f446a8ce1964973038c844a1a15beb0fa8912d8cba60cbc4e8a357"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "manuscript/04a_fuller_corpus_and_argument_graph.md",
-      "sha256": "48c9d0b1cc0d4fe9766949cd84b9e97100670704533bb1dd94b413efb5a5c035"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "manuscript/05_discussion_and_limits.md",
-      "sha256": "b03652b58753e35d29f8ecf910f4cea8b0674e43829413980b3629383b810b10"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "manuscript/06_reproducibility.md",
-      "sha256": "f7f4d2318c70262b056086ca297fb59d36a1e7c02b9c2c905863707c4a89f9e7"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "manuscript/06a_release_and_method.md",
-      "sha256": "bba58a84c99a827db566a14f27291d69ea0943ba135b60fb0b7315c6eefb8267"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "manuscript/07_conclusion.md",
-      "sha256": "66de12d693d3786851b48013c474e0f413c2da44b7c5889b77fedd878d0095e8"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "manuscript/08_appendix_evidence_schema.md",
-      "sha256": "18a4f01289ddb05ed4faf050c2392945ac6236e5cfe55652538fb04854c7356e"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "manuscript/99_references.md",
-      "sha256": "60387b24534bb63ad7756e820ef8e8d0e8a2dabdc3bfaae3ea0f1dd7dc753bab"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "manuscript/AGENTS.md",
-      "sha256": "cfdf171186b654d0d8ed3bd76b34a2a1ea5333f265c5dc837b6eff20a8fa3c74"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "manuscript/SYNTAX.md",
-      "sha256": "ff1d0304fada2ca7c80d7b2f759691fd58933e794e1be89f215a75b0c038d4a0"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "manuscript/config.yaml",
-      "sha256": "45df5972564b1c2e14df98a0ba5011dae6963f43810276445335bc62af823415"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "manuscript/preamble.md",
-      "sha256": "15785aae255ef367c54d5ba213e7fea02b21482fa9e471f27c6c68fea47cee29"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "manuscript/references.bib",
-      "sha256": "985ed533e60da2b7a526140417976c79a8f825763c7d5c6682e9c1a3c67c7d39"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "output/data/manuscript_variables.json",
-      "sha256": "cc495b18ecc659d5cf99dceabbff01a4d587fe5ec746225d6f4b7cd69645e6b3"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "output/data/provenance_manifest.json",
-      "sha256": "ea3e18419c93128e0a0f667f1d9985225ebb295708d069eef5669a715fd583ab"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "output/data/visibility_statistics.json",
-      "sha256": "3756a0f8ba75d4d7a47c6fcfc2dba37316453c162385bf9b280f39cf5b0e9da0"
+      "sha256": "6f2cd38168fc9553d02c196ebcc464414a4710cee89129c3c507b04e0095dea4"
     },
     {
       "license": "project-rights-policy",
@@ -308,7 +333,7 @@
     {
       "license": "project-rights-policy",
       "path": "output/figures/figure_registry.json",
-      "sha256": "b4987e8d2db3d713cb40e081543bc10df7a4bcb6b09a9e0487a05fa5da219590"
+      "sha256": "78896d2be8eecea498ae4e55d6ddff3d615ae87de528f29e6f60759212de5ea7"
     },
     {
       "license": "project-rights-policy",
@@ -367,106 +392,6 @@
     },
     {
       "license": "project-rights-policy",
-      "path": "output/manuscript/00_abstract.md",
-      "sha256": "2291299a099cc097920666d89b75b90b7b08d285db65bd992746c702a540a967"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "output/manuscript/00_cover.md",
-      "sha256": "e715e10990b0bf50efd14faa87170a6019d00f03231f4f83b1662688fa36beb5"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "output/manuscript/01_introduction_and_golden_thread.md",
-      "sha256": "7bc357f9a97c6bc1355cdc86056a471654d29562c4cf470fab8b4105d5b6b114"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "output/manuscript/01a_fuller_conjecture.md",
-      "sha256": "16afc7105d7ae7311f543c72e25bf0335514cc1ca108e08d4b4deb6de4160640"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "output/manuscript/01b_blake_perception.md",
-      "sha256": "0382dbc7cde75fdfd330126318610176bf7495eba9329114b193ffbbd5e27137"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "output/manuscript/02_fourfold_geometry.md",
-      "sha256": "e3017da75247559aa9000194c3042932d61f5449f3cf86a5d334e1ffdcefd84e"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "output/manuscript/02a_symergetics_and_exact_arithmetic.md",
-      "sha256": "422fc4d63a2be94eee64e0b3f4a973979ddc7dea14e3d4d304ba894807459875"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "output/manuscript/02b_kirby_urner_quadray_lineage.md",
-      "sha256": "227ec1d915e6f3e9b748b4e9813e4ad8b9dc8c51135b82e76e7fec46d4e722fc"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "output/manuscript/03_computational_atlas.md",
-      "sha256": "c6cc0e119eaafc24b11a50b0e82f7f22427c6c408aa1f4792148c3afae20745f"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "output/manuscript/04_evidence_and_provenance.md",
-      "sha256": "d6f019f2046f7e60baf596d7833622ed30872a74ed1c196397d2346193ee2e13"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "output/manuscript/04a_fuller_corpus_and_argument_graph.md",
-      "sha256": "ca497c9c0ebc4cb15642e90d53a016b9d8bd6e667f84c919d2e55c1b1eca80cf"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "output/manuscript/05_discussion_and_limits.md",
-      "sha256": "2fc2a5337f133d2e39f4bf2c9915faeb7f8240ace539865f1a3f7fbd75115e83"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "output/manuscript/06_reproducibility.md",
-      "sha256": "6b8a0a1cd5b6514695218f0a71aeae89d34baead5d53a546d9e7bc5617043481"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "output/manuscript/06a_release_and_method.md",
-      "sha256": "bba58a84c99a827db566a14f27291d69ea0943ba135b60fb0b7315c6eefb8267"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "output/manuscript/07_conclusion.md",
-      "sha256": "112570daab50f109ee04327f6f9d3df0549d7c7df69ae8d524cb9160c908fa38"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "output/manuscript/08_appendix_evidence_schema.md",
-      "sha256": "eadf2475488b235cfc767a2273dcf791ce8fd3abb8b414529bdf45216eac05a5"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "output/manuscript/99_references.md",
-      "sha256": "60387b24534bb63ad7756e820ef8e8d0e8a2dabdc3bfaae3ea0f1dd7dc753bab"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "output/manuscript/config.yaml",
-      "sha256": "45df5972564b1c2e14df98a0ba5011dae6963f43810276445335bc62af823415"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "output/manuscript/preamble.md",
-      "sha256": "15785aae255ef367c54d5ba213e7fea02b21482fa9e471f27c6c68fea47cee29"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "output/manuscript/references.bib",
-      "sha256": "985ed533e60da2b7a526140417976c79a8f825763c7d5c6682e9c1a3c67c7d39"
-    },
-    {
-      "license": "project-rights-policy",
       "path": "output/pdf/_combined_manuscript.aux",
       "sha256": "6fd72ce66e6f656eb6de5f5b40223e876f79fa10d1fbf9c0ab0463ef9725431a"
     },
@@ -504,11 +429,6 @@
       "license": "project-rights-policy",
       "path": "output/pdf/references.bib",
       "sha256": "985ed533e60da2b7a526140417976c79a8f825763c7d5c6682e9c1a3c67c7d39"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "output/reports/artifact_manifest.json",
-      "sha256": "2a786ac369deaf022ebefbb9c00e7536cd75cf6ca34a69be6f8eb3553e1fca03"
     },
     {
       "license": "project-rights-policy",
@@ -1207,6 +1127,11 @@
     },
     {
       "license": "project-rights-policy",
+      "path": "scripts/AGENTS.md",
+      "sha256": "4e02fffad4a147731c184214afd2a8b64ca0cdc510d7a078a1dbd7aaffb8a499"
+    },
+    {
+      "license": "project-rights-policy",
       "path": "scripts/build_figures.py",
       "sha256": "109b7cf8444fcf83bfdd2dc3eba4bad407de6337b9731f542ce8362d7bf362b7"
     },
@@ -1253,37 +1178,12 @@
     {
       "license": "project-rights-policy",
       "path": "scripts/z_generate_manuscript_variables.py",
-      "sha256": "4f12189820a25fa1d7463bd5aafeca7f3b790400d5ce4d99b6e882edf9d03989"
+      "sha256": "ccc3c84427ac7380d0dffcf20d6d05bdb367546b6081a0e7b6ec8aefd235ef16"
     },
     {
       "license": "project-rights-policy",
-      "path": "src/blake_fourfold_synergetics.egg-info/PKG-INFO",
-      "sha256": "edfbba57e55958eebaab9eace24db904faf6b14be1540a96f87bf6ac578da90c"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "src/blake_fourfold_synergetics.egg-info/SOURCES.txt",
-      "sha256": "05da5e6c27d689c24c62bb1e3af3d1c1dc1b41317d6e259960627a530a0e4226"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "src/blake_fourfold_synergetics.egg-info/dependency_links.txt",
-      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "src/blake_fourfold_synergetics.egg-info/entry_points.txt",
-      "sha256": "52c49fa398d6531c8a7ff084aa7a326fe396f1c39845d6395580bad1107eaabd"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "src/blake_fourfold_synergetics.egg-info/requires.txt",
-      "sha256": "97e612389ffdf4cd54417ae5722f2fc454e57ba0f579ee5655630f2dec689490"
-    },
-    {
-      "license": "project-rights-policy",
-      "path": "src/blake_fourfold_synergetics.egg-info/top_level.txt",
-      "sha256": "9882829e9eb6468e60749a2d57f31a1044a2f3123b2336a5bf4e698fb6f65365"
+      "path": "src/AGENTS.md",
+      "sha256": "3175a4f713751f1f33aa0a44786af9481a397052ad3b6a7f054c0949c0984381"
     },
     {
       "license": "project-rights-policy",
@@ -1298,17 +1198,17 @@
     {
       "license": "project-rights-policy",
       "path": "src/fourfold_vision/cli.py",
-      "sha256": "2429a21688a65f7d859f959a565c441136e555d47830f6994d8845dc350ba0ce"
+      "sha256": "497d61381917b1e2b65aa7c4cd38af2fc064924183a49887848520086ee98b7f"
     },
     {
       "license": "project-rights-policy",
       "path": "src/fourfold_vision/evidence.py",
-      "sha256": "677c6825515340022c80480a5adb6bc506a1f5af1880331c78858f1d8e97a5a8"
+      "sha256": "ac8033dc90c61f1c8c5eff7859edc95774cae941e7fa2454fb8e4c82200fa317"
     },
     {
       "license": "project-rights-policy",
       "path": "src/fourfold_vision/figures.py",
-      "sha256": "a35f72a9fd5e3368b9da115029dd27021c1ed86ca5d04897f8743b5cde4f72fa"
+      "sha256": "b30295b82759dda34395f750a0784aaf7a704adc9d6acbb8d14615d59d6f9088"
     },
     {
       "license": "project-rights-policy",
@@ -1318,7 +1218,7 @@
     {
       "license": "project-rights-policy",
       "path": "src/fourfold_vision/manuscript_variables.py",
-      "sha256": "77c46f22b4c409031dd0bc67bc2049be7d19d9cc4d70ddfef94b94859b7ae4cc"
+      "sha256": "5faa9ba0f995e00a86a7eaf99a1126c68b14afa48b99f9027ba39f2523f53b55"
     },
     {
       "license": "project-rights-policy",
@@ -1328,17 +1228,22 @@
     {
       "license": "project-rights-policy",
       "path": "src/fourfold_vision/release.py",
-      "sha256": "754324db7064e025735c42bd85f8c27008f3d46321f1cdbdeed08e1739338cd0"
+      "sha256": "90bfa2d347df851ebbc2ffe7e76855ba6ac7c5563a07c5d353f124a59a97a209"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "src/fourfold_vision/render_evidence.py",
+      "sha256": "e68cb233f4ea8064d7aacd0382848738f62a772bca41306a001d6ca54ae93908"
     },
     {
       "license": "project-rights-policy",
       "path": "src/fourfold_vision/statistics.py",
-      "sha256": "9e7cc7491ab424495f15c7d5c0109a12aa68b9af5d1caef42072e7756602b910"
+      "sha256": "f682bb13c42fc2eaf58e7ca81c9d37fca980d9629fc77cf0e9924c2a793a950d"
     },
     {
       "license": "project-rights-policy",
       "path": "src/fourfold_vision/upstream_analysis.py",
-      "sha256": "b8e6650ef633c024a9ca1ea8ea31aaa718c7135e00a27258ad132ca61cd3966a"
+      "sha256": "76ee9670e6af3f5e9677ba55e2ad77eccdb3ff8d92b3d1cffaf153d5bf7256cc"
     },
     {
       "license": "project-rights-policy",
@@ -1373,17 +1278,17 @@
     {
       "license": "project-rights-policy",
       "path": "tests/test_cli.py",
-      "sha256": "d0a276d35a013855289d52a4daa5ee7d73fc974827d20bfb7fddf71b69b4e7b8"
+      "sha256": "5b14b3838d65af86e957749c7113832bdecb03931c2dea00714052de71802a08"
     },
     {
       "license": "project-rights-policy",
       "path": "tests/test_evidence.py",
-      "sha256": "187e892d4cf13630f8fb135ff4c99ca15def8c0f58b8d507c22885cebb16cd5f"
+      "sha256": "c188c9cb9928fdca91842e9aba74c26ef26bdf80dec2afb630286b20a3489ac5"
     },
     {
       "license": "project-rights-policy",
       "path": "tests/test_figures_and_viewer.py",
-      "sha256": "cbab509a4a50a92151f66944209b646ecb340f4865844ea35c4949ccfe765094"
+      "sha256": "33071347876b18bd133cca31d5e118702d84efc25a3f7da7b8f2d7bd8120707d"
     },
     {
       "license": "project-rights-policy",
@@ -1393,7 +1298,7 @@
     {
       "license": "project-rights-policy",
       "path": "tests/test_manuscript.py",
-      "sha256": "b060baf24b5a38c61b499317f5e845d9bb8172f91c589c5b230ef6676b394582"
+      "sha256": "5936fe724c08ca1ccb4ae39cd6d5aa7f6715a9bcd92b9c575cf3318a417a4b2d"
     },
     {
       "license": "project-rights-policy",
@@ -1408,12 +1313,12 @@
     {
       "license": "project-rights-policy",
       "path": "tests/test_statistics.py",
-      "sha256": "a349b991fcf660d6b9d936d0bc4fa2ab4aff81ec01a4c088315f07df491accce"
+      "sha256": "98093cc010714d5689a24cb86927c5f4423323da8938d96e10955000dddec8bc"
     },
     {
       "license": "project-rights-policy",
       "path": "tests/test_upstreams.py",
-      "sha256": "3cf11c25f64a11812a3617d05ea188ac768d325d5fafebdeb83656e41ce0d495"
+      "sha256": "bc33a52ecc6ae6081a7b625e7bf60517c815c0f12b28ca9de027944de7e91f74"
     },
     {
       "license": "project-rights-policy",
@@ -1425,7 +1330,6 @@
   "errors": [],
   "excluded_files": [
     "data/public_release_allowlist.yaml",
-    "output/data/upstream_analysis.json",
     "output/figures/fuller_section_aggregate.png",
     "output/reports/public_release_manifest.json"
   ],

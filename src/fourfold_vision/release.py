@@ -33,6 +33,7 @@ def _candidate_files(root: Path) -> list[Path]:
         and path.name not in {".coverage", ".DS_Store"}
         and path.suffix not in {".pyc", ".log"}
         and "__pycache__" not in path.relative_to(root).parts
+        and not any(part.endswith(".egg-info") for part in path.relative_to(root).parts)
         and not any(part in ignored_roots for part in path.relative_to(root).parts)
     )
     return sorted(result)
