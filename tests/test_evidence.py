@@ -1,6 +1,7 @@
 import hashlib
 import json
 from pathlib import Path
+import subprocess
 
 from fourfold_vision.evidence import (
     load_yaml,
@@ -126,6 +127,61 @@ def test_public_release_manifest_is_written(tmp_path: Path) -> None:
     assert validate_public_release(ROOT, manifest_path=manifest) == ()
     assert manifest.exists()
     assert json.loads(manifest.read_text())["status"] == "pass"
+
+
+def test_public_release_reports_malformed_figure_registry(tmp_path: Path) -> None:
+    from fourfold_vision.release import validate_public_release
+
+    project = tmp_path / "project"
+    (project / "data").mkdir(parents=True)
+    (project / "output/figures").mkdir(parents=True)
+    (project / "data/source.txt").write_text("public\n", encoding="utf-8")
+    allowlist = project / "data/allowlist.yaml"
+    allowlist.write_text(
+        "schema_version: 1\nrelease_name: test\naudit_date: 2026-07-15\n"
+        "include: [data/source.txt, output/figures/figure_registry.json]\n"
+        "exclude: []\nrights_policy: test\n",
+        encoding="utf-8",
+    )
+    registry = project / "output/figures/figure_registry.json"
+    manifest = project / "output/reports/public_release_manifest.json"
+
+    registry.write_text("{not json", encoding="utf-8")
+    errors = validate_public_release(project, allowlist, manifest)
+    assert any("figure registry unreadable" in error for error in errors)
+    written = json.loads(manifest.read_text(encoding="utf-8"))
+    assert written["status"] == "failed"
+    assert any("figure registry unreadable" in error for error in written["errors"])
+
+    registry.write_text("[]", encoding="utf-8")
+    errors = validate_public_release(project, allowlist, manifest)
+    assert any("figure registry must be a mapping" in error for error in errors)
+    assert json.loads(manifest.read_text(encoding="utf-8"))["status"] == "failed"
+
+
+def test_public_release_manifest_records_only_tracked_files(tmp_path: Path) -> None:
+    from fourfold_vision.release import validate_public_release
+
+    project = tmp_path / "project"
+    (project / "data").mkdir(parents=True)
+    (project / "output/data").mkdir(parents=True)
+    (project / "data/source.txt").write_text("public\n", encoding="utf-8")
+    (project / "output/data/visibility_statistics.json").write_text("{}\n", encoding="utf-8")
+    subprocess.run(["git", "init", "-q"], cwd=project, check=True)
+    subprocess.run(["git", "add", "data/source.txt"], cwd=project, check=True)
+    allowlist = tmp_path / "allowlist.yaml"
+    allowlist.write_text(
+        "schema_version: 1\nrelease_name: test\naudit_date: 2026-07-15\n"
+        "include: [data/source.txt, output/data/**]\n"
+        "exclude: []\nrights_policy: test\n",
+        encoding="utf-8",
+    )
+    manifest = project / "output/reports/public_release_manifest.json"
+
+    assert validate_public_release(project, allowlist, manifest) == ()
+    written = json.loads(manifest.read_text(encoding="utf-8"))
+    assert written["status"] == "pass"
+    assert [record["path"] for record in written["allowed_files"]] == ["data/source.txt"]
 
 
 def test_locator_and_anchor_validators_reject_drift(tmp_path: Path) -> None:

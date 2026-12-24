@@ -10,6 +10,7 @@ from pathlib import Path
 import pytest
 
 from fourfold_vision.manuscript_variables import (
+    TOKEN_RE,
     _load_cached_upstream,
     generate_variables,
     manuscript_tokens,
@@ -105,6 +106,35 @@ def test_hydration_gate_rejects_degraded_upstream(tmp_path: Path) -> None:
         module.require_healthy_upstream(degraded)
 
 
+def test_hydration_gate_rejects_surface_and_execution_degraded_upstream(tmp_path: Path) -> None:
+    module = _load_hydration_script()
+    from fourfold_vision.manuscript_variables import REQUIRED_SUMMARY_KEYS
+
+    summary = {key: 0 for key in REQUIRED_SUMMARY_KEYS}
+    summary["synergetics_volume_ratio"] = "unavailable"
+    degraded = tmp_path / "analysis.json"
+    degraded.write_text(
+        json.dumps(
+            {
+                "schema_version": 2,
+                "summary": summary,
+                "public_checkouts": {
+                    name: {"available": True, "pin_matches": True, "clean": True}
+                    for name in ("blake", "quadmath", "symergetics", "quadcraft")
+                },
+                "blake": {"surface": {"selected_tree_hashes": {}}},
+                "quadmath": {"surface": {}, "execution": {}},
+                "symergetics": {"surface": {}, "execution": {}},
+                "quadcraft": {"surface": {}, "execution": {}},
+                "fuller_private_metadata": {"private": True, "release": "metadata_only"},
+            }
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(SystemExit):
+        module.require_healthy_upstream(degraded)
+
+
 def test_hydration_gate_accepts_a_healthy_upstream(tmp_path: Path) -> None:
     module = _load_hydration_script()
     healthy = write_upstream_analysis(ROOT, tmp_path / "analysis.json")
@@ -142,9 +172,17 @@ def test_all_manuscript_tokens_are_generated() -> None:
 
 
 def test_abstract_is_one_citation_free_source_attributed_paragraph() -> None:
-    abstract_path = ROOT / "output/manuscript/00_abstract.md"
-    abstract = (abstract_path if abstract_path.exists() else ROOT / "docs/manuscript/00_abstract.md").read_text(encoding="utf-8")
-    body = abstract.split("\n", 1)[1].strip()
+    source = (ROOT / "docs/manuscript/00_abstract.md").read_text(encoding="utf-8")
+    variables = generate_variables(ROOT)
+    # Hydrate from the source so a clean checkout without output/manuscript is
+    # still exercised instead of asserting against unresolved source tokens.
+    hydrated = TOKEN_RE.sub(lambda match: variables[match.group(1)], source)
+    hydrated_path = ROOT / "output/manuscript/00_abstract.md"
+    if hydrated_path.exists():
+        resolved = hydrated_path.read_text(encoding="utf-8")
+        assert not TOKEN_RE.search(resolved)
+        assert "[@" not in resolved
+    body = hydrated.split("\n", 1)[1].strip()
     paragraphs = [paragraph.strip() for paragraph in re.split(r"\n\s*\n", body) if paragraph.strip()]
     assert len(paragraphs) == 1
     assert "[@" not in body

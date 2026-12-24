@@ -92,6 +92,18 @@ def test_figure_validator_rejects_a_non_png_payload(tmp_path: Path) -> None:
     assert any("not a valid PNG" in error for error in errors)
 
 
+def test_figure_validator_requires_alt_text_and_accessibility_metadata(tmp_path: Path) -> None:
+    generate_all_figures(tmp_path / "figures", ROOT / "data/argument_graph.yaml")
+    registry_path = tmp_path / "figures/figure_registry.json"
+    registry = json.loads(registry_path.read_text(encoding="utf-8"))
+    del registry["fig:fourfold_tetrahedron"]["metadata"]["alt_text"]
+    registry["fig:observation_atlas"]["metadata"]["accessibility_note"] = "  "
+    registry_path.write_text(json.dumps(registry), encoding="utf-8")
+    errors = validate_figure_registry(registry_path, tmp_path / "figures")
+    assert "figure has no alt text: fig:fourfold_tetrahedron" in errors
+    assert "figure has no accessibility note: fig:observation_atlas" in errors
+
+
 def test_registry_carries_no_self_asserted_determinism_flag(tmp_path: Path) -> None:
     generate_all_figures(tmp_path / "figures", ROOT / "data/argument_graph.yaml")
     registry = json.loads((tmp_path / "figures/figure_registry.json").read_text(encoding="utf-8"))

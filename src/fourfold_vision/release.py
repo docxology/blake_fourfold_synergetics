@@ -15,15 +15,22 @@ def _matches(path: str, patterns: list[str]) -> bool:
     return any(fnmatch.fnmatch(path, pattern) for pattern in patterns)
 
 
-def _candidate_files(root: Path) -> list[Path]:
+def _tracked_files(root: Path) -> set[str] | None:
+    if not (root / ".git").exists():
+        return None
+    listing = subprocess.run(
+        ["git", "-C", str(root), "ls-files"], capture_output=True, text=True, check=False
+    )
+    if listing.returncode != 0:
+        return None
+    return {line for line in listing.stdout.splitlines() if line}
+
+
+def _candidate_files(root: Path) -> tuple[list[Path], set[str] | None]:
+    tracked = _tracked_files(root)
     result: set[Path] = set()
-    git_dir = root / ".git"
-    if git_dir.exists():
-        listing = subprocess.run(
-            ["git", "-C", str(root), "ls-files"], capture_output=True, text=True, check=False
-        )
-        if listing.returncode == 0:
-            result.update(root / line for line in listing.stdout.splitlines() if line)
+    if tracked is not None:
+        result.update(root / line for line in tracked)
     result.update(path for path in (root / "output").rglob("*") if path.is_file())
     ignored_roots = {".git", ".venv", ".cache", ".pytest_cache", "build", "dist", "htmlcov"}
     result.update(
@@ -36,7 +43,7 @@ def _candidate_files(root: Path) -> list[Path]:
         and not any(part.endswith(".egg-info") for part in path.relative_to(root).parts)
         and not any(part in ignored_roots for part in path.relative_to(root).parts)
     )
-    return sorted(result)
+    return sorted(result), tracked
 
 
 def validate_public_release(
@@ -60,7 +67,7 @@ def validate_public_release(
     errors: list[str] = []
     if config.get("schema_version") != 1:
         errors.append("public release allowlist must use schema_version 1")
-    candidates = _candidate_files(root)
+    candidates, tracked = _candidate_files(root)
     allowed: list[Path] = []
     excluded: list[str] = []
     for path in candidates:
@@ -98,12 +105,31 @@ def validate_public_release(
         )
     registry_path = root / "output/figures/figure_registry.json"
     if registry_path.exists():
-        registry = json.loads(registry_path.read_text(encoding="utf-8"))
-        public_pngs = {str(record.get("filename")) for record in registry.values()}
-        public_pngs.add("fourfold_vision_cover.png")
-        for path in allowed:
-            if path.suffix.lower() == ".png" and path.parent.name == "figures" and path.name not in public_pngs:
-                errors.append(f"public release figure has no registry membership: {path.name}")
+        try:
+            registry = json.loads(registry_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as error:
+            errors.append(f"figure registry unreadable: {error}")
+        else:
+            if not isinstance(registry, dict):
+                errors.append("figure registry must be a mapping")
+            else:
+                public_pngs = {
+                    str(record.get("filename"))
+                    for record in registry.values()
+                    if isinstance(record, dict)
+                }
+                public_pngs.add("fourfold_vision_cover.png")
+                for path in allowed:
+                    if path.suffix.lower() == ".png" and path.parent.name == "figures" and path.name not in public_pngs:
+                        errors.append(f"public release figure has no registry membership: {path.name}")
+    # The tracked manifest is a deterministic inventory of the checkout, so the
+    # freshness gate can verify it before any build runs. Generated build
+    # outputs are still audited above, but they are not recorded here.
+    manifest_files = [
+        path
+        for path in allowed
+        if tracked is None or path.relative_to(root).as_posix() in tracked
+    ]
     document: dict[str, Any] = {
         "schema_version": 1,
         "release_name": config.get("release_name"),
@@ -111,7 +137,7 @@ def validate_public_release(
         "status": "failed" if errors else "pass",
         "allowed_files": [
             {"path": path.relative_to(root).as_posix(), "sha256": sha256_file(path), "license": "project-rights-policy"}
-            for path in allowed
+            for path in manifest_files
             if path.is_file()
         ],
         "excluded_files": sorted(set(excluded)),
