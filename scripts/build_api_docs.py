@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-import fourfold_vision
+import fourfold_vision  # noqa: E402
 
 PACKAGE = fourfold_vision.__name__
 INDEX = ROOT / "docs" / "api" / "index.md"
