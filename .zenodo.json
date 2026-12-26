@@ -1,0 +1,22 @@
+{
+  "title": "Fourfold Vision: William Blake, Buckminster Fuller, and the Geometry of Omnirational Seeing",
+  "description": "Reproducible geometry, evidence, visualization, and manuscript for Blake's four-fold vision and Fuller's Synergetics.",
+  "upload_type": "software",
+  "license": "CC-BY-4.0",
+  "version": "0.3.0",
+  "publication_date": "2026-07-15",
+  "creators": [
+    {
+      "name": "Friedman, Daniel Ari",
+      "orcid": "0000-0001-6232-9096"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.21388456",
+      "relation": "isVersionOf",
+      "scheme": "doi"
+    }
+  ],
+  "keywords": ["William Blake", "Buckminster Fuller", "Synergetics", "Quadray", "tetrahedral geometry"]
+}

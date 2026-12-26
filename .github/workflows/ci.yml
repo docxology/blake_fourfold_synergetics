@@ -139,3 +139,20 @@ jobs:
             output/data/provenance_manifest.json
             output/data/visibility_statistics.json
             output/reports/public_release_manifest.json
+
+  docs-and-release:
+    name: Docs, versions, API freshness
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+      - name: Install locked dependencies
+        run: uv sync --locked
+      - name: Check version consistency and standard docs
+        run: uv run --no-sync python scripts/check_standards.py
+      - name: Check API index freshness
+        run: uv run --no-sync python scripts/build_api_docs.py --check

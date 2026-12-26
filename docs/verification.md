@@ -18,3 +18,7 @@ python -m pytest -q
 Tests pass and the repository satisfies the required checks of
 `docs/repository-standard.md`. Record exact command output when changing
 results, figures, or manuscript claims.
+
+The `docs-and-release` CI job runs `scripts/check_standards.py`
+(version consistency, standard docs, manuscript contract) and
+`scripts/build_api_docs.py --check` (generated API index freshness).
