@@ -8,7 +8,7 @@
     {
       "license": "project-rights-policy",
       "path": ".github/workflows/ci.yml",
-      "sha256": "7e43731052dff39db3b6221541231a3dfe0301094d7416a98011688b67ebc6b4"
+      "sha256": "d28ed9dff138cd96e1b860cc3b50ae9103d14f9de2c76c4171aec0bd27910156"
     },
     {
       "license": "project-rights-policy",
@@ -183,7 +183,7 @@
     {
       "license": "project-rights-policy",
       "path": "docs/api/index.md",
-      "sha256": "ab8f0c68a8878bd59dbbb2f64fd97a9c5a266b3bc267e69e6e78c4247bfd73f2"
+      "sha256": "052d8e5705f45d3170de80551d2a26aea8d12fe60d87e4ad5821628d14e72242"
     },
     {
       "license": "project-rights-policy",
@@ -378,7 +378,7 @@
     {
       "license": "project-rights-policy",
       "path": "docs/releases/v0.3.0.md",
-      "sha256": "8943cf1b84c33060d566ef449a1228dd8d65fcb2a529395dc5b82e01df457c23"
+      "sha256": "5161716059777e1db599993b2e57fc948bb1413ca1641446d8fb200e41e1b0d0"
     },
     {
       "license": "project-rights-policy",
@@ -403,7 +403,7 @@
     {
       "license": "project-rights-policy",
       "path": "docs/verification.md",
-      "sha256": "97142f8dcff9a1d5b64fb8e9040febd614f23b5af330668f2ea5c45b548b6817"
+      "sha256": "07fc16e139c5045c42b35c93b389a54e60e07ee44e96d6a8441fced0f1425de7"
     },
     {
       "license": "project-rights-policy",
@@ -1222,6 +1222,11 @@
     },
     {
       "license": "project-rights-policy",
+      "path": "scripts/build_api_docs.py",
+      "sha256": "7f49eb12cccae78cfa01ce1e7318341128a91f95b16e186e9c12cb3e28d8533a"
+    },
+    {
+      "license": "project-rights-policy",
       "path": "scripts/build_figures.py",
       "sha256": "109b7cf8444fcf83bfdd2dc3eba4bad407de6337b9731f542ce8362d7bf362b7"
     },
@@ -1239,6 +1244,11 @@
       "license": "project-rights-policy",
       "path": "scripts/check_manifest_freshness.py",
       "sha256": "feef85c49bf5d4af2dbf9a00e09388a07b04dba9b2c87f48ea01aef7ca80fead"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "scripts/check_standards.py",
+      "sha256": "709df99257497c788207e4a977375502d9cea5736c53f20100d32c8954dbc74b"
     },
     {
       "license": "project-rights-policy",
