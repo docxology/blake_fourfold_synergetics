@@ -138,7 +138,7 @@
     {
       "license": "project-rights-policy",
       "path": "data/title_map.yaml",
-      "sha256": "c807563f2c8a355eb02a05fbd18bdca736f93e6f1af6f58bc3195553acdcd4c4"
+      "sha256": "4feff8ddbdb77037e49aec1f633a361a5961320681166cc05c5ede21bdd77a27"
     },
     {
       "license": "project-rights-policy",
@@ -238,7 +238,7 @@
     {
       "license": "project-rights-policy",
       "path": "docs/manuscript/01_introduction.md",
-      "sha256": "1ba958fdb7c5e138e9d94ed7c3d7f7399712e0f7ef76cf53b954801b5a2cb411"
+      "sha256": "3fffa1ba1fca5f8b841e706d6531848a0e1e45b9dd44a147a59bd42f26d2229f"
     },
     {
       "license": "project-rights-policy",
@@ -263,7 +263,7 @@
     {
       "license": "project-rights-policy",
       "path": "docs/manuscript/02_methods.md",
-      "sha256": "1bfabb328c3b7c67165c6e6efc9dc85157dc215738a64642ada4e6f028977a08"
+      "sha256": "268fcbd817ab8c2c8138541de2f01545cdc697033830055146cc49c35b28def1"
     },
     {
       "license": "project-rights-policy",
@@ -283,12 +283,12 @@
     {
       "license": "project-rights-policy",
       "path": "docs/manuscript/03_results.md",
-      "sha256": "f4607bc39a59c600dfb6dcf4256df313291af38a9a0fe2744ca0184d727b17f9"
+      "sha256": "425a4c1f1d5354aa6e7b2fd5b695f259b4f3efbb0c9f72b69b609d9af73284db"
     },
     {
       "license": "project-rights-policy",
       "path": "docs/manuscript/04_discussion.md",
-      "sha256": "df4a2bb66e31f475b4a960080e1bea13d3beab5692879c04095b4c5647a51456"
+      "sha256": "7f559ba2df14cfb01467e1c74c9d7667265be0f4485854e3dbcbf70bb1469d8f"
     },
     {
       "license": "project-rights-policy",

@@ -1,4 +1,4 @@
-# Discussion and limitations
+## Discussion and limitations
 
 The standard-compliance surfaces added to `blake_fourfold_synergetics` improve discoverability,
 reproducibility, and maintainability. They do not substitute for domain review

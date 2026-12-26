@@ -1,4 +1,4 @@
-# Methods and repository structure
+## Methods and repository structure
 
 The repository is organized around reproducible source, configuration, tests,
 and documentation. Verification commands and expected outcomes are recorded in

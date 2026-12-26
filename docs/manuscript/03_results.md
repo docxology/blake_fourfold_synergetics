@@ -1,4 +1,4 @@
-# Results and artifacts
+## Results and artifacts
 
 This section summarizes the repository's tracked artifacts. Quantitative
 results, figures, and domain analyses are reported in the repository README
