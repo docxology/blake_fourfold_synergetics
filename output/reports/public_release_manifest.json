@@ -27,6 +27,11 @@
     },
     {
       "license": "project-rights-policy",
+      "path": "CHANGELOG.md",
+      "sha256": "d712b580cc43000cd193d12192b3b0b679a40fd4f786f30222f543f10aa881bb"
+    },
+    {
+      "license": "project-rights-policy",
       "path": "CITATION.cff",
       "sha256": "2aa27c7c07a907aa725b4b7d1f6ca9588a888b607de4d7a3e7b6d6cf0ec8c130"
     },
@@ -43,12 +48,22 @@
     {
       "license": "project-rights-policy",
       "path": "README.md",
-      "sha256": "5642f9fe961e2a6298cb58131a40d7a1f83c12163779bcc5d1d31971b06a9907"
+      "sha256": "930fc36fa41a0a0777e8714cd8933d717801cd3a2cd96109b9104967f023cefe"
     },
     {
       "license": "project-rights-policy",
       "path": "assets/fourfold_vision_cover.png",
       "sha256": "47e95339881029ebbf68bd60d40ae2a3fd78d4991bc972e429c5a542368fa1f9"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "codemeta.json",
+      "sha256": "b2883f99110e658d904462b702144acf8c2492d6ccb4cf19e359fc1ca661c3b6"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "compliance_profile.yaml",
+      "sha256": "224ae7e42036a9bb2b5eac21db6ce1a59df67ae51166d60e33ee76155b87e3eb"
     },
     {
       "license": "project-rights-policy",
@@ -123,7 +138,7 @@
     {
       "license": "project-rights-policy",
       "path": "data/title_map.yaml",
-      "sha256": "c807563f2c8a355eb02a05fbd18bdca736f93e6f1af6f58bc3195553acdcd4c4"
+      "sha256": "4feff8ddbdb77037e49aec1f633a361a5961320681166cc05c5ede21bdd77a27"
     },
     {
       "license": "project-rights-policy",
@@ -167,6 +182,11 @@
     },
     {
       "license": "project-rights-policy",
+      "path": "docs/api/index.md",
+      "sha256": "ab8f0c68a8878bd59dbbb2f64fd97a9c5a266b3bc267e69e6e78c4247bfd73f2"
+    },
+    {
+      "license": "project-rights-policy",
       "path": "docs/api/python.md",
       "sha256": "4dffba4d83c571b869c158d925826cc86c5716ff6e1024ec4584efa8bd701ad7"
     },
@@ -177,8 +197,33 @@
     },
     {
       "license": "project-rights-policy",
+      "path": "docs/documentation-index.md",
+      "sha256": "b28a03b1eebf81597ee5c4586c8e1e14c402d9a8c4fcba673cfeeafc2ccfa989"
+    },
+    {
+      "license": "project-rights-policy",
       "path": "docs/first_principles_reassessment.md",
       "sha256": "d09cd43c302b2de7f777c0b78b88203225d9a73650510d864fcdc1e9948ad882"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "docs/guides/getting-started.md",
+      "sha256": "d098124b9376dc6d66fb3d2d3b09017d6c98a07945508d4ba9a095018ab4ee70"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "docs/guides/manuscript-rendering.md",
+      "sha256": "e28422add036b4f5cca30125d39444094ef754466229ec0e1b3d1add16f16640"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "docs/guides/testing.md",
+      "sha256": "08e3aff17c0c87abadedc7cc53a87f088642b9cea4fdddc9d6032a120cb8ab2f"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "docs/guides/versioning-and-releases.md",
+      "sha256": "4a8b6c861275c01a728dacbb859af42a3f5625cbcbb29e4f7db0b3b926e16406"
     },
     {
       "license": "project-rights-policy",
@@ -189,6 +234,11 @@
       "license": "project-rights-policy",
       "path": "docs/manuscript/00_cover.md",
       "sha256": "e45b80e09e0edc9e23e3a09e622ad4979aacbc92f7a45226bd3ed69f5fb45395"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "docs/manuscript/01_introduction.md",
+      "sha256": "3fffa1ba1fca5f8b841e706d6531848a0e1e45b9dd44a147a59bd42f26d2229f"
     },
     {
       "license": "project-rights-policy",
@@ -212,6 +262,11 @@
     },
     {
       "license": "project-rights-policy",
+      "path": "docs/manuscript/02_methods.md",
+      "sha256": "268fcbd817ab8c2c8138541de2f01545cdc697033830055146cc49c35b28def1"
+    },
+    {
+      "license": "project-rights-policy",
       "path": "docs/manuscript/02a_symergetics_and_exact_arithmetic.md",
       "sha256": "fa37525499cfe003408abb734b63071a9b496a79e3f527c8fc0d05768a4d3722"
     },
@@ -224,6 +279,16 @@
       "license": "project-rights-policy",
       "path": "docs/manuscript/03_computational_atlas.md",
       "sha256": "f1a831427adac26ee3ddb365591416686155167f33d9f1ee939f0ea4774a20ad"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "docs/manuscript/03_results.md",
+      "sha256": "425a4c1f1d5354aa6e7b2fd5b695f259b4f3efbb0c9f72b69b609d9af73284db"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "docs/manuscript/04_discussion.md",
+      "sha256": "7f559ba2df14cfb01467e1c74c9d7667265be0f4485854e3dbcbf70bb1469d8f"
     },
     {
       "license": "project-rights-policy",
@@ -283,7 +348,12 @@
     {
       "license": "project-rights-policy",
       "path": "docs/manuscript/config.yaml",
-      "sha256": "1c1ddef33ebca534a6b1a7167244d57b91f9228426bacb686a426c483655985c"
+      "sha256": "c685c631554040c29e5e1896cd83e570b58281a97b77c4f08cb807a44602a176"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "docs/manuscript/figures/README.md",
+      "sha256": "cdea6c5117f1eff49bc0d39702832e0a4258f27eb31a7e5ba996e7eca2569be8"
     },
     {
       "license": "project-rights-policy",
@@ -307,6 +377,16 @@
     },
     {
       "license": "project-rights-policy",
+      "path": "docs/releases/v0.3.0.md",
+      "sha256": "8943cf1b84c33060d566ef449a1228dd8d65fcb2a529395dc5b82e01df457c23"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "docs/repository-standard.md",
+      "sha256": "00d3f82708d6e352f657777d4af7ad2fa2dc63f94ed6fd5da92f92e611862585"
+    },
+    {
+      "license": "project-rights-policy",
       "path": "docs/reproducibility.md",
       "sha256": "3e717e8b0471a185cc890b564564a61e10c35c2c258c430bfaf9f5906f5f93eb"
     },
@@ -319,6 +399,11 @@
       "license": "project-rights-policy",
       "path": "docs/testing.md",
       "sha256": "6f2cd38168fc9553d02c196ebcc464414a4710cee89129c3c507b04e0095dea4"
+    },
+    {
+      "license": "project-rights-policy",
+      "path": "docs/verification.md",
+      "sha256": "97142f8dcff9a1d5b64fb8e9040febd614f23b5af330668f2ea5c45b548b6817"
     },
     {
       "license": "project-rights-policy",
@@ -1127,6 +1212,11 @@
     },
     {
       "license": "project-rights-policy",
+      "path": "run.sh",
+      "sha256": "b3fa0f370c446a6b05c687d650958ce7eff33063fad8b551478a9e9292a23441"
+    },
+    {
+      "license": "project-rights-policy",
       "path": "scripts/AGENTS.md",
       "sha256": "4e02fffad4a147731c184214afd2a8b64ca0cdc510d7a078a1dbd7aaffb8a499"
     },
@@ -1335,9 +1425,6 @@
   "errors": [],
   "excluded_files": [
     "data/public_release_allowlist.yaml",
-    "output/data/fourfold_render_claim_ledger.json",
-    "output/data/upstream_analysis.json",
-    "output/figures/fuller_section_aggregate.png",
     "output/reports/public_release_manifest.json"
   ],
   "exclusions_policy": "Only files selected by this allowlist may enter a public artifact. Private and restricted source material remains available to the private research build and is named explicitly in the exclusions manifest.",

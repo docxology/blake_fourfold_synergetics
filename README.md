@@ -134,3 +134,5 @@ and a static no-JavaScript fallback.
 
 The [reproducibility guide](docs/reproducibility.md#evidence-and-release-scope)
 covers section-hash verification for a locally authorized checkout.
+
+## Repository standard
