@@ -6,11 +6,15 @@ include:
   - .github/dependabot.yml
   - .python-version
   - CITATION.cff
+  - CHANGELOG.md
   - CONTRIBUTING.md
   - AGENTS.md
   - .gitignore
   - LICENSE
   - README.md
+  - codemeta.json
+  - compliance_profile.yaml
+  - run.sh
   - pyproject.toml
   - uv.lock
   - assets/fourfold_vision_cover.png
