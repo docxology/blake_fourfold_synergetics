@@ -22,6 +22,11 @@
     },
     {
       "license": "project-rights-policy",
+      "path": ".zenodo.json",
+      "sha256": "94c8a5429171fc555b1609e833c6f913f42e6234466ce9ae02a9ba9c451aeebf"
+    },
+    {
+      "license": "project-rights-policy",
       "path": "AGENTS.md",
       "sha256": "491e965c4f851e48c83c846416f8ffe2589e254fc819a44360a7a26e5637c2c7"
     },
