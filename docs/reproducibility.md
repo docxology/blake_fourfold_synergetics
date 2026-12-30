@@ -9,8 +9,8 @@ See the [API reference](api/README.md) for command inputs and outputs.
 
 Start in a clean public Fourfold checkout. This selects the tracked
 `data/fuller_section_manifest.synthetic.yaml` for the preview. Install uv,
-Pandoc, XeLaTeX with the Beamer and BibTeX packages, and Node.js for the
-viewer check. The [verification workflow](../.github/workflows/ci.yml)
+Pandoc, XeLaTeX with the Beamer and BibTeX packages, Poppler
+(`pdftotext` and `pdfimages`) and Node.js for the viewer check. The [verification workflow](../.github/workflows/ci.yml)
 records the tool setup and execution order.
 
 Put the [pinned Template revision](https://github.com/docxology/template/tree/87704feae0a4490ef7dad9c931d268e8c30273c2)
@@ -24,6 +24,7 @@ git -C ../template checkout --detach FETCH_HEAD
 export FOURFOLD_TEMPLATE_ROOT="$(realpath ../template)"
 test "$(git -C "$FOURFOLD_TEMPLATE_ROOT" rev-parse HEAD)" = 87704feae0a4490ef7dad9c931d268e8c30273c2
 uv sync --locked
+uv run --locked python scripts/check_manifest_freshness.py
 uv run --locked python scripts/sync_upstreams.py
 uv run --locked python scripts/build_upstream_analysis.py
 uv run --locked python scripts/z_generate_manuscript_variables.py
@@ -82,7 +83,21 @@ project link. Template writes the manuscript preview to
 and `output/slides/`. Open `output/web/fourfold_viewer.html` for the interactive
 viewer. The viewer build writes its companion `output/web/fourfold_viewer_model.js`.
 Review the render with `output/reports/validation_report.json` and
-`output/reports/rendered_provenance.json`.
+`output/reports/rendered_provenance.json`. Before sharing a preview, return to
+the Fourfold project and run the release check on the actual new outputs.
+
+```bash
+cd "$project_root"
+test -s output/pdf/blake_fourfold_synergetics_combined.pdf
+test -s output/slides/04_evidence_and_provenance_slides.pdf
+test -s output/web/index.html
+uv run --locked python scripts/validate_public_release.py
+```
+
+Inspect the combined PDF and the evidence slides for the synthetic caption
+and plot, then open the local HTML with its generated figures directory.
+Keep previous builds and receipts separate. A source-only check cannot
+qualify a later render.
 
 ## Evidence and release scope
 
@@ -101,24 +116,23 @@ uv run --locked python scripts/verify_private_fuller_sections.py \
 An owner-bound release requires verification of the manifest and its rights
 and provenance. [Owner-edition qualification](https://github.com/docxology/blake_fourfold_synergetics/issues/9)
 
-The [public release allowlist](../data/public_release_allowlist.yaml) selects
-files for a separate export audit. It allows the visibility statistics JSON
-and its registered figure. Its explicit exclusions include the private
-section manifest, the section-aggregate PNG, the upstream analysis JSON,
-the render claim ledger, and raw or private data directories. A synthetic
-preview can display the labeled fixture aggregate even though the release
-allowlist excludes that PNG.
+The [public release allowlist](../data/public_release_allowlist.yaml) excludes
+the private section manifest, standalone section plot, upstream analysis,
+render claim ledger, raw and private data, and the local HTML pages and
+intermediates that depend on the excluded plot. Rebuild the preview from the
+synthetic manifest to view those pages. Keep `output/web/index.html` and
+`output/web/manuscript__04_evidence_and_provenance.html` local.
 
-Run `uv run --locked python scripts/validate_public_release.py` from the
-project root to inventory the files present at that point. The
-[CI workflow](../.github/workflows/ci.yml) runs this audit before Template
-renders the preview. The audit checks every tracked and generated file
-present against the allowlist, but the tracked release manifest records only
-git-tracked paths so it stays a deterministic checkout inventory. Use the
-Stage 04 rendered provenance for the new preview and run the release audit
-again after rendering if you need an inventory of a final export selection.
-`output/reports/artifact_manifest.json` is written by Template Stage 04 for a
-rendered build; it inventories generated output and is not tracked because the
-source checkout alone cannot reproduce it. CI runs
-`scripts/check_manifest_freshness.py` before rebuilding generated artifacts and
-fails if the tracked `public_release_manifest.json` drifts from the checkout.
+Template checks stable artifact membership for enabled HTML. Leave the
+generated entry points visible to Template. The release gate rejects
+excluded preview files in the Git index, even when a local build passes.
+Stage explicit source and approved output paths only.
+
+CI runs the [rights audit](rights.md) before rebuilding the checkout and
+again after Template Stage 04, before uploading the synthetic preview. The
+audit inspects generated files too. Its tracked manifest records only the
+selected Git paths. Generate `output/reports/public_release_manifest.json`
+with `scripts/validate_public_release.py` after the final tracked file set
+is staged and verify it with `scripts/check_manifest_freshness.py`. Stage 04
+writes `output/reports/artifact_manifest.json` for a particular rendered build.
+Keep that separate generated inventory out of the tracked checkout.

@@ -228,7 +228,11 @@ def test_token_hydration_script_writes_resolved_tree() -> None:
 
         preview = load_yaml(ROOT / "output/manuscript/config.yaml")
         assert "Synthetic Fixture Preview" in preview["paper"]["title"]
-        assert "doi" not in preview["publication"]
+        from fourfold_vision import __version__
+
+        assert preview["paper"]["version"] == __version__
+        assert "date" not in preview["paper"]
+        assert {"doi", "concept_doi", "doi_status", "suggested_citation"}.isdisjoint(preview["publication"])
         assert "doi" in load_yaml(ROOT / "docs/manuscript/config.yaml")["publication"]
 
 

@@ -2,9 +2,22 @@
 
 All notable changes to `blake_fourfold_synergetics` are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
-[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+calendar versioning for development builds.
 
 ## [Unreleased]
+
+## [2026.12.30] (planned)
+
+### Changed
+
+- Use calendar versions for the code and synthetic preview. Preserve the
+  0.3.0 paper, its archived citation, and both minted DOI records.
+
+### Fixed
+
+- Check the synthetic Fuller figure against its source, rendered caption
+  and embedded PDF pixels before preview upload. Keep HTML pages that
+  need the excluded plot outside the public export.
 
 ## [0.3.0] - 2026-12-26
 

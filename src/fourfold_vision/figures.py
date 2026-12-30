@@ -117,6 +117,7 @@ def write_figure_registry(output_dir: str | Path, manifest_path: Path) -> Path:
     aggregate["metadata"].update(
         synthetic=synthetic,
         source_scope="synthetic_fixture" if synthetic else "private_metadata_only",
+        rights_status="synthetic_preview_only" if synthetic else "metadata_only_private",
         manifest_sha256=_file_sha256(manifest_path),
         accessibility_note=caption,
         alt_text=caption,
@@ -125,6 +126,9 @@ def write_figure_registry(output_dir: str | Path, manifest_path: Path) -> Path:
         artifact = output_dir / record["filename"]
         if artifact.is_file():
             width, height = _png_dimensions(artifact)
+            if record is aggregate and synthetic:
+                # PDF writers change PNG encoding. Bind the decoded plot as well.
+                record["metadata"]["artifact_rgb_sha256"] = _rgb_sha256(artifact)
             record["metadata"].update(
                 {
                     "artifact_sha256": _file_sha256(artifact),
@@ -142,6 +146,17 @@ def _file_sha256(path: Path) -> str:
     with path.open("rb") as handle:
         for chunk in iter(lambda: handle.read(1024 * 1024), b""):
             digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _rgb_sha256(path: Path) -> str:
+    """Bind shape and RGB samples independently of PNG compression and metadata."""
+    image = plt.imread(path, format="png")
+    if image.ndim != 3 or image.shape[2] not in (3, 4):
+        raise ValueError("expected an RGB plot")
+    pixels = (image[:, :, :3] * 255).round().astype("uint8")
+    digest = hashlib.sha256(str(pixels.shape).encode("ascii"))
+    digest.update(pixels.tobytes())
     return digest.hexdigest()
 
 

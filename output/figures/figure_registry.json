@@ -119,6 +119,7 @@
       "accessibility_note": "RIGHTS \u2014 Synthetic fixture of invented section identifiers and byte sizes. It demonstrates aggregate rendering without describing the private Fuller corpus.",
       "alt_text": "RIGHTS \u2014 Synthetic fixture of invented section identifiers and byte sizes. It demonstrates aggregate rendering without describing the private Fuller corpus.",
       "artifact_bytes": 149648,
+      "artifact_rgb_sha256": "8adc2281c1c255cdafa3b8047d55e8655826f76f2571a533628b76569d65b7c1",
       "artifact_sha256": "3ef1eff4b44e03069194407a7576baf1827c397ea0a322dd36db70fc60cbba26",
       "claim_ids": [
         "corpus_rights_boundary"
@@ -130,7 +131,7 @@
         2370,
         1168
       ],
-      "rights_status": "metadata_only_private",
+      "rights_status": "synthetic_preview_only",
       "source_scope": "synthetic_fixture",
       "synthetic": true
     },

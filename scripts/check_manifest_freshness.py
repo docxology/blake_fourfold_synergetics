@@ -8,7 +8,7 @@ from pathlib import Path
 import subprocess
 
 from fourfold_vision.evidence import load_yaml
-from fourfold_vision.release import _matches
+from fourfold_vision.release import _matches, validate_public_release
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,7 +33,8 @@ def main() -> None:
         and _matches(relative, config["include"])
     }
     recorded = {record["path"]: record["sha256"] for record in manifest["allowed_files"]}
-    errors: list[str] = []
+    # A digest inventory alone cannot establish the rendered content's rights.
+    errors = list(validate_public_release(ROOT, write_manifest=False))
     if manifest.get("status") != "pass" or manifest.get("errors"):
         errors.append("public release manifest is not marked pass")
     for relative, digest in expected.items():

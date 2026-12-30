@@ -41,6 +41,18 @@ include:
 exclude:
   - data/fuller_section_manifest.yaml
   - output/figures/fuller_section_aggregate.png
+  # Local previews depend on the excluded aggregate PNG. Omit the corresponding
+  # authoring intermediates and the older build's evidence sample as well.
+  - output/web/index.html
+  - output/web/manuscript__04_evidence_and_provenance.html
+  - output/web/_combined_manuscript.md
+  - output/manuscript/04_evidence_and_provenance.md
+  - output/pdf/_combined_manuscript.aux
+  - output/pdf/_combined_manuscript.md
+  - output/pdf/_combined_manuscript.tex
+  - output/slides/04_evidence_and_provenance_slides.tex
+  - output/slides/04_evidence_and_provenance_slides.aux
+  - output/reports/evidence_registry.json
   - ISA.md
   - data/public_release_allowlist.yaml
   - output/data/upstream_analysis.json

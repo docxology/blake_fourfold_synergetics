@@ -1,22 +1,12 @@
 cff-version: 1.2.0
-message: "If you use this project, please cite the software and manuscript together."
+message: "For development work, cite this revision and the archived paper below."
 title: "Fourfold Vision: William Blake, Buckminster Fuller, and the Geometry of Omnirational Seeing"
-version: 0.3.0
-date-released: 2026-07-15
+version: "2026.12.30"
 authors:
   - family-names: Friedman
     given-names: Daniel Ari
     orcid: https://orcid.org/0000-0001-6232-9096
 repository-code: https://github.com/docxology/blake_fourfold_synergetics
-url: https://danielarifriedman.com/papers/2026_FourfoldVision/
-doi: 10.5281/zenodo.21388457
-identifiers:
-  - type: doi
-    value: 10.5281/zenodo.21388457
-    description: This version (0.3.0)
-  - type: doi
-    value: 10.5281/zenodo.21388456
-    description: Concept DOI (all versions)
 keywords:
   - William Blake
   - Buckminster Fuller
@@ -25,3 +15,18 @@ keywords:
   - tetrahedral geometry
   - visual epistemology
 license: CC-BY-4.0
+preferred-citation:
+  type: report
+  title: "Fourfold Vision: William Blake, Buckminster Fuller, and the Geometry of Omnirational Seeing"
+  version: "0.3.0"
+  date-released: 2026-07-15
+  authors:
+    - family-names: Friedman
+      given-names: Daniel Ari
+      orcid: https://orcid.org/0000-0001-6232-9096
+  doi: 10.5281/zenodo.21388457
+  identifiers:
+    - type: doi
+      value: 10.5281/zenodo.21388456
+      description: Concept DOI for all archived versions
+  url: https://danielarifriedman.com/papers/2026_FourfoldVision/
