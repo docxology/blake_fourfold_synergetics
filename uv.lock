@@ -8,7 +8,7 @@ resolution-markers = [
 
 [[package]]
 name = "blake-fourfold-synergetics"
-version = "0.3.0"
+version = "2026.12.30"
 source = { editable = "." }
 dependencies = [
     { name = "matplotlib" },

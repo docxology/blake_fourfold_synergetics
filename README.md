@@ -11,7 +11,9 @@ All versions: [10.5281/zenodo.21388456](https://doi.org/10.5281/zenodo.21388456)
 Read the paper online at
 [danielarifriedman.com/papers/2026_FourfoldVision](https://danielarifriedman.com/papers/2026_FourfoldVision/).
 This repository holds the source that builds the paper; commits after
-2026-07-15 revise it beyond version 0.3.0.
+2026-07-15 revise it beyond version 0.3.0. The current development version
+is `2026.12.30`. Its synthetic preview uses the public fixture. The archived
+[citation](docs/releases/v0.3.0/CITATION.cff) identifies the paper above.
 
 This project develops a technical-philosophical paper around Synergetics
 University’s Fuller Conjecture: whether a line of reasoning can present
@@ -85,7 +87,7 @@ private/raw/provider payloads, and the private upstream analysis; only
 registry-listed, rights-safe aggregate figures are allowed into the public
 selection.
 
-Publication metadata is renderer-safe: the author ORCID is propagated as the
+The archived edition retains its publication metadata: the author ORCID is propagated as the
 bare identifier `0000-0001-6232-9096`, and the DOI is
 `10.5281/zenodo.21388457` (`doi_status: minted`; concept DOI
 `10.5281/zenodo.21388456` always resolves to the latest version). The configured cover at

@@ -61,7 +61,7 @@ from .statistics import (
     write_visibility_statistics,
 )
 
-__version__ = "0.3.0"
+__version__ = "2026.12.30"
 
 __all__ = [
     "ArgumentEdge",

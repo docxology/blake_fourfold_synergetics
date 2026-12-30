@@ -13,6 +13,9 @@ Tests are split by contract so that a failure says which layer has broken:
   ledgers, including fail-closed malformed fixtures.
 - `test_publication_contracts.py` checks the prior Blake portfolio and public
   release scope.
+- `test_rendered_release.py` checks real synthetic plots, PDF captions and
+  embedded images, HTML preview paths and rejected provenance. It requires
+  Poppler's `pdftotext` and `pdfimages`.
 - `test_figures_and_viewer.py` checks generated figure files, registry metadata,
   and browser surface strings.
 - `test_manuscript.py` checks token hydration and bibliography resolution.

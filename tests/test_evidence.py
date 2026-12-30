@@ -70,7 +70,10 @@ def test_publication_config_rejects_minted_status_without_valid_doi(tmp_path: Pa
     """A minted DOI status must carry a real Zenodo DOI, not an empty or malformed one."""
     import yaml
 
-    document = yaml.safe_load((ROOT / "docs/manuscript/config.yaml").read_text(encoding="utf-8"))
+    archive = ROOT / "docs/releases/v0.3.0/manuscript-config.yaml"
+    assert validate_publication_config(archive) == ()
+    document = yaml.safe_load(archive.read_text(encoding="utf-8"))
+    assert document["publication"]["doi_status"] == "minted"
     # Known-bad: claims minted but the DOI is empty (the pre-fix code accepted
     # only forthcoming+empty and would have mis-flagged the real minted config).
     document["publication"]["doi"] = ""

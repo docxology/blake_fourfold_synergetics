@@ -21,6 +21,7 @@ integration, publication, and release-boundary checks.
 | end-to-end project command | `cli.py` | `test_cli.py` |
 | clean pinned upstream surfaces | `upstreams.py`, `upstream_analysis.py` | `test_upstreams.py` |
 | locators, anchor baseline, public allowlist | `evidence.py`, `release.py` | `test_evidence.py` |
+| synthetic caption, PDF image and preview-only HTML | `release.py`, `figures.py` | `test_rendered_release.py` with Poppler |
 | Node/Python viewer parity | `viewer_model.py` | `test_figures_and_viewer.py` |
 
 The manuscript-source contract also checks that runtime-derived prose is

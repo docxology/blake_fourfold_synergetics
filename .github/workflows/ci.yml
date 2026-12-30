@@ -41,6 +41,8 @@ jobs:
           enable-cache: true
       - name: Install locked dependencies
         run: uv sync --locked
+      - name: Install PDF inspection tools
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - name: Check provenance manifest freshness
         run: uv run python scripts/check_manifest_freshness.py
       - name: Acquire public upstream pins
@@ -76,7 +78,7 @@ jobs:
       - name: Install publication tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y pandoc texlive-xetex texlive-latex-extra texlive-bibtex-extra nodejs
+          sudo apt-get install -y poppler-utils pandoc texlive-xetex texlive-latex-extra texlive-bibtex-extra nodejs
       - name: Install project dependencies
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # astral-sh/setup-uv@v10.4.2
         with:
@@ -129,6 +131,12 @@ jobs:
           # re-hydration, not any check of this project's manuscript.
           uv run python scripts/pipeline/stage_03_render.py --project working/blake_fourfold_synergetics --skip-manuscript-hydration
           uv run python scripts/pipeline/stage_04_validate.py --project working/blake_fourfold_synergetics
+      - name: Audit rendered fixture before upload
+        run: |
+          test -s output/pdf/blake_fourfold_synergetics_combined.pdf
+          test -s output/slides/04_evidence_and_provenance_slides.pdf
+          test -s output/web/index.html
+          uv run --locked python scripts/validate_public_release.py
       - name: Upload synthetic preview artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # actions/upload-artifact@v7.0.2
         with:

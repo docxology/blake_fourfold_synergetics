@@ -8,6 +8,9 @@ changing project files.
 
 ## Boundaries
 
+- Keep secrets out of tracked files. Never force-push, move tags, bypass
+  failing checks, or hand-edit generated artifacts.
+
 - Keep mathematical and evidentiary logic in `src/fourfold_vision/`.
 - Keep `scripts/` thin: orchestration only, with no duplicated domain logic.
 - Do not copy complete upstream repositories into this project.

@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 import tomllib
@@ -81,6 +82,23 @@ def main() -> int:
     paper = config.get("paper") if isinstance(config, dict) else {}
     if str(paper.get("version")) != version:
         errors.append(f"manuscript paper.version {paper.get('version')!r} != {version}")
+    for filename in ("codemeta.json", ".zenodo.json"):
+        if json.loads((ROOT / filename).read_text())["version"] != version:
+            errors.append(f"{filename} version does not match pyproject")
+    archived = ROOT / "docs/releases/v0.3.0"
+    deposit = json.loads((archived / "zenodo.json").read_text())
+    preferred = yaml.safe_load(citation).get("preferred-citation", {})
+    archive = yaml.safe_load((archived / "CITATION.cff").read_text())
+    metadata = yaml.safe_load((archived / "manuscript-config.yaml").read_text())
+    if not (metadata["paper"]["version"] == deposit["version"] == preferred.get("version")
+            == archive["version"] == "0.3.0"):
+        errors.append("archived paper and deposit versions disagree")
+    if not (metadata["publication"]["doi"] == preferred.get("doi") == archive["doi"]
+            == "10.5281/zenodo.21388457"):
+        errors.append("archived edition DOI mismatch")
+    if not (metadata["paper"]["date"] == deposit["publication_date"]
+            == str(preferred.get("date-released")) == str(archive["date-released"])):
+        errors.append("archived edition date mismatch")
     if not config.get("authors"):
         errors.append("manuscript authors missing")
     files = config.get("files")

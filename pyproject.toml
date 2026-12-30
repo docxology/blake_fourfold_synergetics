@@ -1,6 +1,6 @@
 [project]
 name = "blake-fourfold-synergetics"
-version = "0.3.0"
+version = "2026.12.30"
 description = "Reproducible geometry, evidence, visualization, and manuscript for Blake's four-fold vision and Fuller's Synergetics"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -10,6 +10,9 @@ dependencies = [
     "matplotlib>=3.8",
     "pyyaml>=6.0",
 ]
+
+[project.urls]
+Repository = "https://github.com/docxology/blake_fourfold_synergetics"
 
 [build-system]
 requires = ["setuptools>=68"]

@@ -64,8 +64,8 @@ for a historical or mathematical claim.
 The cover workflow uses the retained BeCreative-generated composition as the
 canonical graphical abstract. `paper.cover.image` points to the generated
 output so the template title page displays it; the Markdown image remains a
-source-readable duplicate. The tracked [manuscript configuration](manuscript/config.yaml)
-and [citation metadata](../CITATION.cff) retain the minted DOIs for the historical
+source-readable duplicate. The [archived manuscript configuration](releases/v0.3.0/manuscript-config.yaml)
+and [archived citation](releases/v0.3.0/CITATION.cff) retain the minted DOIs for the historical
 0.3.0 edition. The version DOI is `10.5281/zenodo.21388457`, and the concept DOI is
 `10.5281/zenodo.21388456`. A tracked configuration with `publication.doi_status`
 set to `forthcoming` must use an empty `publication.doi`. The validator
@@ -73,7 +73,9 @@ also requires a nonempty `publication.doi_migration` note. The note describes
 the migration procedure, while `publication.doi_status` records the edition's
 current status.
 
-The public synthetic fixture preview identifies itself in the title. Its generated
+The preferred citation in [CITATION.cff](../CITATION.cff) points to this
+edition. The development version identifies the code and the synthetic
+fixture preview, whose title states its scope. Its generated
 configuration omits the publication DOI, concept DOI, DOI status, and suggested
 edition citation. The tracked metadata remains the citation source for the
 historical edition. The ORCID is bare in YAML for the renderer and canonicalized
