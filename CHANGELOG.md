@@ -6,6 +6,12 @@ calendar versioning for development builds.
 
 ## [Unreleased]
 
+### Security
+
+- Refresh the locked Pillow dependency from 12.3.0 to 13.0.0 to clear the
+  published high and critical advisories, and regenerate the public release
+  manifest for the updated lockfile.
+
 ## [2026.12.30] (planned)
 
 ### Changed
