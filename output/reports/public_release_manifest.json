@@ -33,7 +33,7 @@
     {
       "license": "project-rights-policy",
       "path": "CHANGELOG.md",
-      "sha256": "5ff4bacd8c0d8c44b5fed8ea8c3374651898cf21fdc570276fef493a0520bf85"
+      "sha256": "147cbcad13a4d06ee6535857f058febc0efa3c7f5498b46a729a78528f237c07"
     },
     {
       "license": "project-rights-policy",
@@ -1378,7 +1378,7 @@
     {
       "license": "project-rights-policy",
       "path": "uv.lock",
-      "sha256": "b8e55e87e71a1c8201373c01cd4d2c709f63c0a378194328945abad9c326584d"
+      "sha256": "4ecbefe1fe7c2078d6f56eaa7d44c6a21dad72328f60f2461f6a093747635a0a"
     }
   ],
   "audit_date": "2026-07-15",
