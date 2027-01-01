@@ -39,6 +39,7 @@ include:
   - output/reports/**
   - output/slides/**
 exclude:
+  - .docxology/**
   - data/fuller_section_manifest.yaml
   - output/figures/fuller_section_aggregate.png
   # Local previews depend on the excluded aggregate PNG. Omit the corresponding
