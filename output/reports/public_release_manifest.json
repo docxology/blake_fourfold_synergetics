@@ -1384,6 +1384,8 @@
   "audit_date": "2026-07-15",
   "errors": [],
   "excluded_files": [
+    ".docxology/.sidecar-lock.toml",
+    ".docxology/manifest.toml",
     "data/public_release_allowlist.yaml",
     "output/reports/public_release_manifest.json"
   ],
