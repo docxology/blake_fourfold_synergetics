@@ -2,6 +2,8 @@ name: Fourfold Vision verification
 
 on:
   push:
+    branches-ignore: ['codex/**']
+    tags: ['**']
   pull_request:
   workflow_dispatch:
 
