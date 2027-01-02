@@ -120,12 +120,12 @@ def validate_command() -> None:
     analysis_path = root / "output/data/upstream_analysis.json"
     if analysis_path.exists():
         errors.extend(validate_upstream_analysis(analysis_path))
+    if errors:
+        raise SystemExit("\n".join(errors))
     write_provenance_manifest(
         root / "data/upstream_manifest.yaml",
         root / "data/citation_ledger.yaml",
         root / "output/data/provenance_manifest.json",
         project_root=root,
     )
-    if errors:
-        raise SystemExit("\n".join(errors))
     print("project validation passed")

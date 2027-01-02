@@ -1243,7 +1243,7 @@
     {
       "license": "project-rights-policy",
       "path": "src/fourfold_vision/cli.py",
-      "sha256": "497d61381917b1e2b65aa7c4cd38af2fc064924183a49887848520086ee98b7f"
+      "sha256": "983ecee9e2ff56806fd5c1ca98a89b610d4c639cbbf81969721bb41a3085c71c"
     },
     {
       "license": "project-rights-policy",
@@ -1323,7 +1323,7 @@
     {
       "license": "project-rights-policy",
       "path": "tests/test_cli.py",
-      "sha256": "5b14b3838d65af86e957749c7113832bdecb03931c2dea00714052de71802a08"
+      "sha256": "2bba6e33c56f8c08d3762dcd45375021fb3b088730ce95644615b9b1f05a1c63"
     },
     {
       "license": "project-rights-policy",
